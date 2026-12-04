@@ -1,0 +1,92 @@
+<mjml>
+  <mj-head>
+    <mj-title>Your talk is in</mj-title>
+    <mj-attributes>
+      <mj-all
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      />
+      <mj-text
+        font-weight="400"
+        font-size="16px"
+        color="#1F1636"
+        line-height="24px"
+      />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F4F2FA" width="600px">
+    <mj-section
+      background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+      padding="20px 24px"
+    >
+      <mj-column>
+        <mj-text
+          color="#ffffff"
+          font-size="30px"
+          font-weight="800"
+          letter-spacing="-0.5px"
+          padding-bottom="0"
+          >Stagecall</mj-text
+        >
+        <mj-text
+          color='@Model.Nbf.BrandAccentColorOrDefault("#F59E0B")'
+          font-size="14px"
+          font-weight="600"
+          padding-top="2px"
+          >Northsea DevDays 2027 · 18–19 March · Rotterdam</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">Your talk is in!</mj-text>
+        <mj-text padding-top="14px"
+          >Hi @Model.Steps.who.Output.first_name,</mj-text
+        >
+        <mj-text
+          >Good news: <strong>“@Model.Steps.who.Output.title”</strong> is
+          accepted for Northsea DevDays 2027.</mj-text
+        >
+        @{ var note = (string)Model.Steps.who.Output.note; } @if (note != null
+        && note != "") {
+        <mj-text
+          padding="8px 0 8px 14px"
+          border-left="4px solid #F59E0B"
+          color="#4B4566"
+          ><em>“@Model.Steps.who.Output.note”</em> (Noor)</mj-text
+        >
+        }
+        <mj-text
+          >We are putting the schedule together now. As soon as your talk has a
+          time and a room, you get an email. You can add or change your slides
+          on your speaker page at any time.</mj-text
+        >
+        <mj-button
+          href="@Model.Project.AdminUrl"
+          background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+          color="#ffffff"
+          font-size="15px"
+          border-radius="6px"
+          align="left"
+          padding="14px 0 18px 0"
+          >Open your speaker page</mj-button
+        >
+        <mj-text color="#4B4566" padding-top="12px"
+          >Noor and the Northsea DevDays team</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text
+          align="center"
+          color="#8A84A3"
+          font-size="12px"
+          line-height="18px"
+        >
+          Maaskade Conference Centre, Rotterdam · Sent with Stagecall<br />
+          Reply to this email if something is not right.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

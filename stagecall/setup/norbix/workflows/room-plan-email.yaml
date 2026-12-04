@@ -1,0 +1,156 @@
+# Workflow "Room plan email" (applied by setup/apply.mjs, key roomPlanEmail).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# One attendee (started by "Room plans" with {attendee, day}).
+#   attendee, ticket (paid?), talks, slots, rooms -> who: their starred talks in time order, one line each
+#   hasTicket -> email ("Your room plan for tomorrow").
+
+schemaVersion: '1'
+name: Room plan email
+description: >-
+  One attendee: their starred talks in time order, with the rooms, by email. Started by "Room plans" for every
+  attendee.
+executionIdentityId: ${automationUserId}
+inputs:
+  type: object
+  required:
+    - attendee
+    - day
+  properties:
+    attendee:
+      type: string
+    day:
+      type: string
+steps:
+  - id: attendee
+    kind: database.find
+    name: The attendee
+    next: ticket
+    config:
+      collection: attendees
+      filter:
+        _id:
+          $oid: '@Model.Request.attendee'
+      pageSize: 1
+  - id: ticket
+    kind: database.find
+    name: Their paid ticket
+    next: talks
+    config:
+      collection: tickets
+      filter:
+        attendee: '@Model.Request.attendee'
+        status: paid
+      pageSize: 1
+  - id: talks
+    kind: database.find
+    name: The accepted talks
+    next: slots
+    config:
+      collection: talks
+      filter:
+        status: accepted
+      pageSize: 100
+  - id: slots
+    kind: database.find
+    name: The slots
+    next: rooms
+    config:
+      collection: slots
+      pageSize: 100
+  - id: rooms
+    kind: database.find
+    name: The rooms
+    next: who
+    config:
+      collection: rooms
+      pageSize: 20
+  - id: who
+    kind: transform
+    name: Their plan
+    uses:
+      - attendee
+      - ticket
+      - talks
+      - slots
+      - rooms
+    next: hasTicket
+    config:
+      expression: >-
+        var a = Steps.attendee.Output.items[0];
+
+        string lines = "";
+
+        if (a.plan != null) {
+          foreach (var id in a.plan) {
+            foreach (var t in Steps.talks.Output.items) {
+              if ((string)t._id != (string)id || t.slot == null) continue;
+              foreach (var s in Steps.slots.Output.items) {
+                if ((string)s._id != (string)t.slot) continue;
+        string dayName;
+
+        { string _d = (string)s.day; int _y = int.Parse(_d.Substring(0, 4)); int _m =
+        int.Parse(_d.Substring(5, 2)); int _dd = int.Parse(_d.Substring(8, 2));
+          int _yy = _m < 3 ? _y - 1 : _y;
+          int _w = (_yy + _yy / 4 - _yy / 100 + _yy / 400 + int.Parse("032503514624".Substring(_m - 1, 1)) + _dd) % 7;
+          dayName = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday".Split(',')[_w] + " " + _dd + " "
+            + "January,February,March,April,May,June,July,August,September,October,November,December".Split(',')[_m - 1]; }
+        string room = "a room";
+
+        foreach (var _r in Steps.rooms.Output.items) { if ((string)_r._id == (string)s.room) room =
+        (string)_r.name; }
+
+                lines += (lines == "" ? "" : "\n") + (string)s.day + " " + (string)s.starts + "#" + dayName.Substring(0, 3) + " " + (string)s.starts + "|" + room + "|" + (string)t.title + "|" + (string)t.speaker_name;
+              }
+            }
+          }
+        }
+
+        // in time order: every line starts with "YYYY-MM-DD HH:MM#", so the smallest text comes first
+
+        string plan = "";
+
+        while (lines != "") {
+          string min = null;
+          foreach (var l in lines.Split('\n')) { if (min == null || l.CompareTo(min) < 0) min = l; }
+          plan += (plan == "" ? "" : "\n") + min.Substring(min.IndexOf('#') + 1);
+          string rest = ""; bool dropped = false;
+          foreach (var l in lines.Split('\n')) { if (!dropped && l == min) { dropped = true; continue; } rest += (rest == "" ? "" : "\n") + l; }
+          lines = rest;
+        }
+
+        string confDay;
+
+        { string _d = (string)Request.day; int _y = int.Parse(_d.Substring(0, 4)); int _m =
+        int.Parse(_d.Substring(5, 2)); int _dd = int.Parse(_d.Substring(8, 2));
+          int _yy = _m < 3 ? _y - 1 : _y;
+          int _w = (_yy + _yy / 4 - _yy / 100 + _yy / 400 + int.Parse("032503514624".Substring(_m - 1, 1)) + _dd) % 7;
+          confDay = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday".Split(',')[_w] + " " + _dd + " "
+            + "January,February,March,April,May,June,July,August,September,October,November,December".Split(',')[_m - 1]; }
+        var paid = Steps.ticket.Output.items;
+
+        string name = (string)a.name; string first = name.Split(' ')[0];
+
+        return Nbf.Record("first_name", first, "email", (string)a.email, "plan", plan,
+          "day", confDay, "has_ticket", paid != null && paid.Count > 0);
+  - id: hasTicket
+    kind: condition
+    name: A paid ticket?
+    uses:
+      - who
+    then: email
+    config:
+      expression: return (bool)Steps.who.Output.has_ticket;
+  - id: email
+    kind: email.send
+    name: Email the room plan
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.roomPlan}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'

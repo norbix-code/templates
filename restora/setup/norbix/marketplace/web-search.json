@@ -1,0 +1,28 @@
+{
+  "note": "The web search the workflow uses: Exa's hosted search MCP server, connected through Norbix's 'MCP server' marketplace connector. It works without a key (rate limited). With an Exa API key (exa.ai) in EXA_API_KEY, setup/apply.mjs stores it as the connection's bearer token.",
+  "connection": {
+    "listing": "ml_mcp_server_v1",
+    "name": "Web search (Exa)",
+    "description": "Exa's hosted search MCP. Used by the workflow 'Find part offers'.",
+    "config": {
+      "serverUrl": "https://mcp.exa.ai/mcp",
+      "authKind": "none"
+    },
+    "configWithKey": {
+      "serverUrl": "https://mcp.exa.ai/mcp",
+      "authKind": "bearer"
+    },
+    "keyEnv": "EXA_API_KEY"
+  },
+  "function": {
+    "key": "web_search_exa",
+    "name": "Search part offers",
+    "description": "Web search for shops that sell one car part (used by the workflow Find part offers).",
+    "arguments": {
+      "query": "@Model.Request.query",
+      "numResults": 10,
+      "objective": "Find shop or marketplace product pages (online stores, auction listings, specialist classic car parts suppliers) that sell this exact part new or used, and pull the price, currency, condition and seller name from each page. Rank product pages with a price first; leave out forums, blogs, manuals and articles."
+    },
+    "inputs": ["query:string:required"]
+  }
+}

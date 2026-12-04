@@ -1,0 +1,173 @@
+{
+  "name": "products",
+  "order": 3,
+  "description": "What the clinic sells. for_conditions decides which pets an offer is for.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Products",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 120
+      },
+      "kind": {
+        "title": "Kind",
+        "source": "enum",
+        "values": [
+          "food",
+          "supplement",
+          "care"
+        ],
+        "multiple": false
+      },
+      "species": {
+        "title": "For",
+        "source": "enum",
+        "values": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "multiple": true
+      },
+      "for_conditions": {
+        "title": "For pets that need",
+        "source": "enum",
+        "values": [
+          "sensitive_stomach",
+          "skin_allergy",
+          "joint_care",
+          "dental_care",
+          "weight_control",
+          "senior",
+          "kidney_care"
+        ],
+        "multiple": true
+      },
+      "price": {
+        "title": "Price",
+        "type": "object",
+        "properties": {
+          "value": {},
+          "currency": {
+            "enum": [
+              "USD"
+            ]
+          }
+        }
+      },
+      "in_stock_since": {
+        "title": "In stock since",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "description": {
+        "title": "Description",
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "required": [
+      "name",
+      "kind"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Products"
+    },
+    "tabs": [
+      {
+        "tabName": "Products",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "kind",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Kind"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "species",
+                  "meta": {
+                    "widget": "select",
+                    "label": "For"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "for_conditions",
+                  "meta": {
+                    "widget": "select",
+                    "label": "For pets that need"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "in_stock_since",
+                  "meta": {
+                    "widget": "date",
+                    "label": "In stock since"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "description",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Description"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listColumns": [
+    "name",
+    "kind",
+    "for_conditions",
+    "price"
+  ]
+}

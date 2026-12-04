@@ -1,0 +1,35 @@
+<mjml>
+  <mj-head>
+    <mj-title>An invoice needs your decision</mj-title>
+    <mj-attributes>
+      <mj-all font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#102A43" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f0f0f0" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' padding="18px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="30px" font-weight="800" letter-spacing="-0.5px" align="left" padding-bottom="0">Shoebox</mj-text>
+        <mj-text color="#ffffff" font-size="14px" align="left" padding-top="2px">Mia's invoice inbox</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">An invoice needs your decision</mj-text>
+        <mj-table padding="14px 0 14px 0" font-size="15px" color="#102A43" cellpadding="8">
+          <tr style="background-color:#FFF7ED;"><td style="width:38%;color:#829AB1;">Client</td><td><strong>@Model.Steps.rules.Output.client_name</strong></td></tr>
+          <tr style="background-color:#FFF7ED;"><td style="color:#829AB1;">From</td><td><strong>@Model.Steps.rules.Output.supplier_text</strong></td></tr>
+          <tr style="background-color:#FFF7ED;"><td style="color:#829AB1;">File</td><td>@Model.Steps.rules.Output.file_name</td></tr>
+          <tr style="background-color:#FFF7ED;"><td style="color:#829AB1;">Why</td><td><strong>@Model.Steps.rules.Output.detail</strong></td></tr>
+        </mj-table>
+        <mj-text>Open the invoice inbox to approve it or send it back to the client.</mj-text>
+        <mj-button href="@Model.Project.AdminUrl" background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' color="#ffffff" font-size="15px" border-radius="6px" align="left" padding="10px 0 18px 0">Open the invoice inbox</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="12px 24px">
+      <mj-column>
+        <mj-text font-size="12px" color="#829AB1" align="center">Sent to you by your invoice inbox. Your clients do not see this message.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

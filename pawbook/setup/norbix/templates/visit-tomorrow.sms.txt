@@ -1,0 +1,1 @@
+Pawbook Vet Clinic: a reminder that @Model.PetName is booked with us tomorrow at @Model.VisitTime. Need another time? Call +1 555 0100.

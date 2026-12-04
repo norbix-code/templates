@@ -1,0 +1,155 @@
+{
+  "name": "client_profiles",
+  "note": "A client's own company details (one row per client, owned by the client): name, tax id, addresses the rules compare an invoice's 'made out to' with.",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Client profiles",
+    "properties": {
+      "company_name": {
+        "title": "Company name",
+        "type": "string",
+        "maxLength": 200
+      },
+      "contact_name": {
+        "title": "Contact person",
+        "type": "string",
+        "maxLength": 200
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string",
+        "pattern": "^\\+?[0-9 ()\\-]{6,20}$"
+      },
+      "tax_id": {
+        "title": "VAT / tax id",
+        "description": "Optional. The client's VAT number or tax id as printed on invoices.",
+        "type": "string",
+        "maxLength": 40
+      },
+      "address": {
+        "title": "Address",
+        "type": "string",
+        "maxLength": 400
+      },
+      "login": {
+        "title": "Login",
+        "description": "The user this profile belongs to.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      }
+    },
+    "required": ["company_name"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Client profiles"
+    },
+    "tabs": [
+      {
+        "tabName": "Profile",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "company_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Company name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "contact_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Contact person"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "tax_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "VAT / tax id"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "login",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Login"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "address",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Address"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      {
+        "field": "company_name",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "contact_name",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "tax_id",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "phone",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "login",
+        "primary": false,
+        "linkReference": false
+      }
+    ],
+    "filters": []
+  }
+}

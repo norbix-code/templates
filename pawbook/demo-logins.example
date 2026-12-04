@@ -1,0 +1,8 @@
+# The demo staff logins. npm run seed -- --with-users writes demo-logins.local (git-ignored)
+# with a new random password for each, the first time it runs.
+EMMA_EMAIL=emma@pawbook.example.com
+EMMA_PASSWORD=
+LUCAS_EMAIL=lucas@pawbook.example.com
+LUCAS_PASSWORD=
+HANNAH_EMAIL=hannah@pawbook.example.com
+HANNAH_PASSWORD=

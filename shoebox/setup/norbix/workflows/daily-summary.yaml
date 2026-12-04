@@ -1,0 +1,93 @@
+# Workflow "Daily summary to Mia" (applied by setup/apply.mjs).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# No trigger: the Scheduler task "Invoice summary" (setup/norbix/scheduler) starts it at 17:00 UTC.
+#
+# Steps:
+#   recent: the newest 100 invoices.
+#   count: received in the last 24 hours (from Run.StartedAt), processed, sent back, waiting for Mia.
+#   anything: nothing new and nothing waiting -> no email on a quiet day.
+#   mail: one email to Mia (template "Your invoice inbox today").
+
+schemaVersion: '1'
+name: Daily summary to Mia
+description: >-
+  Once a day: what clients sent in the last 24 hours and what waits for Mia. Started by the
+  Scheduler task 'Invoice summary'. Sends nothing on a quiet day.
+executionIdentityId: ${automationUserId}
+steps:
+  - id: recent
+    kind: database.find
+    name: The newest invoices
+    next: count
+    config:
+      collection: inbox_invoices
+      sort:
+        _meta.createdOn: -1
+      pageSize: 100
+  - id: count
+    kind: transform
+    name: Count them
+    next: anything
+    uses:
+      - recent
+    config:
+      expression: >-
+        // the last 24 hours, from the run's start (Run.StartedAt, ISO text: the sandbox has no date
+        functions)
+
+        string s = (string)Run.StartedAt;
+
+        long y = long.Parse(s.Substring(0, 4)); long m = long.Parse(s.Substring(5, 2)); long d =
+        long.Parse(s.Substring(8, 2));
+
+        long hh = long.Parse(s.Substring(11, 2)); long mi = long.Parse(s.Substring(14, 2));
+
+        long yy = m <= 2 ? y - 1 : y; long era = yy / 400; long yoe = yy - era * 400;
+
+        long doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1; long doe = yoe * 365 + yoe / 4 -
+        yoe / 100 + doy;
+
+        long nowMs = ((era * 146097 + doe - 719468) * 86400 + hh * 3600 + mi * 60) * 1000;
+
+        long since = nowMs - 86400000;
+
+        long received = 0; long processed = 0; long waiting = 0; long back = 0;
+
+        foreach (var r in Steps.recent.Output.items) {
+          string st = (string)r.status;
+          if (st == "waiting_for_review") waiting = waiting + 1;
+          long created = r._meta != null && r._meta.createdOn != null ? (long)r._meta.createdOn : 0;
+          if (created >= since && st != "duplicate" && st != "replaced") {
+            received = received + 1;
+            if (st == "processed") processed = processed + 1;
+            if (st == "adjustments_required") back = back + 1;
+          }
+        }
+
+        string line = waiting > 0 ? "Open the invoice inbox to decide the ones that wait for you." :
+        "Nothing waits for you. Have a good evening.";
+
+        return Nbf.Record("received", received, "processed", processed, "waiting", waiting, "back",
+        back, "line", line, "send", received + waiting > 0);
+  - id: anything
+    kind: condition
+    name: Anything to tell?
+    uses:
+      - count
+    then: mail
+    config:
+      expression: return (bool)Steps.count.Output.send;
+  - id: mail
+    kind: email.send
+    name: Email Mia
+    uses:
+      - count
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.miaSummary}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - ${miaEmail}

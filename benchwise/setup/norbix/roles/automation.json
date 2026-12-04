@@ -1,0 +1,65 @@
+{
+  "role": "Triage automation",
+  "policy": "Triage automation",
+  "description": "What the CV triage and reminder workflows need",
+  "note": "The identity the workflows run as: reads applications and projects, writes interviews, reads the CV files, calls the AI model, sends email.",
+  "permissions": [
+    {
+      "sid": "Applications",
+      "effect": "Allow",
+      "actions": ["database:read", "database:update"],
+      "resources": ["*:*:database:collection:applications"]
+    },
+    {
+      "sid": "Projects",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": ["*:*:database:collection:projects"]
+    },
+    {
+      "sid": "Interviews",
+      "effect": "Allow",
+      "actions": ["database:read", "database:create", "database:update"],
+      "resources": ["*:*:database:collection:interviews"]
+    },
+    {
+      "sid": "Files",
+      "effect": "Allow",
+      "actions": ["files:read"],
+      "resources": ["*:*:files:*:*"]
+    },
+    {
+      "sid": "Model",
+      "effect": "Allow",
+      "actions": ["ai:read", "ai:execute"],
+      "resources": ["*:*:ai:*:*"]
+    },
+    {
+      "sid": "Email",
+      "effect": "Allow",
+      "actions": ["email:create", "email:read"],
+      "resources": ["*:*:email:*:*"]
+    },
+    {
+      "sid": "People",
+      "effect": "Allow",
+      "actions": ["membership:read"],
+      "resources": ["*:*:membership:user:all"]
+    },
+    {
+      "sid": "Workflows",
+      "effect": "Allow",
+      "actions": ["code:read", "code:execute"],
+      "resources": ["*:*:code:workflow:*"]
+    },
+    {
+      "sid": "ProjectSettings",
+      "effect": "Allow",
+      "actions": ["project:read"],
+      "resources": ["*:*:project:settings:all"]
+    }
+  ],
+  "serviceUser": {
+    "name": "Triage automation"
+  }
+}

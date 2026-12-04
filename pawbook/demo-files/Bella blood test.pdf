@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 618 >>
+stream
+BT /F1 11 Tf 56 780 Td 15 TL (Pawbook Vet Clinic - Laboratory result) Tj T* () Tj T* (Patient: Bella (dog, Beagle, 4 years)) Tj T* (Owner: Olivia Bennett) Tj T* (Sample: blood, taken at the stomach check) Tj T* () Tj T* (Test                 Result    Reference) Tj T* (Red blood cells      6.8       5.5 - 8.5) Tj T* (White blood cells    9.2       6.0 - 17.0) Tj T* (Liver (ALT)          41        10 - 100) Tj T* (Kidney (creatinine)  88        44 - 159) Tj T* (Pancreas (cPL)       normal) Tj T* () Tj T* (All values within the reference range.) Tj T* () Tj T* (Made-up example data for the Pawbook demo.) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000910 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+978
+%%EOF

@@ -1,0 +1,93 @@
+<mjml>
+  <mj-head>
+    <mj-title>An interview invitation</mj-title>
+    <mj-attributes>
+      <mj-all
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      />
+      <mj-text
+        font-weight="400"
+        font-size="16px"
+        color="#1F2937"
+        line-height="24px"
+      />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F3F4F6" width="600px">
+    <mj-section
+      background-color='@Model.Nbf.BrandMainColorOrDefault("#15803D")'
+      padding="18px 24px"
+    >
+      <mj-column>
+        <mj-text
+          color="#ffffff"
+          font-size="26px"
+          font-weight="800"
+          letter-spacing="-0.5px"
+          padding-bottom="0"
+          >Lindeboom Software</mj-text
+        >
+        <mj-text color="#DCFCE7" font-size="14px" padding-top="2px"
+          >Careers</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="700"
+          >Let's talk, @Model.Steps.triage.Output.first_name</mj-text
+        >
+        <mj-text
+          >@Model.Steps.triage.Output.lead_name, the lead of our project
+          <strong>@Model.Steps.triage.Output.project_name</strong>, would like
+          to meet you.</mj-text
+        >
+        <mj-table
+          padding="12px 0 12px 0"
+          font-size="15px"
+          color="#1F2937"
+          cellpadding="8"
+        >
+          <tr style="background-color: #f0fdf4">
+            <td style="width: 34%; color: #6b7280; vertical-align: top">
+              When
+            </td>
+            <td><strong>@Model.Steps.triage.Output.starts_text</strong></td>
+          </tr>
+          <tr style="background-color: #f0fdf4">
+            <td style="width: 34%; color: #6b7280; vertical-align: top">
+              How long
+            </td>
+            <td>45 minutes</td>
+          </tr>
+          <tr style="background-color: #f0fdf4">
+            <td style="width: 34%; color: #6b7280; vertical-align: top">
+              Where
+            </td>
+            <td>Video call; the link follows the day before</td>
+          </tr>
+          <tr style="background-color: #f0fdf4">
+            <td style="width: 34%; color: #6b7280; vertical-align: top">
+              With
+            </td>
+            <td>@Model.Steps.triage.Output.lead_name and Hannah Visser (HR)</td>
+          </tr>
+        </mj-table>
+        <mj-text
+          >Does the time not suit you? Just reply to this email and we find
+          another one.</mj-text
+        >
+        <mj-text
+          >Kind regards,<br />Hannah Visser<br />HR, Lindeboom Software</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="12px 24px">
+      <mj-column>
+        <mj-text font-size="12px" color="#6B7280" align="center"
+          >Lindeboom Software · Careers</mj-text
+        >
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

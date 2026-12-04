@@ -1,0 +1,5 @@
+{
+  "role": "Pet owner",
+  "note": "Every owner is a Norbix user with this role. It has no permissions: owners never sign in. Reminders and offers go to these users, and Norbix keeps their phone and their offers answer (marketing preferences). Reception invites them with this role, so it is on the registration-role list (sign-up stays off).",
+  "registrationRole": true
+}

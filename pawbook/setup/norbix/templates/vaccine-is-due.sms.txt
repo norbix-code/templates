@@ -1,0 +1,1 @@
+Pawbook Vet Clinic: @Model.PetName is due for @Model.VaccineName on @Model.DueDate. Reply or call +1 555 0100 to book a time.

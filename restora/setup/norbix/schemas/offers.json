@@ -1,0 +1,182 @@
+{
+  "name": "offers",
+  "description": "Part offers the AI found for a card (the owner buys, never the app)",
+  "settings": {
+    "recordOwner": false,
+    "ownRecords": false
+  },
+  "list": {
+    "columns": ["card", "rank", "shop", "price", "condition"],
+    "primary": "shop",
+    "sort": "rank"
+  },
+  "schema": {
+    "type": "object",
+    "title": "Offers",
+    "properties": {
+      "card": {
+        "title": "Card",
+        "source": "collection",
+        "collectionId": "cards",
+        "displayField": "title",
+        "multiple": false
+      },
+      "rank": {
+        "title": "Rank (1 = best)",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      },
+      "shop": {
+        "title": "Shop",
+        "type": "string",
+        "maxLength": 160
+      },
+      "product_title": {
+        "title": "Product",
+        "type": "string",
+        "maxLength": 300
+      },
+      "url": {
+        "title": "Link",
+        "type": "string",
+        "format": "uri",
+        "maxLength": 1000
+      },
+      "price": {
+        "title": "Price",
+        "type": "object",
+        "properties": {
+          "value": {},
+          "currency": {
+            "enum": ["USD", "EUR", "GBP"]
+          }
+        }
+      },
+      "price_text": {
+        "title": "Price as shown on the page",
+        "description": "The price exactly as the search found it; empty when the page shows none.",
+        "type": "string",
+        "maxLength": 80
+      },
+      "condition": {
+        "title": "Condition",
+        "source": "enum",
+        "values": ["new", "reproduction", "used", "unknown"],
+        "multiple": false
+      },
+      "why": {
+        "title": "Why the AI picked it",
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "required": ["card", "rank", "shop", "url"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Offers"
+    },
+    "tabs": [
+      {
+        "tabName": "Offers",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "card",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Card"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "rank",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Rank (1 = best)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "shop",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Shop"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "product_title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Product"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "url",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Link"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price_text",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Price as shown on the page"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "condition",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Condition"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "why",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Why the AI picked it"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

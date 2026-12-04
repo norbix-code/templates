@@ -1,0 +1,26 @@
+[
+  {
+    "file": "thank-you.mjml",
+    "name": "Thank you for your CV",
+    "subject": "Thank you for your CV, @Model.Steps.facts.Output.first_name",
+    "note": "To the candidate, at once (workflow CV triage)."
+  },
+  {
+    "file": "proposal.mjml",
+    "name": "Interview proposal to the project lead",
+    "subject": "A candidate for @Model.Steps.triage.Output.project_name: @Model.Steps.triage.Output.candidate_name",
+    "note": "To the project lead, with the one-click @Model.Wait.ApproveUrl / RejectUrl links."
+  },
+  {
+    "file": "invitation.mjml",
+    "name": "Interview invitation",
+    "subject": "An interview invitation from Lindeboom Software",
+    "note": "To the candidate after the lead confirmed."
+  },
+  {
+    "file": "reminder.mjml",
+    "name": "Interview reminder",
+    "subject": "Your interview tomorrow",
+    "note": "To the candidate, the day before (workflow Interview reminder)."
+  }
+]

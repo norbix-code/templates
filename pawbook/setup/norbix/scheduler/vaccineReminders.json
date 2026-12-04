@@ -1,0 +1,6 @@
+{
+  "name": "Vaccine reminders",
+  "workflow": "vaccineReminders",
+  "cron": "0 8 * * *",
+  "description": "Every day at 08:00 UTC: a text to the owner of every pet whose vaccine is due in 7 days."
+}

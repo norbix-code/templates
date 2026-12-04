@@ -1,0 +1,52 @@
+{
+  "role": "Organiser",
+  "for": "person",
+  "description": "Noor and her volunteers: run the conference",
+  "note": "Reads and changes every speaker, talk, room, slot, ticket and attendee; opens every slides file; answers the review waits (workflows); invites speakers (Membership). Also has Authenticated.",
+  "policy": {
+    "name": "Organiser",
+    "description": "Organisers: the whole conference, decisions on proposals, inviting speakers",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Conference",
+          "effect": "Allow",
+          "actions": ["database:read", "database:create", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:speakers",
+            "{account}:{project}:database:collection:talks",
+            "{account}:{project}:database:collection:rooms",
+            "{account}:{project}:database:collection:slots",
+            "{account}:{project}:database:collection:tickets",
+            "{account}:{project}:database:collection:attendees"
+          ]
+        },
+        {
+          "sid": "Slides",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "Reviews",
+          "effect": "Allow",
+          "actions": ["code:read", "code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "InviteSpeakers",
+          "effect": "Allow",
+          "actions": ["membership:create"],
+          "resources": ["{account}:{project}:membership:auth:all"]
+        },
+        {
+          "sid": "People",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

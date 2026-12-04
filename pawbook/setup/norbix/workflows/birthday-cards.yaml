@@ -1,0 +1,60 @@
+# Workflow "Birthday cards" — Once a day (Scheduler task 'Birthday cards'): a birthday card by email to the owner of every pet born on this day.
+#
+# Steps:
+#   today: today as MM-DD, a filter on birthday
+#   born: the pets born on this day
+#   each: one email per pet
+#   card: email "Birthday card" to the owner, with the pet's name
+#
+# ${…} values are filled in by setup/apply.mjs: the ids of the things it made before
+# (integrations, templates, the execution identity, a child workflow).
+key: birthdayCards
+order: 4
+schemaVersion: "1"
+name: Birthday cards
+description: "Once a day (Scheduler task 'Birthday cards'): a birthday card by email to the owner of every pet born on this day."
+executionIdentityId: ${identities.automation}
+steps:
+  - id: today
+    kind: transform
+    name: Today as MM-DD
+    next: born
+    config:
+      expression: |-
+        string s = (string)Run.StartedAt;
+        return Nbf.Record("filter", Nbf.Record("birthday", s.Substring(5, 5)));
+  - id: born
+    kind: database.find
+    name: Pets born today
+    uses:
+      - today
+    next: each
+    config:
+      collection: pets
+      filter: "@Model.Steps.today.Output.filter"
+      pageSize: 100
+  - id: each
+    kind: foreach
+    name: For each pet
+    uses:
+      - born
+    config:
+      items: "@Model.Steps.born.Output.items"
+      body: card
+      concurrency: 5
+  - id: card
+    kind: email.send
+    name: Email the card
+    action:
+      integrationId: ${integrations.email}
+      templateId: ${templates.birthdayEmail}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: SpecifiedUsers
+        userRecipients:
+          - "@Model.Item.Value.owner_login"
+        singleEmailStrategy: false
+        mappedTokens:
+          - key: PetName
+            value: "@Model.Item.Value.name"
+            resolver: Custom

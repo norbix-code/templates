@@ -1,0 +1,12 @@
+{
+  "key": "birthdayEmail",
+  "kind": "email",
+  "name": "Birthday card",
+  "description": "Sent by the workflow Birthday cards on a pet's birthday. Token: PetName.",
+  "subject": "Happy birthday, @Model.PetName!",
+  "file": "birthday-card.mjml",
+  "channel": "Transactional",
+  "tokens": [
+    "PetName"
+  ]
+}

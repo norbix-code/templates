@@ -1,0 +1,308 @@
+{
+  "name": "cards",
+  "description": "One job on the restoration board: a mechanic's job or an AI parts search",
+  "note": "recordOwner: every card has an owner; giving a card to a mechanic makes them its owner, which is what lets the Mechanic role (readOwn/updateOwn) see it. ownRecords: a signed-in user may change the cards they own.",
+  "settings": {
+    "recordOwner": true,
+    "ownRecords": true
+  },
+  "list": {
+    "columns": ["title", "part_group", "assignee_kind", "assignee", "status"],
+    "primary": "title",
+    "filters": ["status", "assignee_kind", "part_group"],
+    "sort": "part_group"
+  },
+  "schema": {
+    "type": "object",
+    "title": "Cards",
+    "properties": {
+      "title": {
+        "title": "Job",
+        "type": "string",
+        "maxLength": 200
+      },
+      "details": {
+        "title": "Details",
+        "type": "string",
+        "maxLength": 4000
+      },
+      "car": {
+        "title": "Car",
+        "source": "collection",
+        "collectionId": "cars",
+        "displayField": "name",
+        "multiple": false
+      },
+      "part_group": {
+        "title": "Part group",
+        "source": "collection",
+        "collectionId": "part_groups",
+        "displayField": "name",
+        "multiple": false
+      },
+      "position": {
+        "title": "Order in the column",
+        "type": "integer",
+        "minimum": 0
+      },
+      "assignee_kind": {
+        "title": "Who does it",
+        "description": "person: a mechanic does it. ai: the workflow Find part offers searches the web and puts the three best offers on the card. The app and the workflow branch on it.",
+        "source": "enum",
+        "values": ["person", "ai"],
+        "multiple": false
+      },
+      "assignee": {
+        "title": "Mechanic",
+        "description": "Only for person cards. The app also makes this user the card's owner, so the mechanic sees it.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "status": {
+        "title": "State",
+        "description": "todo, in_progress, waiting_for_part, done; AI cards also searching, offers_ready, search_failed. The app and the workflow branch on it.",
+        "source": "enum",
+        "values": [
+          "todo",
+          "in_progress",
+          "waiting_for_part",
+          "searching",
+          "offers_ready",
+          "search_failed",
+          "done"
+        ],
+        "multiple": false
+      },
+      "part_name": {
+        "title": "Part to find",
+        "description": "Only for AI cards: the part, in plain words (front grille). The workflow adds the car's search name.",
+        "type": "string",
+        "maxLength": 160
+      },
+      "photos": {
+        "title": "Photos",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "maxItems": 8,
+        "meta": {
+          "allowedFileType": "image",
+          "maxSize": 10
+        }
+      },
+      "search_results": {
+        "title": "What the search found",
+        "description": "The search answer as it came back (shops, pages, prices). The app shows an offer only when its link is in here.",
+        "type": "string",
+        "maxLength": 100000
+      },
+      "ai_summary": {
+        "title": "AI comparison",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "ai_error": {
+        "title": "Why the search failed",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "searched_at": {
+        "title": "Searched at",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "chosen_offer": {
+        "title": "Ray's choice",
+        "source": "collection",
+        "collectionId": "offers",
+        "displayField": "shop",
+        "multiple": false
+      },
+      "done_note": {
+        "title": "Note when done",
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "required": ["title", "car", "part_group", "assignee_kind", "status"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Cards"
+    },
+    "tabs": [
+      {
+        "tabName": "Cards",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Job"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "details",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Details"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "car",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Car"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "part_group",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Part group"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "position",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order in the column"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "assignee_kind",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Who does it"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "assignee",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Mechanic"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "part_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Part to find"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "photos",
+                  "meta": {
+                    "widget": "file",
+                    "label": "Photos"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "search_results",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "What the search found"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "ai_summary",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "AI comparison"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "ai_error",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Why the search failed"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "searched_at",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Searched at"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "chosen_offer",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Ray's choice"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "done_note",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Note when done"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

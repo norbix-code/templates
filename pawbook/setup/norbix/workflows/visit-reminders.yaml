@@ -1,0 +1,59 @@
+# Workflow "Visit reminders" — Once a day (Scheduler task 'Visit reminders'): every visit booked for tomorrow starts 'One visit reminder', which texts the owner the time.
+#
+# Steps:
+#   window: tomorrow, as a filter on booked visits
+#   booked: the visits booked for tomorrow (references read, so the pet's name comes along)
+#   each: one run of "One visit reminder" per visit
+#   remind: starts "One visit reminder" with pet, owner and date
+#
+# ${…} values are filled in by setup/apply.mjs: the ids of the things it made before
+# (integrations, templates, the execution identity, a child workflow).
+key: visitReminders
+order: 3
+schemaVersion: "1"
+name: Visit reminders
+description: "Once a day (Scheduler task 'Visit reminders'): every visit booked for tomorrow starts 'One visit reminder', which texts the owner the time."
+executionIdentityId: ${identities.automation}
+steps:
+  - id: window
+    kind: transform
+    name: Tomorrow
+    next: booked
+    config:
+      expression: |-
+        string s = (string)Run.StartedAt;
+        long y = long.Parse(s.Substring(0, 4)); long m = long.Parse(s.Substring(5, 2)); long d = long.Parse(s.Substring(8, 2));
+        long yy = m <= 2 ? y - 1 : y; long era = yy / 400; long yoe = yy - era * 400;
+        long doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1; long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        long day0 = (era * 146097 + doe - 719468) * 86400;
+        long from = day0 + 86400;
+        return Nbf.Record("filter", Nbf.Record("status", "booked", "date", Nbf.Record("$gte", from, "$lt", from + 86400)));
+  - id: booked
+    kind: database.find
+    name: Visits booked for tomorrow
+    uses:
+      - window
+    next: each
+    config:
+      collection: visits
+      filter: "@Model.Steps.window.Output.filter"
+      pageSize: 100
+      expandReferences: true
+  - id: each
+    kind: foreach
+    name: For each visit
+    uses:
+      - booked
+    config:
+      items: "@Model.Steps.booked.Output.items"
+      body: remind
+      concurrency: 5
+  - id: remind
+    kind: workflow.start
+    name: One visit reminder
+    config:
+      workflowRef: ${workflows.oneVisitReminder}
+      payload:
+        pet: "@Model.Item.Value.pet.display"
+        owner: "@Model.Item.Value.pet_owner.id"
+        date: "@Model.Item.Value.date"

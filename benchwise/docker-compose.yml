@@ -1,0 +1,10 @@
+# Run Benchwise in a container on your machine: docker compose up --build
+# The settings come from .env.local (npm run setup writes the ids and the key there).
+services:
+  benchwise:
+    build: .
+    image: benchwise:local
+    env_file: .env.local
+    ports:
+      - '3214:3214'
+    restart: unless-stopped

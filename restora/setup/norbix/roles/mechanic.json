@@ -1,0 +1,36 @@
+{
+  "role": "Mechanic",
+  "description": "Does the jobs on their own cards and adds photos",
+  "for": "person",
+  "note": "A mechanic: reads and changes only the cards they own (readOwn / updateOwn), reads the column and car names, adds and reads their own photos. Cannot see offers, other cards or other users.",
+  "policy": {
+    "name": "restora-mechanic",
+    "description": "A mechanic: reads and changes only the cards they own (readOwn / updateOwn), reads the column and car names, adds and reads their own photos. Cannot see offers, other cards or other users.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "OwnCards",
+          "effect": "Allow",
+          "actions": ["database:readOwn", "database:updateOwn"],
+          "resources": ["{account}:{project}:database:collection:cards"]
+        },
+        {
+          "sid": "BoardNames",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:cars",
+            "{account}:{project}:database:collection:part_groups"
+          ]
+        },
+        {
+          "sid": "OwnPhotos",
+          "effect": "Allow",
+          "actions": ["files:createAsUser", "files:readOwn", "files:deleteOwn"],
+          "resources": ["{account}:{project}:files:*:*"]
+        }
+      ]
+    }
+  }
+}

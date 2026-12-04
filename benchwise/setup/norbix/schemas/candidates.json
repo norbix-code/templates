@@ -1,0 +1,127 @@
+{
+  "name": "candidates",
+  "note": "One row per person (by email), added by the careers form.",
+  "settings": {},
+  "schema": {
+    "type": "object",
+    "title": "Candidates",
+    "properties": {
+      "full_name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 120
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string",
+        "pattern": "^\\+?[0-9 ()\\-]{6,20}$"
+      },
+      "city": {
+        "title": "City",
+        "type": "string",
+        "maxLength": 80,
+        "description": "As the candidate wrote it."
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "maxLength": 80,
+        "description": "As the candidate wrote it; free text on purpose."
+      },
+      "keep_cv_months": {
+        "title": "May keep the CV (months)",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 24,
+        "description": "What the candidate agreed to on the careers form."
+      }
+    },
+    "required": ["full_name", "email"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Candidates"
+    },
+    "tabs": [
+      {
+        "tabName": "Candidates",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "full_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "city",
+                  "meta": {
+                    "widget": "text",
+                    "label": "City"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "country",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Country"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "keep_cv_months",
+                  "meta": {
+                    "widget": "number",
+                    "label": "May keep the CV (months)"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["full_name", "email", "city", "country"],
+    "sort": "full_name",
+    "filters": ["country"]
+  }
+}

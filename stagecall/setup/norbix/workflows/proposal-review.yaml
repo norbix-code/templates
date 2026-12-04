@@ -1,0 +1,119 @@
+# Workflow "Proposal review" (applied by setup/apply.mjs, key proposalReview).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# Starts when a talk is added with status "submitted" (the speaker sent a proposal).
+#   markInReview: status "in_review".
+#   waitForNoor: an approval for the organiser (${organiserUserId}, set by `npm run seed -- --users`), key "talk-<id>":
+#                the app's Accept / Decline answers it. Waits at most 7 days (Norbix's limit).
+#   markAccepted / markDeclined -> read (the talk again, with the organiser's note) -> who (first name, title, email, note)
+#   isAccepted -> emailAccepted (template "Your talk is in") / emailDeclined ("About your talk proposal").
+
+schemaVersion: '1'
+name: Proposal review
+description: >-
+  A new talk proposal waits for an organiser (Noor). Her answer sets the status and emails the speaker by
+  name.
+executionIdentityId: ${automationUserId}
+trigger:
+  source: database
+  event: database.record.inserted
+  schema: talks
+  condition: return New.status != null && (string)New.status == "submitted";
+steps:
+  - id: markInReview
+    kind: database.update
+    name: 'Mark: in review'
+    next: waitForNoor
+    config:
+      collection: talks
+      id: '@Model.Trigger.New._id'
+      update:
+        status: in_review
+  - id: waitForNoor
+    kind: wait
+    name: Wait for Noor
+    next: markAccepted
+    rejected: markDeclined
+    config:
+      mode: approval
+      key: talk-@Model.Trigger.New._id
+      assignees:
+        - ${organiserUserId}
+      timeoutSeconds: 604800
+  - id: markAccepted
+    kind: database.update
+    name: 'Mark: accepted'
+    next: read
+    config:
+      collection: talks
+      id: '@Model.Trigger.New._id'
+      update:
+        status: accepted
+  - id: markDeclined
+    kind: database.update
+    name: 'Mark: declined'
+    next: read
+    config:
+      collection: talks
+      id: '@Model.Trigger.New._id'
+      update:
+        status: declined
+  - id: read
+    kind: database.find
+    name: The talk, with Noor's note
+    next: who
+    config:
+      collection: talks
+      filter:
+        _id:
+          $oid: '@Model.Trigger.New._id'
+      pageSize: 1
+  - id: who
+    kind: transform
+    name: What the email says
+    uses:
+      - read
+    next: isAccepted
+    config:
+      expression: |-
+        var t = Steps.read.Output.items[0];
+        string name = t.speaker_name != null ? (string)t.speaker_name : "";
+        string first = name.Split(' ')[0];
+        return Nbf.Record("first_name", first == "" ? "there" : first, "title", (string)t.title,
+          "email", (string)t.speaker_email, "note", t.review_note != null ? (string)t.review_note : "",
+          "accepted", (string)t.status == "accepted");
+  - id: isAccepted
+    kind: condition
+    name: Accepted?
+    uses:
+      - who
+    then: emailAccepted
+    else: emailDeclined
+    config:
+      expression: return (bool)Steps.who.Output.accepted;
+  - id: emailAccepted
+    kind: email.send
+    name: 'Email: your talk is in'
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.talkAccepted}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: emailDeclined
+    kind: email.send
+    name: 'Email: thank you, not this year'
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.talkDeclined}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'

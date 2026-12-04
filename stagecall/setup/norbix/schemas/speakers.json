@@ -1,0 +1,129 @@
+{
+  "name": "speakers",
+  "note": "A speaker's details. Owned by the speaker's login: a speaker reads and changes only their own row.",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Speakers",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 120
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "company": {
+        "title": "Company",
+        "type": "string",
+        "maxLength": 120
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "maxLength": 80,
+        "description": "Free text on purpose: shown as the speaker wrote it on the programme."
+      },
+      "bio": {
+        "title": "Bio",
+        "type": "string",
+        "maxLength": 1500
+      },
+      "user": {
+        "title": "Login",
+        "description": "The speaker's own login: they see and change only their own record.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      }
+    },
+    "required": ["name", "email"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Speakers"
+    },
+    "tabs": [
+      {
+        "tabName": "Speakers",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "company",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Company"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "country",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Country"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "bio",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Bio"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "user",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Login"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["name", "company", "country", "email"],
+    "primary": "name"
+  }
+}

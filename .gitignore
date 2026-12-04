@@ -1,0 +1,13 @@
+# Not part of the published templates
+functions/
+00 - Shared guide.md
+
+# Everywhere
+.DS_Store
+node_modules/
+.env
+.env.local
+*.local
+*.local.json
+*.local.md
+.claude/

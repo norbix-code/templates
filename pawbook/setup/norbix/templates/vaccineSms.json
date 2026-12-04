@@ -1,0 +1,13 @@
+{
+  "key": "vaccineSms",
+  "kind": "sms",
+  "name": "Vaccine is due",
+  "description": "Sent by the workflow Vaccine reminders, 7 days before a pet's vaccine is due. Tokens: PetName, VaccineName, DueDate.",
+  "channel": "Transactional",
+  "file": "vaccine-is-due.sms.txt",
+  "tokens": [
+    "PetName",
+    "VaccineName",
+    "DueDate"
+  ]
+}

@@ -1,0 +1,26 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Next.js
+.next/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# Next's other build folders (type checks, browser tests)
+.next-*/
+
+# Local agent settings
+.claude/
+
+# Screenshots for the video (made by scripts/demo-run.mjs)
+screenshots/
+
+# setup: the ids of what `npm run setup` made in YOUR project, and your settings
+setup/ids.local.json
+.env.local

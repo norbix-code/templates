@@ -1,0 +1,112 @@
+<mjml>
+  <mj-head>
+    <mj-title>Your room plan for tomorrow</mj-title>
+    <mj-attributes>
+      <mj-all
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      />
+      <mj-text
+        font-weight="400"
+        font-size="16px"
+        color="#1F1636"
+        line-height="24px"
+      />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F4F2FA" width="600px">
+    <mj-section
+      background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+      padding="20px 24px"
+    >
+      <mj-column>
+        <mj-text
+          color="#ffffff"
+          font-size="30px"
+          font-weight="800"
+          letter-spacing="-0.5px"
+          padding-bottom="0"
+          >Stagecall</mj-text
+        >
+        <mj-text
+          color='@Model.Nbf.BrandAccentColorOrDefault("#F59E0B")'
+          font-size="14px"
+          font-weight="600"
+          padding-top="2px"
+          >Northsea DevDays 2027 · 18–19 March · Rotterdam</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">See you tomorrow!</mj-text>
+        <mj-text padding-top="14px"
+          >Hi @Model.Steps.who.Output.first_name,</mj-text
+        >
+        <mj-text
+          >Northsea DevDays starts tomorrow, @Model.Steps.who.Output.day, at the
+          Maaskade Conference Centre. Registration opens at 08:30; bring this
+          email or your name, we print your badge there.</mj-text
+        >
+        @* Norbix passes a value to the email only when the template prints it
+        as a token (a value read only in code arrives empty), so the plan is
+        printed once, hidden. *@
+        <mj-raw
+          ><div
+          style="display:none;max-height:0;overflow:hidden;">@Model.Steps.who.Output.plan</div></mj-raw
+        >
+        @{ var plan = (string)Model.Steps.who.Output.plan; } @if (plan == null
+        || plan == "") {
+        <mj-text
+          >You have not starred any talks yet. Star the ones you want to see on
+          the schedule, and we keep your plan for you.</mj-text
+        >
+        } else {
+        <mj-text font-weight="bold" padding-top="10px">Your talks</mj-text>
+        <mj-table font-size="15px" color="#1F1636" cellpadding="7">
+          @foreach (var line in plan.Split('\n')) { var p = line.Split('|');
+          <tr style="border-bottom: 1px solid #ede9fe">
+            <td style="width: 22%; color: #8a84a3; vertical-align: top">
+              @p[0]
+            </td>
+            <td style="width: 28%; vertical-align: top">
+              <strong style="color: #6d28d9">@p[1]</strong>
+            </td>
+            <td style="vertical-align: top">
+              @p[2]<br /><span style="color: #8a84a3; font-size: 13px"
+                >@p[3]</span
+              >
+            </td>
+          </tr>
+          }
+        </mj-table>
+        }
+        <mj-button
+          href="@Model.Project.AdminUrl"
+          background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+          color="#ffffff"
+          font-size="15px"
+          border-radius="6px"
+          align="left"
+          padding="14px 0 18px 0"
+          >Open the schedule and the map</mj-button
+        >
+        <mj-text color="#4B4566" padding-top="12px"
+          >Noor and the Northsea DevDays team</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text
+          align="center"
+          color="#8A84A3"
+          font-size="12px"
+          line-height="18px"
+        >
+          Maaskade Conference Centre, Rotterdam · Sent with Stagecall<br />
+          Reply to this email if something is not right.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

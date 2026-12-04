@@ -1,0 +1,9 @@
+{
+  "name": "Room plans the day before",
+  "description": "17 March 2027, 16:00 UTC (17:00 in Rotterdam): every attendee with a paid ticket gets their room plan.",
+  "cron": "0 16 17 3 *",
+  "workflow": "Room plans",
+  "payload": { "day": "2027-03-18" },
+  "runsAs": "Stagecall automations",
+  "note": "A Scheduler task of kind 'workflow' (5-field cron, UTC). Change the cron and the day for your own event. It runs as the execution identity 'Stagecall automations' (roles/automation.json)."
+}

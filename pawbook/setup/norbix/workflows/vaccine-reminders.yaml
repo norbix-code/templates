@@ -1,0 +1,79 @@
+# Workflow "Vaccine reminders" — Once a day (Scheduler task 'Vaccine reminders'): a text to the owner of every pet whose vaccine is due in 7 days.
+#
+# Steps:
+#   window: today 00:00 UTC + 7 days, as a filter on vaccine_due, and the date as text ("Dec 9")
+#   due: the pets whose vaccine is due that day
+#   each: one text per pet
+#   text: SMS "Vaccine is due" to the owner, with the pet name, vaccine and date
+#
+# ${…} values are filled in by setup/apply.mjs: the ids of the things it made before
+# (integrations, templates, the execution identity, a child workflow).
+key: vaccineReminders
+order: 1
+schemaVersion: "1"
+name: Vaccine reminders
+description: "Once a day (Scheduler task 'Vaccine reminders'): a text to the owner of every pet whose vaccine is due in 7 days."
+executionIdentityId: ${identities.automation}
+steps:
+  - id: window
+    kind: transform
+    name: The day 7 days from now
+    next: due
+    config:
+      expression: |-
+        string s = (string)Run.StartedAt;
+        long y = long.Parse(s.Substring(0, 4)); long m = long.Parse(s.Substring(5, 2)); long d = long.Parse(s.Substring(8, 2));
+        long yy = m <= 2 ? y - 1 : y; long era = yy / 400; long yoe = yy - era * 400;
+        long doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1; long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        long day0 = (era * 146097 + doe - 719468) * 86400;
+        long from = day0 + 7 * 86400;
+        long z = from / 86400 + 719468; long e2 = z / 146097; long de = z - e2 * 146097;
+        long ye = (de - de / 1460 + de / 36524 - de / 146096) / 365; long dy = de - (365 * ye + ye / 4 - ye / 100);
+        long mp = (5 * dy + 2) / 153; long dd = dy - (153 * mp + 2) / 5 + 1; long mo = mp < 10 ? mp + 3 : mp - 9;
+        string mn = mo == 1 ? "Jan" : mo == 2 ? "Feb" : mo == 3 ? "Mar" : mo == 4 ? "Apr" : mo == 5 ? "May" : mo == 6 ? "Jun" : mo == 7 ? "Jul" : mo == 8 ? "Aug" : mo == 9 ? "Sep" : mo == 10 ? "Oct" : mo == 11 ? "Nov" : "Dec";
+        long hh = (from % 86400) / 3600; long mi = (from % 3600) / 60;
+        return Nbf.Record("filter", Nbf.Record("vaccine_due", Nbf.Record("$gte", from, "$lt", from + 86400)),
+                          "due_text", mn + " " + dd);
+  - id: due
+    kind: database.find
+    name: Pets due for a vaccine
+    uses:
+      - window
+    next: each
+    config:
+      collection: pets
+      filter: "@Model.Steps.window.Output.filter"
+      pageSize: 100
+  - id: each
+    kind: foreach
+    name: For each pet
+    uses:
+      - due
+      - window
+    config:
+      items: "@Model.Steps.due.Output.items"
+      body: text
+      concurrency: 5
+  - id: text
+    kind: sms.send
+    name: Text the owner
+    uses:
+      - window
+    action:
+      integrationId: ${integrations.sms}
+      templateId: ${templates.vaccineSms}
+      type: Sms
+      deliverySettings:
+        recipientsSourceType: SpecifiedUsers
+        recipients:
+          - "@Model.Item.Value.owner_login"
+        mappedTokens:
+          - key: PetName
+            value: "@Model.Item.Value.name"
+            resolver: Custom
+          - key: VaccineName
+            value: "@Model.Item.Value.vaccine_name"
+            resolver: Custom
+          - key: DueDate
+            value: "@Model.Steps.window.Output.due_text"
+            resolver: Custom

@@ -1,0 +1,43 @@
+{
+  "role": "Owner",
+  "description": "Runs the workshop: plans, assigns, chooses parts",
+  "for": "person",
+  "note": "Ray: reads and changes the whole board (cars, part groups, cards, offers), sees every photo and the list of users (to give a card to a mechanic).",
+  "policy": {
+    "name": "restora-owner",
+    "description": "Ray: reads and changes the whole board (cars, part groups, cards, offers), sees every photo and the list of users (to give a card to a mechanic).",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Board",
+          "effect": "Allow",
+          "actions": [
+            "database:read",
+            "database:create",
+            "database:update",
+            "database:delete"
+          ],
+          "resources": [
+            "{account}:{project}:database:collection:cars",
+            "{account}:{project}:database:collection:part_groups",
+            "{account}:{project}:database:collection:cards",
+            "{account}:{project}:database:collection:offers"
+          ]
+        },
+        {
+          "sid": "PhotosAll",
+          "effect": "Allow",
+          "actions": ["files:read", "files:create"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "Mechanics",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Workflow "Ticket paid" (applied by setup/apply.mjs, key ticketPaid).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# NOT published by setup until Stripe (test mode) is connected: `npm run setup -- --with-payments`.
+#   Starts when a Stripe webhook reaches Norbix. who: the Payment Link's client_reference_id (the ticket) and the payment id
+#   -> markPaid (which starts "Ticket sold"). Check the Trigger.Payment paths against the first real test event.
+
+schemaVersion: '1'
+name: Ticket paid
+description: >-
+  Stripe (test mode) says a checkout was paid: mark that ticket paid. NOT PUBLISHED until the Stripe test keys
+  are in.
+executionIdentityId: ${automationUserId}
+trigger:
+  source: payments
+  event: payments.webhook.received
+steps:
+  - id: who
+    kind: transform
+    name: Which ticket
+    next: hasTicket
+    config:
+      expression: |-
+        var p = Trigger.Payment;
+        var obj = p.raw != null ? p.raw.data.@object : null;
+        string ticket = obj != null && obj.client_reference_id != null ? (string)obj.client_reference_id : "";
+        string payment = obj != null && obj.payment_intent != null ? (string)obj.payment_intent : "";
+        return Nbf.Record("ticket", ticket, "payment", payment);
+  - id: hasTicket
+    kind: condition
+    name: A Stagecall ticket?
+    uses:
+      - who
+    then: markPaid
+    config:
+      expression: return (string)Steps.who.Output.ticket != "";
+  - id: markPaid
+    kind: database.update
+    name: Mark the ticket paid
+    uses:
+      - who
+    config:
+      collection: tickets
+      id: '@Model.Steps.who.Output.ticket'
+      update:
+        status: paid
+        payment_ref: '@Model.Steps.who.Output.payment'

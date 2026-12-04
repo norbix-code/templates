@@ -1,0 +1,103 @@
+<mjml>
+  <mj-head>
+    <mj-title>Your talk has a new time</mj-title>
+    <mj-attributes>
+      <mj-all
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      />
+      <mj-text
+        font-weight="400"
+        font-size="16px"
+        color="#1F1636"
+        line-height="24px"
+      />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F4F2FA" width="600px">
+    <mj-section
+      background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+      padding="20px 24px"
+    >
+      <mj-column>
+        <mj-text
+          color="#ffffff"
+          font-size="30px"
+          font-weight="800"
+          letter-spacing="-0.5px"
+          padding-bottom="0"
+          >Stagecall</mj-text
+        >
+        <mj-text
+          color='@Model.Nbf.BrandAccentColorOrDefault("#F59E0B")'
+          font-size="14px"
+          font-weight="600"
+          padding-top="2px"
+          >Northsea DevDays 2027 · 18–19 March · Rotterdam</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold"
+          >Your talk has a new time</mj-text
+        >
+        <mj-text padding-top="14px"
+          >Hi @Model.Steps.who.Output.first_name,</mj-text
+        >
+        <mj-text
+          >We moved <strong>“@Model.Steps.who.Output.title”</strong> in the
+          schedule. This is where it is now:</mj-text
+        >
+        <mj-table
+          padding="12px 0"
+          font-size="15px"
+          color="#1F1636"
+          cellpadding="8"
+        >
+          <tr style="background-color: #f5f3ff">
+            <td style="width: 30%; color: #8a84a3">When</td>
+            <td><strong>@Model.Steps.who.Output.when</strong></td>
+          </tr>
+          <tr style="background-color: #f5f3ff">
+            <td style="color: #8a84a3">Room</td>
+            <td><strong>@Model.Steps.who.Output.room</strong></td>
+          </tr>
+          <tr>
+            <td style="color: #8a84a3">Before</td>
+            <td style="color: #8a84a3">@Model.Steps.who.Output.before</td>
+          </tr>
+        </mj-table>
+        <mj-text
+          >The venue map on your speaker page shows where the room is. If the
+          new time does not work for you, just reply to this email.</mj-text
+        >
+        <mj-button
+          href="@Model.Project.AdminUrl"
+          background-color='@Model.Nbf.BrandMainColorOrDefault("#6D28D9")'
+          color="#ffffff"
+          font-size="15px"
+          border-radius="6px"
+          align="left"
+          padding="14px 0 18px 0"
+          >Open the schedule</mj-button
+        >
+        <mj-text color="#4B4566" padding-top="12px"
+          >Noor and the Northsea DevDays team</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text
+          align="center"
+          color="#8A84A3"
+          font-size="12px"
+          line-height="18px"
+        >
+          Maaskade Conference Centre, Rotterdam · Sent with Stagecall<br />
+          Reply to this email if something is not right.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

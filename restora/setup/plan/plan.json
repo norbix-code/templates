@@ -1,0 +1,404 @@
+{
+  "about": "The plan Ray's AI tool wrote after the conversation in setup/plan/conversation.md. setup/seed.mjs (npm run seed) puts it into the project through the Norbix AI tools (the same tools the Norbix MCP server gives an AI tool). Mechanic names are the logins' display names. state is the card's state on the demo board after `npm run reset`.",
+  "car": {
+    "name": "1967 Coupe",
+    "search_name": "1967 Ford Mustang coupe",
+    "year": 1967,
+    "body": "Two-door hardtop coupe",
+    "colour": "Red, faded; primer on both front wings",
+    "customer": "A private collector",
+    "notes": "Came in on a trailer, partly taken apart. 289 V8 seized, engine out and on the floor. Rust through in both floor pans and the lower rear quarters, trunk floor soft. Front grille, both front bumper brackets and one tail light lens missing. Interior complete but worn: seats split, carpet gone, headliner sagging, dash pad cracked. Wiring brittle, a previous owner's repairs under the dash. Brakes seized all round. Goal: a correct, drivable restoration in the original colour."
+  },
+  "groups": [
+    {
+      "name": "Engine",
+      "cards": [
+        {
+          "title": "Free the seized 289 V8 and check the bores",
+          "who": "Daan de Vries",
+          "state": "done",
+          "details": "Penetrating oil in every cylinder for a week, then turn it by hand. Measure the bores before deciding on a rebore."
+        },
+        {
+          "title": "Strip the engine and send block and heads to the machine shop",
+          "who": "Daan de Vries",
+          "state": "done",
+          "details": "Bag and label every bolt. Ask for a hot tank, magnaflux and a quote for a 0.030 rebore."
+        },
+        {
+          "title": "Rebuild the two-barrel carburettor",
+          "who": "Daan de Vries",
+          "state": "in_progress",
+          "details": "Rebuild kit, new float, set the float level to spec."
+        },
+        {
+          "title": "Find a carburettor rebuild kit",
+          "who": "AI",
+          "part": "two-barrel carburetor rebuild kit",
+          "state": "todo"
+        },
+        {
+          "title": "Replace the water pump and thermostat",
+          "who": "Daan de Vries",
+          "state": "waiting_for_part",
+          "details": "Pump ordered; fit with a new gasket and a 180 °F thermostat."
+        },
+        {
+          "title": "Flush and test the radiator",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Pressure test. If the core leaks, recore rather than replace (keep the original tank stamps)."
+        },
+        {
+          "title": "New fuel tank sender and fuel lines",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Tank is rusty inside: clean and seal, or replace. Steel lines front to back."
+        },
+        {
+          "title": "Find a fuel tank for this model",
+          "who": "AI",
+          "part": "fuel tank",
+          "state": "todo"
+        },
+        {
+          "title": "Rebuild the starter motor",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Brushes, bushes and solenoid; bench test before fitting."
+        },
+        {
+          "title": "Paint the engine in the original colour and fit it back",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "After the machine shop. High-temperature engine enamel, mask the brackets."
+        }
+      ]
+    },
+    {
+      "name": "Brakes & suspension",
+      "cards": [
+        {
+          "title": "Free all four seized drum brakes",
+          "who": "Luis Ortega",
+          "state": "done",
+          "details": "Drums off, shoes and wheel cylinders out. Measure the drums."
+        },
+        {
+          "title": "Replace the master cylinder",
+          "who": "Luis Ortega",
+          "state": "in_progress",
+          "details": "Single-circuit original; bench bleed before fitting."
+        },
+        {
+          "title": "Find a master cylinder",
+          "who": "AI",
+          "part": "brake master cylinder",
+          "state": "todo"
+        },
+        {
+          "title": "New wheel cylinders, shoes and hardware on all four wheels",
+          "who": "Luis Ortega",
+          "state": "waiting_for_part",
+          "details": "One kit per axle."
+        },
+        {
+          "title": "Replace the steel brake lines and flexible hoses",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Pre-bent line set; three flexible hoses."
+        },
+        {
+          "title": "Front suspension: ball joints, control arm bushes, tie rod ends",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Check the spring perches and the strut rods too."
+        },
+        {
+          "title": "Rebuild the steering box",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Adjust the sector shaft lash after the rebuild."
+        },
+        {
+          "title": "New rear leaf springs and shackles",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "The left spring has sagged; replace both as a pair."
+        },
+        {
+          "title": "Four new shock absorbers",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Stock-style, not gas-adjustable."
+        },
+        {
+          "title": "Wheel alignment after the rebuild",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "After the car is back on its wheels with the engine in."
+        }
+      ]
+    },
+    {
+      "name": "Body & paint",
+      "cards": [
+        {
+          "title": "Media blast the body to bare metal",
+          "who": "Hannah Clarke",
+          "state": "done",
+          "details": "On the rotisserie. Photos of every rust area before cutting."
+        },
+        {
+          "title": "Cut out and replace both floor pans",
+          "who": "Hannah Clarke",
+          "state": "in_progress",
+          "details": "Full-length pans; weld in with plug welds as the factory did."
+        },
+        {
+          "title": "Find full-length floor pans",
+          "who": "AI",
+          "part": "full length floor pan",
+          "state": "todo"
+        },
+        {
+          "title": "Replace the trunk floor and drop-offs",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Check the rear frame rails while the floor is out."
+        },
+        {
+          "title": "Repair the lower rear quarter panels",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Patch panels both sides; keep the original quarters."
+        },
+        {
+          "title": "Find lower quarter panel patches",
+          "who": "AI",
+          "part": "lower rear quarter panel patch, left and right",
+          "state": "todo"
+        },
+        {
+          "title": "Fit and align doors, bonnet and boot lid",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Before primer, so the gaps are set on bare metal."
+        },
+        {
+          "title": "Epoxy primer, filler and block sanding",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Two coats epoxy, guide coat, block until straight."
+        },
+        {
+          "title": "Paint in the original red",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Match the colour from the paint under the dash pad."
+        },
+        {
+          "title": "Seam sealer and underbody coating",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Factory-style seam sealer in the floor and trunk."
+        }
+      ]
+    },
+    {
+      "name": "Interior",
+      "cards": [
+        {
+          "title": "Strip the interior and photograph every part",
+          "who": "Luis Ortega",
+          "state": "done",
+          "details": "Label the seat hardware and the trim clips."
+        },
+        {
+          "title": "Reupholster front and rear seats",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Seat covers, new foam on the driver's base."
+        },
+        {
+          "title": "Find seat upholstery for this model",
+          "who": "AI",
+          "part": "seat upholstery set, front and rear",
+          "state": "todo"
+        },
+        {
+          "title": "New carpet set and sound deadening",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Molded carpet, jute pad under it."
+        },
+        {
+          "title": "Find a molded carpet set",
+          "who": "AI",
+          "part": "molded carpet set",
+          "state": "todo"
+        },
+        {
+          "title": "Replace the headliner",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Clean the bows and number them before taking them out."
+        },
+        {
+          "title": "Replace the cracked dash pad",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Check the defrost ducts while it is off."
+        },
+        {
+          "title": "Find a dash pad",
+          "who": "AI",
+          "part": "dash pad",
+          "state": "todo"
+        },
+        {
+          "title": "Restore the steering wheel",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "Fill the cracks, sand, paint."
+        },
+        {
+          "title": "New door panels and window cranks",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Keep the original arm rest bases."
+        }
+      ]
+    },
+    {
+      "name": "Electrical",
+      "cards": [
+        {
+          "title": "Map the old wiring and the previous owner's repairs",
+          "who": "Daan de Vries",
+          "state": "done",
+          "details": "Photos and a sketch of every splice under the dash."
+        },
+        {
+          "title": "Replace the main wiring harness",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "Under dash, headlight and tail light harnesses."
+        },
+        {
+          "title": "Find a main wiring harness",
+          "who": "AI",
+          "part": "under dash wiring harness",
+          "state": "todo"
+        },
+        {
+          "title": "Rebuild the alternator and voltage regulator",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "Test the charge at idle after fitting."
+        },
+        {
+          "title": "Restore the instrument cluster",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "Clean the gauges, new bulbs, test the fuel and temperature senders."
+        },
+        {
+          "title": "New headlights and sealed beams",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Check the headlight buckets for rust."
+        },
+        {
+          "title": "Tail light lenses and sockets",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "One lens missing; new sockets both sides."
+        },
+        {
+          "title": "Find a tail light lens",
+          "who": "AI",
+          "part": "tail light lens",
+          "state": "todo"
+        },
+        {
+          "title": "Battery tray and new battery cables",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "The tray is rusted through."
+        },
+        {
+          "title": "Test every circuit before the interior goes in",
+          "who": "Daan de Vries",
+          "state": "todo",
+          "details": "Lights, horn, wipers, heater fan, gauges."
+        }
+      ]
+    },
+    {
+      "name": "Chrome & trim",
+      "cards": [
+        {
+          "title": "Find a front grille for this model",
+          "who": "AI",
+          "part": "front grille",
+          "state": "todo"
+        },
+        {
+          "title": "Fit the new front grille",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "After paint. New grille clips."
+        },
+        {
+          "title": "Rechrome the front and rear bumpers",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Send to the plater with the brackets."
+        },
+        {
+          "title": "Find front bumper brackets",
+          "who": "AI",
+          "part": "front bumper brackets",
+          "state": "todo"
+        },
+        {
+          "title": "Polish the stainless window trim",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Straighten the dents first."
+        },
+        {
+          "title": "New door and window weatherstrips",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Doors, quarter windows, trunk."
+        },
+        {
+          "title": "Find a weatherstrip kit",
+          "who": "AI",
+          "part": "door and window weatherstrip kit",
+          "state": "todo"
+        },
+        {
+          "title": "New emblems and side scripts",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Only after paint and polish."
+        },
+        {
+          "title": "Restore the hubcaps",
+          "who": "Luis Ortega",
+          "state": "todo",
+          "details": "Straighten and polish all four."
+        },
+        {
+          "title": "Fit the side mirror",
+          "who": "Hannah Clarke",
+          "state": "todo",
+          "details": "Driver's side only, as built."
+        }
+      ]
+    }
+  ]
+}

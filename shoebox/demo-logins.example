@@ -1,0 +1,9 @@
+# The test people's logins. Copy to demo-logins.local (git-ignored) and choose
+# two passwords. `npm run seed -- --users` makes these users (ask first); the
+# scripts sign in with them.
+MIA_EMAIL=mia@example.com
+MIA_PASSWORD=
+CLIENT_PASSWORD=
+CLIENT_1_EMAIL=marcus@reeddeliveries.example
+CLIENT_2_EMAIL=tom@walkercarpentry.example
+CLIENT_3_EMAIL=sarah@brightbakery.example

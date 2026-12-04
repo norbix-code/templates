@@ -1,0 +1,211 @@
+{
+  "name": "interviews",
+  "note": "Proposed by the workflow for a strong match; confirmed by the project lead.",
+  "settings": {},
+  "schema": {
+    "type": "object",
+    "title": "Interviews",
+    "properties": {
+      "application": {
+        "title": "Application",
+        "source": "collection",
+        "collectionId": "applications",
+        "displayField": "candidate_name",
+        "multiple": false
+      },
+      "project": {
+        "title": "Project",
+        "source": "collection",
+        "collectionId": "projects",
+        "displayField": "name",
+        "multiple": false
+      },
+      "candidate_name": {
+        "title": "Candidate",
+        "type": "string",
+        "maxLength": 120
+      },
+      "candidate_email": {
+        "title": "Candidate email",
+        "type": "string",
+        "format": "email"
+      },
+      "project_name": {
+        "title": "Project name",
+        "type": "string",
+        "maxLength": 120
+      },
+      "lead": {
+        "title": "Project lead",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "starts_at": {
+        "title": "Starts",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "starts_text": {
+        "title": "Time, as written in the emails",
+        "type": "string",
+        "maxLength": 120
+      },
+      "status": {
+        "title": "State",
+        "source": "enum",
+        "values": ["proposed", "confirmed", "declined", "expired", "done"],
+        "multiple": false
+      },
+      "reminder_sent": {
+        "title": "Reminder sent",
+        "type": "boolean"
+      },
+      "run_id": {
+        "title": "Workflow run",
+        "type": "string",
+        "maxLength": 60,
+        "description": "The triage run that waits for the lead's answer."
+      }
+    },
+    "required": ["status"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Interviews"
+    },
+    "tabs": [
+      {
+        "tabName": "Interviews",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "application",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Application"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "project",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Project"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "candidate_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Candidate"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "candidate_email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Candidate email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "project_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Project name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "lead",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Project lead"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "starts_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Starts"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "starts_text",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Time, as written in the emails"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "reminder_sent",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Reminder sent"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "run_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Workflow run"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      "candidate_name",
+      "project_name",
+      "starts_at",
+      "status",
+      "reminder_sent",
+      "lead"
+    ],
+    "sort": "starts_at",
+    "filters": ["status", "lead"]
+  }
+}

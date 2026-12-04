@@ -1,0 +1,161 @@
+{
+  "name": "rooms",
+  "note": "The four rooms of the venue, with where each one is on the venue map (percent of the image).",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Rooms",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "floor": {
+        "title": "Floor",
+        "type": "string",
+        "maxLength": 80
+      },
+      "capacity": {
+        "title": "Seats",
+        "type": "integer",
+        "minimum": 1
+      },
+      "map_x": {
+        "title": "Map: left (%)",
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Where the room is drawn on the venue map, in percent of the map's width."
+      },
+      "map_y": {
+        "title": "Map: top (%)",
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "map_w": {
+        "title": "Map: width (%)",
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "map_h": {
+        "title": "Map: height (%)",
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "note": {
+        "title": "Note",
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "required": ["name", "capacity", "map_x", "map_y", "map_w", "map_h"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Rooms"
+    },
+    "tabs": [
+      {
+        "tabName": "Rooms",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "floor",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Floor"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "capacity",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Seats"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "map_x",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Map: left (%)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "map_y",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Map: top (%)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "map_w",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Map: width (%)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "map_h",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Map: height (%)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "note",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Note"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["name", "floor", "capacity"],
+    "primary": "name"
+  }
+}

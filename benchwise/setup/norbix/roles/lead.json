@@ -1,0 +1,36 @@
+{
+  "role": "Project lead",
+  "policy": "Project lead (Benchwise)",
+  "description": "Read upcoming projects, add and change own projects, answer interview proposals",
+  "note": "A project lead. Reads all projects, adds and changes only their own (own records). Sees their matched candidates only through the app server (app/api/lead/candidates).",
+  "permissions": [
+    {
+      "sid": "ProjectsRead",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": ["*:*:database:collection:projects"]
+    },
+    {
+      "sid": "ProjectsOwn",
+      "effect": "Allow",
+      "actions": [
+        "database:createAsUser",
+        "database:updateOwn",
+        "database:readOwn"
+      ],
+      "resources": ["*:*:database:collection:projects"]
+    },
+    {
+      "sid": "Approvals",
+      "effect": "Allow",
+      "actions": ["code:read", "code:execute"],
+      "resources": ["*:*:code:workflow:*"]
+    },
+    {
+      "sid": "People",
+      "effect": "Allow",
+      "actions": ["membership:read"],
+      "resources": ["*:*:membership:user:all"]
+    }
+  ]
+}

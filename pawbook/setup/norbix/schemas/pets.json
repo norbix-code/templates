@@ -1,0 +1,366 @@
+{
+  "name": "pets",
+  "order": 4,
+  "description": "One animal. pet_owner links to owners; owner_login is copied from the owner so the reminders can text them. birthday (MM-DD) lets the daily task find birthdays.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Pets",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "species": {
+        "title": "Species",
+        "source": "enum",
+        "values": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "multiple": false
+      },
+      "sex": {
+        "title": "Sex",
+        "source": "enum",
+        "values": [
+          "female",
+          "male"
+        ],
+        "multiple": false
+      },
+      "breed": {
+        "title": "Breed",
+        "type": "string",
+        "maxLength": 120
+      },
+      "color": {
+        "title": "Colour",
+        "type": "string",
+        "maxLength": 80
+      },
+      "birth_date": {
+        "title": "Birthday",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "birthday": {
+        "title": "Birthday (MM-DD)",
+        "type": "string",
+        "maxLength": 5,
+        "pattern": "^[01][0-9]-[0-3][0-9]$",
+        "description": "Set with the birthday; the daily birthday task finds pets by it."
+      },
+      "neutered": {
+        "title": "Neutered",
+        "type": "boolean"
+      },
+      "microchip": {
+        "title": "Microchip",
+        "type": "string",
+        "maxLength": 20
+      },
+      "weight_kg": {
+        "title": "Weight (kg)",
+        "type": "number",
+        "minimum": 0,
+        "maximum": 150
+      },
+      "allergies": {
+        "title": "Allergies",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "conditions": {
+        "title": "Needs",
+        "source": "enum",
+        "values": [
+          "sensitive_stomach",
+          "skin_allergy",
+          "joint_care",
+          "dental_care",
+          "weight_control",
+          "senior",
+          "kidney_care"
+        ],
+        "multiple": true,
+        "description": "What the pet needs care or food for; offers are matched to it."
+      },
+      "pet_owner": {
+        "title": "Owner",
+        "source": "collection",
+        "collectionId": "owners",
+        "displayField": "last_name",
+        "multiple": false
+      },
+      "owner_login": {
+        "title": "Owner's Norbix person",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false,
+        "description": "Copied from the owner: the reminders go to it."
+      },
+      "vaccine_name": {
+        "title": "Next vaccine",
+        "type": "string",
+        "maxLength": 120
+      },
+      "vaccine_due": {
+        "title": "Vaccine due",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "next_visit": {
+        "title": "Next visit",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "records": {
+        "title": "Records",
+        "description": "Lab results, X-rays, vaccination certificates.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "meta": {
+          "allowedFileType": "any",
+          "maxSize": 10
+        }
+      },
+      "notes": {
+        "title": "Notes",
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [
+      "name",
+      "species",
+      "pet_owner"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Pets"
+    },
+    "tabs": [
+      {
+        "tabName": "Pets",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "species",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Species"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "sex",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Sex"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "breed",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Breed"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "color",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Colour"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "birth_date",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Birthday"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "birthday",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Birthday (MM-DD)"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "neutered",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Neutered"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "microchip",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Microchip"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "weight_kg",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Weight (kg)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "allergies",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Allergies"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "conditions",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Needs"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "pet_owner",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Owner"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "owner_login",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Owner's Norbix person"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "vaccine_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Next vaccine"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "vaccine_due",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Vaccine due"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "next_visit",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Next visit"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "records",
+                  "meta": {
+                    "widget": "file",
+                    "label": "Records"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Notes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listColumns": [
+    "name",
+    "species",
+    "breed",
+    "pet_owner",
+    "vaccine_due",
+    "next_visit"
+  ]
+}

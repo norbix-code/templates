@@ -1,0 +1,30 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Next.js
+.next/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# The invoice inbox example
+screenshots/
+.next-*/
+
+# Made on demand (11 MB): see demo-files/README
+demo-files/edge/big scan.pdf
+
+# Local agent settings
+.claude/
+
+# Written by Next.js for the build folder in use
+next-env.d.ts
+
+
+# setup/apply.mjs: the ids of your project (never committed)
+setup/ids.local.json

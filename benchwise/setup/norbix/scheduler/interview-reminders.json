@@ -1,0 +1,8 @@
+{
+  "name": "Interview reminders",
+  "description": "Every hour: a reminder to each candidate whose confirmed interview starts in the next 24 hours (workflow Interview reminders).",
+  "cron": "5 * * * *",
+  "runAs": "Triage automation",
+  "workflow": "Interview reminders",
+  "enabled": true
+}

@@ -1,0 +1,11 @@
+{
+  "note": "Project-wide settings setup/apply.mjs applies.",
+  "brand": {
+    "main": "#B91C1C",
+    "accent": "#1E3A8A"
+  },
+  "modules": ["files", "code", "scheduler", "logs", "email", "sms", "push"],
+  "modulesNote": "Database and Membership are always on. Workflows need Scheduler. Turning on email, SMS and push makes their sandbox ('Test Me') integration; the story sends nothing.",
+  "portalUrl": "http://localhost:3213",
+  "portalUrlNote": "Where the app runs; Norbix uses it in links (password reset, invitations) and as an allowed origin. Change it when you deploy (APP_URL)."
+}

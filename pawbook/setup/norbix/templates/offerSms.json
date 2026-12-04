@@ -1,0 +1,15 @@
+{
+  "key": "offerSms",
+  "kind": "sms",
+  "name": "New in the clinic",
+  "description": "An offer, sent from Pawbook's Offers page only to owners of pets that need the product. Marketing, tag offers: Norbix does not send it to an owner who said no. Tokens: ProductName, Need.",
+  "channel": "Marketing",
+  "tags": [
+    "offers"
+  ],
+  "file": "new-in-the-clinic.sms.txt",
+  "tokens": [
+    "ProductName",
+    "Need"
+  ]
+}

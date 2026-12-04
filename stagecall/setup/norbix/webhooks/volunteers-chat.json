@@ -1,0 +1,6 @@
+{
+  "name": "Volunteers chat",
+  "events": ["database.record.replaced"],
+  "endpointFrom": "VOLUNTEER_CHAT_WEBHOOK",
+  "note": "The webhook destination the workflow 'Ticket sold' calls. Its address comes from VOLUNTEER_CHAT_WEBHOOK in your env file (a chat's incoming-webhook URL, or a test endpoint such as webhook.site). Deliveries are signed (x-norbix-signature; `norbix webhooks secret` shows the secret). A destination takes only Norbix's own event names and receives every platform event of that name: Stagecall never replaces records, so 'database.record.replaced' reaches it only from the workflow."
+}

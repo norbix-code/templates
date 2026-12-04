@@ -1,0 +1,8 @@
+{
+  "name": "Invoice summary",
+  "description": "Every day at 17:00 UTC: starts the workflow Daily summary to Mia (sends nothing on a quiet day).",
+  "cron": "0 17 * * *",
+  "workflow": "Daily summary to Mia",
+  "runsAs": "Office automations",
+  "note": "A Scheduler task of kind 'workflow'. It runs as the execution identity 'Office automations' (roles/automation.json)."
+}

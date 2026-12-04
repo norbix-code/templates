@@ -1,0 +1,26 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Next.js
+.next/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# Screenshots for the video (made locally)
+screenshots/
+.next-*/
+
+# Local agent settings
+.claude/
+
+# Written by Next.js for the build folder in use
+next-env.d.ts
+
+# Your project's own notes (ids, test runs)
+*.local.md

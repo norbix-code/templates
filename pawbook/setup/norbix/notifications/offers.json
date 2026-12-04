@@ -1,0 +1,21 @@
+{
+  "note": "What an owner says yes or no to. A Marketing template must carry an enabled tag, or nobody receives it.",
+  "group": {
+    "tag": "clinic-news",
+    "channel": "Marketing",
+    "title": "News from the clinic",
+    "description": "Offers and news from the clinic"
+  },
+  "tag": {
+    "tag": "offers",
+    "group": "clinic-news",
+    "channel": "Marketing",
+    "defaultDelivery": {
+      "Email": true,
+      "Sms": true,
+      "Push": false
+    },
+    "title": "Offers for your pet",
+    "description": "New food and care products that fit your pet"
+  }
+}

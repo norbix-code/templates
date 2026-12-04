@@ -1,0 +1,14 @@
+node_modules
+.next
+.next-*
+test-results
+playwright-report
+package-lock.json
+public
+*.md
+tests/e2e/**/*-snapshots
+# next dev rewrites it in its own style on every start
+tsconfig.json
+.claude
+screenshots
+next-env.d.ts

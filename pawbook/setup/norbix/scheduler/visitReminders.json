@@ -1,0 +1,6 @@
+{
+  "name": "Visit reminders",
+  "workflow": "visitReminders",
+  "cron": "0 16 * * *",
+  "description": "Every day at 16:00 UTC: a text to the owner of every pet booked for tomorrow."
+}

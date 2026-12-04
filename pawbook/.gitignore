@@ -1,0 +1,25 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Next.js
+.next/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# Pawbook
+.next-*/
+
+# Local agent settings
+.claude/
+
+# Written by Next.js for the build folder in use
+next-env.d.ts
+
+# Norbix: the ids npm run setup made in your project (setup/apply.mjs)
+setup/.state.json

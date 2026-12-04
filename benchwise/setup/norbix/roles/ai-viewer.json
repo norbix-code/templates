@@ -1,0 +1,31 @@
+{
+  "role": "AI viewer",
+  "policy": "AI viewer (read-only)",
+  "description": "Read every Benchwise collection, change nothing",
+  "note": "Hannah's own AI tool: read-only on the four collections.",
+  "permissions": [
+    {
+      "sid": "Read",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": [
+        "*:*:database:collection:projects",
+        "*:*:database:collection:candidates",
+        "*:*:database:collection:applications",
+        "*:*:database:collection:interviews"
+      ]
+    },
+    {
+      "sid": "Schemas",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": ["*:*:database:schema:*"]
+    },
+    {
+      "sid": "ProjectSettings",
+      "effect": "Allow",
+      "actions": ["project:read"],
+      "resources": ["*:*:project:settings:all"]
+    }
+  ]
+}

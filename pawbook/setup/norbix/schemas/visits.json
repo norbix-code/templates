@@ -1,0 +1,211 @@
+{
+  "name": "visits",
+  "order": 5,
+  "description": "One visit of one pet: booked, then done with the vet's note. next_visit links to the visit booked at the end.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Visits",
+    "properties": {
+      "pet": {
+        "title": "Pet",
+        "source": "collection",
+        "collectionId": "pets",
+        "displayField": "name",
+        "multiple": false
+      },
+      "pet_owner": {
+        "title": "Owner",
+        "source": "collection",
+        "collectionId": "owners",
+        "displayField": "last_name",
+        "multiple": false
+      },
+      "date": {
+        "title": "Date and time",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "status": {
+        "title": "State",
+        "source": "enum",
+        "values": [
+          "booked",
+          "done",
+          "cancelled",
+          "no_show"
+        ],
+        "multiple": false
+      },
+      "vet": {
+        "title": "Vet",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "reason": {
+        "title": "Reason",
+        "type": "string",
+        "maxLength": 200
+      },
+      "weight_kg": {
+        "title": "Weight (kg)",
+        "type": "number",
+        "minimum": 0,
+        "maximum": 150
+      },
+      "treatments": {
+        "title": "Treatments",
+        "source": "collection",
+        "collectionId": "treatments",
+        "displayField": "name",
+        "multiple": true
+      },
+      "notes": {
+        "title": "Vet's note",
+        "type": "string",
+        "maxLength": 4000
+      },
+      "next_visit": {
+        "title": "Next visit",
+        "source": "collection",
+        "collectionId": "visits",
+        "displayField": "reason",
+        "multiple": false,
+        "description": "The visit booked at the end of this one."
+      }
+    },
+    "required": [
+      "pet",
+      "date",
+      "status"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Visits"
+    },
+    "tabs": [
+      {
+        "tabName": "Visits",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "pet",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Pet"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "pet_owner",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Owner"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "date",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Date and time"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "vet",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Vet"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "reason",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Reason"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "weight_kg",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Weight (kg)"
+                  }
+                }
+              },
+              {
+                "colSpan": 8,
+                "element": {
+                  "fieldId": "treatments",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Treatments"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Vet's note"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "next_visit",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Next visit"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listColumns": [
+    "date",
+    "pet",
+    "status",
+    "vet",
+    "reason"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "role": "Office automations",
+  "description": "Service role for the Shoebox workflows.",
+  "for": "identity",
+  "note": "The execution identity the workflows run as (a service user, setup creates it as \"Office automations\"). Reads and updates invoices and statements, reads the clients list and files, may use the AI model, send email and push, and run workflows.",
+  "policy": {
+    "name": "invoice-inbox-automation",
+    "description": "Service role for the Shoebox workflows.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Invoices",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices"
+          ]
+        },
+        {
+          "sid": "Clients",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:office_clients"
+          ]
+        },
+        {
+          "sid": "Files",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "Model",
+          "effect": "Allow",
+          "actions": ["ai:read"],
+          "resources": ["{account}:{project}:ai:llmIntegration:*"]
+        },
+        {
+          "sid": "Email",
+          "effect": "Allow",
+          "actions": ["email:create", "email:read"],
+          "resources": ["{account}:{project}:email:*:*"]
+        },
+        {
+          "sid": "Push",
+          "effect": "Allow",
+          "actions": ["push:create", "push:read"],
+          "resources": ["{account}:{project}:push:*:*"]
+        },
+        {
+          "sid": "People",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:user:all"]
+        },
+        {
+          "sid": "Summary",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:client_profiles"
+          ]
+        },
+        {
+          "sid": "Statements",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:bank_statements"
+          ]
+        },
+        {
+          "sid": "ProjectSettings",
+          "effect": "Allow",
+          "actions": ["project:read"],
+          "resources": ["{account}:{project}:project:settings:all"]
+        },
+        {
+          "sid": "RunWorkflows",
+          "effect": "Allow",
+          "actions": ["code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        }
+      ],
+      "pid": "pol_e8yRH2GYrjfn3ELkpLIRj"
+    }
+  }
+}

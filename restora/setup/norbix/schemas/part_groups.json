@@ -1,0 +1,83 @@
+{
+  "name": "part_groups",
+  "description": "Board columns: one per part group of a car",
+  "settings": {
+    "recordOwner": false,
+    "ownRecords": false
+  },
+  "list": {
+    "columns": ["name", "car", "position"],
+    "primary": "name",
+    "sort": "position"
+  },
+  "schema": {
+    "type": "object",
+    "title": "Part groups",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "car": {
+        "title": "Car",
+        "source": "collection",
+        "collectionId": "cars",
+        "displayField": "name",
+        "multiple": false
+      },
+      "position": {
+        "title": "Column order",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["name", "car"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Part groups"
+    },
+    "tabs": [
+      {
+        "tabName": "Part groups",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "car",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Car"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "position",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Column order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

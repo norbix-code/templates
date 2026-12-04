@@ -1,0 +1,1 @@
+Pawbook Vet Clinic: we now stock @Model.ProductName, made for pets with @Model.Need. Ask us about it at your next visit. Reply STOP to opt out.

@@ -1,0 +1,82 @@
+# Workflow "Ticket sold" (applied by setup/apply.mjs, key ticketSold).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# Starts when a ticket becomes "paid".
+#   paid: the tickets sold so far -> who: the chat line ("New ticket: … Seats sold: 48 / 400")
+#   chat: webhook to the destination "Volunteers chat" with the line in data.custom.
+#   Event name "database.record.replaced": a destination takes only Norbix's own event names and receives every
+#   platform event of that name; Stagecall never replaces records, so only this step reaches the chat.
+
+schemaVersion: '1'
+name: Ticket sold
+description: "A ticket becomes paid: tell the volunteers' chat through the project's webhook."
+executionIdentityId: ${automationUserId}
+trigger:
+  source: database
+  event: database.record.updated
+  schema: tickets
+  condition: >-
+    return New.status != null && (string)New.status == "paid" && (Old == null || Old.status == null ||
+    (string)Old.status != "paid");
+steps:
+  - id: paid
+    kind: database.find
+    name: Tickets sold so far
+    next: who
+    config:
+      collection: tickets
+      filter:
+        status: paid
+      projection:
+        _id: 1
+      pageSize: 100
+  - id: who
+    kind: transform
+    name: The chat message
+    uses:
+      - paid
+    next: chat
+    config:
+      expression: >-
+        var t = Trigger.New;
+
+        var paid = Steps.paid.Output.items;
+
+        string sold = (paid != null ? paid.Count.ToString() : "?") + (Steps.paid.Output.hasMore == true ? "+"
+        : "");
+
+        string price = t.price != null && t.price.value != null ? "€" + ((double)t.price.value).ToString("0")
+        : "";
+
+        return Nbf.Record("text", "🎟️ New ticket: " + (string)t.attendee_name + " (" + (string)t.kind + ", "
+        + price + "). Seats sold: " + sold + " / 400.",
+          "attendee", (string)t.attendee_name, "kind", (string)t.kind, "price", price, "sold", sold);
+  - id: chat
+    kind: webhook.call
+    name: Tell the volunteers' chat
+    uses:
+      - who
+    action:
+      type: WebhookCall
+      deliverySettings:
+        destinationIds:
+          - ${volunteerChatDestinationId}
+        eventName: database.record.replaced
+        contentType: application/json
+        includeRawPayload: false
+        mappedTokens:
+          - resolver: Custom
+            key: text
+            value: '@Model.Steps.who.Output.text'
+          - resolver: Custom
+            key: attendee
+            value: '@Model.Steps.who.Output.attendee'
+          - resolver: Custom
+            key: ticket
+            value: '@Model.Steps.who.Output.kind'
+          - resolver: Custom
+            key: price
+            value: '@Model.Steps.who.Output.price'
+          - resolver: Custom
+            key: seats_sold
+            value: '@Model.Steps.who.Output.sold'

@@ -1,0 +1,53 @@
+{
+  "role": "Conference automations",
+  "for": "service user",
+  "identity": "Stagecall automations",
+  "description": "The role of the workflows' service user",
+  "note": "The workflows run as the execution identity \"Stagecall automations\" with this role: read and update the six collections, read people, send emails (and read the templates and the brand), start other workflows.",
+  "policy": {
+    "name": "Conference automations",
+    "description": "The workflows: read and update the conference, send emails, start workflows",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Conference",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:speakers",
+            "{account}:{project}:database:collection:talks",
+            "{account}:{project}:database:collection:rooms",
+            "{account}:{project}:database:collection:slots",
+            "{account}:{project}:database:collection:tickets",
+            "{account}:{project}:database:collection:attendees"
+          ]
+        },
+        {
+          "sid": "People",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        },
+        {
+          "sid": "Emails",
+          "effect": "Allow",
+          "actions": ["email:read", "email:create", "email:execute"],
+          "resources": ["{account}:{project}:email:*:*"]
+        },
+        {
+          "sid": "Workflows",
+          "effect": "Allow",
+          "actions": ["code:read", "code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "Brand",
+          "effect": "Allow",
+          "actions": ["project:read"],
+          "resources": ["{account}:{project}:project:settings:all"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Interview reminders: Started every hour by the Scheduler task "Interview reminders".
+# Placeholders {{…}} are filled by setup/apply.mjs (ids of this project's users, templates, workflows, integrations).
+about: Started every hour by the Scheduler task "Interview reminders".
+schemaVersion: '1'
+name: Interview reminders
+description:
+  'Every hour (Scheduler): a reminder to every candidate whose confirmed interview starts in the
+  next 24 hours.'
+executionIdentityId: '{{user:Triage automation}}'
+steps:
+  - id: window
+    about: 'Builds the filter: confirmed interviews that start in the next 24 hours and have no reminder yet.'
+    kind: transform
+    name: The next 24 hours
+    next: findDue
+    config:
+      expression: '{{file:code/interview-reminders-window.cs}}'
+  - id: findDue
+    about: Finds those interviews.
+    kind: database.find
+    name: Interviews that need a reminder
+    next: each
+    uses:
+      - window
+    config:
+      collection: interviews
+      filter: '@Model.Steps.window.Output'
+      pageSize: 50
+  - id: each
+    about: For each one ...
+    kind: foreach
+    name: For each interview
+    config:
+      items: '@Model.Steps.findDue.Output.items'
+      body: startOne
+  - id: startOne
+    about: ... starts the workflow "Interview reminder" with that interview.
+    kind: workflow.start
+    name: Send its reminder
+    config:
+      workflowRef: '{{workflow:Interview reminder}}'
+      payload:
+        _id: '@Model.Item.Value._id'
+        candidate_name: '@Model.Item.Value.candidate_name'
+        candidate_email: '@Model.Item.Value.candidate_email'
+        project_name: '@Model.Item.Value.project_name'
+        starts_text: '@Model.Item.Value.starts_text'

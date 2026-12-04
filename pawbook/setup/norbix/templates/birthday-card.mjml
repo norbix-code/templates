@@ -1,0 +1,39 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-text font-size="16px" line-height="1.6" color="#102a43" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f4f7fa">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#0E7490")' padding="24px">
+      <mj-column>
+        <mj-text font-size="26px" font-weight="800" color="#ffffff">Pawbook</mj-text>
+        <mj-text font-size="14px" color="#ffffff" padding-top="0">Vet clinic</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="32px 24px 8px">
+      <mj-column>
+        <mj-text font-size="40px" align="center" padding-bottom="0">&#127874;</mj-text>
+        <mj-text font-size="28px" font-weight="800" align="center" color='@Model.Nbf.BrandAccentColorOrDefault("#F43F5E")'>
+          Happy birthday, @Model.PetName!
+        </mj-text>
+        <mj-text>
+          Everyone at the clinic sends their best wishes. We hope today brings a long walk,
+          a favourite treat and a good nap in the sun.
+        </mj-text>
+        <mj-text>See you both at your next visit.</mj-text>
+        <mj-text>Emma and the team at Pawbook Vet Clinic</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="0 24px 32px">
+      <mj-column>
+        <mj-divider border-color="#d9e2ec" border-width="1px" />
+        <mj-text font-size="12px" color="#627d98">
+          Pawbook Vet Clinic &middot; 12 Harbour Street &middot; +1 555 0100.
+          You get this card because your pet is a patient of the clinic.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,82 @@
+{
+  "role": "Accountant",
+  "description": "Mia: sees every client's invoices and decides the ones that wait for her.",
+  "for": "person",
+  "note": "Mia (the bookkeeper). Reads and updates every client's invoices, statements, profiles and the clients list, reads the files, answers the workflow's approval waits, invites clients (Membership).",
+  "policy": {
+    "name": "invoice-inbox-accountant",
+    "description": "Mia: sees every client's invoices and decides the ones that wait for her.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Invoices",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices"
+          ]
+        },
+        {
+          "sid": "Clients",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:office_clients",
+            "{account}:{project}:database:collection:client_profiles"
+          ]
+        },
+        {
+          "sid": "Categories",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:taxonomy:*",
+            "{account}:{project}:database:term:*"
+          ]
+        },
+        {
+          "sid": "Files",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "Approvals",
+          "effect": "Allow",
+          "actions": ["code:read", "code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "Invite",
+          "effect": "Allow",
+          "actions": ["membership:create"],
+          "resources": ["{account}:{project}:membership:auth:all"]
+        },
+        {
+          "sid": "People",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        },
+        {
+          "sid": "ClientsWrite",
+          "effect": "Allow",
+          "actions": ["database:create", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:office_clients"
+          ]
+        },
+        {
+          "sid": "Statements",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:bank_statements"
+          ]
+        }
+      ],
+      "pid": "pol_2Fkw3wVgzzgT42uWsnyJpC"
+    }
+  }
+}

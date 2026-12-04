@@ -1,0 +1,382 @@
+{
+  "projects": [
+    {
+      "key": "bank",
+      "name": "Mobile banking onboarding",
+      "client": "Rijnland Bank (made up)",
+      "summary": "A new onboarding flow in the bank's mobile app: identity check, account opening and the first card in under ten minutes. Native modules for the ID scan, an accessible design (WCAG 2.2 AA) and the bank's open banking APIs.",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "iOS",
+        "Android",
+        "Accessibility (WCAG)",
+        "REST APIs"
+      ],
+      "start": "2027-01-11",
+      "weeks": 16,
+      "people": 3,
+      "lead": "joost",
+      "stage": "signed"
+    },
+    {
+      "key": "rota",
+      "name": "Hospital rota planner",
+      "client": "Westbrook Health Group (made up)",
+      "summary": "A web app that plans the shifts of 1,200 nurses across three hospitals, with the rules of the labour agreement, swaps between colleagues and a manager's approval. Runs on Azure.",
+      "skills": [
+        "C#",
+        ".NET",
+        "Azure",
+        "SQL Server",
+        "Blazor",
+        "Scheduling algorithms"
+      ],
+      "start": "2027-02-01",
+      "weeks": 24,
+      "people": 4,
+      "lead": "priya",
+      "stage": "upcoming"
+    },
+    {
+      "key": "freight",
+      "name": "Freight data platform",
+      "client": "Harbourline Logistics (made up)",
+      "summary": "Collect the tracking events of 4,000 containers a day into one data platform, with clean tables for the planners and the customer portal. Streaming in, batch out.",
+      "skills": [
+        "Python",
+        "Apache Kafka",
+        "AWS",
+        "dbt",
+        "Terraform",
+        "SQL"
+      ],
+      "start": "2027-03-01",
+      "weeks": 20,
+      "people": 2,
+      "lead": "michael",
+      "stage": "upcoming"
+    },
+    {
+      "key": "shop",
+      "name": "Loyalty web shop",
+      "client": "Morrow & Daughters (made up)",
+      "summary": "A new web shop for a family-run outdoor clothing chain, with a points-based loyalty programme, online payments and a fast mobile checkout.",
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Stripe",
+        "Tailwind CSS",
+        "Figma"
+      ],
+      "start": "2027-01-25",
+      "weeks": 12,
+      "people": 2,
+      "lead": "joost",
+      "stage": "upcoming"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Sanne de Graaf",
+      "email": "sanne.de.graaf@example.com",
+      "phone": "+31 20 555 0010",
+      "city": "Utrecht",
+      "country": "Netherlands",
+      "note": "I saw you build for banks. I have done the ID-scan part twice.",
+      "file": "CV Sanne de Graaf.pdf",
+      "aim": "bank:strong"
+    },
+    {
+      "name": "Liam O'Connor",
+      "email": "liam.oconnor@example.net",
+      "phone": "+44 7700 900011",
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "CV Liam OConnor.pdf",
+      "aim": "bank:strong"
+    },
+    {
+      "name": "Emily Carter",
+      "email": "emily.carter@example.org",
+      "phone": "+1 312 555 0112",
+      "city": "Austin",
+      "country": "United States",
+      "note": "Happy to work remotely from Austin with European hours in the morning.",
+      "file": "Carter_Emily_CV.pdf",
+      "aim": "bank:strong"
+    },
+    {
+      "name": "Daan Mulder",
+      "email": "daan.mulder@example.com",
+      "phone": "+31 20 555 0013",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "note": "",
+      "file": "CV Daan Mulder.pdf",
+      "aim": "bank:possible"
+    },
+    {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.net",
+      "phone": "+44 7700 900014",
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "CV Aisha Rahman.pdf",
+      "aim": "bank:possible"
+    },
+    {
+      "name": "Thomas Wright",
+      "email": "thomas.wright@example.com",
+      "phone": "+44 7700 900015",
+      "city": "Leeds",
+      "country": "United Kingdom",
+      "note": "Rostering is my favourite problem. I'd love to talk.",
+      "file": "CV Thomas Wright.pdf",
+      "aim": "rota:strong"
+    },
+    {
+      "name": "Femke Jansen",
+      "email": "femke.jansen@example.org",
+      "phone": "+31 20 555 0016",
+      "city": "Eindhoven",
+      "country": "Netherlands",
+      "note": "",
+      "file": "cv-femke-jansen.pdf",
+      "aim": "rota:strong"
+    },
+    {
+      "name": "Marcus Bell",
+      "email": "marcus.bell@example.net",
+      "phone": "+1 312 555 0117",
+      "city": "Chicago",
+      "country": "United States",
+      "note": "",
+      "file": "Bell_Marcus_CV.pdf",
+      "aim": "rota:strong"
+    },
+    {
+      "name": "Olivia Hughes",
+      "email": "olivia.hughes@example.com",
+      "phone": "+44 7700 900018",
+      "city": "Bristol",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "cv-olivia-hughes.pdf",
+      "aim": "rota:possible"
+    },
+    {
+      "name": "Ruben Smit",
+      "email": "ruben.smit@example.com",
+      "phone": "+31 20 555 0019",
+      "city": "Groningen",
+      "country": "Netherlands",
+      "note": "",
+      "file": "CV Ruben Smit.pdf",
+      "aim": "rota:possible"
+    },
+    {
+      "name": "Jasper van Dijk",
+      "email": "jasper.van.dijk@example.org",
+      "phone": "+31 20 555 0020",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "note": "I live 10 minutes from the port and know the container data well.",
+      "file": "Jasper van Dijk - Resume.pdf",
+      "aim": "freight:strong"
+    },
+    {
+      "name": "Grace Thompson",
+      "email": "grace.thompson@example.com",
+      "phone": "+1 312 555 0121",
+      "city": "Seattle",
+      "country": "United States",
+      "note": "",
+      "file": "Thompson_Grace_CV.pdf",
+      "aim": "freight:strong"
+    },
+    {
+      "name": "Harry Patel",
+      "email": "harry.patel@example.net",
+      "phone": "+44 7700 900022",
+      "city": "London",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "cv-harry-patel.pdf",
+      "aim": "freight:strong"
+    },
+    {
+      "name": "Noor Hendriks",
+      "email": "noor.hendriks@example.com",
+      "phone": "+31 20 555 0023",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "note": "",
+      "file": "Hendriks_Noor_CV.pdf",
+      "aim": "freight:possible"
+    },
+    {
+      "name": "Ethan Brooks",
+      "email": "ethan.brooks@example.org",
+      "phone": "+1 312 555 0124",
+      "city": "Denver",
+      "country": "United States",
+      "note": "",
+      "file": "CV Ethan Brooks.pdf",
+      "aim": "freight:possible"
+    },
+    {
+      "name": "Lotte Kuipers",
+      "email": "lotte.kuipers@example.net",
+      "phone": "+31 20 555 0025",
+      "city": "Haarlem",
+      "country": "Netherlands",
+      "note": "",
+      "file": "Lotte Kuipers - Resume.pdf",
+      "aim": "shop:strong"
+    },
+    {
+      "name": "Jack Robinson",
+      "email": "jack.robinson@example.com",
+      "phone": "+44 7700 900026",
+      "city": "Brighton",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "Jack Robinson - Resume.pdf",
+      "aim": "shop:strong"
+    },
+    {
+      "name": "Sophia Martinez",
+      "email": "sophia.martinez@example.net",
+      "phone": "+1 312 555 0127",
+      "city": "San Diego",
+      "country": "United States",
+      "note": "Outdoor clothing is close to my heart!",
+      "file": "Martinez_Sophia_CV.pdf",
+      "aim": "shop:strong"
+    },
+    {
+      "name": "Bram Visser",
+      "email": "bram.visser@example.org",
+      "phone": "+31 20 555 0028",
+      "city": "Leiden",
+      "country": "Netherlands",
+      "note": "",
+      "file": "Bram Visser - Resume.pdf",
+      "aim": "shop:possible"
+    },
+    {
+      "name": "Chloe Evans",
+      "email": "chloe.evans@example.net",
+      "phone": "+44 7700 900029",
+      "city": "Cardiff",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "cv-chloe-evans.pdf",
+      "aim": "shop:possible"
+    },
+    {
+      "name": "Isabel Kok",
+      "email": "isabel.kok@example.com",
+      "phone": "+31 20 555 0030",
+      "city": "Delft",
+      "country": "Netherlands",
+      "note": "",
+      "file": "CV Isabel Kok.pdf",
+      "aim": "none"
+    },
+    {
+      "name": "George Clarke",
+      "email": "george.clarke@example.org",
+      "phone": "+44 7700 900031",
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "cv-george-clarke.pdf",
+      "aim": "none"
+    },
+    {
+      "name": "Megan Foster",
+      "email": "megan.foster@example.com",
+      "phone": "+1 312 555 0132",
+      "city": "Portland",
+      "country": "United States",
+      "note": "",
+      "file": "Megan Foster - Resume.pdf",
+      "aim": "weak"
+    },
+    {
+      "name": "Pieter de Boer",
+      "email": "pieter.de.boer@example.net",
+      "phone": "+31 20 555 0033",
+      "city": "Zwolle",
+      "country": "Netherlands",
+      "note": "I just finished an SQL course and would like a junior data role.",
+      "file": "cv-pieter-de-boer.pdf",
+      "aim": "none"
+    },
+    {
+      "name": "Holly Lewis",
+      "email": "holly.lewis@example.com",
+      "phone": "+44 7700 900034",
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "cv-holly-lewis.pdf",
+      "aim": "weak"
+    },
+    {
+      "name": "Kevin Nguyen",
+      "email": "kevin.nguyen@example.org",
+      "phone": "+1 312 555 0135",
+      "city": "Houston",
+      "country": "United States",
+      "note": "",
+      "file": "cv-kevin-nguyen.pdf",
+      "aim": "weak"
+    },
+    {
+      "name": "Mila Vos",
+      "email": "mila.vos@example.com",
+      "phone": "+31 20 555 0036",
+      "city": "Nijmegen",
+      "country": "Netherlands",
+      "note": "",
+      "file": "Mila Vos - Resume.pdf",
+      "aim": "bank:possible"
+    },
+    {
+      "name": "Oliver Grant",
+      "email": "oliver.grant@example.net",
+      "phone": "+44 7700 900037",
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "note": "",
+      "file": "CV Oliver Grant.pdf",
+      "aim": "freight:possible"
+    },
+    {
+      "name": "Ava Mitchell",
+      "email": "ava.mitchell@example.com",
+      "phone": "+1 312 555 0138",
+      "city": "Boston",
+      "country": "United States",
+      "note": "",
+      "file": "Mitchell_Ava_CV.pdf",
+      "aim": "rota:possible"
+    },
+    {
+      "name": "Sem Peters",
+      "email": "sem.peters@example.org",
+      "phone": "+31 20 555 0039",
+      "city": "Arnhem",
+      "country": "Netherlands",
+      "note": "",
+      "file": "CV Sem Peters.pdf",
+      "aim": "shop:possible"
+    }
+  ]
+}

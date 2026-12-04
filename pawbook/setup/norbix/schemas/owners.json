@@ -1,0 +1,181 @@
+{
+  "name": "owners",
+  "order": 1,
+  "description": "A client of the clinic. `login` is the owner as a Norbix user (role Pet owner): reminders and offers go to it, and Norbix keeps their offers answer on it.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Owners",
+    "properties": {
+      "first_name": {
+        "title": "First name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "last_name": {
+        "title": "Last name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string",
+        "maxLength": 20,
+        "pattern": "^\\+?[0-9 ()\\-]{6,20}$"
+      },
+      "city": {
+        "title": "City",
+        "type": "string",
+        "maxLength": 80
+      },
+      "address": {
+        "title": "Address",
+        "type": "string",
+        "maxLength": 200
+      },
+      "login": {
+        "title": "Norbix person",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false,
+        "description": "The owner as a Norbix user (role Pet owner, never signs in). Reminders and offers go to it; the owner's message preferences are kept on it."
+      },
+      "client_since": {
+        "title": "Client since",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "notes": {
+        "title": "Notes",
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [
+      "first_name",
+      "last_name"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Owners"
+    },
+    "tabs": [
+      {
+        "tabName": "Owners",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "First name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "last_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Last name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "city",
+                  "meta": {
+                    "widget": "text",
+                    "label": "City"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "address",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "login",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Norbix person"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "client_since",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Client since"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Notes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listColumns": [
+    "first_name",
+    "last_name",
+    "phone",
+    "city",
+    "login"
+  ]
+}

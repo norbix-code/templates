@@ -1,0 +1,19 @@
+{
+  "brand": {
+    "main": "#0E7490",
+    "accent": "#F43F5E"
+  },
+  "appUrl": "http://localhost:3212",
+  "modules": [
+    "email",
+    "sms",
+    "files",
+    "scheduler",
+    "code",
+    "logs"
+  ],
+  "signUp": {
+    "inviteOnly": true,
+    "anyoneCanSignUp": false
+  }
+}

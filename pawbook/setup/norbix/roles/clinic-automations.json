@@ -1,0 +1,69 @@
+{
+  "role": "Clinic automations",
+  "policy": "pawbook-automation",
+  "note": "The service identity the reminder workflows run as: finds who is due, sends SMS and email, starts the child workflow.",
+  "identity": true,
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "FindWhoIsDue",
+        "effect": "Allow",
+        "actions": [
+          "database:read"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits",
+          "{account}:{project}:database:collection:treatments"
+        ]
+      },
+      {
+        "sid": "Messages",
+        "effect": "Allow",
+        "actions": [
+          "sms:create",
+          "sms:read",
+          "email:create",
+          "email:read"
+        ],
+        "resources": [
+          "{account}:{project}:sms:*:*",
+          "{account}:{project}:email:*:*"
+        ]
+      },
+      {
+        "sid": "People",
+        "effect": "Allow",
+        "actions": [
+          "membership:read"
+        ],
+        "resources": [
+          "{account}:{project}:membership:*:*"
+        ]
+      },
+      {
+        "sid": "ProjectSettings",
+        "effect": "Allow",
+        "actions": [
+          "project:read"
+        ],
+        "resources": [
+          "{account}:{project}:project:settings:all"
+        ]
+      },
+      {
+        "sid": "RunTheReminders",
+        "effect": "Allow",
+        "actions": [
+          "code:read",
+          "code:execute"
+        ],
+        "resources": [
+          "{account}:{project}:code:workflow:*"
+        ]
+      }
+    ]
+  }
+}

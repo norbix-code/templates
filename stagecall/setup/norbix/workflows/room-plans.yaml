@@ -1,0 +1,42 @@
+# Workflow "Room plans" (applied by setup/apply.mjs, key roomPlans).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# Started by the Scheduler task "Room plans the day before" with day=<first conference day>.
+#   tickets (paid, at most 100) -> each: one "Room plan email" run per ticket, 5 at a time.
+
+schemaVersion: '1'
+name: Room plans
+description: 'The day before the conference (Scheduler task): every attendee with a paid ticket gets their room plan.'
+executionIdentityId: ${automationUserId}
+inputs:
+  type: object
+  properties:
+    day:
+      type: string
+steps:
+  - id: tickets
+    kind: database.find
+    name: Paid tickets
+    next: each
+    config:
+      collection: tickets
+      filter:
+        status: paid
+      pageSize: 100
+  - id: each
+    kind: foreach
+    name: For every ticket
+    uses:
+      - tickets
+    config:
+      items: '@Model.Steps.tickets.Output.items'
+      body: one
+      concurrency: 5
+  - id: one
+    kind: workflow.start
+    name: Room plan email
+    config:
+      workflowRef: ${workflows.roomPlanEmail}
+      payload:
+        attendee: '@Model.Item.Value.attendee'
+        day: '@Model.Request.day'

@@ -1,0 +1,159 @@
+{
+  "name": "cars",
+  "description": "Cars in the workshop",
+  "settings": {
+    "recordOwner": false,
+    "ownRecords": false
+  },
+  "list": {
+    "columns": ["name", "year", "body", "customer", "arrived_on"],
+    "primary": "name",
+    "sort": "arrived_on",
+    "desc": true
+  },
+  "schema": {
+    "type": "object",
+    "title": "Cars",
+    "properties": {
+      "name": {
+        "title": "Name on the board",
+        "type": "string",
+        "maxLength": 120
+      },
+      "search_name": {
+        "title": "Make, model and year for part searches",
+        "description": "What the AI step writes into a web search (for example the year, make, model and body). Kept apart from the name so the board can show a plain name.",
+        "type": "string",
+        "maxLength": 160
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "body": {
+        "title": "Body",
+        "type": "string",
+        "maxLength": 60
+      },
+      "colour": {
+        "title": "Colour",
+        "type": "string",
+        "maxLength": 60
+      },
+      "customer": {
+        "title": "Customer",
+        "type": "string",
+        "maxLength": 120
+      },
+      "arrived_on": {
+        "title": "Arrived on",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "notes": {
+        "title": "What came in",
+        "type": "string",
+        "maxLength": 4000
+      }
+    },
+    "required": ["name", "search_name"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Cars"
+    },
+    "tabs": [
+      {
+        "tabName": "Cars",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name on the board"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "search_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Make, model and year for part searches"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "year",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Year"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "body",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Body"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "colour",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Colour"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "customer",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Customer"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "arrived_on",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Arrived on"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "What came in"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

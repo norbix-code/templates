@@ -1,0 +1,39 @@
+{
+  "aboutInvoice": {
+    "file": "about-one-invoice.mjml",
+    "name": "About one of your invoices",
+    "description": "",
+    "subject": "@Model.Steps.rules.Output.first_name, one invoice needs another look"
+  },
+  "miaDecision": {
+    "file": "mia-decision.mjml",
+    "name": "An invoice needs your decision",
+    "description": "",
+    "subject": "An invoice from @Model.Steps.rules.Output.client_name needs your decision"
+  },
+  "miaSummary": {
+    "file": "mia-summary.mjml",
+    "name": "Your invoice inbox today",
+    "description": "",
+    "subject": "Your invoice inbox today: @Model.Steps.count.Output.received new, @Model.Steps.count.Output.waiting waiting for you"
+  },
+  "messageToClient": {
+    "file": "message-to-client.mjml",
+    "name": "Mia wrote about your invoice",
+    "description": "Sent to a client by the workflow Invoice messages when Mia writes on one of their invoices. Data from the step 'who'.",
+    "subject": "Mia wrote about @Model.Steps.who.Output.file_name"
+  },
+  "messageToMia": {
+    "file": "message-to-mia.mjml",
+    "name": "A client wrote about an invoice",
+    "description": "Sent to Mia by the workflow Invoice messages when a client writes on an invoice. Data from the step 'who'.",
+    "subject": "@Model.Steps.who.Output.client_name wrote about @Model.Steps.who.Output.file_name"
+  },
+  "miaPush": {
+    "push": true,
+    "name": "Invoice waits for Mia",
+    "description": "Push to Mia when an invoice waits for her decision (workflow Invoice inbox). Data from the step rules.",
+    "title": "An invoice needs your decision",
+    "body": "@Model.Steps.rules.Output.client_name: @Model.Steps.rules.Output.supplier_text. @Model.Steps.rules.Output.detail"
+  }
+}

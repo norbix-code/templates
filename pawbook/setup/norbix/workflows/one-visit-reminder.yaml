@@ -1,0 +1,63 @@
+# Workflow "One visit reminder" — Started by Visit reminders for one booked visit (payload: pet, owner, date): a text to the owner with the time of the visit.
+#
+# Steps:
+#   owner: the owner record of the visit (payload: pet, owner, date)
+#   time: the owner's Norbix person and the time as text ("10:30")
+#   text: SMS "Visit tomorrow" to the owner
+#
+# ${…} values are filled in by setup/apply.mjs: the ids of the things it made before
+# (integrations, templates, the execution identity, a child workflow).
+key: oneVisitReminder
+order: 2
+schemaVersion: "1"
+name: One visit reminder
+description: "Started by Visit reminders for one booked visit (payload: pet, owner, date): a text to the owner with the time of the visit."
+executionIdentityId: ${identities.automation}
+steps:
+  - id: owner
+    kind: database.find
+    name: The owner
+    next: time
+    config:
+      collection: owners
+      filter:
+        _id:
+          $oid: "@Model.Request.owner"
+      pageSize: 1
+  - id: time
+    kind: transform
+    name: The time as text
+    next: text
+    uses:
+      - owner
+    config:
+      expression: |-
+        long at = long.Parse((string)Request.date);
+        long z = at / 86400 + 719468; long e2 = z / 146097; long de = z - e2 * 146097;
+        long ye = (de - de / 1460 + de / 36524 - de / 146096) / 365; long dy = de - (365 * ye + ye / 4 - ye / 100);
+        long mp = (5 * dy + 2) / 153; long dd = dy - (153 * mp + 2) / 5 + 1; long mo = mp < 10 ? mp + 3 : mp - 9;
+        string mn = mo == 1 ? "Jan" : mo == 2 ? "Feb" : mo == 3 ? "Mar" : mo == 4 ? "Apr" : mo == 5 ? "May" : mo == 6 ? "Jun" : mo == 7 ? "Jul" : mo == 8 ? "Aug" : mo == 9 ? "Sep" : mo == 10 ? "Oct" : mo == 11 ? "Nov" : "Dec";
+        long hh = (at % 86400) / 3600; long mi = (at % 3600) / 60;
+
+        var o = Steps.owner.Output.items[0];
+        return Nbf.Record("login", (string)o.login, "time", hh + ":" + (mi < 10 ? "0" : "") + mi);
+  - id: text
+    kind: sms.send
+    name: Text the owner
+    uses:
+      - time
+    action:
+      integrationId: ${integrations.sms}
+      templateId: ${templates.visitSms}
+      type: Sms
+      deliverySettings:
+        recipientsSourceType: SpecifiedUsers
+        recipients:
+          - "@Model.Steps.time.Output.login"
+        mappedTokens:
+          - key: PetName
+            value: "@Model.Request.pet"
+            resolver: Custom
+          - key: VisitTime
+            value: "@Model.Steps.time.Output.time"
+            resolver: Custom

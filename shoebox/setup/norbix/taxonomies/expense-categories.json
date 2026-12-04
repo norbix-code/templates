@@ -1,0 +1,58 @@
+{
+  "name": "Expense categories",
+  "slug": "expense-categories",
+  "description": "What an invoice was for",
+  "note": "The model picks one slug per invoice (workflow Invoice inbox); the rules turn it into the term id stored in inbox_invoices.category. Order = the order the model sees.",
+  "terms": [
+    {
+      "slug": "fuel",
+      "name": "Fuel",
+      "order": 1
+    },
+    {
+      "slug": "vehicle",
+      "name": "Vehicle",
+      "order": 2
+    },
+    {
+      "slug": "stock",
+      "name": "Stock",
+      "order": 3
+    },
+    {
+      "slug": "utilities",
+      "name": "Utilities",
+      "order": 4
+    },
+    {
+      "slug": "rent",
+      "name": "Rent",
+      "order": 5
+    },
+    {
+      "slug": "insurance",
+      "name": "Insurance",
+      "order": 6
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing",
+      "order": 7
+    },
+    {
+      "slug": "office-supplies",
+      "name": "Office supplies",
+      "order": 8
+    },
+    {
+      "slug": "equipment",
+      "name": "Equipment",
+      "order": 9
+    },
+    {
+      "slug": "parking",
+      "name": "Parking",
+      "order": 10
+    }
+  ]
+}

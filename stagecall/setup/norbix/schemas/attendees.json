@@ -1,0 +1,116 @@
+{
+  "name": "attendees",
+  "note": "An attendee's badge details and room plan (the talks they starred). Owned by the attendee's login.",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Attendees",
+    "properties": {
+      "name": {
+        "title": "Name on the badge",
+        "type": "string",
+        "maxLength": 120
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "company": {
+        "title": "Company",
+        "type": "string",
+        "maxLength": 120
+      },
+      "user": {
+        "title": "Login",
+        "description": "The attendee's own login.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "plan": {
+        "title": "Room plan",
+        "description": "The talks this attendee wants to see. Emailed the day before.",
+        "source": "collection",
+        "collectionId": "talks",
+        "displayField": "title",
+        "multiple": true
+      }
+    },
+    "required": ["name", "email"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Attendees"
+    },
+    "tabs": [
+      {
+        "tabName": "Attendees",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name on the badge"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "company",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Company"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "user",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Login"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "plan",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Room plan"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["name", "company", "email"],
+    "primary": "name"
+  }
+}

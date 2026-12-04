@@ -1,0 +1,38 @@
+<mjml>
+  <mj-head>
+    <mj-title>Mia wrote about your invoice</mj-title>
+    <mj-attributes>
+      <mj-all font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#102A43" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f0f0f0" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' padding="18px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="30px" font-weight="800" letter-spacing="-0.5px" align="left" padding-bottom="0">Shoebox</mj-text>
+        <mj-text color="#ffffff" font-size="14px" align="left" padding-top="2px">Mia's accounting office</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text padding-top="4px">Hi @Model.Steps.who.Output.first_name,</mj-text>
+        <mj-text>Mia wrote about <strong>@Model.Steps.who.Output.file_name</strong> (@Model.Steps.who.Output.supplier):</mj-text>
+        <mj-text padding="8px 25px" container-background-color="#FFF7ED" font-style="italic">@Model.Steps.who.Output.text</mj-text>
+        <mj-text>Open the invoice in your inbox to answer or send a new file.</mj-text>
+        <mj-button href="@Model.Project.AdminUrl" background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' color="#ffffff" font-size="15px" border-radius="6px" align="left" padding="10px 0 18px 0">Open your invoice inbox</mj-button>
+        <mj-text align="left" color="#486581" font-size="16px" line-height="24px" padding-top="18px">
+          Mia<br />
+          Your accounting office
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text align="center" color="#829AB1" font-size="12px" line-height="18px">
+          You get this message because Mia keeps the books for your business.<br />
+          Reply to this email, or call the office, if something looks wrong.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

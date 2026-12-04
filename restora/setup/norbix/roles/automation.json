@@ -1,0 +1,48 @@
+{
+  "role": "Board automations",
+  "description": "The identity the workflow Find part offers runs as",
+  "for": "service",
+  "note": "The workflow's service user: reads cards and cars, updates cards, writes offers, calls the search function, uses the AI model, may run workflows.",
+  "policy": {
+    "name": "restora-automation",
+    "description": "The workflow's service user: reads cards and cars, updates cards, writes offers, calls the search function, uses the AI model, may run workflows.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Cards",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:cards",
+            "{account}:{project}:database:collection:cars"
+          ]
+        },
+        {
+          "sid": "Offers",
+          "effect": "Allow",
+          "actions": ["database:read", "database:create", "database:delete"],
+          "resources": ["{account}:{project}:database:collection:offers"]
+        },
+        {
+          "sid": "Search",
+          "effect": "Allow",
+          "actions": ["marketplace:execute"],
+          "resources": ["{account}:{project}:marketplace:function:*"]
+        },
+        {
+          "sid": "Model",
+          "effect": "Allow",
+          "actions": ["ai:read"],
+          "resources": ["{account}:{project}:ai:llmIntegration:*"]
+        },
+        {
+          "sid": "Run",
+          "effect": "Allow",
+          "actions": ["code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        }
+      ]
+    }
+  }
+}

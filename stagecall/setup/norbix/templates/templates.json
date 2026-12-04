@@ -1,0 +1,26 @@
+{
+  "talkAccepted": {
+    "file": "talk-accepted.mjml",
+    "name": "Your talk is in",
+    "description": "Stagecall: Your talk is in. Values from the workflow step \"who\": first_name, title, note.",
+    "subject": "Your talk is in: @Model.Steps.who.Output.title"
+  },
+  "talkDeclined": {
+    "file": "talk-declined.mjml",
+    "name": "About your talk proposal",
+    "description": "Stagecall: About your talk proposal. Values from the workflow step \"who\": first_name, title, note.",
+    "subject": "About your proposal: @Model.Steps.who.Output.title"
+  },
+  "talkMoved": {
+    "file": "talk-moved.mjml",
+    "name": "Your talk has a new time",
+    "description": "Stagecall: Your talk has a new time. Values from the workflow step \"who\": first_name, title, when, room, before.",
+    "subject": "New time for your talk: @Model.Steps.who.Output.title"
+  },
+  "roomPlan": {
+    "file": "room-plan.mjml",
+    "name": "Your room plan for tomorrow",
+    "description": "Stagecall: Your room plan for tomorrow. Values from the workflow step \"who\": first_name, day, plan (one line per talk: \"Thu 10:30|Room|Title|Speaker\").",
+    "subject": "Tomorrow at Northsea DevDays: your room plan"
+  }
+}

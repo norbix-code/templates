@@ -1,0 +1,108 @@
+# Workflow "Invoice messages" (applied by setup/apply.mjs).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# Starts when an invoice's messages_count grows (the client or Mia wrote on it). It never writes to the invoice.
+#
+# Steps:
+#   client: the office_clients row of the uploader (name, first name, email).
+#   who: who wrote the last message and what (from_client, text, file name, supplier).
+#   fromClient: the client wrote -> toMia (template "A client wrote about an invoice");
+#               Mia wrote -> clientHasEmail -> toClient (template "Mia wrote about your invoice").
+
+schemaVersion: '1'
+name: Invoice messages
+description: >-
+  When the client or Mia writes on an invoice, email the other one. Starts only when messages_count
+  grows; never writes to the invoice.
+executionIdentityId: ${automationUserId}
+trigger:
+  source: database
+  event: database.record.updated
+  schema: inbox_invoices
+  condition: >-
+    long n = New.messages_count != null ? (long)New.messages_count : 0; long o = Old != null &&
+    Old.messages_count != null ? (long)Old.messages_count : 0; return n > o;
+steps:
+  - id: client
+    kind: database.find
+    name: The client of this invoice
+    next: who
+    config:
+      collection: office_clients
+      filter:
+        login: '@Model.Trigger.New.uploaded_by'
+      pageSize: 1
+  - id: who
+    kind: transform
+    name: Who wrote what
+    next: fromClient
+    uses:
+      - client
+    config:
+      expression: >-
+        var r = Trigger.New;
+
+        var items = Steps.client.Output.items;
+
+        bool hasClient = items != null && items.Count > 0;
+
+        string clientName = hasClient && items[0].name != null ? (string)items[0].name : "Your
+        client";
+
+        string firstName = hasClient && items[0].first_name != null ? (string)items[0].first_name :
+        "";
+
+        string email = hasClient && items[0].email != null ? (string)items[0].email : "";
+
+        string role = ""; string text = "";
+
+        if (r.messages != null) { foreach (var m in r.messages) { role = m.from_role != null ?
+        (string)m.from_role : ""; text = m.text != null ? (string)m.text : ""; } }
+
+        return Nbf.Record("from_client", role == "client", "client_name", clientName, "first_name",
+        firstName == "" ? "there" : firstName,
+          "email", email, "has_email", email != "", "text", text,
+          "file_name", r.file_name != null ? (string)r.file_name : "", "supplier", r.supplier != null && (string)r.supplier != "" ? (string)r.supplier : r.bank != null && (string)r.bank != "" ? (string)r.bank : "not read yet");
+  - id: fromClient
+    kind: condition
+    name: Did the client write?
+    uses:
+      - who
+    then: toMia
+    else: clientHasEmail
+    config:
+      expression: return (bool)Steps.who.Output.from_client;
+  - id: toMia
+    kind: email.send
+    name: Email Mia
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.messageToMia}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: SpecifiedUsers
+        userRecipients:
+          - ${miaUserId}
+  - id: clientHasEmail
+    kind: condition
+    name: Do we know the client's email?
+    uses:
+      - who
+    then: toClient
+    config:
+      expression: return (bool)Steps.who.Output.has_email;
+  - id: toClient
+    kind: email.send
+    name: Email the client
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.messageToClient}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'

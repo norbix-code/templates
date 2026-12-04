@@ -1,0 +1,74 @@
+{
+  "role": "Reception",
+  "policy": "pawbook-reception",
+  "note": "The front desk (Emma). Reads and changes owners, pets, visits, treatments and products; adds pet records (files); adds owners as Norbix people and changes their offers answer; sends offers by SMS. Needs project:read on settings because Norbix asks for it when a campaign is made.",
+  "identity": false,
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "ClinicRecords",
+        "effect": "Allow",
+        "actions": [
+          "database:read",
+          "database:create",
+          "database:update"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits",
+          "{account}:{project}:database:collection:treatments",
+          "{account}:{project}:database:collection:products"
+        ]
+      },
+      {
+        "sid": "PetRecords",
+        "effect": "Allow",
+        "actions": [
+          "files:read",
+          "files:create"
+        ],
+        "resources": [
+          "{account}:{project}:files:*:*"
+        ]
+      },
+      {
+        "sid": "OwnersAsPeople",
+        "effect": "Allow",
+        "actions": [
+          "membership:read",
+          "membership:create",
+          "membership:update"
+        ],
+        "resources": [
+          "{account}:{project}:membership:*:*"
+        ]
+      },
+      {
+        "sid": "Offers",
+        "effect": "Allow",
+        "actions": [
+          "sms:read",
+          "sms:create",
+          "email:read",
+          "email:create"
+        ],
+        "resources": [
+          "{account}:{project}:sms:*:*",
+          "{account}:{project}:email:*:*"
+        ]
+      },
+      {
+        "sid": "ProjectSettings",
+        "effect": "Allow",
+        "actions": [
+          "project:read"
+        ],
+        "resources": [
+          "{account}:{project}:project:settings:all"
+        ]
+      }
+    ]
+  }
+}

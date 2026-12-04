@@ -1,0 +1,20 @@
+node_modules
+*.local.json
+dist
+.env
+*.local
+.DS_Store
+
+# Next.js
+.next/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+
+# Other build folders (the e2e tests and a build beside `npm run dev`)
+.next-*/
+
+# Local agent settings
+.claude/

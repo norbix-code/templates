@@ -1,0 +1,25 @@
+{
+  "role": "Attendee",
+  "for": "person",
+  "description": "Ticket buyers: see the programme, keep a room plan",
+  "note": "An attendee reads the programme (rooms, slots, talks). Their own rows (speaker / talks / attendee / tickets) and their own files come from the built-in role Authenticated (\"own data\"), which every login also has.",
+  "policy": {
+    "name": "Programme read",
+    "description": "Speakers and attendees: read rooms, slots and talks (the programme)",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "Programme",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:rooms",
+            "{account}:{project}:database:collection:slots",
+            "{account}:{project}:database:collection:talks"
+          ]
+        }
+      ]
+    }
+  }
+}

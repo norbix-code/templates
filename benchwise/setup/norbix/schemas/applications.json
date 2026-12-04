@@ -1,0 +1,372 @@
+{
+  "name": "applications",
+  "note": "One row per CV. The workflow \"CV triage\" starts on every new row and writes the AI summary; hr_decision is set only by a person.",
+  "settings": {},
+  "schema": {
+    "type": "object",
+    "title": "Applications",
+    "properties": {
+      "candidate": {
+        "title": "Candidate",
+        "source": "collection",
+        "collectionId": "candidates",
+        "displayField": "full_name",
+        "multiple": false
+      },
+      "candidate_name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 120,
+        "description": "Copied from the form, for the emails."
+      },
+      "candidate_email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "cv": {
+        "title": "CV",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "maxItems": 1,
+        "meta": {
+          "allowedFileType": "any",
+          "maxSize": 5
+        }
+      },
+      "cv_file_name": {
+        "title": "CV file name",
+        "type": "string",
+        "maxLength": 200
+      },
+      "message": {
+        "title": "Note from the candidate",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "received_at": {
+        "title": "Received",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "keep_cv": {
+        "title": "May keep the CV for 12 months",
+        "type": "boolean",
+        "description": "What the candidate agreed to on the careers form."
+      },
+      "status": {
+        "title": "State",
+        "source": "enum",
+        "values": [
+          "received",
+          "reading",
+          "summarised",
+          "interview_proposed",
+          "interview_confirmed",
+          "read_failed"
+        ],
+        "multiple": false,
+        "description": "Set by the workflow. It never says hired or rejected: people decide that (hr_decision)."
+      },
+      "summary": {
+        "title": "Summary (AI)",
+        "type": "string",
+        "maxLength": 2000,
+        "description": "Written by the AI step. A suggestion, not a decision."
+      },
+      "years_experience": {
+        "title": "Years of experience (AI)",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60
+      },
+      "skills": {
+        "title": "Skills (AI)",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "best_project": {
+        "title": "Fits best (AI)",
+        "source": "collection",
+        "collectionId": "projects",
+        "displayField": "name",
+        "multiple": false
+      },
+      "best_fit": {
+        "title": "Fit (AI)",
+        "source": "enum",
+        "values": ["strong", "possible", "weak", "none"],
+        "multiple": false
+      },
+      "fit_reasons": {
+        "title": "Why it fits (AI)",
+        "type": "string",
+        "maxLength": 1500
+      },
+      "missing": {
+        "title": "What is missing (AI)",
+        "type": "string",
+        "maxLength": 1500
+      },
+      "other_fits": {
+        "title": "Other projects (AI)",
+        "type": "string",
+        "maxLength": 3000,
+        "description": "One line per upcoming project."
+      },
+      "read_error": {
+        "title": "Technical error",
+        "type": "string",
+        "maxLength": 1000
+      },
+      "hr_decision": {
+        "title": "Hannah's decision",
+        "source": "enum",
+        "values": ["open", "shortlisted", "keep_on_file", "not_now"],
+        "multiple": false,
+        "description": "Only a person sets this. The workflow never does."
+      },
+      "hr_note": {
+        "title": "Hannah's note",
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": ["candidate_email", "status"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Applications"
+    },
+    "tabs": [
+      {
+        "tabName": "Applications",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "candidate",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Candidate"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "candidate_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "candidate_email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "cv",
+                  "meta": {
+                    "widget": "file",
+                    "label": "CV"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "cv_file_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "CV file name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "message",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Note from the candidate"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "received_at",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Received"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "keep_cv",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "May keep the CV for 12 months"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Summary (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "years_experience",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Years of experience (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 8,
+                "element": {
+                  "fieldId": "skills",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Skills (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "best_project",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Fits best (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "best_fit",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Fit (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "fit_reasons",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Why it fits (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "missing",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "What is missing (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "other_fits",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Other projects (AI)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "read_error",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Technical error"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "hr_decision",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Hannah's decision"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "hr_note",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Hannah's note"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      "candidate_name",
+      "status",
+      "best_fit",
+      "best_project",
+      "hr_decision",
+      "received_at"
+    ],
+    "sort": "received_at",
+    "desc": true,
+    "filters": ["status", "best_fit", "best_project", "hr_decision"]
+  }
+}

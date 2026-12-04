@@ -1,0 +1,24 @@
+{
+  "note": "Project-wide settings setup/apply.mjs applies.",
+  "brand": { "main": "#6D28D9", "accent": "#F59E0B" },
+  "brandNote": "Violet / amber, the same as the app (src/styles.css). Emails use them through @Model.Nbf.BrandMainColorOrDefault / BrandAccentColorOrDefault.",
+  "modules": [
+    "email",
+    "files",
+    "code",
+    "scheduler",
+    "workflows",
+    "payments",
+    "logs"
+  ],
+  "modulesNote": "Database and Membership are always on. Turning email on makes its sandbox ('Test Me') integration: nothing leaves Norbix. Payments is on so Stripe (test mode) can be connected later; nothing charges without it.",
+  "portalUrl": "http://localhost:3211",
+  "portalUrlNote": "Where the app runs. Norbix puts it in email links (@Model.Project.AdminUrl, invitations, password reset) and allows it as an origin. Set APP_URL when you deploy and run setup again.",
+  "signUp": {
+    "inviteOnly": false,
+    "anyoneCanSignUp": true,
+    "defaultRoles": ["authenticated", "attendee"],
+    "registrationRoles": ["Speaker", "Authenticated"]
+  },
+  "signUpNote": "Anyone may sign up and becomes an Attendee (default roles). Organisers invite speakers with the roles Speaker + Authenticated: Norbix lets a non-administrator give a role on invitation only if it is a registration role. Speaker grants the same data access as Attendee (read the programme), so a sign-up that picks it gets nothing more."
+}

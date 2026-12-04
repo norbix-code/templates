@@ -1,0 +1,18 @@
+# The test people's logins. Copy to demo-logins.local (git-ignored), choose
+# passwords and fill in each user's id after creating them (users register).
+# The scripts (reset.mjs, demo-run.mjs) sign in with them.
+NOOR_EMAIL=noor@stagecall.example.com
+NOOR_PASSWORD=
+NOOR_USER_ID=
+PRIYA_EMAIL=priya.raman@example.com
+PRIYA_PASSWORD=
+PRIYA_USER_ID=
+DAAN_EMAIL=daan.devries@example.com
+DAAN_PASSWORD=
+DAAN_USER_ID=
+MARCUS_EMAIL=marcus.bell@example.com
+MARCUS_PASSWORD=
+MARCUS_USER_ID=
+EMILY_EMAIL=emily.clarke@example.com
+EMILY_PASSWORD=
+EMILY_USER_ID=

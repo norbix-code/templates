@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-*
+test-results
+playwright-report
+package-lock.json
+public
+*.md
+tests/e2e/**/*-snapshots
+# The email templates (Razor code inside MJML, which Prettier would break)
+norbix/*.mjml
+.claude
+screenshots
+demo-files
+# The email templates (Razor inside MJML, which Prettier would break)
+setup/norbix/templates/*.mjml

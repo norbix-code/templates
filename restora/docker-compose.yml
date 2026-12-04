@@ -1,0 +1,10 @@
+# Run Restora locally in a container: docker compose up
+# Settings come from .env.local (npm run setup writes it; see .env.example).
+services:
+  restora:
+    build: .
+    image: restora
+    ports:
+      - '3213:3213'
+    env_file: .env.local
+    restart: unless-stopped

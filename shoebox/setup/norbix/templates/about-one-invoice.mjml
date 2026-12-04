@@ -1,0 +1,58 @@
+<mjml>
+  <mj-head>
+    <mj-title>About one of your invoices</mj-title>
+    <mj-attributes>
+      <mj-all font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#102A43" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f0f0f0" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' padding="18px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="30px" font-weight="800" letter-spacing="-0.5px" align="left" padding-bottom="0">Shoebox</mj-text>
+        <mj-text color="#ffffff" font-size="14px" align="left" padding-top="2px">Mia's accounting office</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">One invoice needs another look</mj-text>
+        <mj-text padding-top="14px">Hi @Model.Steps.rules.Output.first_name,</mj-text>
+        <mj-text>Thank you for sending your invoices. One file cannot go into the books yet:</mj-text>
+        <mj-table padding="14px 0 14px 0" font-size="15px" color="#102A43" cellpadding="8">
+          <tr style="background-color:#FFF7ED;"><td style="width:38%;color:#829AB1;">File</td><td><strong>@Model.Steps.rules.Output.file_name</strong></td></tr>
+          <tr style="background-color:#FFF7ED;"><td style="color:#829AB1;">From</td><td><strong>@Model.Steps.rules.Output.supplier_text</strong></td></tr>
+        </mj-table>
+        @{ var problem = (string)@Model.Steps.rules.Output.problem; }
+        @if (problem == "unreadable_total") {
+          <mj-text>I could not read the total. Please take the picture again, with the whole page in it.</mj-text>
+        } else if (problem == "missing_date") {
+          <mj-text>The invoice has no date on it. Please send me the date, or a copy that shows it.</mj-text>
+        } else if (problem == "missing_supplier") {
+          <mj-text>I could not see who the invoice is from. Please take the picture again, with the top of the page in it.</mj-text>
+        } else if (problem == "not_an_invoice") {
+          <mj-text>This file does not look like an invoice. Please check that you sent the right one.</mj-text>
+        } else if (problem == "other_company") {
+          <mj-text>This invoice is made out to another company, so I cannot put it in your books. If it is yours, please ask the supplier for one in your company's name.</mj-text>
+        } else if (problem == "sums_do_not_add_up") {
+          <mj-text>The amounts on it do not add up to the total. Please send a clearer copy, or the corrected invoice.</mj-text>
+        } else {
+          <mj-text>I could not open this file. Please send it once more.</mj-text>
+        }
+        <mj-text>You can send a new file in your invoice inbox at any time.</mj-text>
+        <mj-button href="@Model.Project.AdminUrl" background-color='@Model.Nbf.BrandMainColorOrDefault("#B45309")' color="#ffffff" font-size="15px" border-radius="6px" align="left" padding="10px 0 18px 0">Open your invoice inbox</mj-button>
+        <mj-text align="left" color="#486581" font-size="16px" line-height="24px" padding-top="18px">
+          Mia<br />
+          Your accounting office
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text align="center" color="#829AB1" font-size="12px" line-height="18px">
+          You get this message because Mia keeps the books for your business.<br />
+          Reply to this email, or call the office, if something looks wrong.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

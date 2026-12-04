@@ -1,0 +1,481 @@
+{
+  "name": "bank_statements",
+  "note": "One row per bank statement a client sends; the workflow Bank statement keeps the read lines on the row. Owned by the client.",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Bank statements",
+    "properties": {
+      "file_name": {
+        "title": "File name",
+        "type": "string",
+        "maxLength": 300
+      },
+      "file": {
+        "title": "File",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "maxItems": 1,
+        "meta": {
+          "allowedFileType": "any",
+          "maxSize": 10
+        }
+      },
+      "file_hash": {
+        "title": "File fingerprint (SHA-256)",
+        "type": "string",
+        "maxLength": 64
+      },
+      "status": {
+        "title": "State",
+        "description": "The app branches on it: uploaded, processing, processed, adjustments_required, duplicate.",
+        "source": "enum",
+        "values": [
+          "uploaded",
+          "processing",
+          "processed",
+          "adjustments_required",
+          "duplicate"
+        ],
+        "multiple": false
+      },
+      "uploaded_by": {
+        "title": "Uploaded by",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "client": {
+        "title": "Client",
+        "source": "collection",
+        "collectionId": "office_clients",
+        "displayField": "name",
+        "multiple": false
+      },
+      "bank": {
+        "title": "Bank",
+        "type": "string",
+        "maxLength": 120
+      },
+      "account": {
+        "title": "Account (last digits)",
+        "type": "string",
+        "maxLength": 40
+      },
+      "currency": {
+        "title": "Currency",
+        "type": "string",
+        "maxLength": 3
+      },
+      "period_from": {
+        "title": "From",
+        "description": "YYYY-MM-DD as read",
+        "maxLength": 10,
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "period_to": {
+        "title": "To",
+        "description": "YYYY-MM-DD as read",
+        "maxLength": 10,
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "opening_balance": {
+        "title": "Opening balance",
+        "type": "object",
+        "properties": {
+          "value": {},
+          "currency": {
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "CHF",
+              "SEK",
+              "NOK",
+              "CAD",
+              "AUD",
+              "NZD",
+              "JPY"
+            ]
+          }
+        }
+      },
+      "closing_balance": {
+        "title": "Closing balance",
+        "type": "object",
+        "properties": {
+          "value": {},
+          "currency": {
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "CHF",
+              "SEK",
+              "NOK",
+              "CAD",
+              "AUD",
+              "NZD",
+              "JPY"
+            ]
+          }
+        }
+      },
+      "lines": {
+        "title": "Transactions",
+        "description": "One per line of the statement; amount below zero = money out.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "amount": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "counterparty": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "reference": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "lines_count": {
+        "title": "Number of transactions",
+        "type": "integer",
+        "minimum": 0
+      },
+      "balance_check": {
+        "title": "Balance check",
+        "description": "ok, mismatch or not_printed: opening balance plus the lines against the closing balance.",
+        "source": "enum",
+        "values": ["ok", "mismatch", "not_printed"],
+        "multiple": false
+      },
+      "links": {
+        "title": "Linked by hand",
+        "description": "Mia's own links: transaction (index in lines) to invoice.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "invoice": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      },
+      "problem": {
+        "title": "What is wrong",
+        "source": "enum",
+        "values": ["not_a_statement", "no_lines", "read_failed"],
+        "multiple": false
+      },
+      "read_error": {
+        "title": "Technical error (for the office)",
+        "type": "string",
+        "maxLength": 1000
+      },
+      "ai_answer": {
+        "title": "What the model answered (raw)",
+        "type": "string",
+        "maxLength": 20000
+      },
+      "messages": {
+        "title": "Messages",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "integer",
+              "minimum": 16777216
+            },
+            "from_role": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        }
+      },
+      "messages_count": {
+        "title": "Number of messages",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["file_name"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Bank statements"
+    },
+    "tabs": [
+      {
+        "tabName": "Statement",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "file_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "File name"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "balance_check",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Balance check"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "file",
+                  "meta": {
+                    "widget": "file",
+                    "label": "File"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "client",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Client"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "uploaded_by",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Uploaded by"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "bank",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Bank"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "account",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Account"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "currency",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Currency"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "period_from",
+                  "meta": {
+                    "widget": "text",
+                    "label": "From"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "period_to",
+                  "meta": {
+                    "widget": "text",
+                    "label": "To"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "opening_balance",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Opening balance"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "closing_balance",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Closing balance"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "lines_count",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Number of transactions"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "problem",
+                  "meta": {
+                    "widget": "select",
+                    "label": "What is wrong"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "read_error",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Technical error"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "file_hash",
+                  "meta": {
+                    "widget": "text",
+                    "label": "File fingerprint"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "messages_count",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Number of messages"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      {
+        "field": "file_name",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "status",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "client",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "bank",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "period_to",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "lines_count",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "balance_check",
+        "primary": false,
+        "linkReference": false
+      }
+    ],
+    "filters": ["status", "client"]
+  }
+}

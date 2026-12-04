@@ -1,0 +1,11 @@
+# Run Pawbook in a container on your machine: docker compose up
+# The settings come from .env.local (npm run setup writes it); open http://localhost:3212
+services:
+  pawbook:
+    build: .
+    image: pawbook
+    ports:
+      - '3212:3212'
+    env_file:
+      - .env.local
+    restart: unless-stopped

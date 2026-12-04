@@ -1,0 +1,6 @@
+{
+  "name": "Birthday cards",
+  "workflow": "birthdayCards",
+  "cron": "0 7 * * *",
+  "description": "Every day at 07:00 UTC: a birthday card by email to the owner of every pet born on this day."
+}

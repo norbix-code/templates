@@ -1,0 +1,188 @@
+{
+  "name": "projects",
+  "note": "Upcoming projects the leads describe. A lead owns the projects they add (records have an owner; signed-in users create their own).",
+  "settings": {
+    "recordOwner": true,
+    "ownRecords": true
+  },
+  "schema": {
+    "type": "object",
+    "title": "Upcoming projects",
+    "properties": {
+      "name": {
+        "title": "Project",
+        "type": "string",
+        "maxLength": 120
+      },
+      "client": {
+        "title": "Client",
+        "type": "string",
+        "maxLength": 120
+      },
+      "summary": {
+        "title": "What the project is",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "skills": {
+        "title": "Skills needed",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        },
+        "description": "The skills the project lead asks for, one label each."
+      },
+      "start_date": {
+        "title": "Starts",
+        "type": "integer",
+        "minimum": 16777216
+      },
+      "duration_weeks": {
+        "title": "Weeks",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 260
+      },
+      "people_needed": {
+        "title": "People needed",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "lead": {
+        "title": "Project lead",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false,
+        "description": "Gets the interview proposals for this project."
+      },
+      "stage": {
+        "title": "Stage",
+        "source": "enum",
+        "values": ["upcoming", "signed", "staffed", "closed"],
+        "multiple": false,
+        "description": "upcoming and signed projects are the ones every new CV is read against."
+      }
+    },
+    "required": ["name", "start_date"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Upcoming projects"
+    },
+    "tabs": [
+      {
+        "tabName": "Upcoming projects",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Project"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "client",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Client"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "What the project is"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "skills",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Skills needed"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "start_date",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Starts"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "duration_weeks",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Weeks"
+                  }
+                }
+              },
+              {
+                "colSpan": 4,
+                "element": {
+                  "fieldId": "people_needed",
+                  "meta": {
+                    "widget": "number",
+                    "label": "People needed"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "lead",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Project lead"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "stage",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Stage"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      "name",
+      "client",
+      "start_date",
+      "people_needed",
+      "lead",
+      "stage"
+    ],
+    "sort": "start_date",
+    "filters": ["stage", "lead"]
+  }
+}

@@ -1,0 +1,122 @@
+# Workflow "Talk moved" (applied by setup/apply.mjs, key talkMoved).
+# ${…} are filled in by setup/apply.mjs from setup/ids.local.json (never ids in this file).
+#
+# Starts when an accepted talk gets another slot.
+#   newSlot, oldSlot (may be none: the first placing), rooms -> who: "Friday 19 March, 14:30–15:15", the room, and where it was
+#   (the sandbox has no date library: the weekday is worked out by hand) -> email ("Your talk has a new time").
+
+schemaVersion: '1'
+name: Talk moved
+description: 'An accepted talk gets another slot: email the speaker the new day, time and room (and where it was).'
+executionIdentityId: ${automationUserId}
+trigger:
+  source: database
+  event: database.record.updated
+  schema: talks
+  condition: >-
+    if (New.slot == null || (string)New.slot == "") return false; if (New.status == null || (string)New.status
+    != "accepted") return false; return Old == null || Old.slot == null || (string)Old.slot !=
+    (string)New.slot;
+steps:
+  - id: newSlot
+    kind: database.find
+    name: The new slot
+    next: oldSlot
+    config:
+      collection: slots
+      filter:
+        _id:
+          $oid: '@Model.Trigger.New.slot'
+      pageSize: 1
+  - id: oldSlot
+    kind: database.find
+    name: The slot before
+    next: rooms
+    onError:
+      action: goto
+      goto: rooms
+    config:
+      collection: slots
+      filter:
+        _id:
+          $oid: '@Model.Trigger.Old.slot'
+      pageSize: 1
+  - id: rooms
+    kind: database.find
+    name: The rooms
+    next: who
+    config:
+      collection: rooms
+      pageSize: 20
+  - id: who
+    kind: transform
+    name: What the email says
+    uses:
+      - newSlot
+      - oldSlot
+      - rooms
+    next: email
+    config:
+      expression: >-
+        var t = Trigger.New;
+
+        var n = Steps.newSlot.Output.items[0];
+
+        var olds = Steps.oldSlot.Output.items;
+
+        string newDay;
+
+        { string _d = (string)n.day; int _y = int.Parse(_d.Substring(0, 4)); int _m =
+        int.Parse(_d.Substring(5, 2)); int _dd = int.Parse(_d.Substring(8, 2));
+          int _yy = _m < 3 ? _y - 1 : _y;
+          int _w = (_yy + _yy / 4 - _yy / 100 + _yy / 400 + int.Parse("032503514624".Substring(_m - 1, 1)) + _dd) % 7;
+          newDay = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday".Split(',')[_w] + " " + _dd + " "
+            + "January,February,March,April,May,June,July,August,September,October,November,December".Split(',')[_m - 1]; }
+        string newRoom = "a room";
+
+        foreach (var _r in Steps.rooms.Output.items) { if ((string)_r._id == (string)n.room) newRoom =
+        (string)_r.name; }
+
+        string before = "not in the schedule yet";
+
+        if (olds != null && olds.Count > 0) {
+
+        var o = olds[0];
+
+        string oldDay;
+
+        { string _d = (string)o.day; int _y = int.Parse(_d.Substring(0, 4)); int _m =
+        int.Parse(_d.Substring(5, 2)); int _dd = int.Parse(_d.Substring(8, 2));
+          int _yy = _m < 3 ? _y - 1 : _y;
+          int _w = (_yy + _yy / 4 - _yy / 100 + _yy / 400 + int.Parse("032503514624".Substring(_m - 1, 1)) + _dd) % 7;
+          oldDay = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday".Split(',')[_w] + " " + _dd + " "
+            + "January,February,March,April,May,June,July,August,September,October,November,December".Split(',')[_m - 1]; }
+        string oldRoom = "a room";
+
+        foreach (var _r in Steps.rooms.Output.items) { if ((string)_r._id == (string)o.room) oldRoom =
+        (string)_r.name; }
+
+        before = oldDay + ", " + (string)o.starts + " in " + oldRoom;
+
+        }
+
+        string name = t.speaker_name != null ? (string)t.speaker_name : "";
+
+        string first = name.Split(' ')[0];
+
+        return Nbf.Record("first_name", first == "" ? "there" : first, "title", (string)t.title, "email",
+        (string)t.speaker_email,
+          "when", newDay + ", " + (string)n.starts + "–" + (string)n.ends, "room", newRoom, "before", before);
+  - id: email
+    kind: email.send
+    name: Email the speaker
+    uses:
+      - who
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.talkMoved}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'

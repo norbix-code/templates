@@ -1,0 +1,12 @@
+{
+  "key": "visitSms",
+  "kind": "sms",
+  "name": "Visit tomorrow",
+  "description": "Sent by the workflow Visit reminders, the day before a booked visit. Tokens: PetName, VisitTime.",
+  "channel": "Transactional",
+  "file": "visit-tomorrow.sms.txt",
+  "tokens": [
+    "PetName",
+    "VisitTime"
+  ]
+}

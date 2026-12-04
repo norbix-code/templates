@@ -1,0 +1,40 @@
+{
+  "role": "Benchwise server",
+  "policy": "Benchwise server",
+  "description": "The careers form and the project lead's matched candidates (server side)",
+  "note": "The app server: adds candidates and applications from the public careers form, stores the CV, reads what a lead may see. Its API key lives only in the server environment.",
+  "permissions": [
+    {
+      "sid": "Apply",
+      "effect": "Allow",
+      "actions": ["database:read", "database:create"],
+      "resources": ["*:*:database:collection:candidates"]
+    },
+    {
+      "sid": "ApplyApp",
+      "effect": "Allow",
+      "actions": ["database:create"],
+      "resources": ["*:*:database:collection:applications"]
+    },
+    {
+      "sid": "UploadCv",
+      "effect": "Allow",
+      "actions": ["files:create", "files:read"],
+      "resources": ["*:*:files:*:*"]
+    },
+    {
+      "sid": "LeadView",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": [
+        "*:*:database:collection:applications",
+        "*:*:database:collection:interviews",
+        "*:*:database:collection:projects"
+      ]
+    }
+  ],
+  "serviceUser": {
+    "name": "Benchwise server"
+  },
+  "extraRoles": ["Admin Portal Manager"]
+}

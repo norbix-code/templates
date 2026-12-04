@@ -1,0 +1,192 @@
+{
+  "name": "tickets",
+  "note": "A ticket: reserved, then paid by card. Paid starts the workflow Ticket sold (webhook to the volunteers' chat).",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Tickets",
+    "properties": {
+      "attendee": {
+        "title": "Attendee",
+        "source": "collection",
+        "collectionId": "attendees",
+        "displayField": "name",
+        "multiple": false
+      },
+      "attendee_name": {
+        "title": "Name on the badge",
+        "type": "string",
+        "maxLength": 120
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "kind": {
+        "title": "Ticket",
+        "type": "string",
+        "maxLength": 80
+      },
+      "price": {
+        "title": "Price",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "status": {
+        "title": "Status",
+        "description": "reserved until the card payment arrives (workflow Ticket paid).",
+        "source": "enum",
+        "values": ["reserved", "paid", "cancelled"],
+        "multiple": false
+      },
+      "buyer": {
+        "title": "Bought by",
+        "description": "The attendee's login.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "payment_ref": {
+        "title": "Card payment",
+        "type": "string",
+        "maxLength": 120,
+        "description": "Stripe's id of the payment that paid it."
+      },
+      "paid_at": {
+        "title": "Paid at",
+        "type": "integer",
+        "minimum": 16777216
+      }
+    },
+    "required": [
+      "attendee",
+      "attendee_name",
+      "email",
+      "kind",
+      "price",
+      "status"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Tickets"
+    },
+    "tabs": [
+      {
+        "tabName": "Tickets",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "attendee",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Attendee"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "attendee_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name on the badge"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "kind",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Ticket"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "buyer",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Bought by"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "payment_ref",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Card payment"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "paid_at",
+                  "meta": {
+                    "widget": "date",
+                    "label": "Paid at"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["attendee_name", "kind", "status", "paid_at"],
+    "primary": "attendee_name"
+  }
+}

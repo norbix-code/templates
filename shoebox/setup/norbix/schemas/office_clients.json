@@ -1,0 +1,201 @@
+{
+  "name": "office_clients",
+  "note": "Mia's clients list (one row per client company). `login` links a row to the client's sign-in; the workflows find the client by it. Mia's office keeps these rows; clients do not own them.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Office clients",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string"
+      },
+      "first_name": {
+        "title": "First name",
+        "type": "string"
+      },
+      "company": {
+        "title": "Company",
+        "type": "string"
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string"
+      },
+      "stage": {
+        "title": "Stage",
+        "source": "enum",
+        "values": ["Lead", "Client"],
+        "multiple": false
+      },
+      "service": {
+        "title": "Service",
+        "source": "enum",
+        "values": ["Bookkeeping", "Tax filing", "Payroll", "Other"],
+        "multiple": false
+      },
+      "notes": {
+        "title": "Notes",
+        "type": "string",
+        "maxLength": 500
+      },
+      "login": {
+        "title": "Login (the user who signs in as this client)",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      }
+    },
+    "required": ["name", "first_name", "email", "stage"]
+  },
+  "form": {
+    "metadata": {
+      "title": "office_clients"
+    },
+    "tabs": [
+      {
+        "tabName": "General",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "first_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "First name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "company",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Company"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "stage",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Stage"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "service",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Service"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Notes"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "login",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Login"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      {
+        "field": "name",
+        "primary": true,
+        "linkReference": false
+      },
+      {
+        "field": "company",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "email",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "phone",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "service",
+        "primary": false,
+        "linkReference": false
+      },
+      {
+        "field": "stage",
+        "primary": false,
+        "linkReference": false
+      }
+    ],
+    "filters": []
+  }
+}

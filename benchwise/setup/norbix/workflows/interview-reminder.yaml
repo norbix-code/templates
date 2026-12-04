@@ -1,0 +1,39 @@
+# Interview reminder: One interview (the start payload): reminder email, then marked reminded. Started by "Interview reminders".
+# Placeholders {{…}} are filled by setup/apply.mjs (ids of this project's users, templates, workflows, integrations).
+about: 'One interview (the start payload): reminder email, then marked reminded. Started by "Interview reminders".'
+schemaVersion: '1'
+name: Interview reminder
+description: 'One interview (the start payload): the reminder email to the candidate, then marks it reminded.'
+executionIdentityId: '{{user:Triage automation}}'
+steps:
+  - id: names
+    about: Takes the candidate's first name.
+    kind: transform
+    name: First name
+    next: remind
+    config:
+      expression: '{{file:code/interview-reminder-names.cs}}'
+  - id: remind
+    about: Emails the candidate the reminder.
+    kind: email.send
+    name: Remind the candidate
+    next: markReminded
+    uses:
+      - names
+    action:
+      integrationId: '{{integration:email}}'
+      templateId: '{{template:Interview reminder}}'
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Request.candidate_email'
+  - id: markReminded
+    about: Marks the interview as reminded, so it is sent once.
+    kind: database.update
+    name: 'Mark: reminder sent'
+    config:
+      collection: interviews
+      id: '@Model.Request._id'
+      update:
+        reminder_sent: true

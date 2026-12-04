@@ -1,0 +1,9 @@
+{
+  "note": "Project-wide settings setup/apply.mjs applies. No ids, no keys.",
+  "brand": {
+    "main": "#15803D",
+    "accent": "#7C3AED"
+  },
+  "modules": ["files", "email", "code", "scheduler", "logs"],
+  "portalUrl": "from APP_URL in .env.local (default http://localhost:3214)"
+}

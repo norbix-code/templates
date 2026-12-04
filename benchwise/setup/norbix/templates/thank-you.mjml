@@ -1,0 +1,68 @@
+<mjml>
+  <mj-head>
+    <mj-title>Thank you for your CV</mj-title>
+    <mj-attributes>
+      <mj-all
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      />
+      <mj-text
+        font-weight="400"
+        font-size="16px"
+        color="#1F2937"
+        line-height="24px"
+      />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F3F4F6" width="600px">
+    <mj-section
+      background-color='@Model.Nbf.BrandMainColorOrDefault("#15803D")'
+      padding="18px 24px"
+    >
+      <mj-column>
+        <mj-text
+          color="#ffffff"
+          font-size="26px"
+          font-weight="800"
+          letter-spacing="-0.5px"
+          padding-bottom="0"
+          >Lindeboom Software</mj-text
+        >
+        <mj-text color="#DCFCE7" font-size="14px" padding-top="2px"
+          >Careers</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="700"
+          >Thank you, @Model.Steps.facts.Output.first_name</mj-text
+        >
+        <mj-text
+          >We have your CV
+          (<strong>@Model.Steps.facts.Output.file_name</strong>). Hannah from
+          our HR team reads every one.</mj-text
+        >
+        <mj-text
+          >We hire for projects that start in the coming months. If your
+          experience fits one of them, a project lead will invite you to a short
+          interview. @Model.Steps.facts.Output.later</mj-text
+        >
+        <mj-text
+          >A computer helps us sort the CVs, but a person makes every
+          decision.</mj-text
+        >
+        <mj-text
+          >Kind regards,<br />Hannah Visser<br />HR, Lindeboom Software</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="12px 24px">
+      <mj-column>
+        <mj-text font-size="12px" color="#6B7280" align="center"
+          >You sent your CV through the careers page of Lindeboom Software.
+          Reply to this email to have it removed at any time.</mj-text
+        >
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

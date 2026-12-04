@@ -1,0 +1,15 @@
+# Shoebox in a container: docker compose up → http://localhost:3210
+# The settings come from your env file (.env.local or .env; see .env.example).
+# The image reads them when it starts: nothing is baked into it.
+services:
+  shoebox:
+    build: .
+    image: shoebox
+    ports:
+      - '3210:3210'
+    env_file:
+      - path: .env
+        required: false
+      - path: .env.local
+        required: false
+    restart: unless-stopped

@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-*
+test-results
+playwright-report
+package-lock.json
+public
+*.md
+tests/e2e/**/*-snapshots
+# The Norbix definition files (Razor code inside MJML, which Prettier would
+# break; YAML and JSON kept as written) and the demo data
+setup/norbix
+setup/demo-data.mjs
+.claude
+screenshots
+next-env.d.ts

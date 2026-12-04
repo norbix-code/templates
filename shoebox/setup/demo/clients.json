@@ -1,0 +1,148 @@
+[
+  {
+    "key": "marcus",
+    "name": "Marcus Reed",
+    "first_name": "Marcus",
+    "company": "Reed Deliveries",
+    "email": "marcus@reeddeliveries.example",
+    "login": true,
+    "phone": "+1 555 0142",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Two delivery trucks. Sends his invoices from the workshop."
+  },
+  {
+    "key": "tom",
+    "name": "Tom Walker",
+    "first_name": "Tom",
+    "company": "Walker Carpentry",
+    "email": "tom@walkercarpentry.example",
+    "login": true,
+    "phone": "+1 555 0164",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Custom furniture, works alone."
+  },
+  {
+    "key": "sarah",
+    "name": "Sarah Collins",
+    "first_name": "Sarah",
+    "company": "Bright Bakery",
+    "email": "sarah@brightbakery.example",
+    "login": true,
+    "phone": "+1 555 0117",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Bakery with a small cafe. Monthly bookkeeping."
+  },
+  {
+    "name": "Sofia Ramos",
+    "first_name": "Sofia",
+    "company": "Ramos Home Store",
+    "email": "sofia@ramoshome.example",
+    "phone": "+1 555 0171",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Home goods shop, three staff. New this month."
+  },
+  {
+    "name": "Ryan Foster",
+    "first_name": "Ryan",
+    "company": "Foster Electrical",
+    "email": "ryan@fosterelectrical.example",
+    "phone": "+44 113 496 0127",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Electrician, one apprentice."
+  },
+  {
+    "name": "Hannah Bakker",
+    "first_name": "Hannah",
+    "company": "Bakker Books",
+    "email": "hannah@bakkerbooks.example",
+    "phone": "+31 20 555 0172",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Independent bookshop."
+  },
+  {
+    "name": "Noah Carter",
+    "first_name": "Noah",
+    "company": "Carter Coffee Roasters",
+    "email": "noah@cartercoffee.example",
+    "phone": "+1 555 0139",
+    "stage": "Client",
+    "service": "Tax filing",
+    "notes": "Roastery with a small shop."
+  },
+  {
+    "name": "Grace Mitchell",
+    "first_name": "Grace",
+    "company": "Mitchell Hair Studio",
+    "email": "grace@mitchellhair.example",
+    "phone": "+44 161 496 0113",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Salon, three chairs."
+  },
+  {
+    "name": "Lotte Jansen",
+    "first_name": "Lotte",
+    "company": "Jansen Bikes",
+    "email": "lotte@jansenbikes.example",
+    "phone": "+31 20 555 0147",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Bike shop and repairs."
+  },
+  {
+    "name": "Priya Shah",
+    "first_name": "Priya",
+    "company": "Corner Pharmacy",
+    "email": "priya@cornerpharmacy.example",
+    "phone": "+44 20 7946 0188",
+    "stage": "Client",
+    "service": "Payroll",
+    "notes": "Pharmacy, six staff on payroll."
+  },
+  {
+    "name": "Daniel Hughes",
+    "first_name": "Daniel",
+    "company": "Hughes Auto Repair",
+    "email": "daniel@hughesauto.example",
+    "phone": "+44 20 7946 0152",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Garage with two mechanics."
+  },
+  {
+    "name": "Olivia Bennett",
+    "first_name": "Olivia",
+    "company": "Bennett Flowers",
+    "email": "olivia@bennettflowers.example",
+    "phone": "+1 555 0126",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Flower shop, busy before holidays."
+  },
+  {
+    "name": "Emma de Vries",
+    "first_name": "Emma",
+    "company": "Studio Vries",
+    "email": "emma@studiovries.example",
+    "phone": "+31 20 555 0133",
+    "stage": "Client",
+    "service": "Bookkeeping",
+    "notes": "Design studio, four people."
+  },
+  {
+    "name": "James Turner",
+    "first_name": "James",
+    "company": "Turner Plumbing",
+    "email": "james@turnerplumbing.example",
+    "phone": "+1 555 0188",
+    "stage": "Client",
+    "service": "Tax filing",
+    "notes": "Quarterly tax filing, one van."
+  }
+]

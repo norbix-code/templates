@@ -1,0 +1,130 @@
+{
+  "name": "treatments",
+  "order": 2,
+  "description": "What a vet can give or do. A vaccine has repeat_months: the next one is due that many months later.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Treatments",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 120
+      },
+      "kind": {
+        "title": "Kind",
+        "source": "enum",
+        "values": [
+          "vaccine",
+          "medicine",
+          "procedure",
+          "check",
+          "test"
+        ],
+        "multiple": false
+      },
+      "species": {
+        "title": "For",
+        "source": "enum",
+        "values": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "multiple": true
+      },
+      "repeat_months": {
+        "title": "Repeat after (months)",
+        "description": "A vaccine: when the next one is due.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60
+      },
+      "notes": {
+        "title": "Notes",
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "required": [
+      "name",
+      "kind"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Treatments"
+    },
+    "tabs": [
+      {
+        "tabName": "Treatments",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "kind",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Kind"
+                  }
+                }
+              },
+              {
+                "colSpan": 3,
+                "element": {
+                  "fieldId": "species",
+                  "meta": {
+                    "widget": "select",
+                    "label": "For"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "repeat_months",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Repeat after (months)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "notes",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Notes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listColumns": [
+    "name",
+    "kind",
+    "repeat_months"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "role": "Vet",
+  "policy": "pawbook-vet",
+  "note": "A vet. Reads the clinic; changes pets and visits (the note, the weight, the next visit); adds pet records. Cannot send offers or change an owner.",
+  "identity": false,
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "ReadTheClinic",
+        "effect": "Allow",
+        "actions": [
+          "database:read"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:treatments",
+          "{account}:{project}:database:collection:products"
+        ]
+      },
+      {
+        "sid": "PetsAndVisits",
+        "effect": "Allow",
+        "actions": [
+          "database:read",
+          "database:create",
+          "database:update"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits"
+        ]
+      },
+      {
+        "sid": "PetRecords",
+        "effect": "Allow",
+        "actions": [
+          "files:read",
+          "files:create"
+        ],
+        "resources": [
+          "{account}:{project}:files:*:*"
+        ]
+      },
+      {
+        "sid": "People",
+        "effect": "Allow",
+        "actions": [
+          "membership:read"
+        ],
+        "resources": [
+          "{account}:{project}:membership:*:*"
+        ]
+      }
+    ]
+  }
+}

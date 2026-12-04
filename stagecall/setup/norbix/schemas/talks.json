@@ -1,0 +1,267 @@
+{
+  "name": "talks",
+  "note": "A talk proposal and, once accepted, its slot. New talks start the workflow Proposal review; a changed slot starts Talk moved.",
+  "settings": {
+    "hasRecordOwner": true,
+    "endUserOwnRecords": true,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Talks",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 160
+      },
+      "abstract": {
+        "title": "Abstract",
+        "type": "string",
+        "maxLength": 3000
+      },
+      "level": {
+        "title": "Level",
+        "description": "Fixed list the app shows.",
+        "source": "enum",
+        "values": ["Beginner", "Intermediate", "Advanced"],
+        "multiple": false
+      },
+      "track": {
+        "title": "Track",
+        "description": "Fixed list the app shows.",
+        "source": "enum",
+        "values": [
+          "Web",
+          "Cloud & infrastructure",
+          "AI in practice",
+          "Data",
+          "Mobile",
+          "Teams & craft"
+        ],
+        "multiple": false
+      },
+      "speaker": {
+        "title": "Speaker",
+        "source": "collection",
+        "collectionId": "speakers",
+        "displayField": "name",
+        "multiple": false
+      },
+      "speaker_name": {
+        "title": "Speaker's name",
+        "type": "string",
+        "maxLength": 120,
+        "description": "Copied from the speaker when the talk is saved; the emails greet by it."
+      },
+      "speaker_email": {
+        "title": "Speaker's email",
+        "type": "string",
+        "format": "email"
+      },
+      "status": {
+        "title": "Status",
+        "description": "Set by the workflow Proposal review.",
+        "source": "enum",
+        "values": ["submitted", "in_review", "accepted", "declined"],
+        "multiple": false
+      },
+      "slot": {
+        "title": "Slot",
+        "description": "Where the talk is in the schedule. A change emails the speaker (workflow Talk moved).",
+        "source": "collection",
+        "collectionId": "slots",
+        "displayField": "starts",
+        "multiple": false
+      },
+      "slides": {
+        "title": "Slides",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "maxItems": 1,
+        "meta": {
+          "allowedFileType": "any",
+          "maxSize": 25
+        }
+      },
+      "slides_name": {
+        "title": "Slides file name",
+        "type": "string",
+        "maxLength": 200
+      },
+      "review_note": {
+        "title": "Organiser's note",
+        "type": "string",
+        "maxLength": 1000
+      },
+      "submitted_by": {
+        "title": "Sent by",
+        "description": "The speaker's login.",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      }
+    },
+    "required": [
+      "title",
+      "abstract",
+      "speaker",
+      "speaker_name",
+      "speaker_email",
+      "status"
+    ]
+  },
+  "form": {
+    "metadata": {
+      "title": "Talks"
+    },
+    "tabs": [
+      {
+        "tabName": "Talks",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "abstract",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Abstract"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "level",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Level"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "track",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Track"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "speaker",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Speaker"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "speaker_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Speaker's name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "speaker_email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Speaker's email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slot",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Slot"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slides",
+                  "meta": {
+                    "widget": "file",
+                    "label": "Slides"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slides_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Slides file name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "review_note",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Organiser's note"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "submitted_by",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Sent by"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "speaker_name", "status", "track", "slot"],
+    "primary": "title"
+  }
+}

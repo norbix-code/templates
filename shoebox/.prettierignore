@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-*
+test-results
+playwright-report
+package-lock.json
+public
+*.md
+tests/e2e/**/*-snapshots
+# The invoice inbox: generated test documents, and the email templates
+# (Razor code inside MJML, which Prettier would break)
+demo-files
+setup/norbix/templates/*.mjml
+.claude
+screenshots
+next-env.d.ts

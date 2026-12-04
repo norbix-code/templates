@@ -1,0 +1,15 @@
+# Stagecall in a container: docker compose up → http://localhost:3211
+# The settings come from your env file (.env.local or .env; see .env.example).
+# The image reads them when it starts: nothing is baked into it.
+services:
+  stagecall:
+    build: .
+    image: stagecall
+    ports:
+      - '3211:3211'
+    env_file:
+      - path: .env
+        required: false
+      - path: .env.local
+        required: false
+    restart: unless-stopped
