@@ -1,0 +1,622 @@
+{
+  "name": "orders",
+  "note": "One order. awaiting-payment holds its stock until hold_until; paid by the workflow \"Order paid\"; cancelled orders gave their stock back (workflow \"Release order\").",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Orders",
+    "properties": {
+      "reference": {
+        "title": "Reference",
+        "type": "string",
+        "maxLength": 20
+      },
+      "status": {
+        "title": "Status",
+        "source": "enum",
+        "values": ["awaiting-payment", "paid", "shipped", "cancelled"],
+        "multiple": false
+      },
+      "source": {
+        "title": "From",
+        "source": "enum",
+        "values": ["shop", "monthly-box"],
+        "multiple": false
+      },
+      "buyer": {
+        "title": "Customer login",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "has_account": {
+        "title": "Placed while signed in",
+        "type": "boolean"
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "first_name": {
+        "title": "First name",
+        "type": "string",
+        "maxLength": 100
+      },
+      "last_name": {
+        "title": "Last name",
+        "type": "string",
+        "maxLength": 100
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string",
+        "maxLength": 25
+      },
+      "items": {
+        "title": "Items",
+        "type": "array",
+        "description": "What was bought, as priced at checkout (cents)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            },
+            "bundle": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "variant_title": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "unit_price": {
+              "type": "integer"
+            },
+            "line_total": {
+              "type": "integer"
+            },
+            "discount": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "stock_lines": {
+        "title": "Stock held",
+        "type": "array",
+        "description": "Units per SKU taken from the shelf (bundles expanded)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "subtotal": {
+        "title": "Subtotal",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "discount": {
+        "title": "Discount",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "shipping": {
+        "title": "Shipping",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "total": {
+        "title": "Total",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "discount_label": {
+        "title": "Discount",
+        "type": "string",
+        "maxLength": 120
+      },
+      "coupon": {
+        "title": "Code",
+        "type": "string",
+        "maxLength": 40
+      },
+      "delivery_method": {
+        "title": "Delivery",
+        "source": "enum",
+        "values": ["locker", "courier"],
+        "multiple": false
+      },
+      "carrier": {
+        "title": "Carrier",
+        "source": "enum",
+        "values": ["dpd", "omniva"],
+        "multiple": false
+      },
+      "locker_id": {
+        "title": "Parcel locker id",
+        "type": "string",
+        "maxLength": 60
+      },
+      "locker_name": {
+        "title": "Parcel locker",
+        "type": "string",
+        "maxLength": 200
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "maxLength": 2
+      },
+      "city": {
+        "title": "City",
+        "type": "string",
+        "maxLength": 100
+      },
+      "address": {
+        "title": "Address",
+        "type": "string",
+        "maxLength": 200
+      },
+      "postal_code": {
+        "title": "Postcode",
+        "type": "string",
+        "maxLength": 12
+      },
+      "hold_until": {
+        "title": "Stock held until",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "stock_state": {
+        "title": "Stock",
+        "source": "enum",
+        "values": ["none", "held", "sold", "released"],
+        "multiple": false
+      },
+      "paid_at": {
+        "title": "Paid at",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "shipped_at": {
+        "title": "Shipped at",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "tracking": {
+        "title": "Tracking (simulated)",
+        "type": "string",
+        "maxLength": 40
+      },
+      "payment_order_id": {
+        "title": "Norbix payment order",
+        "type": "string",
+        "maxLength": 40
+      },
+      "payment_provider": {
+        "title": "Paid with",
+        "type": "string",
+        "maxLength": 40
+      },
+      "receipt_hash": {
+        "title": "Receipt key (hashed)",
+        "type": "string",
+        "maxLength": 64
+      },
+      "idempotency_key": {
+        "title": "Checkout key",
+        "type": "string",
+        "maxLength": 40
+      },
+      "subscription": {
+        "title": "Monthly box subscription",
+        "source": "collection",
+        "collectionId": "subscriptions",
+        "displayField": "email",
+        "multiple": false
+      }
+    },
+    "required": ["reference", "status", "email", "total"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Orders"
+    },
+    "tabs": [
+      {
+        "tabName": "Orders",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "reference",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Reference"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "source",
+                  "meta": {
+                    "widget": "select",
+                    "label": "From"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "buyer",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Customer login"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "has_account",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Placed while signed in"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "First name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "last_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Last name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "subtotal",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Subtotal"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "discount",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Discount"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "shipping",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Shipping"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "total",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Total"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "discount_label",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Discount"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "coupon",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Code"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "delivery_method",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Delivery"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "carrier",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Carrier"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "locker_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Parcel locker id"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "locker_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Parcel locker"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "country",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Country"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "city",
+                  "meta": {
+                    "widget": "text",
+                    "label": "City"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "address",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "postal_code",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Postcode"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "hold_until",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Stock held until"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "stock_state",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Stock"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "paid_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Paid at"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "shipped_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Shipped at"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "tracking",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Tracking (simulated)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "payment_order_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Norbix payment order"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "payment_provider",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Paid with"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "receipt_hash",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Receipt key (hashed)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "idempotency_key",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Checkout key"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "subscription",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Monthly box subscription"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["reference", "status", "email", "total", "carrier"],
+    "primary": "reference"
+  }
+}

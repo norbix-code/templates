@@ -1,0 +1,31 @@
+{
+  "role": "Shop staff",
+  "for": "person",
+  "description": "The people who pick, pack and restock: the Warehouse page in the shop, and the shop's data in Norbix Cloud",
+  "note": "A login with this role sees the Warehouse page of the shop (/staff): stock levels, low-stock alerts, open orders, restock and \"book shipment\" (simulated). In Norbix Cloud they may read everything and change stock, alerts and orders, but not the catalogue or prices.",
+  "policy": {
+    "name": "Shop staff",
+    "description": "Warehouse: read the shop, change stock, alerts and orders",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadEverything",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": ["{account}:{project}:database:*:*"]
+        },
+        {
+          "sid": "Warehouse",
+          "effect": "Allow",
+          "actions": ["database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:stock",
+            "{account}:{project}:database:collection:stock_alerts",
+            "{account}:{project}:database:collection:orders"
+          ]
+        }
+      ]
+    }
+  }
+}

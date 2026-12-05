@@ -1,0 +1,16 @@
+# Electron in a container: docker compose up → http://localhost:3215
+# The settings come from your env file (.env.local or .env; see .env.example).
+services:
+  electron:
+    build: .
+    image: electron-shop
+    ports:
+      - '3215:3215'
+    env_file:
+      - path: .env
+        required: false
+      - path: .env.local
+        required: false
+    environment:
+      HOST: 0.0.0.0
+    restart: unless-stopped

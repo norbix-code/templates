@@ -1,0 +1,59 @@
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Layout } from './components/Layout.tsx';
+import { Notice } from './components/ui.tsx';
+import { Account, AccountOrder } from './pages/Account.tsx';
+import { BundlePage, BundlesPage } from './pages/Bundles.tsx';
+import { CartPage } from './pages/Cart.tsx';
+import { Checkout } from './pages/Checkout.tsx';
+import { Home } from './pages/Home.tsx';
+import { MonthlyBoxPage } from './pages/MonthlyBox.tsx';
+import { OrderPage } from './pages/Order.tsx';
+import { ProductPage } from './pages/Product.tsx';
+import { Recover } from './pages/Recover.tsx';
+import { Shop } from './pages/Shop.tsx';
+import { Staff } from './pages/Staff.tsx';
+import { useStore } from './store.tsx';
+
+export function App() {
+  const { pathname } = useLocation();
+  const { catalogError } = useStore();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <Layout>
+      {catalogError ? (
+        <div className="mb-4">
+          <Notice tone="error">
+            The shop cannot read its catalogue: {catalogError}
+          </Notice>
+        </div>
+      ) : null}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/c/:category" element={<Shop />} />
+        <Route path="/p/:slug" element={<ProductPage />} />
+        <Route path="/bundles" element={<BundlesPage />} />
+        <Route path="/b/:slug" element={<BundlePage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/orders/:token" element={<OrderPage />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/account/orders/:id" element={<AccountOrder />} />
+        <Route path="/monthly-box" element={<MonthlyBoxPage />} />
+        <Route path="/recover" element={<Recover />} />
+        <Route path="/staff" element={<Staff />} />
+        <Route
+          path="*"
+          element={
+            <p className="py-20 text-center text-fg-muted">
+              This page does not exist.
+            </p>
+          }
+        />
+      </Routes>
+    </Layout>
+  );
+}

@@ -11,6 +11,7 @@ Pick one that looks like your idea, then follow **Get it with your AI** in its R
 | [**Pawbook**](pawbook#run-it-with-your-ai-tool) | A vet clinic CRM: owners, pets and visits in one place, reminders before vaccines, birthday cards, offers only to owners who said yes. | database with relations, scheduler, SMS and email, campaigns, message preferences |
 | [**Restora**](restora#run-it-with-your-ai-tool) | A classic car restoration board: an AI plan becomes cards, mechanics take theirs, and an AI step finds and compares part offers. A person decides what to buy. | your AI tool writing to the project, roles, files, triggers, workflows, an AI step |
 | [**Benchwise**](benchwise#run-it-with-your-ai-tool) | HR triage: CVs read against upcoming projects, interviews proposed to project leads, and HR asks their AI "who do we have for this?" A person makes every decision. | files, an AI step, workflows that wait for a person, email, read-only AI access |
+| [**Electron**](electron#run-it-with-your-ai-tool) | An electronics shop that leaves a hosted shop platform for its own: boards, sensors and robot kits, bundles ("buy a bundle and start"), promotions, DPD / Omniva parcel lockers, stock that cannot be sold twice, cart reminders and a monthly kit box. | accounts, database and stock, triggers, workflows, scheduler, payments, email |
 
 ## Get it with your AI
 

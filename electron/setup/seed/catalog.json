@@ -1,0 +1,2489 @@
+{
+  "note": "Demo catalogue for the Electron template (npm run seed). Product and brand names and public specs only; descriptions are our own words; prices and stock are made up but plausible (EUR cents incl. VAT). Researched 2026-12-05.",
+  "sources": [
+    "https://www.raspberrypi.com/products/raspberry-pi-5/",
+    "https://www.raspberrypi.com/news/",
+    "https://www.raspberrypi.com/news/more-memory-driven-price-rises/",
+    "https://www.raspberrypi.com/news/a-new-3gb-raspberry-pi-4-for-83-75-and-more-memory-driven-price-increases/",
+    "https://www.kiwi-electronics.com/en/raspberry-pi-5-8gb-11580",
+    "https://www.kiwi-electronics.com/en/search?search=raspberry+pi+5",
+    "https://www.kiwi-electronics.com/en/search?search=raspberry+pi+500",
+    "https://www.kiwi-electronics.com/en/search?search=pico+2",
+    "https://www.kiwi-electronics.com/en/search?search=zero+2+w",
+    "https://www.kiwi-electronics.com/en/search?search=raspberry+pi+4+model+b",
+    "https://store.arduino.cc/products/nano-r4",
+    "https://www.cnx-software.com/2025/07/25/arduino-nano-r4-board-launched-for-12-10-with-renesas-ra4m1-microcontroller/",
+    "https://store.arduino.cc/en-lv/products/uno-r4-wifi",
+    "https://store.arduino.cc/collections/most-popular",
+    "https://store.arduino.cc/products/arduino-starter-kit-multi-language",
+    "https://store.arduino.cc/products/alvik",
+    "https://blog.arduino.cc/2026/06/26/a-heads-up-on-the-arduino-uno-q-board-pricing-straight-from-marcello-majonchi/",
+    "https://www.qualcomm.com/developer/hardware/arduino-uno-q",
+    "https://www.digikey.de/en/products/detail/espressif-systems/ESP32-C6-DEVKITC-1-N8/17728861",
+    "https://www.galaxus.de/en/s1/product/espressif-esp32-s3-devkitc-1-n8r8-development-board-development-boards-kits-24505911",
+    "https://www.sparkfun.com/products/17288",
+    "https://thepihut.com/products/micro-bit-v2-go-starter-kit",
+    "https://www.anodas.lt/paieska?search=HC-SR04",
+    "https://eu.elegoo.com/fr/products/elegoo-uno-project-super-starter-kit",
+    "https://thepihut.com/collections/pico/products/inventors-kit-for-the-raspberry-pi-pico",
+    "https://www.elektor.com/products/official-27-w-power-supply-for-raspberry-pi-5-eu-white",
+    "https://www.rapidonline.com/raspberry-pi-sc1408-27w-usb-c-power-supply-black-eu-13-5862",
+    "https://www.rapidonline.com/news/mpu6050-alternatives-equivalents",
+    "https://www.digikey.com/en/products/detail/tdk-invensense/ICM-20948/6623535"
+  ],
+  "categories": [
+    {
+      "slug": "microcontrollers",
+      "title": "Microcontrollers",
+      "blurb": "Arduino, Raspberry Pi Pico, ESP32 and micro:bit boards for programming real-world gadgets."
+    },
+    {
+      "slug": "single-board-computers",
+      "title": "Single-Board Computers",
+      "blurb": "Raspberry Pi and Linux boards that run a full operating system."
+    },
+    {
+      "slug": "sensors",
+      "title": "Sensors",
+      "blurb": "Measure distance, motion, climate, lines and soil moisture."
+    },
+    {
+      "slug": "motors-robotics",
+      "title": "Motors & Robotics",
+      "blurb": "Servos, gear motors, steppers, drivers and chassis to make things move."
+    },
+    {
+      "slug": "learning-kits",
+      "title": "Learning Kits",
+      "blurb": "Boxed kits with guided projects for beginners, families and classrooms."
+    },
+    {
+      "slug": "accessories",
+      "title": "Accessories",
+      "blurb": "Power supplies, cases, storage, wires, components and tools."
+    }
+  ],
+  "products": [
+    {
+      "slug": "arduino-uno-r4-wifi",
+      "title": "Arduino UNO R4 WiFi",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-uno",
+      "level": "beginner",
+      "featured": true,
+      "tags": [
+        "wifi",
+        "bluetooth",
+        "arduino-ide",
+        "5v",
+        "beginner",
+        "led-matrix"
+      ],
+      "summary": "Classic UNO shape with Wi-Fi and a built-in LED matrix.",
+      "description": "The current flagship UNO: a fast 32-bit board that keeps the familiar shield layout, adds Wi-Fi and Bluetooth, and has a 12x8 LED matrix for instant visual feedback.",
+      "specs": [
+        "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+        "ESP32-S3 co-processor for Wi-Fi + Bluetooth LE",
+        "256 KB flash, 32 KB SRAM",
+        "12x8 red LED matrix, Qwiic connector",
+        "USB-C, 5 V logic, 6–24 V input"
+      ],
+      "image": "/products/arduino-uno-r4-wifi.svg",
+      "sort": 1,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-UNO-R4-WIFI",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 34,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "arduino-uno-r4-minima",
+      "title": "Arduino UNO R4 Minima",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-uno",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["arduino-ide", "5v", "beginner", "usb-c"],
+      "summary": "Affordable 32-bit UNO for first projects.",
+      "description": "A no-frills 32-bit UNO for learning the basics. Same pinout and shield compatibility as the classic UNO, with more memory and a modern USB-C port.",
+      "specs": [
+        "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+        "256 KB flash, 32 KB SRAM",
+        "14 digital I/O, 6 analog inputs, 12-bit DAC",
+        "CAN bus, USB-C",
+        "5 V logic, 6–24 V input"
+      ],
+      "image": "/products/arduino-uno-r4-minima.svg",
+      "sort": 2,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-UNO-R4-MINIMA",
+          "price": 2190,
+          "compareAtPrice": null,
+          "stock": 27,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "arduino-nano-r4",
+      "title": "Arduino Nano R4",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-nano",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["arduino-ide", "5v", "breadboard-friendly", "qwiic", "usb-c"],
+      "summary": "UNO R4 power in a breadboard-friendly Nano size.",
+      "description": "The newest Nano brings the UNO R4 chip to a tiny 45 x 18 mm board, so you can move a prototype onto a breadboard or into a small enclosure without rewriting code.",
+      "specs": [
+        "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+        "21 digital I/O, 8 analog inputs, 1 DAC",
+        "Qwiic I2C connector, RGB LED",
+        "USB-C, 5 V logic",
+        "45 x 18 mm"
+      ],
+      "image": "/products/arduino-nano-r4.svg",
+      "sort": 3,
+      "variants": [
+        {
+          "title": "Without headers",
+          "sku": "EL-NANO-R4",
+          "price": 1390,
+          "compareAtPrice": null,
+          "stock": 22,
+          "threshold": 5
+        },
+        {
+          "title": "With headers",
+          "sku": "EL-NANO-R4-H",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 18,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "arduino-nano-esp32",
+      "title": "Arduino Nano ESP32",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-nano",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["wifi", "bluetooth", "arduino-ide", "micropython", "3v3", "iot"],
+      "summary": "Nano-sized ESP32-S3 board for connected projects.",
+      "description": "Pairs the small Nano footprint with an ESP32-S3, giving Wi-Fi and Bluetooth for IoT projects. Program it in the Arduino IDE or switch to MicroPython.",
+      "specs": [
+        "ESP32-S3 (u-blox NORA-W106), dual-core @ 240 MHz",
+        "16 MB flash, 8 MB PSRAM",
+        "Wi-Fi 4 + Bluetooth LE",
+        "3.3 V logic, USB-C",
+        "45 x 18 mm"
+      ],
+      "image": "/products/arduino-nano-esp32.svg",
+      "sort": 4,
+      "variants": [
+        {
+          "title": "Without headers",
+          "sku": "EL-NANO-ESP32",
+          "price": 1990,
+          "compareAtPrice": null,
+          "stock": 15,
+          "threshold": 5
+        },
+        {
+          "title": "With headers",
+          "sku": "EL-NANO-ESP32-H",
+          "price": 2190,
+          "compareAtPrice": null,
+          "stock": 12,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "arduino-nano-every",
+      "title": "Arduino Nano Every",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-nano",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["arduino-ide", "5v", "breadboard-friendly", "beginner"],
+      "summary": "Low-cost 5 V Nano for simple builds.",
+      "description": "A dependable, inexpensive 5 V Nano that works with most classic Arduino sketches and libraries. A good pick for small builds where you need several boards.",
+      "specs": [
+        "Microchip ATmega4809 @ 20 MHz",
+        "48 KB flash, 6 KB SRAM",
+        "22 digital I/O, 8 analog inputs",
+        "Micro-USB, 5 V logic",
+        "45 x 18 mm"
+      ],
+      "image": "/products/arduino-nano-every.svg",
+      "sort": 5,
+      "variants": [
+        {
+          "title": "With headers",
+          "sku": "EL-NANO-EVERY",
+          "price": 1590,
+          "compareAtPrice": null,
+          "stock": 40,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "arduino-mega-2560-rev3",
+      "title": "Arduino Mega 2560 Rev3",
+      "brand": "Arduino",
+      "category": "microcontrollers",
+      "kind": "board-mega",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["arduino-ide", "5v", "many-pins", "3d-printing"],
+      "summary": "Lots of pins for big projects.",
+      "description": "When an UNO runs out of pins, the Mega steps in. It has dozens of inputs and outputs and four serial ports, making it popular for 3D printers and larger robots.",
+      "specs": [
+        "Microchip ATmega2560 @ 16 MHz",
+        "256 KB flash, 8 KB SRAM",
+        "54 digital I/O (15 PWM), 16 analog inputs",
+        "4 hardware UARTs",
+        "5 V logic, 7–12 V input"
+      ],
+      "image": "/products/arduino-mega-2560-rev3.svg",
+      "sort": 6,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-MEGA-2560",
+          "price": 4490,
+          "compareAtPrice": null,
+          "stock": 9,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-pico-2",
+      "title": "Raspberry Pi Pico 2",
+      "brand": "Raspberry Pi",
+      "category": "microcontrollers",
+      "kind": "board-pico",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["micropython", "c-sdk", "3v3", "beginner", "low-cost"],
+      "summary": "Tiny, low-cost RP2350 microcontroller board.",
+      "description": "A tiny, very affordable board built on the RP2350 chip. Program it in MicroPython by dragging files over USB, or use C/C++ for more speed.",
+      "specs": [
+        "RP2350, dual Arm Cortex-M33 or RISC-V @ 150 MHz",
+        "520 KB SRAM, 4 MB flash",
+        "26 GPIO, 3 ADC, 12 PIO state machines",
+        "Micro-USB, 3.3 V logic",
+        "51 x 21 mm"
+      ],
+      "image": "/products/raspberry-pi-pico-2.svg",
+      "sort": 7,
+      "variants": [
+        {
+          "title": "Pico 2 (no headers)",
+          "sku": "EL-PICO2",
+          "price": 490,
+          "compareAtPrice": 550,
+          "stock": 60,
+          "threshold": 10
+        },
+        {
+          "title": "Pico 2 H (with headers)",
+          "sku": "EL-PICO2-H",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 44,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-pico-2-w",
+      "title": "Raspberry Pi Pico 2 W",
+      "brand": "Raspberry Pi",
+      "category": "microcontrollers",
+      "kind": "board-pico",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["wifi", "bluetooth", "micropython", "3v3", "iot", "beginner"],
+      "summary": "Pico 2 with Wi-Fi and Bluetooth built in.",
+      "description": "Everything the Pico 2 offers plus on-board Wi-Fi and Bluetooth, so sensor readings can go straight to your phone, a dashboard or a home automation system.",
+      "specs": [
+        "RP2350 @ 150 MHz, 520 KB SRAM, 4 MB flash",
+        "Infineon CYW43439: 2.4 GHz Wi-Fi 4 + Bluetooth 5.2",
+        "26 GPIO, 3 ADC",
+        "Micro-USB, 3.3 V logic",
+        "51 x 21 mm"
+      ],
+      "image": "/products/raspberry-pi-pico-2-w.svg",
+      "sort": 8,
+      "variants": [
+        {
+          "title": "Pico 2 W (no headers)",
+          "sku": "EL-PICO2-W",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 38,
+          "threshold": 10
+        },
+        {
+          "title": "Pico 2 WH (with headers)",
+          "sku": "EL-PICO2-WH",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 3,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "espressif-esp32-s3-devkitc-1",
+      "title": "ESP32-S3-DevKitC-1",
+      "brand": "Espressif",
+      "category": "microcontrollers",
+      "kind": "board-esp32",
+      "level": "intermediate",
+      "featured": false,
+      "tags": [
+        "wifi",
+        "bluetooth",
+        "esp-idf",
+        "arduino-ide",
+        "micropython",
+        "3v3",
+        "ai"
+      ],
+      "summary": "Official ESP32-S3 dev board with plenty of memory.",
+      "description": "Espressif's own reference board for the ESP32-S3. Extra PSRAM and vector instructions make it a good base for camera, audio and small machine-learning projects.",
+      "specs": [
+        "ESP32-S3-WROOM-1 N8R8, dual-core Xtensa LX7 @ 240 MHz",
+        "8 MB flash, 8 MB PSRAM",
+        "Wi-Fi 4 + Bluetooth 5 LE",
+        "Two USB-C ports (UART and native USB)",
+        "RGB LED, 3.3 V logic"
+      ],
+      "image": "/products/espressif-esp32-s3-devkitc-1.svg",
+      "sort": 9,
+      "variants": [
+        {
+          "title": "N8R8",
+          "sku": "EL-ESP32S3-N8R8",
+          "price": 1690,
+          "compareAtPrice": null,
+          "stock": 26,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "espressif-esp32-c6-devkitc-1",
+      "title": "ESP32-C6-DevKitC-1",
+      "brand": "Espressif",
+      "category": "microcontrollers",
+      "kind": "board-esp32",
+      "level": "intermediate",
+      "featured": false,
+      "tags": [
+        "wifi6",
+        "thread",
+        "zigbee",
+        "matter",
+        "bluetooth",
+        "esp-idf",
+        "3v3",
+        "smart-home"
+      ],
+      "summary": "Wi-Fi 6, Thread and Zigbee for smart-home builds.",
+      "description": "A RISC-V dev board that speaks Wi-Fi 6, Bluetooth LE, Thread and Zigbee, making it a natural starting point for Matter and other smart-home experiments.",
+      "specs": [
+        "ESP32-C6-WROOM-1 N8, RISC-V @ 160 MHz",
+        "8 MB flash",
+        "Wi-Fi 6 (2.4 GHz), Bluetooth 5 LE, IEEE 802.15.4",
+        "Two USB-C ports",
+        "3.3 V logic"
+      ],
+      "image": "/products/espressif-esp32-c6-devkitc-1.svg",
+      "sort": 10,
+      "variants": [
+        {
+          "title": "N8",
+          "sku": "EL-ESP32C6-N8",
+          "price": 1190,
+          "compareAtPrice": null,
+          "stock": 31,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "bbc-microbit-v2",
+      "title": "BBC micro:bit V2",
+      "brand": "Micro:bit Educational Foundation",
+      "category": "microcontrollers",
+      "kind": "board-microbit",
+      "level": "beginner",
+      "featured": true,
+      "tags": [
+        "beginner",
+        "makecode",
+        "python",
+        "schools",
+        "bluetooth",
+        "kids"
+      ],
+      "summary": "The classroom favourite: lights, sensors and sound built in.",
+      "description": "A pocket-sized computer designed for schools. Children code it with blocks or Python and immediately see results on its LED grid, speaker and built-in sensors.",
+      "specs": [
+        "Nordic nRF52833, Arm Cortex-M4 @ 64 MHz",
+        "5x5 LED matrix, 2 buttons, touch logo",
+        "Accelerometer, compass, microphone, speaker",
+        "Bluetooth LE, radio",
+        "Edge connector, battery-powered"
+      ],
+      "image": "/products/bbc-microbit-v2.svg",
+      "sort": 11,
+      "variants": [
+        {
+          "title": "Single board",
+          "sku": "EL-MICROBIT-V2",
+          "price": 1790,
+          "compareAtPrice": null,
+          "stock": 46,
+          "threshold": 10
+        },
+        {
+          "title": "Club 10-pack",
+          "sku": "EL-MICROBIT-V2-10",
+          "price": 16490,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 2
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-5",
+      "title": "Raspberry Pi 5",
+      "brand": "Raspberry Pi",
+      "category": "single-board-computers",
+      "kind": "board-pi",
+      "level": "intermediate",
+      "featured": true,
+      "tags": ["linux", "python", "wifi", "bluetooth", "pcie", "desktop", "4k"],
+      "summary": "The fastest Raspberry Pi, from 2 GB to 16 GB RAM.",
+      "description": "A full desktop-class computer the size of a credit card. Runs Raspberry Pi OS, drives two 4K screens and adds PCIe for fast NVMe storage.",
+      "specs": [
+        "Broadcom BCM2712, quad-core Cortex-A76 @ 2.4 GHz",
+        "LPDDR4X RAM: 2, 4, 8 or 16 GB",
+        "Dual 4Kp60 micro-HDMI",
+        "2x USB 3.0, 2x USB 2.0, Gigabit Ethernet",
+        "Wi-Fi 5, Bluetooth 5.0, PCIe 2.0 x1",
+        "Needs 5 V / 5 A USB-C supply"
+      ],
+      "image": "/products/raspberry-pi-5.svg",
+      "sort": 12,
+      "variants": [
+        {
+          "title": "2 GB",
+          "sku": "EL-PI5-2GB",
+          "price": 9290,
+          "compareAtPrice": null,
+          "stock": 12,
+          "threshold": 3
+        },
+        {
+          "title": "4 GB",
+          "sku": "EL-PI5-4GB",
+          "price": 12690,
+          "compareAtPrice": null,
+          "stock": 21,
+          "threshold": 3
+        },
+        {
+          "title": "8 GB",
+          "sku": "EL-PI5-8GB",
+          "price": 19790,
+          "compareAtPrice": null,
+          "stock": 14,
+          "threshold": 3
+        },
+        {
+          "title": "16 GB",
+          "sku": "EL-PI5-16GB",
+          "price": 37990,
+          "compareAtPrice": null,
+          "stock": 0,
+          "threshold": 2
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-500",
+      "title": "Raspberry Pi 500",
+      "brand": "Raspberry Pi",
+      "category": "single-board-computers",
+      "kind": "board-pi",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["linux", "desktop", "keyboard", "schools", "python", "wifi"],
+      "summary": "A complete Raspberry Pi 5 computer built into a keyboard.",
+      "description": "Plug in a screen and mouse and you have a full desktop computer. The keyboard hides a Raspberry Pi 5 with 8 GB RAM, ideal for classrooms and homework.",
+      "specs": [
+        "Raspberry Pi 5 platform, BCM2712 @ 2.4 GHz",
+        "8 GB LPDDR4X RAM",
+        "Integrated compact keyboard",
+        "2x micro-HDMI, 3x USB, Gigabit Ethernet",
+        "Wi-Fi 5, Bluetooth 5.0, 40-pin GPIO"
+      ],
+      "image": "/products/raspberry-pi-500.svg",
+      "sort": 13,
+      "variants": [
+        {
+          "title": "US layout – unit",
+          "sku": "EL-PI500-US",
+          "price": 20990,
+          "compareAtPrice": null,
+          "stock": 8,
+          "threshold": 3
+        },
+        {
+          "title": "US layout – desktop kit",
+          "sku": "EL-PI500-KIT-US",
+          "price": 23490,
+          "compareAtPrice": null,
+          "stock": 6,
+          "threshold": 2
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-4-model-b",
+      "title": "Raspberry Pi 4 Model B",
+      "brand": "Raspberry Pi",
+      "category": "single-board-computers",
+      "kind": "board-pi",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["linux", "python", "wifi", "bluetooth", "desktop", "long-term"],
+      "summary": "Proven, widely supported Raspberry Pi.",
+      "description": "The well-known Pi 4 remains in production and has a huge library of guides and add-ons. A solid choice for media centres, servers and existing classroom setups.",
+      "specs": [
+        "Broadcom BCM2711, quad-core Cortex-A72 @ 1.8 GHz",
+        "2, 3, 4 or 8 GB LPDDR4",
+        "2x micro-HDMI (up to 4Kp60)",
+        "2x USB 3.0, 2x USB 2.0, Gigabit Ethernet",
+        "Wi-Fi 5, Bluetooth 5.0, USB-C power"
+      ],
+      "image": "/products/raspberry-pi-4-model-b.svg",
+      "sort": 14,
+      "variants": [
+        {
+          "title": "2 GB",
+          "sku": "EL-PI4-2GB",
+          "price": 7990,
+          "compareAtPrice": null,
+          "stock": 7,
+          "threshold": 3
+        },
+        {
+          "title": "3 GB",
+          "sku": "EL-PI4-3GB",
+          "price": 9990,
+          "compareAtPrice": null,
+          "stock": 10,
+          "threshold": 3
+        },
+        {
+          "title": "4 GB",
+          "sku": "EL-PI4-4GB",
+          "price": 11690,
+          "compareAtPrice": null,
+          "stock": 11,
+          "threshold": 3
+        },
+        {
+          "title": "8 GB",
+          "sku": "EL-PI4-8GB",
+          "price": 18990,
+          "compareAtPrice": null,
+          "stock": 2,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-zero-2-w",
+      "title": "Raspberry Pi Zero 2 W",
+      "brand": "Raspberry Pi",
+      "category": "single-board-computers",
+      "kind": "board-pi-zero",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["linux", "wifi", "bluetooth", "small", "iot", "camera"],
+      "summary": "A tiny Linux computer for small spaces.",
+      "description": "A quad-core Linux computer smaller than a stick of gum. Perfect for cameras, sensors and gadgets where a full-size Pi will not fit.",
+      "specs": [
+        "RP3A0, quad-core Cortex-A53 @ 1 GHz",
+        "512 MB LPDDR2",
+        "Mini-HDMI, micro-USB OTG, CSI camera connector",
+        "2.4 GHz Wi-Fi, Bluetooth 4.2",
+        "65 x 30 mm"
+      ],
+      "image": "/products/raspberry-pi-zero-2-w.svg",
+      "sort": 15,
+      "variants": [
+        {
+          "title": "Zero 2 W",
+          "sku": "EL-PI02W",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 0,
+          "threshold": 3
+        },
+        {
+          "title": "Zero 2 WH (with header)",
+          "sku": "EL-PI02WH",
+          "price": 2190,
+          "compareAtPrice": null,
+          "stock": 5,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "arduino-uno-q",
+      "title": "Arduino UNO Q",
+      "brand": "Arduino",
+      "category": "single-board-computers",
+      "kind": "board-uno",
+      "level": "advanced",
+      "featured": false,
+      "tags": [
+        "linux",
+        "arduino-ide",
+        "ai",
+        "wifi",
+        "bluetooth",
+        "dual-processor"
+      ],
+      "summary": "UNO-shaped board with Linux and a real-time microcontroller.",
+      "description": "Combines a Linux-capable Qualcomm processor with an STM32 microcontroller on the familiar UNO footprint, so one board can run AI apps and control hardware in real time.",
+      "specs": [
+        "Qualcomm Dragonwing QRB2210, quad-core Cortex-A53",
+        "STM32U585 microcontroller (Cortex-M33)",
+        "2 GB RAM / 16 GB eMMC or 4 GB / 32 GB",
+        "Wi-Fi 5, Bluetooth 5.1, USB-C with video out",
+        "UNO-compatible headers, Qwiic connector"
+      ],
+      "image": "/products/arduino-uno-q.svg",
+      "sort": 16,
+      "variants": [
+        {
+          "title": "2 GB / 16 GB",
+          "sku": "EL-UNO-Q-2GB",
+          "price": 6490,
+          "compareAtPrice": null,
+          "stock": 9,
+          "threshold": 3
+        },
+        {
+          "title": "4 GB / 32 GB",
+          "sku": "EL-UNO-Q-4GB",
+          "price": 8490,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "hc-sr04-ultrasonic-sensor",
+      "title": "HC-SR04 Ultrasonic Distance Sensor",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor-ultrasonic",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["5v", "distance", "robotics", "beginner", "arduino-ide"],
+      "summary": "Measures distance with sound, the robot classic.",
+      "description": "Sends a short ultrasonic ping and times the echo to measure how far away an object is. The go-to sensor for obstacle-avoiding robots and parking aids.",
+      "specs": [
+        "Range approx. 2–400 cm",
+        "Resolution approx. 3 mm",
+        "40 kHz ultrasonic transducers",
+        "Trigger / Echo pins, 5 V supply",
+        "45 x 20 mm"
+      ],
+      "image": "/products/hc-sr04-ultrasonic-sensor.svg",
+      "sort": 17,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-HCSR04-1",
+          "price": 390,
+          "compareAtPrice": null,
+          "stock": 58,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-HCSR04-5",
+          "price": 1690,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 5
+        },
+        {
+          "title": "10-pack",
+          "sku": "EL-HCSR04-10",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 9,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "adafruit-bme280",
+      "title": "Adafruit BME280 Temperature, Humidity & Pressure Sensor",
+      "brand": "Adafruit",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["i2c", "spi", "3v3", "5v", "weather", "stemma-qt"],
+      "summary": "Three weather readings from one tiny chip.",
+      "description": "A precise environmental sensor that reports temperature, humidity and air pressure. The pressure reading also lets you estimate altitude, making it ideal for weather stations.",
+      "specs": [
+        "Bosch BME280 sensor",
+        "Temperature ±1 °C, humidity ±3 %, pressure ±1 hPa",
+        "I2C or SPI interface",
+        "3–5 V tolerant, STEMMA QT connectors"
+      ],
+      "image": "/products/adafruit-bme280.svg",
+      "sort": 18,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-BME280",
+          "price": 1690,
+          "compareAtPrice": null,
+          "stock": 24,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "adafruit-bme680",
+      "title": "Adafruit BME680 Air Quality Sensor",
+      "brand": "Adafruit",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["i2c", "spi", "3v3", "5v", "air-quality", "stemma-qt"],
+      "summary": "Weather sensor plus indoor air-quality gas reading.",
+      "description": "Adds a gas sensor to the usual temperature, humidity and pressure, giving a relative indoor air-quality reading. Good for room monitors and smart-home dashboards.",
+      "specs": [
+        "Bosch BME680 sensor",
+        "Temperature, humidity, pressure and VOC gas",
+        "I2C or SPI interface",
+        "3–5 V tolerant, STEMMA QT connectors"
+      ],
+      "image": "/products/adafruit-bme680.svg",
+      "sort": 19,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-BME680",
+          "price": 2290,
+          "compareAtPrice": null,
+          "stock": 6,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "dht22-temperature-humidity-sensor",
+      "title": "DHT22 (AM2302) Temperature & Humidity Module",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["3v3", "5v", "weather", "beginner", "single-wire"],
+      "summary": "Easy temperature and humidity on a single wire.",
+      "description": "A simple, popular sensor for room climate projects. It needs just one data pin, and ready-made libraries exist for Arduino, MicroPython and Raspberry Pi.",
+      "specs": [
+        "Temperature −40 to 80 °C, ±0.5 °C",
+        "Humidity 0–100 % RH, ±2–5 %",
+        "Single-wire digital output",
+        "3.3–5 V supply",
+        "One reading every 2 seconds"
+      ],
+      "image": "/products/dht22-temperature-humidity-sensor.svg",
+      "sort": 20,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-DHT22-1",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 42,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-DHT22-5",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 11,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "sparkfun-icm-20948-9dof-imu",
+      "title": "SparkFun 9DoF IMU Breakout – ICM-20948 (Qwiic)",
+      "brand": "SparkFun",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "advanced",
+      "featured": false,
+      "tags": ["i2c", "spi", "qwiic", "3v3", "motion", "robotics", "drones"],
+      "summary": "Accelerometer, gyroscope and compass on one board.",
+      "description": "Tracks movement, rotation and heading in all three axes. Use it to balance robots, stabilise gimbals or log motion, with plug-in Qwiic cables and no soldering.",
+      "specs": [
+        "TDK InvenSense ICM-20948",
+        "3-axis accelerometer, gyroscope and magnetometer",
+        "I2C (Qwiic) or SPI",
+        "1.8–3.3 V logic",
+        "On-chip digital motion processor"
+      ],
+      "image": "/products/sparkfun-icm-20948-9dof-imu.svg",
+      "sort": 21,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-ICM20948",
+          "price": 2390,
+          "compareAtPrice": null,
+          "stock": 7,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "hc-sr501-pir-motion-sensor",
+      "title": "HC-SR501 PIR Motion Sensor",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["5v", "motion", "security", "beginner", "smart-home"],
+      "summary": "Detects people moving in a room.",
+      "description": "Senses body heat movement and switches its output high, perfect for automatic lights, simple alarms or waking a project only when someone walks by.",
+      "specs": [
+        "Detection range up to approx. 7 m, 110° angle",
+        "Adjustable sensitivity and hold time",
+        "Digital 3.3 V output",
+        "4.5–20 V supply"
+      ],
+      "image": "/products/hc-sr501-pir-motion-sensor.svg",
+      "sort": 22,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-PIR-1",
+          "price": 290,
+          "compareAtPrice": null,
+          "stock": 50,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-PIR-5",
+          "price": 1190,
+          "compareAtPrice": null,
+          "stock": 14,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "adafruit-vl53l0x-tof-sensor",
+      "title": "Adafruit VL53L0X Time-of-Flight Distance Sensor",
+      "brand": "Adafruit",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "intermediate",
+      "featured": false,
+      "tags": [
+        "i2c",
+        "3v3",
+        "5v",
+        "distance",
+        "laser",
+        "stemma-qt",
+        "robotics"
+      ],
+      "summary": "Laser distance sensing in a tiny package.",
+      "description": "Measures distance using an invisible laser pulse, giving narrow, accurate readings that are not fooled by soft or angled surfaces the way ultrasonic sensors can be.",
+      "specs": [
+        "ST VL53L0X time-of-flight sensor",
+        "Range approx. 30–1200 mm",
+        "940 nm Class 1 laser",
+        "I2C, STEMMA QT connectors",
+        "3–5 V supply"
+      ],
+      "image": "/products/adafruit-vl53l0x-tof-sensor.svg",
+      "sort": 23,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-VL53L0X",
+          "price": 1790,
+          "compareAtPrice": null,
+          "stock": 19,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "tcrt5000-5-channel-line-sensor",
+      "title": "5-Channel Line Tracking Sensor Array (TCRT5000)",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["5v", "robotics", "line-follower", "beginner"],
+      "summary": "Lets a robot follow a black line.",
+      "description": "Five infrared sensors in a row spot the difference between a dark line and a light floor, so your robot can steer itself along a track.",
+      "specs": [
+        "5x TCRT5000 reflective IR sensors",
+        "Digital outputs per channel",
+        "Adjustable threshold",
+        "3.3–5 V supply",
+        "Mounting holes for most chassis"
+      ],
+      "image": "/products/tcrt5000-5-channel-line-sensor.svg",
+      "sort": 24,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-LINE-5CH",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 33,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "capacitive-soil-moisture-sensor",
+      "title": "Capacitive Soil Moisture Sensor v2.0",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["analog", "3v3", "5v", "garden", "smart-home", "beginner"],
+      "summary": "Knows when your plants need water.",
+      "description": "Measures soil moisture without exposed metal probes, so it does not corrode like cheap resistive sensors. Use it for watering reminders or automatic irrigation.",
+      "specs": [
+        "Capacitive sensing, corrosion-resistant",
+        "Analog output",
+        "3.3–5.5 V supply",
+        "Approx. 98 x 23 mm"
+      ],
+      "image": "/products/capacitive-soil-moisture-sensor.svg",
+      "sort": 25,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-SOIL-1",
+          "price": 390,
+          "compareAtPrice": null,
+          "stock": 45,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-SOIL-5",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 16,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "ds18b20-waterproof-temperature-probe",
+      "title": "DS18B20 Waterproof Temperature Probe",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["3v3", "5v", "one-wire", "weather", "aquarium"],
+      "summary": "Sealed temperature probe for water, soil or outdoors.",
+      "description": "A stainless-steel tipped probe on a 1 m cable that reads temperature digitally. Several probes can share one data pin, handy for outdoor or aquarium monitoring.",
+      "specs": [
+        "Maxim DS18B20 sensor",
+        "−55 to 125 °C, ±0.5 °C (−10 to 85 °C)",
+        "1-Wire digital interface",
+        "3–5.5 V supply",
+        "1 m cable, stainless steel tip"
+      ],
+      "image": "/products/ds18b20-waterproof-temperature-probe.svg",
+      "sort": 26,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-DS18B20-1",
+          "price": 390,
+          "compareAtPrice": null,
+          "stock": 36,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-DS18B20-5",
+          "price": 1590,
+          "compareAtPrice": null,
+          "stock": 2,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "towerpro-sg90-micro-servo",
+      "title": "TowerPro SG90 Micro Servo",
+      "brand": "TowerPro",
+      "category": "motors-robotics",
+      "kind": "servo",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["5v", "pwm", "beginner", "robotics"],
+      "summary": "Small, light servo for moving parts.",
+      "description": "A tiny hobby servo that turns to a set angle on command. Great for pointers, flags, small arms and the first time you make something move.",
+      "specs": [
+        "Rotation approx. 180°",
+        "Torque approx. 1.8 kg·cm at 4.8 V",
+        "Weight 9 g",
+        "PWM control, 4.8–6 V"
+      ],
+      "image": "/products/towerpro-sg90-micro-servo.svg",
+      "sort": 27,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-SG90-1",
+          "price": 290,
+          "compareAtPrice": null,
+          "stock": 57,
+          "threshold": 10
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-SG90-5",
+          "price": 1290,
+          "compareAtPrice": null,
+          "stock": 23,
+          "threshold": 5
+        },
+        {
+          "title": "10-pack",
+          "sku": "EL-SG90-10",
+          "price": 2290,
+          "compareAtPrice": null,
+          "stock": 8,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "towerpro-mg996r-servo",
+      "title": "TowerPro MG996R Metal-Gear Servo",
+      "brand": "TowerPro",
+      "category": "motors-robotics",
+      "kind": "servo",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["6v", "pwm", "robotics", "high-torque"],
+      "summary": "Strong metal-gear servo for robot arms.",
+      "description": "A full-size servo with metal gears for jobs that need real force, such as robot arms, grippers and steering on larger models.",
+      "specs": [
+        "Rotation approx. 180°",
+        "Stall torque approx. 9.4 kg·cm at 4.8 V",
+        "Metal gears, dual ball bearings",
+        "PWM control, 4.8–7.2 V",
+        "Weight 55 g"
+      ],
+      "image": "/products/towerpro-mg996r-servo.svg",
+      "sort": 28,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-MG996R-1",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 5
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-MG996R-5",
+          "price": 3490,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "n20-micro-gear-motor",
+      "title": "N20 Micro Metal Gear Motor 6 V",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "motor",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["6v", "robotics", "small", "dc-motor"],
+      "summary": "Compact geared motor for mini robots.",
+      "description": "A thumb-sized DC motor with a metal gearbox. Pick the speed that suits your build, from slow and strong to quick and nimble.",
+      "specs": [
+        "6 V DC brushed motor",
+        "Metal gearbox, 3 mm D-shaft",
+        "Approx. 12 x 10 x 25 mm body",
+        "Choose 100 or 300 RPM"
+      ],
+      "image": "/products/n20-micro-gear-motor.svg",
+      "sort": 29,
+      "variants": [
+        {
+          "title": "100 RPM",
+          "sku": "EL-N20-100",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 10
+        },
+        {
+          "title": "300 RPM",
+          "sku": "EL-N20-300",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 27,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "tt-gear-motor-wheel",
+      "title": "TT Gear Motor with Wheel",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "motor",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["3v", "6v", "robotics", "beginner", "dc-motor"],
+      "summary": "The yellow robot-car motor, wheel included.",
+      "description": "The standard plastic gear motor used in most beginner robot cars, supplied with a matching rubber-tyre wheel for quick builds.",
+      "specs": [
+        "3–6 V DC motor, 1:48 gearbox",
+        "Approx. 200 RPM at 6 V",
+        "Dual shaft",
+        "65 mm wheel included"
+      ],
+      "image": "/products/tt-gear-motor-wheel.svg",
+      "sort": 30,
+      "variants": [
+        {
+          "title": "Pair",
+          "sku": "EL-TT-2",
+          "price": 590,
+          "compareAtPrice": null,
+          "stock": 40,
+          "threshold": 10
+        },
+        {
+          "title": "4-pack",
+          "sku": "EL-TT-4",
+          "price": 990,
+          "compareAtPrice": null,
+          "stock": 18,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "nema-17-stepper-motor",
+      "title": "NEMA 17 Stepper Motor 1.5 A",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "stepper",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["12v", "stepper", "cnc", "3d-printing"],
+      "summary": "Precise motion for printers and CNC.",
+      "description": "The standard stepper motor size for 3D printers, plotters and camera sliders. It moves in exact steps, so position can be controlled without sensors.",
+      "specs": [
+        "NEMA 17 frame (42 x 42 mm)",
+        "1.8° step (200 steps/rev)",
+        "Rated current approx. 1.5 A per phase",
+        "Holding torque approx. 0.4 N·m",
+        "4-wire bipolar, detachable cable"
+      ],
+      "image": "/products/nema-17-stepper-motor.svg",
+      "sort": 31,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-NEMA17",
+          "price": 1290,
+          "compareAtPrice": null,
+          "stock": 17,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "pololu-a4988-stepper-driver",
+      "title": "Pololu A4988 Stepper Motor Driver Carrier",
+      "brand": "Pololu",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["stepper", "3d-printing", "cnc", "5v", "3v3"],
+      "summary": "Simple step/direction driver for NEMA 17.",
+      "description": "A small, proven driver board for bipolar steppers. Send step and direction pulses from any microcontroller and set the current with a trim pot.",
+      "specs": [
+        "Allegro A4988 driver IC",
+        "8–35 V motor supply",
+        "Up to approx. 1 A per phase without cooling",
+        "Microstepping down to 1/16",
+        "3.3 and 5 V logic"
+      ],
+      "image": "/products/pololu-a4988-stepper-driver.svg",
+      "sort": 32,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-A4988-1",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 22,
+          "threshold": 5
+        },
+        {
+          "title": "5-pack",
+          "sku": "EL-A4988-5",
+          "price": 3990,
+          "compareAtPrice": null,
+          "stock": 6,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "bigtreetech-tmc2209-driver",
+      "title": "BIGTREETECH TMC2209 V1.3 Stepper Driver",
+      "brand": "BIGTREETECH",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "advanced",
+      "featured": false,
+      "tags": ["stepper", "3d-printing", "silent", "uart"],
+      "summary": "Quiet, smooth stepper driver with UART control.",
+      "description": "A modern driver that makes steppers almost silent and allows current and settings to be changed in software. A popular upgrade for 3D printers.",
+      "specs": [
+        "Trinamic TMC2209",
+        "Up to approx. 2 A RMS per phase",
+        "StealthChop2 silent mode, StallGuard4",
+        "UART configuration",
+        "Microstepping up to 1/256"
+      ],
+      "image": "/products/bigtreetech-tmc2209-driver.svg",
+      "sort": 33,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-TMC2209-1",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 15,
+          "threshold": 5
+        },
+        {
+          "title": "4-pack",
+          "sku": "EL-TMC2209-4",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 5,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "l298n-dual-motor-driver",
+      "title": "L298N Dual H-Bridge Motor Driver Module",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["5v", "12v", "dc-motor", "beginner", "robotics"],
+      "summary": "Rugged driver for two DC motors.",
+      "description": "A classic heatsinked module that runs two DC motors forwards and backwards, or one stepper. Bulky and less efficient, but forgiving and easy to wire.",
+      "specs": [
+        "ST L298N dual H-bridge",
+        "Motor supply 5–35 V",
+        "Up to 2 A per channel",
+        "Onboard 5 V regulator",
+        "Screw terminals"
+      ],
+      "image": "/products/l298n-dual-motor-driver.svg",
+      "sort": 34,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-L298N",
+          "price": 490,
+          "compareAtPrice": null,
+          "stock": 38,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "sparkfun-tb6612fng-motor-driver",
+      "title": "SparkFun Motor Driver – Dual TB6612FNG",
+      "brand": "SparkFun",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["3v3", "5v", "dc-motor", "robotics", "efficient"],
+      "summary": "Small, efficient driver for two motors.",
+      "description": "A compact dual motor driver that wastes far less power than older modules, so batteries last longer. Ideal for small two-wheel robots.",
+      "specs": [
+        "Toshiba TB6612FNG",
+        "Motor supply up to 15 V",
+        "1.2 A per channel (3.2 A peak)",
+        "PWM speed control, standby pin",
+        "2.7–5.5 V logic"
+      ],
+      "image": "/products/sparkfun-tb6612fng-motor-driver.svg",
+      "sort": 35,
+      "variants": [
+        {
+          "title": "With headers",
+          "sku": "EL-TB6612",
+          "price": 1290,
+          "compareAtPrice": null,
+          "stock": 28,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "adafruit-drv8833-motor-driver",
+      "title": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "brand": "Adafruit",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["3v3", "dc-motor", "stepper", "low-voltage", "robotics"],
+      "summary": "Tiny driver for low-voltage motors.",
+      "description": "A breadboard-friendly driver for two small DC motors or one stepper. Works well with 3.3 V boards such as the Pico and runs from AA batteries.",
+      "specs": [
+        "TI DRV8833 dual H-bridge",
+        "Motor supply 2.7–10.8 V",
+        "1.2 A per channel (2 A peak)",
+        "Built-in protection",
+        "Breadboard-friendly"
+      ],
+      "image": "/products/adafruit-drv8833-motor-driver.svg",
+      "sort": 36,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-DRV8833",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 31,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "adafruit-pca9685-servo-driver",
+      "title": "Adafruit 16-Channel PWM / Servo Driver (PCA9685)",
+      "brand": "Adafruit",
+      "category": "motors-robotics",
+      "kind": "driver",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["i2c", "servo", "pwm", "robotics", "5v", "3v3"],
+      "summary": "Control up to 16 servos with two wires.",
+      "description": "Frees your microcontroller from servo timing. Connect over I2C and drive up to 16 servos or LEDs, handy for robot arms, hexapods and light shows.",
+      "specs": [
+        "NXP PCA9685, 12-bit PWM",
+        "16 channels, chainable",
+        "I2C interface",
+        "3–5 V logic, separate servo power terminal"
+      ],
+      "image": "/products/adafruit-pca9685-servo-driver.svg",
+      "sort": 37,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-PCA9685",
+          "price": 1790,
+          "compareAtPrice": null,
+          "stock": 12,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "2wd-robot-chassis-kit",
+      "title": "2WD Robot Car Chassis Kit",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "chassis",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["robotics", "beginner", "diy", "tt-motor"],
+      "summary": "Two-wheel base to build your first robot.",
+      "description": "An acrylic base with two TT gear motors, wheels, a caster and a battery box. Add a board, driver and sensors to create a moving robot.",
+      "specs": [
+        "Acrylic plate with mounting holes",
+        "2x TT gear motors with wheels",
+        "Front caster wheel",
+        "4x AA battery holder, screws and spacers"
+      ],
+      "image": "/products/2wd-robot-chassis-kit.svg",
+      "sort": 38,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-CHASSIS-2WD",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 26,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "4wd-robot-chassis-kit",
+      "title": "4WD Robot Car Chassis Kit",
+      "brand": "Generic",
+      "category": "motors-robotics",
+      "kind": "chassis",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["robotics", "4wd", "diy", "tt-motor"],
+      "summary": "Sturdy four-wheel base with room to grow.",
+      "description": "A two-deck chassis with four driven wheels for better grip and space for extra boards, sensors and a larger battery.",
+      "specs": [
+        "Two-layer acrylic chassis",
+        "4x TT gear motors with wheels",
+        "Mounting holes for UNO and Pi",
+        "Battery holder, screws and spacers"
+      ],
+      "image": "/products/4wd-robot-chassis-kit.svg",
+      "sort": 39,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-CHASSIS-4WD",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 10,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "arduino-starter-kit",
+      "title": "Arduino Starter Kit",
+      "brand": "Arduino",
+      "category": "learning-kits",
+      "kind": "kit-box",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["beginner", "arduino-ide", "projects-book", "schools", "5v"],
+      "summary": "The official kit with a printed project book.",
+      "description": "Arduino's own boxed kit: a board, a breadboard, components and a hardcover book that walks learners through 15 guided projects, from a blinking light to a simple instrument.",
+      "specs": [
+        "Arduino UNO board included",
+        "Printed project book with 15 projects",
+        "Breadboard, motors, sensors, LEDs, LCD",
+        "Multi-language edition"
+      ],
+      "image": "/products/arduino-starter-kit.svg",
+      "sort": 40,
+      "variants": [
+        {
+          "title": "Multi-language",
+          "sku": "EL-KIT-ARD-STARTER",
+          "price": 10490,
+          "compareAtPrice": 11690,
+          "stock": 11,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "elegoo-uno-r3-super-starter-kit",
+      "title": "ELEGOO UNO R3 Super Starter Kit",
+      "brand": "ELEGOO",
+      "category": "learning-kits",
+      "kind": "kit-box",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["beginner", "arduino-ide", "budget", "5v"],
+      "summary": "Budget-friendly box packed with parts.",
+      "description": "A good-value kit with an UNO-compatible board and a big box of parts, plus downloadable lessons. Popular with self-learners who want lots to experiment with.",
+      "specs": [
+        "UNO R3-compatible board",
+        "Over 200 components incl. LCD, servo, sensors",
+        "Downloadable tutorials",
+        "Storage case"
+      ],
+      "image": "/products/elegoo-uno-r3-super-starter-kit.svg",
+      "sort": 41,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-KIT-ELEGOO-SUPER",
+          "price": 3990,
+          "compareAtPrice": 4490,
+          "stock": 24,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "bbc-microbit-v2-go",
+      "title": "BBC micro:bit V2 Go",
+      "brand": "Micro:bit Educational Foundation",
+      "category": "learning-kits",
+      "kind": "board-microbit",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["beginner", "kids", "makecode", "python", "schools", "gift"],
+      "summary": "Everything to start coding on day one.",
+      "description": "A ready-to-go pack with a micro:bit V2, USB cable, battery holder and batteries. Unwrap, plug in and start coding in minutes.",
+      "specs": [
+        "BBC micro:bit V2 board",
+        "USB cable",
+        "2x AAA battery holder and batteries",
+        "Quick-start leaflet"
+      ],
+      "image": "/products/bbc-microbit-v2-go.svg",
+      "sort": 42,
+      "variants": [
+        {
+          "title": "Single pack",
+          "sku": "EL-MICROBIT-GO",
+          "price": 1990,
+          "compareAtPrice": null,
+          "stock": 52,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "kitronik-inventors-kit-pico",
+      "title": "Kitronik Inventor's Kit for Raspberry Pi Pico",
+      "brand": "Kitronik",
+      "category": "learning-kits",
+      "kind": "kit-box",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["micropython", "beginner", "pico", "schools"],
+      "summary": "Guided MicroPython experiments for the Pico.",
+      "description": "A boxed set of components and a guide with step-by-step experiments for learning MicroPython on the Pico. Choose it with or without a board.",
+      "specs": [
+        "Breadboard, LEDs, buzzer, motor, sensors",
+        "Printed experiment guide",
+        "Board not included in kit-only option",
+        "Bundle option adds a Pico 2 H"
+      ],
+      "image": "/products/kitronik-inventors-kit-pico.svg",
+      "sort": 43,
+      "variants": [
+        {
+          "title": "Kit only",
+          "sku": "EL-KIT-KITRONIK-PICO",
+          "price": 3490,
+          "compareAtPrice": null,
+          "stock": 13,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "elegoo-smart-robot-car-kit-v4",
+      "title": "ELEGOO Smart Robot Car Kit V4.0",
+      "brand": "ELEGOO",
+      "category": "learning-kits",
+      "kind": "chassis",
+      "level": "intermediate",
+      "featured": true,
+      "tags": [
+        "robotics",
+        "arduino-ide",
+        "camera",
+        "line-follower",
+        "ultrasonic"
+      ],
+      "summary": "Complete robot car with camera and sensors.",
+      "description": "A complete robot car kit that teaches line following, obstacle avoidance and remote control. Includes a camera module and app control for extra fun.",
+      "specs": [
+        "UNO R3-compatible controller",
+        "Ultrasonic sensor, line tracking module, camera",
+        "4WD chassis with TT motors",
+        "Rechargeable battery pack and charger",
+        "App and IR remote control"
+      ],
+      "image": "/products/elegoo-smart-robot-car-kit-v4.svg",
+      "sort": 44,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-KIT-ELEGOO-CAR4",
+          "price": 6990,
+          "compareAtPrice": null,
+          "stock": 7,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "arduino-alvik",
+      "title": "Arduino Alvik",
+      "brand": "Arduino",
+      "category": "learning-kits",
+      "kind": "chassis",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["robotics", "micropython", "schools", "esp32", "arduino-ide"],
+      "summary": "Ready-built educational robot for classrooms.",
+      "description": "An assembled, sensor-packed robot designed for schools. Program it in MicroPython or the Arduino IDE to explore navigation, sensing and simple AI concepts.",
+      "specs": [
+        "Nano ESP32 controller",
+        "ToF distance, colour, line and IMU sensors",
+        "Two geared motors with encoders",
+        "Rechargeable battery",
+        "LEGO Technic and servo mounting points"
+      ],
+      "image": "/products/arduino-alvik.svg",
+      "sort": 45,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-KIT-ALVIK",
+          "price": 15990,
+          "compareAtPrice": null,
+          "stock": 3,
+          "threshold": 2
+        }
+      ]
+    },
+    {
+      "slug": "seeed-grove-beginner-kit-arduino",
+      "title": "Seeed Grove Beginner Kit for Arduino",
+      "brand": "Seeed Studio",
+      "category": "learning-kits",
+      "kind": "kit-box",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["beginner", "grove", "no-soldering", "arduino-ide"],
+      "summary": "Plug-and-play sensors, no breadboard needed.",
+      "description": "Ten pre-wired modules on a single board, so learners can try sensors and outputs straight away without wiring mistakes. Snap modules out later for your own projects.",
+      "specs": [
+        "Arduino-compatible board on one PCB",
+        "10 Grove modules incl. OLED, buzzer, light and sound",
+        "Grove cables included",
+        "Online course materials"
+      ],
+      "image": "/products/seeed-grove-beginner-kit-arduino.svg",
+      "sort": 46,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-KIT-GROVE-BEGIN",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 19,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-27w-usb-c-power-supply",
+      "title": "Raspberry Pi 27W USB-C Power Supply",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "psu",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["power", "usb-c", "pi5", "eu-plug"],
+      "summary": "Official supply that unlocks full Pi 5 USB power.",
+      "description": "The official power supply for Raspberry Pi 5. It delivers 5 A at 5.1 V, so the Pi can run USB drives and accessories at full power.",
+      "specs": [
+        "Output 5.1 V / 5 A (27 W) USB-C PD",
+        "Also supports 9, 12 and 15 V",
+        "EU plug, 1.2 m cable",
+        "White or black"
+      ],
+      "image": "/products/raspberry-pi-27w-usb-c-power-supply.svg",
+      "sort": 47,
+      "variants": [
+        {
+          "title": "White",
+          "sku": "EL-PSU27-WHITE",
+          "price": 1390,
+          "compareAtPrice": null,
+          "stock": 48,
+          "threshold": 10
+        },
+        {
+          "title": "Black",
+          "sku": "EL-PSU27-BLACK",
+          "price": 1390,
+          "compareAtPrice": null,
+          "stock": 22,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-45w-usb-c-power-supply",
+      "title": "Raspberry Pi 45W USB-C Power Supply",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "psu",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["power", "usb-c", "laptop", "eu-plug"],
+      "summary": "Higher-power official USB-C supply.",
+      "description": "A more powerful official USB-C supply that covers Raspberry Pi 5 and other USB-C devices such as tablets and small laptops.",
+      "specs": [
+        "Up to 45 W USB-C Power Delivery",
+        "5.1 V / 5 A profile for Raspberry Pi 5",
+        "EU plug",
+        "White"
+      ],
+      "image": "/products/raspberry-pi-45w-usb-c-power-supply.svg",
+      "sort": 48,
+      "variants": [
+        {
+          "title": "White",
+          "sku": "EL-PSU45-WHITE",
+          "price": 1690,
+          "compareAtPrice": null,
+          "stock": 15,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-5-case",
+      "title": "Raspberry Pi Case for Raspberry Pi 5",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "case",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["case", "pi5", "fan"],
+      "summary": "Official snap-together case with built-in fan.",
+      "description": "The official two-part case for Raspberry Pi 5, with a temperature-controlled fan and easy access to all ports and the microSD slot.",
+      "specs": [
+        "Fits Raspberry Pi 5",
+        "Integrated cooling fan",
+        "Stackable lid",
+        "Red/White or Black"
+      ],
+      "image": "/products/raspberry-pi-5-case.svg",
+      "sort": 49,
+      "variants": [
+        {
+          "title": "Red/White",
+          "sku": "EL-CASE5-REDWHITE",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 37,
+          "threshold": 5
+        },
+        {
+          "title": "Black",
+          "sku": "EL-CASE5-BLACK",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 29,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-active-cooler",
+      "title": "Raspberry Pi Active Cooler",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "cooler",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["cooling", "pi5", "fan"],
+      "summary": "Clip-on heatsink and fan for Raspberry Pi 5.",
+      "description": "Keeps a Raspberry Pi 5 running at full speed under heavy load. It clips on with spring pins and plugs into the board's fan connector.",
+      "specs": [
+        "Aluminium heatsink with blower fan",
+        "PWM fan speed control",
+        "Spring-loaded push pins",
+        "For Raspberry Pi 5"
+      ],
+      "image": "/products/raspberry-pi-active-cooler.svg",
+      "sort": 50,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-COOLER5",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 44,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-microsd-card",
+      "title": "Raspberry Pi microSD Card (A2)",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "sdcard",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["storage", "microsd", "a2", "pi5"],
+      "summary": "Fast, tested storage for your Pi.",
+      "description": "Official high-speed microSD cards rated A2, tested to work well with Raspberry Pi. Available blank or with Raspberry Pi OS ready to boot.",
+      "specs": [
+        "Class A2, U3, V30",
+        "Tested with Raspberry Pi 5",
+        "SDR104 bus mode support",
+        "32, 64 or 128 GB"
+      ],
+      "image": "/products/raspberry-pi-microsd-card.svg",
+      "sort": 51,
+      "variants": [
+        {
+          "title": "32 GB",
+          "sku": "EL-SD-32",
+          "price": 1190,
+          "compareAtPrice": null,
+          "stock": 55,
+          "threshold": 10
+        },
+        {
+          "title": "64 GB",
+          "sku": "EL-SD-64",
+          "price": 1690,
+          "compareAtPrice": null,
+          "stock": 40,
+          "threshold": 10
+        },
+        {
+          "title": "128 GB",
+          "sku": "EL-SD-128",
+          "price": 2690,
+          "compareAtPrice": null,
+          "stock": 9,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "micro-hdmi-to-hdmi-cable",
+      "title": "Raspberry Pi Micro-HDMI to HDMI Cable 1 m",
+      "brand": "Raspberry Pi",
+      "category": "accessories",
+      "kind": "wires",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["cable", "hdmi", "pi5", "pi4", "4k"],
+      "summary": "Connect a Pi 4 or Pi 5 to a monitor.",
+      "description": "The official cable for connecting the micro-HDMI port on a Raspberry Pi 4, 5 or 500 to a standard HDMI screen or TV.",
+      "specs": [
+        "Micro-HDMI (type D) to HDMI (type A)",
+        "4Kp60 capable",
+        "1 m length",
+        "White"
+      ],
+      "image": "/products/micro-hdmi-to-hdmi-cable.svg",
+      "sort": 52,
+      "variants": [
+        {
+          "title": "White, 1 m",
+          "sku": "EL-HDMI-1M",
+          "price": 590,
+          "compareAtPrice": null,
+          "stock": 39,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "solderless-breadboard-830",
+      "title": "Solderless Breadboard 830 Points",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "breadboard",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["prototyping", "beginner", "no-soldering"],
+      "summary": "Build circuits without solder.",
+      "description": "A full-size breadboard for quick prototyping. Push components and wires in, test your idea, and rearrange as often as you like.",
+      "specs": [
+        "830 tie points",
+        "Two power rails each side",
+        "Self-adhesive back",
+        "Approx. 165 x 55 mm"
+      ],
+      "image": "/products/solderless-breadboard-830.svg",
+      "sort": 53,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-BB830-1",
+          "price": 390,
+          "compareAtPrice": null,
+          "stock": 60,
+          "threshold": 10
+        },
+        {
+          "title": "3-pack",
+          "sku": "EL-BB830-3",
+          "price": 990,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "dupont-jumper-wire-set",
+      "title": "Dupont Jumper Wire Set (120 pcs)",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "wires",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["prototyping", "beginner", "dupont"],
+      "summary": "Male and female jumpers for any breadboard project.",
+      "description": "Three 40-strand ribbons of jumper wires, male-to-male, male-to-female and female-to-female. Peel off what you need to link boards, sensors and breadboards.",
+      "specs": [
+        "3x 40 wires: M-M, M-F, F-F",
+        "2.54 mm Dupont ends",
+        "Multi-colour",
+        "Choose 10, 20 or 30 cm length"
+      ],
+      "image": "/products/dupont-jumper-wire-set.svg",
+      "sort": 54,
+      "variants": [
+        {
+          "title": "10 cm",
+          "sku": "EL-JUMPER-10",
+          "price": 590,
+          "compareAtPrice": null,
+          "stock": 34,
+          "threshold": 10
+        },
+        {
+          "title": "20 cm",
+          "sku": "EL-JUMPER-20",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 51,
+          "threshold": 10
+        },
+        {
+          "title": "30 cm",
+          "sku": "EL-JUMPER-30",
+          "price": 990,
+          "compareAtPrice": null,
+          "stock": 8,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "resistor-assortment-600",
+      "title": "Resistor Assortment 600 pcs",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "components",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["components", "beginner", "resistors"],
+      "summary": "Every common resistor value in one box.",
+      "description": "Thirty common values, twenty of each, labelled and sorted. Covers LEDs, pull-ups, voltage dividers and almost every beginner circuit.",
+      "specs": [
+        "600 metal-film resistors",
+        "30 values from 10 Ω to 1 MΩ",
+        "1 % tolerance, 1/4 W",
+        "Labelled storage"
+      ],
+      "image": "/products/resistor-assortment-600.svg",
+      "sort": 55,
+      "variants": [
+        {
+          "title": "600 pcs",
+          "sku": "EL-RES-600",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 32,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "led-assortment-5mm",
+      "title": "LED Assortment 5 mm (300 pcs)",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "components",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["components", "beginner", "leds"],
+      "summary": "Bright LEDs in six colours.",
+      "description": "Plenty of 5 mm LEDs in common colours for indicators, traffic lights and light shows. Pair with the resistor box to get going.",
+      "specs": [
+        "300 LEDs, 5 mm",
+        "Red, green, blue, yellow, white, orange",
+        "Typical forward current 20 mA",
+        "Sorted storage box"
+      ],
+      "image": "/products/led-assortment-5mm.svg",
+      "sort": 56,
+      "variants": [
+        {
+          "title": "300 pcs",
+          "sku": "EL-LED-300",
+          "price": 590,
+          "compareAtPrice": null,
+          "stock": 27,
+          "threshold": 5
+        }
+      ]
+    },
+    {
+      "slug": "soldering-starter-kit",
+      "title": "Adjustable Soldering Starter Kit 60 W",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "tool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["tools", "soldering", "beginner"],
+      "summary": "Everything to solder your first headers.",
+      "description": "A temperature-adjustable iron with a stand, spare tips, solder and desoldering pump. Enough to solder headers onto boards and make simple repairs.",
+      "specs": [
+        "60 W iron, 200–450 °C adjustable",
+        "Stand with cleaning sponge",
+        "5 assorted tips",
+        "Lead-free solder wire, desoldering pump",
+        "EU plug"
+      ],
+      "image": "/products/soldering-starter-kit.svg",
+      "sort": 57,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOLDER-KIT",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 0,
+          "threshold": 3
+        }
+      ]
+    },
+    {
+      "slug": "aa-battery-holder",
+      "title": "AA Battery Holder with Switch",
+      "brand": "Generic",
+      "category": "accessories",
+      "kind": "components",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["power", "battery", "robotics"],
+      "summary": "Portable power for robots and gadgets.",
+      "description": "A battery box with an on/off switch and wire leads, ideal for powering robot cars and outdoor projects. Batteries not included.",
+      "specs": [
+        "Holds 4x or 6x AA cells",
+        "On/off switch",
+        "Wire leads",
+        "Batteries not included"
+      ],
+      "image": "/products/aa-battery-holder.svg",
+      "sort": 58,
+      "variants": [
+        {
+          "title": "4x AA",
+          "sku": "EL-BATT-4AA",
+          "price": 190,
+          "compareAtPrice": null,
+          "stock": 46,
+          "threshold": 10
+        },
+        {
+          "title": "6x AA",
+          "sku": "EL-BATT-6AA",
+          "price": 290,
+          "compareAtPrice": null,
+          "stock": 21,
+          "threshold": 10
+        }
+      ]
+    },
+    {
+      "slug": "kitronik-edge-connector-breakout-microbit",
+      "title": "Kitronik Edge Connector Breakout for micro:bit",
+      "brand": "Kitronik",
+      "category": "accessories",
+      "kind": "components",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["microbit", "breadboard", "schools", "kids"],
+      "summary": "Access every micro:bit pin from a breadboard.",
+      "description": "Slot in a micro:bit and get all of its pins on standard headers, so you can connect breadboards, sensors and servos with jumper wires.",
+      "specs": [
+        "Fits BBC micro:bit V1 and V2",
+        "All edge pins broken out to 2.54 mm headers",
+        "Power and ground rails",
+        "Pre-built, no soldering"
+      ],
+      "image": "/products/kitronik-edge-connector-breakout-microbit.svg",
+      "sort": 59,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-MB-EDGE",
+          "price": 690,
+          "compareAtPrice": null,
+          "stock": 24,
+          "threshold": 5
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "slug": "robot-starter-bundle",
+      "title": "Robot Starter Bundle",
+      "promise": "Build a robot that follows lines and dodges obstacles in a weekend.",
+      "description": "Everything for a first two-wheel robot: an UNO R4 WiFi brain, a 2WD chassis with motors, a motor driver, eyes (ultrasonic) and a line sensor. No soldering; you only need four AA batteries and a screwdriver.",
+      "level": "beginner",
+      "image": "/bundles/robot-starter-bundle.svg",
+      "price": 6690,
+      "items": [
+        {
+          "sku": "EL-UNO-R4-WIFI",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-CHASSIS-2WD",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-TB6612",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-HCSR04-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-LINE-5CH",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-BATT-4AA",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        }
+      ],
+      "sort": 1
+    },
+    {
+      "slug": "raspberry-pi-5-desktop-bundle",
+      "title": "Raspberry Pi 5 Desktop Bundle",
+      "promise": "A complete, quiet Pi 5 computer: just add a screen, keyboard and mouse.",
+      "description": "A complete, quiet Linux desktop: Raspberry Pi 5 with 8 GB, the official case with its fan, the 27 W power supply, a 64 GB card and an HDMI cable. Add a keyboard, mouse and screen.",
+      "level": "beginner",
+      "image": "/bundles/raspberry-pi-5-desktop-bundle.svg",
+      "price": 21590,
+      "items": [
+        {
+          "sku": "EL-PI5-8GB",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-PSU27-WHITE",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-CASE5-REDWHITE",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SD-64",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-HDMI-1M",
+          "quantity": 1
+        }
+      ],
+      "sort": 2
+    },
+    {
+      "slug": "weather-station-bundle",
+      "title": "Weather Station Bundle",
+      "promise": "Log temperature, humidity and pressure to your phone over Wi-Fi.",
+      "description": "Measure temperature, humidity and air pressure indoors and outdoors and see them on your phone over Wi-Fi. Built around an ESP32-S3, a BME280 and a waterproof probe.",
+      "level": "intermediate",
+      "image": "/bundles/weather-station-bundle.svg",
+      "price": 4190,
+      "items": [
+        {
+          "sku": "EL-ESP32S3-N8R8",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-BME280",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-DS18B20-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-BB830-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        }
+      ],
+      "sort": 3
+    },
+    {
+      "slug": "first-circuits-microbit-bundle",
+      "title": "First Circuits Bundle (micro:bit)",
+      "promise": "Kids light LEDs, move a servo and code their first gadget, no soldering.",
+      "description": "For ages 8 and up: a micro:bit Go, a breadboard adapter, LEDs, resistors and a small servo for the first blinking, beeping and moving projects in MakeCode.",
+      "level": "beginner",
+      "image": "/bundles/first-circuits-microbit-bundle.svg",
+      "price": 4490,
+      "items": [
+        {
+          "sku": "EL-MICROBIT-GO",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-MB-EDGE",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-BB830-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-10",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-LED-300",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-RES-600",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SG90-1",
+          "quantity": 1
+        }
+      ],
+      "sort": 4
+    },
+    {
+      "slug": "pico-2-w-smart-home-bundle",
+      "title": "Pico 2 W Smart Home Bundle",
+      "promise": "Sense motion, climate and thirsty plants, then get alerts over Wi-Fi.",
+      "description": "Small Wi-Fi sensors for the home: a Pico 2 WH with headers, temperature and humidity, motion, soil moisture and a servo to open things, all on a breadboard.",
+      "level": "beginner",
+      "image": "/bundles/pico-2-w-smart-home-bundle.svg",
+      "price": 3190,
+      "items": [
+        {
+          "sku": "EL-PICO2-WH",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-DHT22-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-PIR-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOIL-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SG90-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-BB830-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        }
+      ],
+      "sort": 5
+    },
+    {
+      "slug": "classroom-pack-microbit",
+      "title": "Classroom Pack (10 × micro:bit)",
+      "promise": "Equip a class of 10 to 20 pupils for a term of hands-on coding.",
+      "description": "Ten micro:bit Go sets with breakout boards, breadboards, wires and LEDs: enough for a class of 20 working in pairs.",
+      "level": "beginner",
+      "image": "/bundles/classroom-pack-microbit.svg",
+      "price": 23490,
+      "items": [
+        {
+          "sku": "EL-MICROBIT-GO",
+          "quantity": 10
+        },
+        {
+          "sku": "EL-MB-EDGE",
+          "quantity": 5
+        },
+        {
+          "sku": "EL-BB830-3",
+          "quantity": 2
+        },
+        {
+          "sku": "EL-JUMPER-10",
+          "quantity": 2
+        },
+        {
+          "sku": "EL-LED-300",
+          "quantity": 2
+        }
+      ],
+      "sort": 6
+    }
+  ],
+  "promotions": [
+    {
+      "title": "Maker code",
+      "kind": "coupon",
+      "code": "MAKER10",
+      "percent": 10,
+      "active": true
+    },
+    {
+      "title": "Parts bin",
+      "kind": "multi-buy",
+      "percent": 10,
+      "min_distinct": 3,
+      "categories": ["sensors", "motors-robotics", "accessories"],
+      "active": true
+    },
+    {
+      "title": "Free jumper wires",
+      "kind": "gift",
+      "threshold": 6000,
+      "gift_sku": "EL-JUMPER-10",
+      "active": true
+    }
+  ],
+  "monthlyBox": {
+    "title": "Monthly Learning Kit Box",
+    "price": 2900,
+    "summary": "A new hands-on electronics project every month, built around one Pico 2 W that you keep.",
+    "bundle": "pico-2-w-smart-home-bundle",
+    "themes": [
+      {
+        "month": 1,
+        "title": "Hello, hardware",
+        "summary": "Set up the Pico 2 W, blink LEDs and read a button with MicroPython.",
+        "parts": "EL-PICO2-WH*1,EL-BB830-1*1,EL-JUMPER-20*1,EL-LED-300*1,EL-RES-600*1"
+      },
+      {
+        "month": 2,
+        "title": "Room climate monitor",
+        "summary": "Measure temperature, humidity and pressure and show them on a web page.",
+        "parts": "EL-BME280*1,EL-DHT22-1*1,EL-DS18B20-1*1,EL-JUMPER-10*1"
+      },
+      {
+        "month": 3,
+        "title": "Motion alarm",
+        "summary": "Detect movement and distance, flash lights, wave a flag and send a Wi-Fi alert to your phone.",
+        "parts": "EL-PIR-1*1,EL-HCSR04-1*1,EL-VL53L0X*1,EL-SG90-1*1,EL-LED-300*1"
+      },
+      {
+        "month": 4,
+        "title": "Make it move",
+        "summary": "Drive servos and small motors to build a waving flag and a mini fan.",
+        "parts": "EL-SG90-1*3,EL-TT-4*1,EL-N20-100*1,EL-DRV8833*1,EL-BATT-4AA*1"
+      },
+      {
+        "month": 5,
+        "title": "Plant guardian",
+        "summary": "Watch soil moisture and temperature and get a reminder when plants are thirsty.",
+        "parts": "EL-SOIL-1*2,EL-DS18B20-1*1,EL-DHT22-1*1,EL-SG90-1*1,EL-BATT-4AA*1,EL-BB830-1*1,EL-JUMPER-10*1"
+      },
+      {
+        "month": 6,
+        "title": "Line-following robot",
+        "summary": "Combine earlier parts with a chassis and line sensor to build a self-driving robot.",
+        "parts": "EL-CHASSIS-2WD*1,EL-LINE-5CH*1,EL-DRV8833*1,EL-HCSR04-1*1"
+      }
+    ]
+  }
+}

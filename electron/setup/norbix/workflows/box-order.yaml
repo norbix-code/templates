@@ -1,0 +1,156 @@
+# Workflow "Box order" (applied by setup/apply.mjs, key boxOrder).
+#
+# This month's Monthly learning kit box for one subscriber: {subscriptionId}.
+# Started by "Monthly kit box" (Scheduler, daily) when the box day came, and by
+# the shop right after someone subscribes (box 1).
+#   subscription, box -> order (the theme of box N: month N of the plan, then
+#   again from 1; parts as stock lines; stock is held when the customer pays)
+#   -> insert it -> the subscription moves on 30 days -> email "Monthly box ready".
+
+schemaVersion: '1'
+name: Box order
+description: Make this month's Monthly learning kit box order for one subscriber and email the pay link.
+executionIdentityId: ${identities.automation}
+inputs:
+  type: object
+  required: [subscriptionId]
+  properties:
+    subscriptionId: { type: string }
+steps:
+  - id: subscription
+    kind: database.find
+    name: The subscription
+    next: box
+    config:
+      collection: subscriptions
+      filter:
+        _id:
+          $oid: '@Model.Request.subscriptionId'
+        status: active
+      pageSize: 1
+  - id: box
+    kind: database.find
+    name: The monthly box
+    next: plan
+    config:
+      collection: monthly_box
+      pageSize: 1
+  - id: plan
+    kind: transform
+    name: This month's order
+    uses: [subscription, box]
+    next: isDue
+    config:
+      expression: |-
+        if (Steps.subscription.Output.items.Count == 0 || Steps.box.Output.items.Count == 0)
+          return Nbf.Record("due", false);
+        var s = Steps.subscription.Output.items[0];
+        var b = Steps.box.Output.items[0];
+        // Unix time in ms: whole hours since 1970 (the sandbox counts in hours), then minutes and seconds.
+        var utc = DateTime.UtcNow;
+        long now = (long)Nbf.HoursBetween(DateTime.Parse("1970-01-01T00:00:00Z"), utc) * 3600000 + utc.Minute * 60000 + utc.Second * 1000;
+        long number = (long)s.boxes + 1;
+        var themes = b.themes;
+        var theme = themes[(int)((number - 1) % themes.Count)];
+        long price = (long)Math.Round((double)b.price.value * 100);
+        var lines = new List<object>();
+        string items = "";
+        foreach (var part in ((string)theme.parts).Split(',')) {
+          var p = part.Split('*');
+          lines.Add(Nbf.Record("sku", p[0].Trim(), "quantity", long.Parse(p[1].Trim())));
+        }
+        items = "1|Monthly kit box " + number + ": " + (string)theme.title + "|€" + (price / 100.0).ToString("0.00");
+        var order = Nbf.Record(
+          "reference", "EL-BOX-" + (now / 1000).ToString("X"),
+          "status", "awaiting-payment",
+          "source", "monthly-box",
+          "buyer", (string)s.customer,
+          "has_account", true,
+          "subscription", (string)s._id,
+          "email", (string)s.email,
+          "first_name", (string)s.first_name,
+          "last_name", (string)s.last_name,
+          "phone", (string)s.phone,
+          "items", new List<object> { Nbf.Record("type", "bundle", "sku", "", "bundle", "monthly-box", "title", "Monthly kit box " + number + ": " + (string)theme.title, "variant_title", (string)theme.summary, "quantity", 1, "unit_price", price, "line_total", price, "discount", 0) },
+          "stock_lines", lines,
+          "subtotal", Nbf.Record("value", price / 100.0, "currency", "EUR"),
+          "discount", Nbf.Record("value", 0, "currency", "EUR"),
+          "shipping", Nbf.Record("value", 0, "currency", "EUR"),
+          "total", Nbf.Record("value", price / 100.0, "currency", "EUR"),
+          "discount_label", "",
+          "coupon", "",
+          "delivery_method", (string)s.delivery_method,
+          "carrier", (string)s.carrier,
+          "locker_id", (string)s.locker_id,
+          "locker_name", (string)s.locker_name,
+          "country", (string)s.country,
+          "city", (string)s.city,
+          "address", (string)s.address,
+          "postal_code", (string)s.postal_code,
+          "hold_until", now + 14L * 24 * 3600000,
+          "stock_state", "none");
+        return Nbf.Record(
+          "due", true,
+          "order", order,
+          "next", Nbf.Record("boxes", number, "next_box_at", (long)s.next_box_at + 30L * 24 * 3600000),
+          "email", (string)s.email,
+          "first_name", (string)s.first_name,
+          "number", number.ToString(),
+          "theme", (string)theme.title,
+          "summary", (string)theme.summary,
+          "items", items,
+          "total", "€" + (price / 100.0).ToString("0.00"));
+  - id: isDue
+    kind: condition
+    name: An active subscription?
+    uses: [plan]
+    then: insert
+    else: skip
+    config:
+      expression: return (bool)Steps.plan.Output.due;
+  - id: insert
+    kind: database.insert
+    name: The order
+    uses: [plan]
+    next: moveOn
+    config:
+      collection: orders
+      document: '@Model.Steps.plan.Output.order'
+  - id: moveOn
+    kind: database.update
+    name: Next box in 30 days
+    uses: [plan]
+    next: who
+    config:
+      collection: subscriptions
+      id: '@Model.Request.subscriptionId'
+      update: '@Model.Steps.plan.Output.next'
+  - id: who
+    kind: transform
+    name: The email
+    uses: [plan, insert]
+    next: email
+    config:
+      expression: |-
+        var p = Steps.plan.Output;
+        return Nbf.Record("email", (string)p.email, "first_name", (string)p.first_name, "number", (string)p.number,
+          "theme", (string)p.theme, "summary", (string)p.summary, "items", (string)p.items, "total", (string)p.total,
+          "link", "${appUrl}/account/orders/" + (string)Steps.insert.Output.id);
+  - id: email
+    kind: email.send
+    name: Email "Monthly box ready"
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.boxReady}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: skip
+    kind: log
+    name: Not active
+    config:
+      level: info
+      message: The subscription is paused or cancelled; no box this time.

@@ -1,0 +1,205 @@
+// The shapes the shop works with. The server reads them from Norbix
+// (server/catalog.ts) and the browser gets them from /api/catalog.
+// Money is always whole cents (EUR): 2490 means €24.90.
+
+export type CategorySlug =
+  | 'microcontrollers'
+  | 'single-board-computers'
+  | 'sensors'
+  | 'motors-robotics'
+  | 'learning-kits'
+  | 'accessories';
+
+export type Level = 'beginner' | 'intermediate' | 'advanced';
+
+export interface Category {
+  slug: string;
+  title: string;
+  blurb: string;
+}
+
+export interface Variant {
+  id: string;
+  sku: string;
+  title: string;
+  price: number;
+  compareAtPrice: number | null;
+  /** Units the warehouse can still promise (after open holds). Unknown = undefined. */
+  available?: number;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  title: string;
+  brand: string;
+  category: string;
+  kind: string;
+  level: Level;
+  tags: string[];
+  summary: string;
+  description: string;
+  specs: string[];
+  image: string;
+  featured: boolean;
+  variants: Variant[];
+}
+
+export interface BundleItem {
+  sku: string;
+  quantity: number;
+}
+
+export interface Bundle {
+  id: string;
+  slug: string;
+  title: string;
+  promise: string;
+  description: string;
+  level: Level;
+  image: string;
+  price: number;
+  items: BundleItem[];
+}
+
+export type PromotionKind = 'coupon' | 'multi-buy' | 'gift';
+
+export interface Promotion {
+  title: string;
+  kind: PromotionKind;
+  /** coupon: the code the customer types (upper case). */
+  code?: string;
+  percent?: number;
+  /** multi-buy: this many different products from `categories` … */
+  minDistinct?: number;
+  categories?: string[];
+  /** gift: … or this much in goods (cents) adds `giftSku` for free. */
+  threshold?: number;
+  giftSku?: string;
+}
+
+export interface MonthlyBox {
+  title: string;
+  price: number;
+  summary: string;
+  themes: { month: string; title: string; summary: string }[];
+}
+
+export interface Catalog {
+  categories: Category[];
+  products: Product[];
+  bundles: Bundle[];
+  promotions: Promotion[];
+  monthlyBox: MonthlyBox | null;
+}
+
+/** One cart line: a single product variant (sku) or a whole bundle (slug). */
+export interface CartLine {
+  sku?: string;
+  bundle?: string;
+  quantity: number;
+}
+
+export interface PricedLine {
+  key: string;
+  type: 'item' | 'bundle' | 'gift';
+  sku?: string;
+  bundle?: string;
+  title: string;
+  variantTitle: string;
+  image: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+  discount: number;
+  /** What the same things cost one by one (bundles and gifts only). */
+  listValue?: number;
+}
+
+export type DeliveryMethod = 'locker' | 'courier';
+export type Carrier = 'dpd' | 'omniva';
+
+export interface Quote {
+  lines: PricedLine[];
+  subtotal: number;
+  discount: number;
+  discountLabel: string;
+  shipping: number;
+  total: number;
+  freeShippingRemaining: number;
+  currency: 'EUR';
+  /** Units per sku the warehouse must hold for this cart (bundles expanded). */
+  demand: Record<string, number>;
+}
+
+export interface ParcelLocker {
+  id: string;
+  code: string;
+  carrier: Carrier;
+  name: string;
+  city: string;
+  address: string;
+  postalCode: string;
+  country: 'LT';
+}
+
+export interface DeliveryDetails {
+  carrier: Carrier;
+  carrierName: string;
+  method: DeliveryMethod;
+  country: string;
+  city: string;
+  address: string;
+  postalCode: string;
+  lockerId?: string;
+  lockerName?: string;
+}
+
+export interface CheckoutCustomer {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  country?: string;
+  city?: string;
+  address?: string;
+  postalCode?: string;
+}
+
+export interface CheckoutInput {
+  lines: CartLine[];
+  coupon?: string;
+  giftDeclined?: boolean;
+  delivery: DeliveryMethod;
+  carrier: Carrier;
+  lockerId?: string;
+  customer: CheckoutCustomer;
+  acceptedTerms: boolean;
+  /** Yes to "remind me about this cart if I do not finish paying". */
+  remindMe?: boolean;
+}
+
+export type OrderStatus = 'awaiting-payment' | 'paid' | 'shipped' | 'cancelled';
+
+export interface OrderView {
+  id: string;
+  reference: string;
+  status: OrderStatus;
+  createdAt: string;
+  paidAt?: string;
+  email: string;
+  quote: Quote;
+  delivery?: DeliveryDetails;
+  tracking?: string;
+  source: 'shop' | 'monthly-box';
+  /** When unpaid goods go back to the shelf. */
+  holdUntil?: string;
+  canPay: boolean;
+}
+
+export interface ShopConfig {
+  payments: 'simulated' | 'norbix';
+  paymentProvider: string | null;
+  emailMode: 'sandbox';
+  norbixReady: boolean;
+}

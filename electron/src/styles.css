@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/* ──────────────────────────────────────────────────────────────────────
+ * Style guide (the same in every Norbix example project).
+ *
+ * Tailwind 4 reads its theme from this @theme block. Each entry maps a
+ * Tailwind name onto a design token below (:root), so `bg-brand`,
+ * `text-fg-muted`, `rounded-token-lg` and so on follow the tokens.
+ * Only two values change per project: brand and accent.
+ * ────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-brand: var(--admin-primary);
+  --color-brand-hover: var(--admin-primary-hover);
+  --color-brand-fg: var(--admin-primary-fg);
+  --color-accent: var(--admin-accent);
+  --color-app: var(--admin-bg);
+  --color-surface: var(--admin-surface);
+  --color-fg: var(--admin-fg);
+  --color-fg-muted: var(--admin-fg-muted);
+  --color-fg-subtle: var(--admin-fg-subtle);
+  --color-border-token: var(--admin-border);
+  --color-danger: var(--admin-danger);
+  --color-success-bg: var(--admin-success-bg);
+  --color-success-fg: var(--admin-success-fg);
+  --color-error-bg: var(--admin-error-bg);
+  --color-error-fg: var(--admin-error-fg);
+  --color-info-bg: var(--admin-info-bg);
+  --color-info-fg: var(--admin-info-fg);
+  --radius-token: var(--admin-radius);
+  --radius-token-sm: var(--admin-radius-sm);
+  --radius-token-lg: var(--admin-radius-lg);
+  --font-sans: var(--admin-font-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+:root {
+  /* Electron: circuit-board blue and copper orange (also saved in Norbix
+   * for the emails: setup/norbix/project.json). */
+  --admin-primary: #1d4ed8;
+  --admin-primary-hover: #1e40af;
+  --admin-primary-fg: #ffffff;
+  --admin-accent: #ea580c;
+
+  --admin-bg: #f4f7fa;
+  --admin-surface: #ffffff;
+  --admin-fg: #102a43;
+  --admin-fg-muted: #486581;
+  --admin-fg-subtle: #627d98;
+  --admin-border: #d9e2ec;
+
+  --admin-danger: #d64545;
+  --admin-success-bg: #ecfdf3;
+  --admin-success-fg: #1a7f4b;
+  --admin-error-bg: #fef2f2;
+  --admin-error-fg: #b42318;
+  --admin-info-bg: #eff6ff;
+  --admin-info-fg: #1d4ed8;
+
+  --admin-radius: 0.5rem;
+  --admin-radius-sm: 0.375rem;
+  --admin-radius-lg: 0.75rem;
+  --admin-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--admin-font-sans);
+  background: var(--admin-bg);
+  color: var(--admin-fg);
+}
+
+/* The project's name is the logo: big, bold, brand to accent. */
+.wordmark {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    100deg,
+    var(--admin-primary) 10%,
+    var(--admin-accent) 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

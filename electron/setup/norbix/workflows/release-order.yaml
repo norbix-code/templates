@@ -1,0 +1,85 @@
+# Workflow "Release order" (applied by setup/apply.mjs, key releaseOrder).
+#
+# An unpaid order whose hold ran out (started by "Cart reminders"): cancel it
+# and put its stock back on the shelf. {orderId}
+#   order -> isHeld -> cancel (only if still awaiting payment) -> each stock line:
+#   "Release stock line" -> its cart reminders end.
+
+schemaVersion: '1'
+name: Release order
+description: Cancel an unpaid order whose hold ran out and put its stock back.
+executionIdentityId: ${identities.automation}
+inputs:
+  type: object
+  required: [orderId]
+  properties:
+    orderId: { type: string }
+steps:
+  - id: order
+    kind: database.find
+    name: The order
+    next: isHeld
+    config:
+      collection: orders
+      filter:
+        _id:
+          $oid: '@Model.Request.orderId'
+        status: awaiting-payment
+        stock_state: held
+      pageSize: 1
+  - id: isHeld
+    kind: condition
+    name: Unpaid and holding stock?
+    uses: [order]
+    then: cancel
+    else: nothing
+    config:
+      expression: return Steps.order.Output.items.Count > 0;
+  - id: cancel
+    kind: database.update
+    name: Cancel it
+    about: Only if it is still unpaid at this moment (a payment may arrive just now).
+    next: lines
+    config:
+      collection: orders
+      id: '@Model.Request.orderId'
+      filter:
+        status: awaiting-payment
+        stock_state: held
+      update:
+        status: cancelled
+        stock_state: released
+  - id: lines
+    kind: foreach
+    name: Every stock line
+    uses: [order]
+    next: endReminders
+    config:
+      items: '@Model.Steps.order.Output.items[0].stock_lines'
+      body: line
+  - id: line
+    kind: workflow.start
+    name: Release stock line
+    config:
+      workflowRef: ${workflows.releaseLine}
+      wait: true
+      timeoutSeconds: 120
+      payload:
+        sku: '@Model.Item.Value.sku'
+        quantity: '@Model.Item.Value.quantity'
+  - id: endReminders
+    kind: database.update
+    name: No more cart reminders
+    config:
+      collection: cart_recoveries
+      filter:
+        order: '@Model.Request.orderId'
+        state: active
+      update:
+        state: expired
+  - id: nothing
+    kind: log
+    name: Nothing to release
+    config:
+      level: info
+      message: The order is paid, cancelled or holds no stock; nothing changed.

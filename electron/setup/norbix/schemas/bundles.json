@@ -1,0 +1,197 @@
+{
+  "name": "bundles",
+  "note": "\"Buy a bundle and start\": parts that work together, at one bundle price. items = SKUs and quantities.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Bundles",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 120
+      },
+      "slug": {
+        "title": "Address name",
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "promise": {
+        "title": "Promise (one line)",
+        "type": "string",
+        "maxLength": 200
+      },
+      "description": {
+        "title": "Description",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "level": {
+        "title": "Level",
+        "source": "enum",
+        "values": ["beginner", "intermediate", "advanced"],
+        "multiple": false
+      },
+      "image": {
+        "title": "Image path",
+        "type": "string",
+        "maxLength": 200
+      },
+      "price": {
+        "title": "Bundle price",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "items": {
+        "title": "Parts",
+        "type": "array",
+        "description": "SKUs from \"variants\" and how many of each",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "active": {
+        "title": "On sale",
+        "type": "boolean"
+      },
+      "sort": {
+        "title": "Order",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["title", "slug", "price", "items"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Bundles"
+    },
+    "tabs": [
+      {
+        "tabName": "Bundles",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slug",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "promise",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Promise (one line)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "description",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Description"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "level",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Level"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "image",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Image path"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Bundle price"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "active",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "On sale"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "level", "price", "active"],
+    "primary": "title"
+  }
+}

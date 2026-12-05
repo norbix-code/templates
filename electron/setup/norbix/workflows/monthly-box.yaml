@@ -1,0 +1,46 @@
+# Workflow "Monthly kit box" (applied by setup/apply.mjs, key monthlyBox).
+#
+# Daily (Scheduler task "Monthly kit box"): every active subscription whose box
+# day has come gets this month's order ("Box order").
+
+schemaVersion: '1'
+name: Monthly kit box
+description: 'Daily: make the Monthly learning kit box order for every subscriber whose box day has come.'
+executionIdentityId: ${identities.automation}
+steps:
+  - id: now
+    kind: transform
+    name: Due now
+    next: due
+    config:
+      expression: |-
+        // Unix time in ms: whole hours since 1970 (the sandbox counts in hours), then minutes and seconds.
+        var utc = DateTime.UtcNow;
+        long now = (long)Nbf.HoursBetween(DateTime.Parse("1970-01-01T00:00:00Z"), utc) * 3600000 + utc.Minute * 60000 + utc.Second * 1000;
+        return Nbf.Record("status", "active", "next_box_at", Nbf.Record("$lte", now));
+  - id: due
+    kind: database.find
+    name: Subscriptions due
+    uses: [now]
+    next: each
+    config:
+      collection: subscriptions
+      filter: '@Model.Steps.now.Output'
+      pageSize: 100
+  - id: each
+    kind: foreach
+    name: Every one
+    uses: [due]
+    config:
+      items: '@Model.Steps.due.Output.items'
+      body: one
+      concurrency: 5
+  - id: one
+    kind: workflow.start
+    name: Box order
+    config:
+      workflowRef: ${workflows.boxOrder}
+      wait: true
+      timeoutSeconds: 120
+      payload:
+        subscriptionId: '@Model.Item.Value._id'

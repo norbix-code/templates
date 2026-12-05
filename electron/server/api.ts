@@ -1,0 +1,229 @@
+// The shop's JSON API (/api/…). Each route: who may call it, then one call
+// into the module that does the work.
+
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { calculateQuote, InputError } from '../src/domain/pricing.ts';
+import type { ShopConfig } from '../src/domain/types.ts';
+import {
+  currentCustomer,
+  register,
+  requestPasswordReset,
+  requireCustomer,
+  sessionCookie,
+  signIn,
+  signOut,
+} from './accounts.ts';
+import { getCatalog } from './catalog.ts';
+import { norbixReady, settings } from './config.ts';
+import { HttpError, readBody, sendJson } from './http.ts';
+import {
+  customerOrder,
+  customerOrders,
+  payByToken,
+  payOwnOrder,
+  placeOrder,
+  receipt,
+} from './orders.ts';
+import {
+  checkRecoveryCode,
+  previewRecovery,
+  restoreRecovery,
+  stopRecovery,
+} from './recovery.ts';
+import { bookShipment, requireStaff, restockSku, warehouse } from './staff.ts';
+import {
+  changeSubscription,
+  mySubscriptions,
+  subscribe,
+} from './subscriptions.ts';
+import { paymentLabel } from './payments.ts';
+
+// A few tries per minute per address for sign-in, more for the rest.
+const buckets = new Map<string, { count: number; until: number }>();
+function rateLimit(req: IncomingMessage, kind: 'auth' | 'write') {
+  const key = `${req.socket.remoteAddress}:${kind}`;
+  const now = Date.now();
+  let bucket = buckets.get(key);
+  if (!bucket || bucket.until < now)
+    buckets.set(key, (bucket = { count: 0, until: now + 60_000 }));
+  if (++bucket.count > (kind === 'auth' ? 15 : 60))
+    throw new HttpError(429, 'Too many tries. Please wait a minute.');
+}
+
+type Handler = (
+  req: IncomingMessage,
+  res: ServerResponse,
+  params: string[],
+) => Promise<unknown>;
+const routes: [string, RegExp, Handler][] = [];
+const route = (method: string, path: string, handler: Handler) =>
+  routes.push([
+    method,
+    new RegExp(`^${path.replace(/:\w+/g, '([^/]+)')}$`),
+    handler,
+  ]);
+
+route('GET', '/api/config', async (): Promise<ShopConfig> => ({
+  payments: settings.payments,
+  paymentProvider: paymentLabel(),
+  emailMode: 'sandbox',
+  norbixReady: norbixReady(),
+}));
+
+route('GET', '/api/catalog', () => getCatalog());
+
+route('POST', '/api/quote', async (req) => {
+  const body = await readBody(req);
+  const recoveryCodeValid = await checkRecoveryCode(
+    body.coupon,
+    body.lines as never,
+  );
+  return calculateQuote(await getCatalog(), body.lines, {
+    delivery: body.delivery === 'courier' ? 'courier' : 'locker',
+    coupon: typeof body.coupon === 'string' ? body.coupon : '',
+    giftDeclined: body.giftDeclined === true,
+    recoveryCodeValid,
+    allowShortStock: true,
+  });
+});
+
+route('POST', '/api/checkout', async (req) => {
+  const customer = await currentCustomer(req);
+  return placeOrder(await readBody(req), customer);
+});
+
+route('GET', '/api/orders/:token', async (_req, _res, [token]) =>
+  receipt(token),
+);
+route('POST', '/api/orders/:token/pay', async (_req, _res, [token]) =>
+  payByToken(token),
+);
+
+route('POST', '/api/recover/preview', async (req) =>
+  previewRecovery((await readBody(req)).token),
+);
+route('POST', '/api/recover/restore', async (req) =>
+  restoreRecovery((await readBody(req)).token),
+);
+route('POST', '/api/recover/stop', async (req) => {
+  await stopRecovery((await readBody(req)).token);
+  return { ok: true };
+});
+
+route('GET', '/api/auth/me', async (req) => {
+  const c = await currentCustomer(req);
+  return c
+    ? { signedIn: true, ...c, sessionId: undefined }
+    : { signedIn: false };
+});
+route('POST', '/api/auth/sign-in', async (req, res) => {
+  rateLimit(req, 'auth');
+  const session = await signIn(await readBody(req));
+  res.setHeader('Set-Cookie', sessionCookie(session));
+  return { ok: true };
+});
+route('POST', '/api/auth/register', async (req, res) => {
+  rateLimit(req, 'auth');
+  const session = await register(await readBody(req));
+  res.setHeader('Set-Cookie', sessionCookie(session));
+  return { ok: true };
+});
+route('POST', '/api/auth/sign-out', async (req, res) => {
+  await signOut(req);
+  res.setHeader('Set-Cookie', sessionCookie(null));
+  return { ok: true };
+});
+route('POST', '/api/auth/reset', async (req) => {
+  rateLimit(req, 'auth');
+  await requestPasswordReset(await readBody(req));
+  return { ok: true };
+});
+
+route('GET', '/api/account/orders', async (req) =>
+  customerOrders(await requireCustomer(req)),
+);
+route('GET', '/api/account/orders/:id', async (req, _res, [id]) =>
+  customerOrder(await requireCustomer(req), id),
+);
+route('POST', '/api/account/orders/:id/pay', async (req, _res, [id]) =>
+  payOwnOrder(await requireCustomer(req), id),
+);
+route('GET', '/api/account/subscriptions', async (req) =>
+  mySubscriptions(await requireCustomer(req)),
+);
+route('POST', '/api/account/subscriptions', async (req) =>
+  subscribe(await requireCustomer(req), await readBody(req)),
+);
+route('POST', '/api/account/subscriptions/:id', async (req, _res, [id]) =>
+  changeSubscription(
+    await requireCustomer(req),
+    id,
+    (await readBody(req)).status,
+  ),
+);
+
+route('GET', '/api/staff/warehouse', async (req) => {
+  requireStaff(await currentCustomer(req));
+  return warehouse();
+});
+route('POST', '/api/staff/restock', async (req) => {
+  requireStaff(await currentCustomer(req));
+  return restockSku(await readBody(req));
+});
+route('POST', '/api/staff/orders/:id/ship', async (req, _res, [id]) => {
+  requireStaff(await currentCustomer(req));
+  return bookShipment(id);
+});
+
+/** Answers /api/… requests; returns false for any other path. */
+export async function handleApi(
+  req: IncomingMessage,
+  res: ServerResponse,
+): Promise<boolean> {
+  const url = new URL(req.url ?? '/', 'http://localhost');
+  if (!url.pathname.startsWith('/api/')) return false;
+  const method = req.method ?? 'GET';
+  try {
+    if (method === 'POST') {
+      // Only our own pages may post (no cross-site forms).
+      const origin = req.headers.origin;
+      if (
+        origin &&
+        origin !== settings.appUrl &&
+        !origin.startsWith('http://localhost:') &&
+        !origin.startsWith('http://127.0.0.1:')
+      )
+        throw new HttpError(403, 'Requests from other sites are not allowed.');
+      if (!url.pathname.startsWith('/api/auth/')) rateLimit(req, 'write');
+    }
+    for (const [m, pattern, handler] of routes) {
+      const match = m === method && url.pathname.match(pattern);
+      if (match) {
+        sendJson(
+          res,
+          200,
+          await handler(req, res, match.slice(1).map(decodeURIComponent)),
+        );
+        return true;
+      }
+    }
+    throw new HttpError(404, 'Not found.');
+  } catch (error) {
+    const e = error as Error & { status?: number };
+    const known = e instanceof HttpError || e instanceof InputError;
+    const status = known
+      ? e.status!
+      : [401, 403, 429].includes(e.status ?? 0)
+        ? e.status!
+        : 502;
+    if (!known) console.error(`${method} ${url.pathname} failed:`, e.message);
+    sendJson(res, status, {
+      error: known
+        ? e.message
+        : status === 502
+          ? 'The shop could not reach its backend. Please try again.'
+          : 'Not allowed.',
+    });
+    return true;
+  }
+}

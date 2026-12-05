@@ -1,0 +1,242 @@
+{
+  "name": "products",
+  "note": "One product on the shop shelf. Its variants (RAM size, pack size …) are in \"variants\"; its category is a term of the taxonomy \"Product categories\".",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Products",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 160
+      },
+      "slug": {
+        "title": "Address name",
+        "type": "string",
+        "maxLength": 120,
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Used in the shop address: /products/<slug>"
+      },
+      "brand": {
+        "title": "Brand",
+        "type": "string",
+        "maxLength": 80
+      },
+      "category": {
+        "title": "Category",
+        "source": "taxonomy",
+        "taxonomyId": "product-categories",
+        "multiple": false
+      },
+      "kind": {
+        "title": "Drawing kind",
+        "type": "string",
+        "maxLength": 40,
+        "description": "Which neutral illustration the shop draws (public/products/<slug>.svg)"
+      },
+      "level": {
+        "title": "Level",
+        "source": "enum",
+        "values": ["beginner", "intermediate", "advanced"],
+        "multiple": false
+      },
+      "tags": {
+        "title": "Tags",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "summary": {
+        "title": "One-line summary",
+        "type": "string",
+        "maxLength": 240
+      },
+      "description": {
+        "title": "Description",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "specs": {
+        "title": "Specs (one per item)",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "image": {
+        "title": "Image path",
+        "type": "string",
+        "maxLength": 200,
+        "description": "A file in the app (public/), e.g. /products/arduino-uno-r4-wifi.svg"
+      },
+      "featured": {
+        "title": "Featured on the home page",
+        "type": "boolean"
+      },
+      "sort": {
+        "title": "Order on the shelf",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["title", "slug", "category", "level"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Products"
+    },
+    "tabs": [
+      {
+        "tabName": "Products",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slug",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "brand",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Brand"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "category",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Category"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "kind",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Drawing kind"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "level",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Level"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "tags",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Tags"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "text",
+                    "label": "One-line summary"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "description",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Description"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "specs",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Specs (one per item)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "image",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Image path"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "featured",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Featured on the home page"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order on the shelf"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "brand", "category", "level", "featured"],
+    "primary": "title"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "note": "Project-wide settings setup/apply.mjs applies.",
+  "brand": { "main": "#1D4ED8", "accent": "#EA580C" },
+  "brandNote": "Circuit-board blue / copper orange, the same as the app (src/styles.css). Emails use them through @Model.Nbf.BrandMainColorOrDefault / BrandAccentColorOrDefault.",
+  "modules": ["email", "files", "code", "scheduler", "payments", "logs"],
+  "modulesNote": "Database and Membership are always on. Turning email on makes its sandbox ('Test Me') integration: nothing leaves Norbix. Payments is on so a payment provider (test mode) can be connected; until then the shop's payment step is simulated and says so.",
+  "portalUrl": "http://localhost:3215",
+  "portalUrlNote": "Where the shop runs. Norbix puts it in email links (@Model.Project.AdminUrl, password reset) and allows it as an origin. Set APP_URL when you deploy and run setup again.",
+  "signUp": {
+    "inviteOnly": false,
+    "anyoneCanSignUp": true,
+    "defaultRoles": ["authenticated"],
+    "registrationRoles": ["Authenticated"]
+  },
+  "signUpNote": "Anyone may create a customer account (role Authenticated). Shop staff are given the role Shop staff by an administrator (npm run seed -- --users, or Norbix Cloud → Membership)."
+}

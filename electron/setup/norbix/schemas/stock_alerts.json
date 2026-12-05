@@ -1,0 +1,126 @@
+{
+  "name": "stock_alerts",
+  "note": "Written by the shop when a SKU falls to its threshold. A new row starts the workflow \"Low stock alert\" (an email to the warehouse).",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Stock alerts",
+    "properties": {
+      "alert_key": {
+        "title": "Key",
+        "type": "string",
+        "maxLength": 80,
+        "description": "sku + day: one alert per SKU per day"
+      },
+      "sku": {
+        "title": "SKU",
+        "type": "string",
+        "maxLength": 40
+      },
+      "product_title": {
+        "title": "Product",
+        "type": "string",
+        "maxLength": 240
+      },
+      "available": {
+        "title": "Available",
+        "type": "integer",
+        "minimum": 0
+      },
+      "threshold": {
+        "title": "Threshold",
+        "type": "integer",
+        "minimum": 0
+      },
+      "handled": {
+        "title": "Restocked",
+        "type": "boolean"
+      }
+    },
+    "required": ["alert_key", "sku"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Stock alerts"
+    },
+    "tabs": [
+      {
+        "tabName": "Stock alerts",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "alert_key",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Key"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sku",
+                  "meta": {
+                    "widget": "text",
+                    "label": "SKU"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "product_title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Product"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "available",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Available"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "threshold",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Threshold"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "handled",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Restocked"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["sku", "product_title", "available", "handled"],
+    "primary": "sku"
+  }
+}

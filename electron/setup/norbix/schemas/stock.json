@@ -1,0 +1,165 @@
+{
+  "name": "stock",
+  "note": "The warehouse: one row per SKU. available = units the shop can still promise (open orders already hold theirs). Below threshold the shop writes a stock alert.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Stock",
+    "properties": {
+      "sku": {
+        "title": "SKU",
+        "type": "string",
+        "maxLength": 40
+      },
+      "variant": {
+        "title": "Variant",
+        "source": "collection",
+        "collectionId": "variants",
+        "displayField": "sku",
+        "multiple": false
+      },
+      "product_title": {
+        "title": "Product",
+        "type": "string",
+        "maxLength": 160
+      },
+      "variant_title": {
+        "title": "Variant",
+        "type": "string",
+        "maxLength": 80
+      },
+      "available": {
+        "title": "Available",
+        "type": "integer",
+        "minimum": 0
+      },
+      "threshold": {
+        "title": "Low-stock threshold",
+        "type": "integer",
+        "minimum": 0
+      },
+      "bin": {
+        "title": "Shelf / bin",
+        "type": "string",
+        "maxLength": 20
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "string",
+        "maxLength": 40,
+        "description": "Changes on every write; the app writes only when it still matches (no lost updates)"
+      }
+    },
+    "required": ["sku", "available", "threshold"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Stock"
+    },
+    "tabs": [
+      {
+        "tabName": "Stock",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sku",
+                  "meta": {
+                    "widget": "text",
+                    "label": "SKU"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "variant",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Variant"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "product_title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Product"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "variant_title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Variant"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "available",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Available"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "threshold",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Low-stock threshold"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "bin",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Shelf / bin"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "revision",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Revision"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      "sku",
+      "product_title",
+      "variant_title",
+      "available",
+      "threshold"
+    ],
+    "primary": "sku"
+  }
+}

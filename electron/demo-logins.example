@@ -1,0 +1,13 @@
+# Test logins for `npm run seed -- --users`. Copy to demo-logins.local
+# (git-ignored) and choose the passwords yourself (12+ characters).
+# Use example.com addresses: the emails go to the Norbix sandbox anyway.
+
+CUSTOMER_EMAIL=olivia.bennett@example.com
+CUSTOMER_FIRST_NAME=Olivia
+CUSTOMER_LAST_NAME=Bennett
+CUSTOMER_PASSWORD=
+
+WAREHOUSE_EMAIL=lucas.devries@example.com
+WAREHOUSE_FIRST_NAME=Lucas
+WAREHOUSE_LAST_NAME=de Vries
+WAREHOUSE_PASSWORD=

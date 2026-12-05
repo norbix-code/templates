@@ -1,0 +1,182 @@
+{
+  "name": "promotions",
+  "note": "Discounts the cart applies (src/domain/pricing.ts). coupon = a code; multi-buy = N different products from some categories; gift = a free item from a threshold.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Promotions",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 80
+      },
+      "kind": {
+        "title": "Kind",
+        "source": "enum",
+        "values": ["coupon", "multi-buy", "gift"],
+        "multiple": false
+      },
+      "code": {
+        "title": "Code",
+        "type": "string",
+        "maxLength": 30,
+        "pattern": "^[A-Z0-9-]*$"
+      },
+      "percent": {
+        "title": "Percent off",
+        "type": "integer",
+        "minimum": 0
+      },
+      "min_distinct": {
+        "title": "Different products needed",
+        "type": "integer",
+        "minimum": 0
+      },
+      "categories": {
+        "title": "Categories (slugs)",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "threshold": {
+        "title": "Goods worth at least",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "gift_sku": {
+        "title": "Gift SKU",
+        "type": "string",
+        "maxLength": 40
+      },
+      "active": {
+        "title": "Active",
+        "type": "boolean"
+      }
+    },
+    "required": ["title", "kind", "active"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Promotions"
+    },
+    "tabs": [
+      {
+        "tabName": "Promotions",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "kind",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Kind"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "code",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Code"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "percent",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Percent off"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "min_distinct",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Different products needed"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "categories",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Categories (slugs)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "threshold",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Goods worth at least"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "gift_sku",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Gift SKU"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "active",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Active"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "kind", "code", "percent", "active"],
+    "primary": "title"
+  }
+}

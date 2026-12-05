@@ -1,0 +1,337 @@
+// Account: sign in / create an account (Norbix Membership), then the
+// customer's orders and their Monthly kit box.
+
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
+import { api } from '../api.ts';
+import {
+  Badge,
+  Button,
+  Card,
+  Field,
+  inputClass,
+  Notice,
+  Spinner,
+  STATUS_TONE,
+} from '../components/ui.tsx';
+import { formatDate, money, statusLabel } from '../domain/format.ts';
+import type { OrderView } from '../domain/types.ts';
+import { useStore } from '../store.tsx';
+import { OrderView_ } from './Order.tsx';
+
+interface Subscription {
+  id: string;
+  status: string;
+  price: number;
+  nextBoxAt?: string;
+  boxes: number;
+  delivery: string;
+}
+
+function SignIn() {
+  const { refreshMe } = useStore();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<'sign-in' | 'register' | 'reset'>('sign-in');
+  const [form, setForm] = useState({
+    email: '',
+    password: '',
+    firstName: '',
+    lastName: '',
+  });
+  const [terms, setTerms] = useState(false);
+  const [message, setMessage] = useState<{
+    tone: 'error' | 'success';
+    text: string;
+  } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const set =
+    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+      setForm({ ...form, [k]: e.target.value });
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    try {
+      if (mode === 'reset') {
+        await api('/api/auth/reset', { email: form.email });
+        setMessage({
+          tone: 'success',
+          text: 'If there is an account with this email, a reset link is on its way.',
+        });
+      } else {
+        await api(
+          mode === 'register' ? '/api/auth/register' : '/api/auth/sign-in',
+          { ...form, acceptedTerms: terms },
+        );
+        await refreshMe();
+        const next = params.get('next');
+        if (next?.startsWith('/')) navigate(next);
+      }
+    } catch (err) {
+      setMessage({ tone: 'error', text: (err as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-md">
+      <Card className="p-6">
+        <h1 className="text-2xl font-bold">
+          {mode === 'register'
+            ? 'Create an account'
+            : mode === 'reset'
+              ? 'Forgot your password?'
+              : 'Sign in'}
+        </h1>
+        <p className="mt-1 text-sm text-fg-muted">
+          See your orders, pay a monthly kit box, check out faster.
+        </p>
+        <form onSubmit={submit} className="mt-5 space-y-4">
+          {mode === 'register' ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="First name">
+                <input
+                  required
+                  className={inputClass}
+                  value={form.firstName}
+                  onChange={set('firstName')}
+                />
+              </Field>
+              <Field label="Last name">
+                <input
+                  required
+                  className={inputClass}
+                  value={form.lastName}
+                  onChange={set('lastName')}
+                />
+              </Field>
+            </div>
+          ) : null}
+          <Field label="Email">
+            <input
+              required
+              type="email"
+              className={inputClass}
+              value={form.email}
+              onChange={set('email')}
+              autoComplete="email"
+            />
+          </Field>
+          {mode !== 'reset' ? (
+            <Field
+              label="Password"
+              hint={mode === 'register' ? 'At least 12 characters' : undefined}
+            >
+              <input
+                required
+                type="password"
+                className={inputClass}
+                value={form.password}
+                onChange={set('password')}
+                autoComplete={
+                  mode === 'register' ? 'new-password' : 'current-password'
+                }
+              />
+            </Field>
+          ) : null}
+          {mode === 'register' ? (
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                required
+                checked={terms}
+                onChange={(e) => setTerms(e.target.checked)}
+                className="mt-0.5"
+              />{' '}
+              I accept the terms and the privacy notice.
+            </label>
+          ) : null}
+          {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
+          <Button type="submit" className="w-full" disabled={busy}>
+            {mode === 'register'
+              ? 'Create account'
+              : mode === 'reset'
+                ? 'Email me a reset link'
+                : 'Sign in'}
+          </Button>
+        </form>
+        <div className="mt-4 flex justify-between text-sm">
+          <button
+            className="text-brand"
+            onClick={() =>
+              setMode(mode === 'register' ? 'sign-in' : 'register')
+            }
+          >
+            {mode === 'register' ? 'I have an account' : 'Create an account'}
+          </button>
+          {mode === 'sign-in' ? (
+            <button className="text-fg-muted" onClick={() => setMode('reset')}>
+              Forgot password?
+            </button>
+          ) : null}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+export function Account() {
+  const { me, refreshMe } = useStore();
+  const [orders, setOrders] = useState<OrderView[] | null>(null);
+  const [subs, setSubs] = useState<Subscription[]>([]);
+  const load = useCallback(
+    () =>
+      Promise.all([
+        api<OrderView[]>('/api/account/orders').then(setOrders),
+        api<Subscription[]>('/api/account/subscriptions').then(setSubs),
+      ]),
+    [],
+  );
+  useEffect(() => {
+    if (!me.signedIn) return;
+    api<OrderView[]>('/api/account/orders').then(setOrders, () =>
+      setOrders([]),
+    );
+    api<Subscription[]>('/api/account/subscriptions').then(setSubs, () =>
+      setSubs([]),
+    );
+  }, [me.signedIn]);
+  if (!me.signedIn) return <SignIn />;
+
+  async function change(id: string, status: string) {
+    await api(`/api/account/subscriptions/${id}`, { status });
+    await load();
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">
+            Hello, {me.firstName || me.displayName}
+          </h1>
+          <p className="text-sm text-fg-muted">{me.email}</p>
+        </div>
+        <Button
+          kind="secondary"
+          onClick={async () => (
+            await api('/api/auth/sign-out', {}),
+            await refreshMe()
+          )}
+        >
+          Sign out
+        </Button>
+      </div>
+      <Card className="p-5">
+        <h2 className="text-lg font-semibold">Monthly learning kit box</h2>
+        {subs.filter((s) => s.status !== 'cancelled').length === 0 ? (
+          <p className="mt-2 text-sm text-fg-muted">
+            No box yet.{' '}
+            <Link to="/monthly-box" className="font-semibold text-brand">
+              A new project every month →
+            </Link>
+          </p>
+        ) : (
+          subs
+            .filter((s) => s.status !== 'cancelled')
+            .map((s) => (
+              <div
+                key={s.id}
+                className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm"
+              >
+                <div>
+                  <Badge tone={STATUS_TONE[s.status]}>{s.status}</Badge>{' '}
+                  <span className="ml-2">
+                    {money(s.price)} a month · {s.boxes} box
+                    {s.boxes === 1 ? '' : 'es'} so far · next box{' '}
+                    {s.nextBoxAt ? formatDate(s.nextBoxAt) : '—'}
+                  </span>
+                  <p className="mt-1 text-fg-subtle">{s.delivery}</p>
+                </div>
+                <div className="flex gap-2">
+                  {s.status === 'active' ? (
+                    <Button
+                      kind="secondary"
+                      onClick={() => change(s.id, 'paused')}
+                    >
+                      Pause
+                    </Button>
+                  ) : (
+                    <Button
+                      kind="secondary"
+                      onClick={() => change(s.id, 'active')}
+                    >
+                      Resume
+                    </Button>
+                  )}
+                  <Button
+                    kind="secondary"
+                    onClick={() => change(s.id, 'cancelled')}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ))
+        )}
+      </Card>
+      <Card className="p-5">
+        <h2 className="mb-3 text-lg font-semibold">Your orders</h2>
+        {!orders ? <Spinner /> : null}
+        {orders && !orders.length ? (
+          <p className="text-sm text-fg-muted">No orders yet.</p>
+        ) : null}
+        <ul className="divide-y divide-border-token">
+          {orders?.map((o) => (
+            <li key={o.id}>
+              <Link
+                to={`/account/orders/${o.id}`}
+                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm hover:text-brand"
+              >
+                <span className="font-semibold">{o.reference}</span>
+                <span className="text-fg-muted">{formatDate(o.createdAt)}</span>
+                <span className="flex-1 truncate text-fg-muted">
+                  {o.quote.lines.map((l) => l.title).join(', ')}
+                </span>
+                <Badge tone={STATUS_TONE[o.status]}>
+                  {statusLabel[o.status]}
+                </Badge>
+                <span className="w-20 text-right font-semibold">
+                  {money(o.quote.total)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}
+
+export function AccountOrder() {
+  const { id } = useParams();
+  const [order, setOrder] = useState<OrderView | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    void api<OrderView>(`/api/account/orders/${id}`).then(setOrder, (e) =>
+      setError(e.message),
+    );
+  }, [id]);
+  if (error) return <Notice tone="error">{error}</Notice>;
+  if (!order) return <Spinner />;
+  return (
+    <OrderView_
+      key={order.id}
+      order={order}
+      pay={() => api(`/api/account/orders/${id}/pay`, {})}
+    />
+  );
+}

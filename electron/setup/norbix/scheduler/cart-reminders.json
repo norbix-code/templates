@@ -1,0 +1,7 @@
+{
+  "name": "Cart reminders",
+  "description": "Every 15 minutes: cart reminders that are due, and stock back from unpaid orders whose hold ran out.",
+  "cron": "*/15 * * * *",
+  "workflowKey": "cartReminders",
+  "note": "Starts the workflow \"Cart reminders\" as the execution identity \"Electron automations\" (roles/automation.json). The times themselves (24 h, 48 h, 72 h) are on each saved cart and order, set by the shop at checkout (REMINDER_HOURS, HOLD_HOURS)."
+}

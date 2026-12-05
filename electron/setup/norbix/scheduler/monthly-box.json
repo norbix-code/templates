@@ -1,0 +1,7 @@
+{
+  "name": "Monthly kit box",
+  "description": "Daily at 06:00 UTC: this month's kit box order for every subscriber whose box day has come.",
+  "cron": "0 6 * * *",
+  "workflowKey": "monthlyBox",
+  "note": "Starts the workflow \"Monthly kit box\" as \"Electron automations\". Each subscription has its own box day (next_box_at)."
+}

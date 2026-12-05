@@ -1,0 +1,239 @@
+{
+  "name": "cart_recoveries",
+  "note": "A cart the customer did not pay for, with their yes to a reminder. The Scheduler task \"Cart reminders\" emails at 24 h and 48 h (the second with a code) and gives the stock back at 72 h.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Cart recoveries",
+    "properties": {
+      "order": {
+        "title": "Order",
+        "source": "collection",
+        "collectionId": "orders",
+        "displayField": "reference",
+        "multiple": false
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "first_name": {
+        "title": "First name",
+        "type": "string",
+        "maxLength": 100
+      },
+      "state": {
+        "title": "State",
+        "source": "enum",
+        "values": ["active", "restored", "paid", "stopped", "expired"],
+        "multiple": false
+      },
+      "link": {
+        "title": "Recovery link",
+        "type": "string",
+        "maxLength": 300
+      },
+      "code": {
+        "title": "Second-reminder code",
+        "type": "string",
+        "maxLength": 30
+      },
+      "first_due_at": {
+        "title": "First reminder due",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "second_due_at": {
+        "title": "Second reminder due",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "expires_at": {
+        "title": "Expires",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "first_sent": {
+        "title": "First reminder sent",
+        "type": "boolean"
+      },
+      "second_sent": {
+        "title": "Second reminder sent",
+        "type": "boolean"
+      },
+      "token_hash": {
+        "title": "Link key (hashed)",
+        "type": "string",
+        "maxLength": 64
+      },
+      "lines": {
+        "title": "Cart",
+        "type": "array",
+        "description": "The cart to restore",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string"
+            },
+            "bundle": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "required": ["order", "email", "state"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Cart recoveries"
+    },
+    "tabs": [
+      {
+        "tabName": "Cart recoveries",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "order",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Order"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "First name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "state",
+                  "meta": {
+                    "widget": "select",
+                    "label": "State"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "link",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Recovery link"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "code",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Second-reminder code"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_due_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "First reminder due"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "second_due_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Second reminder due"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "expires_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Expires"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_sent",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "First reminder sent"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "second_sent",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Second reminder sent"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "token_hash",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Link key (hashed)"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["email", "state", "first_due_at", "first_sent", "second_sent"],
+    "primary": "email"
+  }
+}

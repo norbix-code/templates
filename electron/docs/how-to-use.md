@@ -1,0 +1,95 @@
+# How to use Electron
+
+Electron is a web shop for electronics: boards, sensors, robot parts and
+learning kits. It runs at `http://localhost:3215` (`npm run dev`).
+
+## As a customer
+
+### Find something
+
+- **Bundles** (first tab): a first project in one box, cheaper than its parts.
+  Each bundle page lists what is inside, with links to each part.
+- **Aisles**: Microcontrollers, Raspberry Pi, Sensors, Robotics, Learning kits,
+  Accessories. Filter by brand, level, features (wifi, python, i2c…), price
+  and "in stock only"; sort by price or name.
+- **Search** in the header: "pico", "servo", "raspberry pi 5"…
+
+![An aisle with filters](../screenshots/02-aisle-sensors-desktop.png)
+
+### Choose and add
+
+On a product page pick the version (RAM size, pack size, length…), see the stock
+("Only 3 left" when it is low) and add it. The cart slides in.
+
+![A product with variants](../screenshots/03-product-raspberry-pi-5-desktop.png)
+
+### The cart and its offers
+
+- **Parts bin**: three different sensors, motor parts or accessories → 10% off them.
+- **Code** `MAKER10`: 10% off single items (not bundles; never together with Parts bin).
+- **Free jumper wires** from €60 (you can say "No gift, thanks").
+- **Delivery**: parcel locker €2.99, courier €4.99, free from €75.
+
+![The cart](../screenshots/05-cart-desktop.png)
+
+### Check out
+
+Your details, then **DPD or Omniva parcel locker** (choose a city, search a
+street or shop) or **courier** to an EU address. Tick "remind me" if you might
+not finish paying. "Place order and pay" holds your parts for 72 hours and
+opens the receipt page.
+
+![Checkout](../screenshots/06-checkout-desktop.png)
+
+### Pay
+
+On the receipt page press **Pay**. In this demo the payment is **simulated**
+(the button says so): the order becomes Paid and a confirmation email is made
+(in the Norbix sandbox, Cloud → Emails). With a real provider connected
+(Montonio or Neopay, test mode) you go to the provider's page and come back.
+
+![Paid](../screenshots/08-order-paid-desktop.png)
+
+### Forgot to pay?
+
+If you ticked "remind me": after 24 hours an email with a link back to your
+cart, after 48 hours a second one with a 10% code (`COMEBACK-…`). After 72
+hours the order is cancelled and its parts go back on the shelf. The link has a
+"Stop the reminders" button.
+
+### Your account
+
+**Sign in** (top right) to see your orders and pay a monthly box. Create an
+account with your email and a password of 12+ characters; "Forgot password?"
+emails a reset link.
+
+### The Monthly learning kit box
+
+**Monthly kit box** tab: six months of projects around one Pico 2 W. Sign in,
+choose a parcel locker, start. Every month you get an email "Your kit box is
+ready" and pay it in your account (one click). Pause, resume or cancel under
+Account.
+
+![Monthly box](../screenshots/09-monthly-box-desktop.png)
+
+## As warehouse staff (role "Shop staff")
+
+Sign in with a staff login; **Warehouse** appears in the header (`/staff`):
+
+- **To pack and ship**: paid orders with their items and locker. "Book DPD /
+  Omniva shipment" makes a tracking number and marks the order Shipped.
+  **This booking is simulated** (no carrier is called).
+- **Stock**: every SKU with its shelf bin, low ones first; type a number and
+  press + to restock. The low-stock alert for that SKU closes itself.
+- A **low-stock email** goes to the warehouse address (`STAFF_EMAIL`) when a SKU
+  falls to its threshold, at most once a day per SKU.
+
+## In Norbix Cloud (the shop owner)
+
+- **Database → products / variants / bundles / promotions**: the catalogue.
+  Change a price, add a product, switch a promotion off: the shop shows it
+  within 20 seconds.
+- **Database → stock**: the warehouse, one row per SKU.
+- **Database → orders**: every order with its status.
+- **Emails → Campaigns**: every email the shop sent (sandbox: none leave Norbix).
+- **Code → Workflows**: the runs of "Order paid", "Cart reminders"…

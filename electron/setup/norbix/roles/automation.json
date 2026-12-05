@@ -1,0 +1,64 @@
+{
+  "role": "Shop automations",
+  "for": "service user",
+  "identity": "Electron automations",
+  "description": "The role of the workflows' service user",
+  "note": "The workflows (and the Scheduler tasks) run as the execution identity \"Electron automations\" with this role: read the shop, update orders, stock and reminders, make the monthly box orders, send emails, start other workflows.",
+  "policy": {
+    "name": "Shop automations",
+    "description": "The workflows: read the shop, update orders, stock, reminders and subscriptions, send emails, start workflows",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadEverything",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": ["{account}:{project}:database:*:*"]
+        },
+        {
+          "sid": "WriteShop",
+          "effect": "Allow",
+          "actions": ["database:create", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:orders",
+            "{account}:{project}:database:collection:stock",
+            "{account}:{project}:database:collection:stock_alerts",
+            "{account}:{project}:database:collection:cart_recoveries",
+            "{account}:{project}:database:collection:subscriptions"
+          ]
+        },
+        {
+          "sid": "People",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        },
+        {
+          "sid": "Emails",
+          "effect": "Allow",
+          "actions": ["email:read", "email:create", "email:execute"],
+          "resources": ["{account}:{project}:email:*:*"]
+        },
+        {
+          "sid": "Workflows",
+          "effect": "Allow",
+          "actions": ["code:read", "code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "Payments",
+          "effect": "Allow",
+          "actions": ["payment:read"],
+          "resources": ["{account}:{project}:payment:*:*"]
+        },
+        {
+          "sid": "Brand",
+          "effect": "Allow",
+          "actions": ["project:read"],
+          "resources": ["{account}:{project}:project:settings:all"]
+        }
+      ]
+    }
+  }
+}

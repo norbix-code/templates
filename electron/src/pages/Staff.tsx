@@ -1,0 +1,218 @@
+// The Warehouse page (role "Shop staff"): what to ship, what runs low, restock.
+
+import { useCallback, useEffect, useState } from 'react';
+import { api } from '../api.ts';
+import {
+  Badge,
+  Button,
+  Card,
+  inputClass,
+  Notice,
+  Spinner,
+  STATUS_TONE,
+} from '../components/ui.tsx';
+import { formatDateTime, money, statusLabel } from '../domain/format.ts';
+import { useStore } from '../store.tsx';
+
+interface StaffOrder {
+  id: string;
+  reference: string;
+  status: string;
+  email: string;
+  name: string;
+  total: number;
+  delivery: string;
+  items: string[];
+  tracking: string;
+  createdAt: string;
+}
+interface Warehouse {
+  stock: {
+    sku: string;
+    product: string;
+    variant: string;
+    available: number;
+    threshold: number;
+    bin: string;
+  }[];
+  alerts: { sku: string; product: string; available: number }[];
+  toShip: StaffOrder[];
+  recent: StaffOrder[];
+}
+
+export function Staff() {
+  const { me, reloadCatalog } = useStore();
+  const [data, setData] = useState<Warehouse | null>(null);
+  const [error, setError] = useState('');
+  const [filter, setFilter] = useState('');
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
+  const load = useCallback(
+    () =>
+      api<Warehouse>('/api/staff/warehouse').then(setData, (e) =>
+        setError(e.message),
+      ),
+    [],
+  );
+  useEffect(() => {
+    void load();
+  }, [load]);
+  if (!me.isStaff)
+    return (
+      <Notice>
+        The Warehouse page is for shop staff. Sign in with a staff login.
+      </Notice>
+    );
+  if (error) return <Notice tone="error">{error}</Notice>;
+  if (!data) return <Spinner />;
+  const low = data.stock.filter((s) => s.available <= s.threshold);
+  const rows = data.stock.filter(
+    (s) =>
+      !filter ||
+      `${s.sku} ${s.product}`.toLowerCase().includes(filter.toLowerCase()),
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">Warehouse</h1>
+        <p className="text-sm text-fg-muted">
+          {data.toShip.length} paid orders to ship · {low.length} SKUs at or
+          below their threshold · {data.alerts.length} open alerts
+        </p>
+      </div>
+      <Card className="p-5">
+        <h2 className="mb-3 text-lg font-semibold">To pack and ship</h2>
+        {!data.toShip.length ? (
+          <p className="text-sm text-fg-muted">Nothing to ship. 🎉</p>
+        ) : null}
+        <ul className="divide-y divide-border-token">
+          {data.toShip.map((o) => (
+            <li
+              key={o.id}
+              className="flex flex-wrap items-start justify-between gap-3 py-3 text-sm"
+            >
+              <div>
+                <p className="font-semibold">
+                  {o.reference} · {o.name}{' '}
+                  <span className="font-normal text-fg-subtle">
+                    {formatDateTime(o.createdAt)}
+                  </span>
+                </p>
+                <p className="text-fg-muted">{o.items.join(' · ')}</p>
+                <p className="text-fg-subtle">{o.delivery}</p>
+              </div>
+              <Button
+                onClick={async () => (
+                  await api(`/api/staff/orders/${o.id}/ship`, {}),
+                  await load()
+                )}
+              >
+                Book {o.delivery.split(' ')[0]} shipment (simulated)
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Card>
+      <Card className="p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">Stock</h2>
+          <input
+            className={`${inputClass} max-w-xs`}
+            placeholder="Filter by SKU or product"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs uppercase text-fg-subtle">
+              <tr>
+                <th className="py-2">SKU</th>
+                <th>Product</th>
+                <th>Bin</th>
+                <th className="text-right">Available</th>
+                <th className="text-right">Restock</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-token">
+              {rows.slice(0, 60).map((s) => (
+                <tr key={s.sku}>
+                  <td className="py-2 font-mono text-xs">{s.sku}</td>
+                  <td>
+                    {s.product}{' '}
+                    <span className="text-fg-subtle">· {s.variant}</span>
+                  </td>
+                  <td className="text-fg-subtle">{s.bin}</td>
+                  <td className="text-right">
+                    {s.available <= 0 ? (
+                      <Badge tone="red">0</Badge>
+                    ) : s.available <= s.threshold ? (
+                      <Badge tone="amber">
+                        {s.available} (≤ {s.threshold})
+                      </Badge>
+                    ) : (
+                      s.available
+                    )}
+                  </td>
+                  <td className="text-right">
+                    <form
+                      className="inline-flex gap-1"
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        await api('/api/staff/restock', {
+                          sku: s.sku,
+                          quantity: Number(amounts[s.sku] || 10),
+                        });
+                        await load();
+                        await reloadCatalog();
+                      }}
+                    >
+                      <input
+                        aria-label={`Restock ${s.sku}`}
+                        className="w-16 rounded-token border border-border-token px-2 py-1 text-right"
+                        placeholder="10"
+                        value={amounts[s.sku] ?? ''}
+                        onChange={(e) =>
+                          setAmounts({
+                            ...amounts,
+                            [s.sku]: e.target.value.replace(/\D/g, ''),
+                          })
+                        }
+                      />
+                      <button className="rounded-token px-2 py-1 text-brand ring-1 ring-inset ring-border-token hover:bg-slate-50">
+                        +
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Card className="p-5">
+        <h2 className="mb-3 text-lg font-semibold">Other recent orders</h2>
+        <ul className="divide-y divide-border-token text-sm">
+          {data.recent.map((o) => (
+            <li
+              key={o.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-2"
+            >
+              <span className="font-semibold">{o.reference}</span>
+              <span className="flex-1 text-fg-muted">{o.name}</span>
+              {o.tracking ? (
+                <span className="font-mono text-xs text-fg-subtle">
+                  {o.tracking}
+                </span>
+              ) : null}
+              <Badge tone={STATUS_TONE[o.status]}>
+                {statusLabel[o.status]}
+              </Badge>
+              <span className="w-20 text-right">{money(o.total)}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}

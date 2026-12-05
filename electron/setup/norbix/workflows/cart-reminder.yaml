@@ -1,0 +1,127 @@
+# Workflow "Cart reminder" (applied by setup/apply.mjs, key cartReminder).
+#
+# One reminder for one unpaid cart: {recoveryId, which: first|second}.
+# Started by "Cart reminders" (Scheduler). The second one carries the 10% code.
+#   recovery, order -> who -> still active and unpaid? -> mark it sent (only
+#   once) -> the email of that kind.
+
+schemaVersion: '1'
+name: Cart reminder
+description: Email one cart reminder (first, or second with a 10% code) and mark it sent.
+executionIdentityId: ${identities.automation}
+inputs:
+  type: object
+  required: [recoveryId, which]
+  properties:
+    recoveryId: { type: string }
+    which: { type: string, enum: [first, second] }
+steps:
+  - id: recovery
+    kind: database.find
+    name: The saved cart
+    next: order
+    config:
+      collection: cart_recoveries
+      filter:
+        _id:
+          $oid: '@Model.Request.recoveryId'
+        state: active
+      pageSize: 1
+  - id: order
+    kind: database.find
+    name: Its order
+    uses: [recovery]
+    next: who
+    config:
+      collection: orders
+      filter:
+        _id:
+          $oid: '@Model.Steps.recovery.Output.items[0].order'
+      pageSize: 1
+  - id: who
+    kind: transform
+    name: What to send
+    uses: [recovery, order]
+    next: send
+    config:
+      expression: |-
+        bool second = (string)Request.which == "second";
+        if (Steps.recovery.Output.items.Count == 0 || Steps.order.Output.items.Count == 0)
+          return Nbf.Record("send", false);
+        var r = Steps.recovery.Output.items[0];
+        var o = Steps.order.Output.items[0];
+        bool sent = second ? (bool)r.second_sent : (bool)r.first_sent;
+        string items = "";
+        foreach (var i in o.items) {
+          long amount = (long)i.line_total - (long)i.discount;
+          items += (items == "" ? "" : "\n") + i.quantity + "|" + (string)i.title + "|" + (amount == 0 ? "free" : "€" + (amount / 100.0).ToString("0.00"));
+        }
+        var expires = DateTime.Parse("1970-01-01T00:00:00Z").AddHours((long)r.expires_at / 3600000.0);
+        return Nbf.Record(
+          "send", !sent && (string)o.status == "awaiting-payment",
+          "second", second,
+          "email", (string)r.email,
+          "first_name", (string)r.first_name,
+          "items", items,
+          "code", (string)r.code,
+          "link", (string)r.link,
+          "expires", expires.ToString("d MMMM, HH:mm") + " UTC",
+          "mark", second ? Nbf.Record("second_sent", true) : Nbf.Record("first_sent", true),
+          "condition", second ? Nbf.Record("second_sent", false) : Nbf.Record("first_sent", false));
+  - id: send
+    kind: condition
+    name: Still to send?
+    uses: [who]
+    then: mark
+    else: skip
+    config:
+      expression: return (bool)Steps.who.Output.send;
+  - id: mark
+    kind: database.update
+    name: Mark it sent
+    about: Only if not sent yet at this moment, so two runs never send it twice.
+    uses: [who]
+    next: whichEmail
+    config:
+      collection: cart_recoveries
+      id: '@Model.Request.recoveryId'
+      filter: '@Model.Steps.who.Output.condition'
+      update: '@Model.Steps.who.Output.mark'
+  - id: whichEmail
+    kind: condition
+    name: The second one?
+    uses: [who]
+    then: secondEmail
+    else: firstEmail
+    config:
+      expression: return (bool)Steps.who.Output.second;
+  - id: firstEmail
+    kind: email.send
+    name: Email "Cart reminder"
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.cartReminder}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: secondEmail
+    kind: email.send
+    name: Email "Cart reminder with a code"
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.cartReminderCode}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: skip
+    kind: log
+    name: Nothing to send
+    config:
+      level: info
+      message: Already sent, paid or stopped.

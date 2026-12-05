@@ -1,0 +1,196 @@
+# Electron
+
+## What it is
+
+Electron is a web shop for electronics: Arduino, Raspberry Pi, ESP32 and
+micro:bit boards, sensors, motors and robot parts, and learning kits. Its idea
+is **"buy a bundle and start"**: a first project in one box, cheaper than its
+parts. Around it, everything a real shop needs: product pages with variants,
+aisles with filters, a cart with promotions, customer accounts and order
+history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
+**warehouse stock** with low-stock alerts, **cart reminders** for unpaid
+orders, and a **Monthly learning kit box**.
+
+It is the story of a small shop that leaves a hosted shop platform (Shopify,
+Magento) and runs **its own shop**: the shop owner's AI tool builds the shop
+from this repo, and [Norbix](https://norbix.ai) is the whole backend: accounts,
+data, stock, emails, workflows, the scheduler and payments. No monthly app
+fees, no plugin for every feature, and the code and data are theirs. It is a
+working example, not a finished product.
+
+![The home page](screenshots/01-home-desktop.png)
+
+## Run it with your AI tool
+
+1. **Create a project in Norbix** ([cloud.norbix.ai](https://cloud.norbix.ai))
+   and connect your AI tool to it: Project → Integrations → **Connect your AI**,
+   copy the prompt into your AI tool.
+2. **Point your AI tool at this repo** with this prompt (put in your project id):
+
+   ```text
+   Clone https://github.com/norbix-code/templates, work in its electron folder,
+   read electron/README.md and electron/setup/README.md, and set this shop up
+   in my Norbix project <pr_…>. Ask me before you create test users or connect
+   anything that costs money.
+   ```
+
+3. **What it will do and ask you.** It signs the Norbix CLI in (you approve in
+   the browser), runs `npm run setup` (10 collections, a category taxonomy,
+   roles, 5 email templates, 9 workflows, 2 scheduled tasks, sandbox email) and
+   `npm run seed` (59 products, 94 variants with stock, 6 bundles, 3
+   promotions, the monthly box). Then it asks you:
+   - whether to make two **test logins** (a customer and a warehouse person);
+   - whether to connect a **payment provider** in test mode (Montonio or
+     Neopay; you create its sandbox account and put the keys into Norbix
+     Cloud yourself). Without one, the payment step is simulated and says so;
+   - whether to connect **real email** (SendGrid) and a **storage bucket** for
+     product photos. Both are optional.
+
+## Run it yourself
+
+You need Node.js 22.18 or newer, the Norbix CLI (`npm i -g @norbix.ai/cli`) and
+a Norbix project.
+
+```bash
+npm install
+cp .env.example .env.local        # put in PROJECT_ID (and NORBIX_CLI_PROFILE, NORBIX_REGION)
+norbix login --project <pr_…>     # once
+npm run setup -- --dry-run        # what it will change
+npm run setup                     # makes everything; writes API_KEY and the ids into .env.local
+npm run seed                      # the catalogue
+npm run dev                       # http://localhost:3215
+```
+
+With Docker (after `npm run setup` and `npm run seed`):
+
+```bash
+docker compose up                 # http://localhost:3215
+```
+
+Stack: Node 22+ server (`server/`, plain `node:http`, TypeScript run directly by
+Node) and a React 19 app built with Vite 8, React Router 7, Tailwind CSS 4 and
+Headless UI 2; `@norbix.ai/ts` 4.87. **It differs from the other templates**
+(Next.js, from the Norbix admin starter): Electron keeps the stack of the shop
+it was rebuilt from, a Vite + React shop with its own small Node server, which
+suits a shop well: one server that checks every price and stock count. One
+difference from that shop: it rendered its pages on the server (for search
+engines); Electron renders them in the browser to stay short and readable. Add
+server rendering (or a static product feed) before you rely on search traffic.
+
+## Deploy
+
+```bash
+docker build -t electron-shop .
+docker run -p 3215:3215 --env-file .env.local -e APP_URL=https://shop.example.com electron-shop
+```
+
+The image runs on any container platform (it is the Node server with the built
+app; no other service). Set these variables there: `PROJECT_ID`, `API_KEY`,
+`APP_URL`, `STAFF_ROLE_ID`, `ORDER_PAID_WORKFLOW_ID`,
+`RELEASE_ORDER_WORKFLOW_ID`, `BOX_ORDER_WORKFLOW_ID`, and for real payments
+`PAYMENTS=norbix`, `PAYMENT_INTEGRATION_ID`, `PAYMENT_PROVIDER`. Then run
+`APP_URL=https://… npm run setup` once: it saves the new address in Norbix
+(links in emails, the allowed origin). The API key expires after 90 days:
+`npm run setup -- --new-api-key` issues a new one.
+
+## Use it
+
+Step by step, with screenshots: [docs/how-to-use.md](docs/how-to-use.md).
+
+Test logins exist only if you agreed to make them (`npm run seed -- --users`);
+their emails and passwords are in your git-ignored `demo-logins.local`. Without
+them, shop as a guest: the whole buying flow works without an account.
+
+| Desktop | Phone |
+| --- | --- |
+| ![Bundle](screenshots/04-bundle-robot-starter-desktop.png) | ![Bundle](screenshots/04-bundle-robot-starter-phone.png) |
+| ![Checkout](screenshots/06-checkout-desktop.png) | ![Checkout](screenshots/06-checkout-phone.png) |
+
+## How it works
+
+The data model and the flow of an order through the workflows:
+[docs/how-it-works.md](docs/how-it-works.md).
+
+| Need | Norbix module |
+| --- | --- |
+| Customer accounts, sign-in, password reset | Membership |
+| Catalogue, variants, bundles, promotions, stock, orders | Database (10 collections, a category taxonomy) |
+| Who may do what (the shop server, the workflows, warehouse staff) | Roles and policies, service users |
+| Order paid → email; payment received → order paid | Workflows, a payments trigger |
+| Cart reminders at 24 h / 48 h, stock back at 72 h | Scheduler + workflows |
+| Low-stock email to the warehouse | Database trigger + workflow |
+| Monthly learning kit box | Scheduler + workflow |
+| Payments (Montonio / Neopay, test mode) | Payments |
+| Emails with the brand colours | Email (sandbox "Test Me" by default) |
+| Product photos (optional) | Files (your S3 bucket, keyless) |
+
+## Change it
+
+Ask your AI to change the files in `setup/norbix` and run `npm run setup` again:
+
+- **A field**: `setup/norbix/schemas/<collection>.json`, then use it in
+  `server/` (e.g. a "weight" on variants for courier prices).
+- **A role**: `setup/norbix/roles/*.json` (each has a plain-words note).
+- **An email**: `setup/norbix/templates/*.mjml` and `templates.json`.
+- **A workflow step**: `setup/norbix/workflows/*.yaml` (each step has an
+  `about:` line), e.g. an SMS when the parcel is in the locker.
+- **A promotion**: a record in the `promotions` collection (coupon, multi-buy,
+  gift); the rules are in `src/domain/pricing.ts`.
+- **Products, prices, stock**: in Norbix Cloud, or `setup/seed/catalog.json`
+  and `npm run reset`.
+
+## What is real and what is not
+
+Real, on Norbix, and tested on a live project (2026-12-05): the catalogue,
+stock and orders in the database; prices, discounts and stock checked on the
+server; all-or-nothing stock holds with conditional writes; guest checkout to
+DPD / Omniva lockers; the workflows "Order paid", "Cart reminders" (both
+emails, the 10% code, the restore link), "Release order" (stock back after the
+hold), "Low stock alert" and "Box order" (a monthly box order), all with their
+emails rendered in the sandbox (see `screenshots/20-24`); the account and
+warehouse pages refuse anyone without the right login; the keyless S3 storage
+is connected.
+
+Built but **not yet tried with a real login** (test logins are made only with
+your yes, `npm run seed -- --users`): customer sign-up and sign-in, order
+history, starting and pausing a monthly box from the account page, and the
+Warehouse page (restock, book shipment).
+
+Not real, on purpose:
+
+- **Payments are simulated** until you connect Montonio or Neopay in test
+  mode. The Pay button then runs the same workflow a real payment runs, and
+  every page says it is simulated. The real path (`PAYMENTS=norbix`) is
+  written but **not yet tested with a provider**: it needs the owner's sandbox
+  keys.
+- **Emails go to the Norbix sandbox** ("Test Me"): they are made and visible in
+  Cloud → Emails, nobody receives them. SendGrid can be prepared with a
+  placeholder key.
+- **Parcel booking with DPD / Omniva is simulated** (a made-up tracking number
+  starting with `SIM-`). The locker directories are real public data from the
+  carriers (`npm run lockers`).
+- **The monthly kit box is not card-on-file billing.** Norbix Payments has no
+  saved-card charging, so each month's box is an order the customer pays.
+- **The catalogue is a demo**: real product names and public specs, our own
+  short descriptions, made-up but plausible prices and stock. The pictures are
+  drawings (`npm run images`), no shop photos and no logos.
+- **Shop data**: the demo customers are fictional (example.com addresses).
+
+### Norbix gaps found while building it
+
+- Workflow sandbox dates: `DateTime.Ticks`, `TimeSpan.TotalMilliseconds` and
+  `DateTime.Millisecond` are not available, and `Nbf.HoursBetween` returns
+  whole hours. Unix milliseconds = `HoursBetween(1970, now) * 3600000 +
+  Minute * 60000 + Second * 1000`.
+- A schema string with `format: date-time` is refused; times are integers.
+- A policy for payments is written `payment:…` (`payment:read` on
+  `…:payment:*:*`), while the CLI and the module are called "payments".
+- A taxonomy field is stored with the taxonomy's name (`product-categories`),
+  not its `txn_…` id.
+- `tags` (string array) items may not have `maxLength`.
+- Norbix Payments: payment orders with a hosted checkout (Montonio, Neopay);
+  no recurring or saved-card charges.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

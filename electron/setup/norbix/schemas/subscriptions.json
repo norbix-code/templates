@@ -1,0 +1,303 @@
+{
+  "name": "subscriptions",
+  "note": "Monthly learning kit box subscriptions. The workflow \"Monthly kit box\" makes each month's order on next_box_at and emails the pay link.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Subscriptions",
+    "properties": {
+      "customer": {
+        "title": "Customer login",
+        "source": "user",
+        "displayField": "displayName",
+        "multiple": false
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "format": "email"
+      },
+      "first_name": {
+        "title": "First name",
+        "type": "string",
+        "maxLength": 100
+      },
+      "last_name": {
+        "title": "Last name",
+        "type": "string",
+        "maxLength": 100
+      },
+      "phone": {
+        "title": "Phone",
+        "type": "string",
+        "maxLength": 25
+      },
+      "status": {
+        "title": "Status",
+        "source": "enum",
+        "values": ["active", "paused", "cancelled"],
+        "multiple": false
+      },
+      "price": {
+        "title": "Price per month",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "next_box_at": {
+        "title": "Next box",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC)"
+      },
+      "boxes": {
+        "title": "Boxes so far",
+        "type": "integer",
+        "minimum": 0
+      },
+      "delivery_method": {
+        "title": "Delivery",
+        "source": "enum",
+        "values": ["locker", "courier"],
+        "multiple": false
+      },
+      "carrier": {
+        "title": "Carrier",
+        "source": "enum",
+        "values": ["dpd", "omniva"],
+        "multiple": false
+      },
+      "locker_id": {
+        "title": "Parcel locker id",
+        "type": "string",
+        "maxLength": 60
+      },
+      "locker_name": {
+        "title": "Parcel locker",
+        "type": "string",
+        "maxLength": 200
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "maxLength": 2
+      },
+      "city": {
+        "title": "City",
+        "type": "string",
+        "maxLength": 100
+      },
+      "address": {
+        "title": "Address",
+        "type": "string",
+        "maxLength": 200
+      },
+      "postal_code": {
+        "title": "Postcode",
+        "type": "string",
+        "maxLength": 12
+      }
+    },
+    "required": ["customer", "email", "status", "price"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Subscriptions"
+    },
+    "tabs": [
+      {
+        "tabName": "Subscriptions",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "customer",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Customer login"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "email",
+                  "meta": {
+                    "widget": "email",
+                    "label": "Email"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "first_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "First name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "last_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Last name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "phone",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Phone"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price per month"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "next_box_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Next box"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "boxes",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Boxes so far"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "delivery_method",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Delivery"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "carrier",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Carrier"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "locker_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Parcel locker id"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "locker_name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Parcel locker"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "country",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Country"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "city",
+                  "meta": {
+                    "widget": "text",
+                    "label": "City"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "address",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "postal_code",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Postcode"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["email", "status", "next_box_at", "boxes"],
+    "primary": "email"
+  }
+}

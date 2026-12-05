@@ -1,0 +1,150 @@
+// The catalogue, read from Norbix: categories (taxonomy "Product categories"),
+// products, variants, bundles, promotions, the monthly box, and the stock on
+// the shelf. Kept for 20 seconds so a page view is not ten API calls.
+
+import type {
+  Bundle,
+  Catalog,
+  Level,
+  Product,
+  Promotion,
+  Variant,
+} from '../src/domain/types.ts';
+import { fromMoney, recordId, refId, serviceClient } from './norbix.ts';
+import { findAll, type Row } from './records.ts';
+
+const CACHE_MS = 20_000;
+let cached: { at: number; catalog: Catalog } | undefined;
+let loading: Promise<Catalog> | undefined;
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+const strings = (v: unknown) =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+const num = (v: unknown) =>
+  typeof v === 'number' && Number.isFinite(v) ? v : 0;
+
+async function load(): Promise<Catalog> {
+  const client = serviceClient();
+  const [terms, products, variants, bundles, promotions, boxes, stock] =
+    await Promise.all([
+      findTerms(client),
+      findAll(client, 'products'),
+      findAll(client, 'variants'),
+      findAll(client, 'bundles', { active: true }),
+      findAll(client, 'promotions', { active: true }),
+      findAll(client, 'monthly_box'),
+      findAll(client, 'stock'),
+    ]);
+
+  const termSlug = new Map(terms.map((t) => [str(t.id), str(t.slug)]));
+  const available = new Map(stock.map((s) => [str(s.sku), num(s.available)]));
+
+  const variantsOf = new Map<string, Variant[]>();
+  for (const v of [...variants].sort((a, b) => num(a.sort) - num(b.sort))) {
+    const list = variantsOf.get(refId(v.product)) ?? [];
+    list.push({
+      id: recordId(v),
+      sku: str(v.sku),
+      title: str(v.title),
+      price: fromMoney(v.price),
+      compareAtPrice: v.compare_at_price ? fromMoney(v.compare_at_price) : null,
+      available: available.get(str(v.sku)) ?? 0,
+    });
+    variantsOf.set(refId(v.product), list);
+  }
+
+  const shelf: Product[] = products
+    .sort((a, b) => num(a.sort) - num(b.sort))
+    .map((p) => ({
+      id: recordId(p),
+      slug: str(p.slug),
+      title: str(p.title),
+      brand: str(p.brand),
+      category: termSlug.get(refId(p.category)) ?? '',
+      kind: str(p.kind),
+      level: (str(p.level) || 'beginner') as Level,
+      tags: strings(p.tags),
+      summary: str(p.summary),
+      description: str(p.description),
+      specs: strings(p.specs),
+      image: str(p.image) || `/products/${str(p.slug)}.svg`,
+      featured: p.featured === true,
+      variants: variantsOf.get(recordId(p)) ?? [],
+    }))
+    .filter((p) => p.variants.length);
+
+  const box = boxes[0];
+  return {
+    categories: terms.map((t) => ({
+      slug: str(t.slug),
+      title: str(t.name),
+      blurb: str(t.description),
+    })),
+    products: shelf,
+    bundles: bundles
+      .sort((a, b) => num(a.sort) - num(b.sort))
+      .map((b): Bundle => ({
+        id: recordId(b),
+        slug: str(b.slug),
+        title: str(b.title),
+        promise: str(b.promise),
+        description: str(b.description),
+        level: (str(b.level) || 'beginner') as Level,
+        image: str(b.image) || `/bundles/${str(b.slug)}.svg`,
+        price: fromMoney(b.price),
+        items: (Array.isArray(b.items) ? b.items : []).map((i: Row) => ({
+          sku: str(i.sku),
+          quantity: num(i.quantity) || 1,
+        })),
+      })),
+    promotions: promotions.map((p): Promotion => ({
+      title: str(p.title),
+      kind: str(p.kind) as Promotion['kind'],
+      code: str(p.code).toUpperCase() || undefined,
+      percent: num(p.percent) || undefined,
+      minDistinct: num(p.min_distinct) || undefined,
+      categories: strings(p.categories),
+      threshold: p.threshold ? fromMoney(p.threshold) : undefined,
+      giftSku: str(p.gift_sku) || undefined,
+    })),
+    monthlyBox: box
+      ? {
+          title: str(box.title),
+          price: fromMoney(box.price),
+          summary: str(box.summary),
+          themes: (Array.isArray(box.themes) ? box.themes : []).map(
+            (t: Row) => ({
+              month: String(t.month ?? ''),
+              title: str(t.title),
+              summary: str(t.summary),
+            }),
+          ),
+        }
+      : null,
+  };
+}
+
+async function findTerms(
+  client: ReturnType<typeof serviceClient>,
+): Promise<Row[]> {
+  const answer = await client.api.database.findTerms({
+    taxonomyName: 'product-categories',
+    pagingArgs: { pageSize: 100 },
+  });
+  return ((answer.list as { items?: Row[] } | undefined)?.items ?? []) as Row[];
+}
+
+/** The catalogue as the shop sells it now. `fresh` skips the cache (checkout). */
+export async function getCatalog(fresh = false): Promise<Catalog> {
+  if (!fresh && cached && Date.now() - cached.at < CACHE_MS)
+    return cached.catalog;
+  loading ??= load().finally(() => (loading = undefined));
+  const catalog = await loading;
+  cached = { at: Date.now(), catalog };
+  return catalog;
+}
+
+/** After a stock change: the next page view reads the shelf again. */
+export function forgetCatalog() {
+  cached = undefined;
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+*.local.json
+*.local.md
+.DS_Store
+*.tsbuildinfo
+test-results/
+.claude/
+# Original-size screenshot captures (the committed ones are in screenshots/)
+screenshots/raw/

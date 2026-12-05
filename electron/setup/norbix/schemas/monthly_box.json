@@ -1,0 +1,125 @@
+{
+  "name": "monthly_box",
+  "note": "The Monthly learning kit box: one record. Each month a subscriber gets a new order with a pay link (workflow \"Monthly kit box\").",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Monthly box",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 120
+      },
+      "price": {
+        "title": "Price per month",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "summary": {
+        "title": "Summary",
+        "type": "string",
+        "maxLength": 300
+      },
+      "bundle": {
+        "title": "Bundle slug sent each month",
+        "type": "string",
+        "maxLength": 80
+      },
+      "themes": {
+        "title": "Monthly projects",
+        "type": "array",
+        "description": "Month 1, 2, … (then it starts again). parts = SKU*quantity, comma separated, e.g. \"EL-SG90-1*3,EL-TT-4*1\"",
+        "items": {
+          "type": "object",
+          "properties": {
+            "month": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "parts": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "required": ["title", "price"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Monthly box"
+    },
+    "tabs": [
+      {
+        "tabName": "Monthly box",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price per month"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Summary"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "bundle",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Bundle slug sent each month"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "price"],
+    "primary": "title"
+  }
+}

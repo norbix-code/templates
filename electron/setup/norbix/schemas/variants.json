@@ -1,0 +1,143 @@
+{
+  "name": "variants",
+  "note": "One thing you can put in the cart: a product in one version, with its own SKU and price. Stock is in \"stock\".",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Variants",
+    "properties": {
+      "product": {
+        "title": "Product",
+        "source": "collection",
+        "collectionId": "products",
+        "displayField": "title",
+        "multiple": false
+      },
+      "title": {
+        "title": "Variant",
+        "type": "string",
+        "maxLength": 80
+      },
+      "sku": {
+        "title": "SKU",
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "price": {
+        "title": "Price",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "compare_at_price": {
+        "title": "Was (crossed out)",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "enum": ["EUR"]
+          }
+        }
+      },
+      "sort": {
+        "title": "Order",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["product", "title", "sku", "price"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Variants"
+    },
+    "tabs": [
+      {
+        "tabName": "Variants",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "product",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Product"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Variant"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sku",
+                  "meta": {
+                    "widget": "text",
+                    "label": "SKU"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Price"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "compare_at_price",
+                  "meta": {
+                    "widget": "currency",
+                    "label": "Was (crossed out)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["sku", "title", "product", "price"],
+    "primary": "sku"
+  }
+}

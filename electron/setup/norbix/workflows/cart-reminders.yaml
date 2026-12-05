@@ -1,0 +1,119 @@
+# Workflow "Cart reminders" (applied by setup/apply.mjs, key cartReminders).
+#
+# Every 15 minutes (Scheduler task "Cart reminders"):
+#   - first reminders that are due  -> "Cart reminder" (first)
+#   - second reminders that are due -> "Cart reminder" (second, with the code)
+#   - unpaid orders whose hold ran out -> "Release order" (stock back on the shelf)
+#   - saved carts past their end -> expired
+
+schemaVersion: '1'
+name: Cart reminders
+description: 'Every 15 minutes: send the cart reminders that are due and give back the stock of unpaid orders whose hold ran out.'
+executionIdentityId: ${identities.automation}
+steps:
+  - id: now
+    kind: transform
+    name: The filters for "due now"
+    next: firstDue
+    config:
+      expression: |-
+        // Unix time in ms: whole hours since 1970 (the sandbox counts in hours), then minutes and seconds.
+        var utc = DateTime.UtcNow;
+        long now = (long)Nbf.HoursBetween(DateTime.Parse("1970-01-01T00:00:00Z"), utc) * 3600000 + utc.Minute * 60000 + utc.Second * 1000;
+        return Nbf.Record(
+          "first", Nbf.Record("state", "active", "first_sent", false, "first_due_at", Nbf.Record("$lte", now)),
+          "second", Nbf.Record("state", "active", "second_sent", false, "second_due_at", Nbf.Record("$lte", now)),
+          "holds", Nbf.Record("status", "awaiting-payment", "stock_state", "held", "hold_until", Nbf.Record("$lte", now)),
+          "ended", Nbf.Record("state", "active", "expires_at", Nbf.Record("$lte", now)));
+  - id: firstDue
+    kind: database.find
+    name: First reminders due
+    uses: [now]
+    next: eachFirst
+    config:
+      collection: cart_recoveries
+      filter: '@Model.Steps.now.Output.first'
+      pageSize: 50
+  - id: eachFirst
+    kind: foreach
+    name: Send each first reminder
+    uses: [firstDue]
+    next: secondDue
+    config:
+      items: '@Model.Steps.firstDue.Output.items'
+      body: first
+      concurrency: 5
+  - id: first
+    kind: workflow.start
+    name: Cart reminder (first)
+    config:
+      workflowRef: ${workflows.cartReminder}
+      wait: true
+      timeoutSeconds: 120
+      payload:
+        recoveryId: '@Model.Item.Value._id'
+        which: first
+  - id: secondDue
+    kind: database.find
+    name: Second reminders due
+    uses: [now]
+    next: eachSecond
+    config:
+      collection: cart_recoveries
+      filter: '@Model.Steps.now.Output.second'
+      pageSize: 50
+  - id: eachSecond
+    kind: foreach
+    name: Send each second reminder
+    uses: [secondDue]
+    next: holdsOver
+    config:
+      items: '@Model.Steps.secondDue.Output.items'
+      body: second
+      concurrency: 5
+  - id: second
+    kind: workflow.start
+    name: Cart reminder (second)
+    config:
+      workflowRef: ${workflows.cartReminder}
+      wait: true
+      timeoutSeconds: 120
+      payload:
+        recoveryId: '@Model.Item.Value._id'
+        which: second
+  - id: holdsOver
+    kind: database.find
+    name: Unpaid orders whose hold ran out
+    uses: [now]
+    next: eachHold
+    config:
+      collection: orders
+      filter: '@Model.Steps.now.Output.holds'
+      pageSize: 50
+  - id: eachHold
+    kind: foreach
+    name: Release each one
+    uses: [holdsOver]
+    next: ended
+    config:
+      items: '@Model.Steps.holdsOver.Output.items'
+      body: release
+      concurrency: 3
+  - id: release
+    kind: workflow.start
+    name: Release order
+    config:
+      workflowRef: ${workflows.releaseOrder}
+      wait: true
+      timeoutSeconds: 300
+      payload:
+        orderId: '@Model.Item.Value._id'
+  - id: ended
+    kind: database.update
+    name: Saved carts past their end
+    uses: [now]
+    config:
+      collection: cart_recoveries
+      filter: '@Model.Steps.now.Output.ended'
+      update:
+        state: expired

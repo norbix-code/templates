@@ -1,0 +1,55 @@
+# Workflow "Release stock line" (applied by setup/apply.mjs, key releaseLine).
+#
+# One SKU of a cancelled order back on the shelf: {sku, quantity}.
+# Started by "Release order", once per line.
+#   row -> next (available + quantity, a new revision) -> put back, only if
+#   the row was not changed in between (else the step fails and retries from "row").
+
+schemaVersion: '1'
+name: Release stock line
+description: Put the units of one SKU of a cancelled order back on the shelf.
+executionIdentityId: ${identities.automation}
+inputs:
+  type: object
+  required: [sku, quantity]
+  properties:
+    sku: { type: string }
+    quantity: { type: [integer, string] }
+limits:
+  maxStepRuns: 40
+steps:
+  - id: row
+    kind: database.find
+    name: The stock row
+    next: next
+    config:
+      collection: stock
+      filter:
+        sku: '@Model.Request.sku'
+      pageSize: 1
+  - id: next
+    kind: transform
+    name: The new count
+    uses: [row]
+    next: putBack
+    config:
+      expression: |-
+        var s = Steps.row.Output.items[0];
+        long back = long.Parse(Request.quantity.ToString());
+        return Nbf.Record(
+          "id", (string)s._id,
+          "condition", Nbf.Record("revision", (string)s.revision),
+          "fields", Nbf.Record("available", (long)s.available + back, "revision", "wf-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff")));
+  - id: putBack
+    kind: database.update
+    name: Put the units back
+    about: Written only if nobody changed the row since "row" read it; else read again.
+    uses: [next]
+    onError:
+      action: goto
+      goto: row
+    config:
+      collection: stock
+      id: '@Model.Steps.next.Output.id'
+      filter: '@Model.Steps.next.Output.condition'
+      update: '@Model.Steps.next.Output.fields'

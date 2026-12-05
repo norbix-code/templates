@@ -1,0 +1,33 @@
+<mjml>
+  <mj-head>
+    <mj-title>Low stock</mj-title>
+    <mj-attributes>
+      <mj-all font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#0F172A" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F1F5F9" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' padding="20px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="32px" font-weight="800" letter-spacing="-0.5px" padding-bottom="0">Electron</mj-text>
+        <mj-text color='@Model.Nbf.BrandAccentColorOrDefault("#EA580C")' font-size="14px" font-weight="600" padding-top="2px">Boards, sensors, robots and kits</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">Low stock: @Model.Steps.who.Output.sku</mj-text>
+        <mj-text padding-top="14px"><strong>@Model.Steps.who.Output.product</strong> is down to <strong>@Model.Steps.who.Output.available</strong> (the threshold is @Model.Steps.who.Output.threshold).</mj-text>
+        <mj-text>Order more from the supplier, then restock it on the Warehouse page; the alert closes itself.</mj-text>
+        <mj-button href="@Model.Steps.who.Output.link" background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' color="#ffffff" font-size="15px" border-radius="8px" align="left" padding="14px 0 18px 0">Open the Warehouse page</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text align="center" color="#64748B" font-size="12px" line-height="18px">
+          Electron · an example shop built on Norbix<br />
+          Reply to this email if something is not right.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

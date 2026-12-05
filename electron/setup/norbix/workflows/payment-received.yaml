@@ -1,0 +1,40 @@
+# Workflow "Payment received" (applied by setup/apply.mjs, key paymentReceived).
+#
+# Norbix Payments says a payment order (ord_…) is paid (Montonio or Neopay, test
+# mode). The shop put its own order id in the payment order's metadata
+# (storeOrderId): start "Order paid" for it. Never runs while payments are simulated.
+
+schemaVersion: '1'
+name: Payment received
+description: A Norbix payment order was paid; start "Order paid" for the shop order in its metadata.
+executionIdentityId: ${identities.automation}
+trigger:
+  source: payments
+  event: payments.order.paid
+steps:
+  - id: which
+    kind: transform
+    name: Which shop order
+    next: isShop
+    config:
+      expression: |-
+        var o = Trigger.Order.order;
+        string shopOrder = o.metadata != null && o.metadata.storeOrderId != null ? (string)o.metadata.storeOrderId : "";
+        return Nbf.Record("orderId", shopOrder, "paymentOrderId", (string)o.id);
+  - id: isShop
+    kind: condition
+    name: An Electron order?
+    uses: [which]
+    then: paid
+    config:
+      expression: return (string)Steps.which.Output.orderId != "";
+  - id: paid
+    kind: workflow.start
+    name: Start "Order paid"
+    uses: [which]
+    config:
+      workflowRef: ${workflows.orderPaid}
+      payload:
+        orderId: '@Model.Steps.which.Output.orderId'
+        paymentOrderId: '@Model.Steps.which.Output.paymentOrderId'
+        provider: Norbix Payments (test mode)

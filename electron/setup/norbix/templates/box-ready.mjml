@@ -1,0 +1,46 @@
+<mjml>
+  <mj-head>
+    <mj-title>Your monthly kit box is ready</mj-title>
+    <mj-attributes>
+      <mj-all font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#0F172A" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F1F5F9" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' padding="20px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="32px" font-weight="800" letter-spacing="-0.5px" padding-bottom="0">Electron</mj-text>
+        <mj-text color='@Model.Nbf.BrandAccentColorOrDefault("#EA580C")' font-size="14px" font-weight="600" padding-top="2px">Boards, sensors, robots and kits</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">This month: @Model.Steps.who.Output.theme</mj-text>
+        <mj-text padding-top="14px">Hi @Model.Steps.who.Output.first_name,</mj-text>
+        <mj-text>Your Monthly learning kit box number @Model.Steps.who.Output.number is ready to pack: <em>@Model.Steps.who.Output.summary</em></mj-text>
+        @* Norbix passes a value to the email only when the template prints it as a token, so the list is printed once, hidden. *@
+        <mj-raw><div style="display:none;max-height:0;overflow:hidden;">@Model.Steps.who.Output.items</div></mj-raw>
+        <mj-table font-size="15px" color="#0F172A" cellpadding="6">
+          @foreach (var line in ((string)Model.Steps.who.Output.items).Split('\n')) { var p = line.Split('|');
+          <tr style="border-bottom: 1px solid #E2E8F0">
+            <td style="width: 14%; color: #64748B">@p[0] ×</td>
+            <td>@p[1]</td>
+            <td style="text-align: right; white-space: nowrap">@p[2]</td>
+          </tr>
+          }
+        </mj-table>
+        <mj-text font-weight="bold" padding-top="6px">This month: @Model.Steps.who.Output.total</mj-text>
+        <mj-text>Pay it in your account and we ship it the next working day. You can pause or cancel the box there too.</mj-text>
+        <mj-button href="@Model.Steps.who.Output.link" background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' color="#ffffff" font-size="15px" border-radius="8px" align="left" padding="14px 0 18px 0">Pay for this box</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text align="center" color="#64748B" font-size="12px" line-height="18px">
+          Electron · an example shop built on Norbix<br />
+          Reply to this email if something is not right.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

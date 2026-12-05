@@ -1,0 +1,36 @@
+# Workflow "Low stock alert" (applied by setup/apply.mjs, key lowStock).
+#
+# A new row in stock_alerts (the shop writes one when a SKU falls to its
+# threshold, at most one per SKU per day): email the warehouse (STAFF_EMAIL).
+
+schemaVersion: '1'
+name: Low stock alert
+description: A SKU fell to its low-stock threshold; email the warehouse.
+executionIdentityId: ${identities.automation}
+trigger:
+  source: database
+  event: database.record.inserted
+  schema: stock_alerts
+steps:
+  - id: who
+    kind: transform
+    name: The alert
+    next: email
+    config:
+      expression: |-
+        var a = Trigger.Database.@new;
+        return Nbf.Record("sku", (string)a.sku, "product", (string)a.product_title,
+          "available", a.available.ToString(), "threshold", a.threshold.ToString(),
+          "link", "${appUrl}/staff");
+  - id: email
+    kind: email.send
+    name: Email the warehouse
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.lowStock}
+      type: Email
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - ${staffEmail}
