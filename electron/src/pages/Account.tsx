@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Account: sign in / create an account (Norbix Membership), then the
 // customer's orders and their Monthly kit box.
 
@@ -22,6 +23,7 @@ import {
 import { formatDate, money, statusLabel } from '../domain/format.ts';
 import type { OrderView } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
+import { LangSwitch } from '../components/LangSwitch.tsx';
 import { OrderView_ } from './Order.tsx';
 
 interface Subscription {
@@ -86,18 +88,18 @@ function SignIn() {
       <Card className="p-6">
         <h1 className="text-[28px] font-semibold text-ink">
           {mode === 'register'
-            ? 'Create an account'
+            ? t('Create an account')
             : mode === 'reset'
-              ? 'Forgot your password?'
-              : 'Sign in'}
+              ? t('Forgot your password?')
+              : t('Sign in')}
         </h1>
         <p className="mt-1 text-sm text-fg-muted">
-          See your orders, pay a monthly kit box, check out faster.
+          {t('See your orders, pay a monthly kit box, check out faster.')}
         </p>
         <form onSubmit={submit} className="mt-5 space-y-4">
           {mode === 'register' ? (
             <div className="grid grid-cols-2 gap-3">
-              <Field label="First name">
+              <Field label={t('First name')}>
                 <input
                   required
                   className={inputClass}
@@ -105,7 +107,7 @@ function SignIn() {
                   onChange={set('firstName')}
                 />
               </Field>
-              <Field label="Last name">
+              <Field label={t('Last name')}>
                 <input
                   required
                   className={inputClass}
@@ -115,7 +117,7 @@ function SignIn() {
               </Field>
             </div>
           ) : null}
-          <Field label="Email">
+          <Field label={t('Email')}>
             <input
               required
               type="email"
@@ -127,8 +129,10 @@ function SignIn() {
           </Field>
           {mode !== 'reset' ? (
             <Field
-              label="Password"
-              hint={mode === 'register' ? 'At least 12 characters' : undefined}
+              label={t('Password')}
+              hint={
+                mode === 'register' ? t('At least 12 characters') : undefined
+              }
             >
               <input
                 required
@@ -151,16 +155,16 @@ function SignIn() {
                 onChange={(e) => setTerms(e.target.checked)}
                 className="mt-0.5"
               />{' '}
-              I accept the terms and the privacy notice.
+              {t('I accept the terms and the privacy notice.')}
             </label>
           ) : null}
           {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
           <Button type="submit" className="w-full" disabled={busy}>
             {mode === 'register'
-              ? 'Create account'
+              ? t('Create account')
               : mode === 'reset'
-                ? 'Email me a reset link'
-                : 'Sign in'}
+                ? t('Email me a reset link')
+                : t('Sign in')}
           </Button>
         </form>
         <div className="mt-4 flex justify-between text-sm">
@@ -170,11 +174,13 @@ function SignIn() {
               setMode(mode === 'register' ? 'sign-in' : 'register')
             }
           >
-            {mode === 'register' ? 'I have an account' : 'Create an account'}
+            {mode === 'register'
+              ? t('I have an account')
+              : t('Create an account')}
           </button>
           {mode === 'sign-in' ? (
             <button className="text-fg-muted" onClick={() => setMode('reset')}>
-              Forgot password?
+              {t('Forgot password?')}
             </button>
           ) : null}
         </div>
@@ -216,9 +222,13 @@ export function Account() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-[34px] font-semibold text-ink">
-            Hello, {me.firstName || me.displayName}
+            {t('Hello,')} {me.firstName || me.displayName}
           </h1>
           <p className="text-sm text-fg-muted">{me.email}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-fg-muted">{t('Language')}</span>
+          <LangSwitch />
         </div>
         <Button
           kind="secondary"
@@ -227,18 +237,18 @@ export function Account() {
             await refreshMe()
           )}
         >
-          Sign out
+          {t('Sign out')}
         </Button>
       </div>
       <Card className="p-5">
         <h2 className="text-xl font-semibold text-ink">
-          Monthly learning kit box
+          {t('Monthly learning kit box')}
         </h2>
         {subs.filter((s) => s.status !== 'cancelled').length === 0 ? (
           <p className="mt-2 text-sm text-fg-muted">
-            No box yet.{' '}
+            {t('No box yet.')}{' '}
             <Link to="/monthly-box" className="font-semibold text-brand">
-              A new project every month →
+              {t('A new project every month →')}
             </Link>
           </p>
         ) : (
@@ -252,8 +262,8 @@ export function Account() {
                 <div>
                   <Badge tone={STATUS_TONE[s.status]}>{s.status}</Badge>{' '}
                   <span className="ml-2">
-                    {money(s.price)} a month · {s.boxes} box
-                    {s.boxes === 1 ? '' : 'es'} so far · next box{' '}
+                    {money(s.price)} {t('a month ·')} {s.boxes} {t('box')}
+                    {s.boxes === 1 ? '' : 'es'} {t('so far · next box')}{' '}
                     {s.nextBoxAt ? formatDate(s.nextBoxAt) : '—'}
                   </span>
                   <p className="mt-1 text-fg-subtle">{s.delivery}</p>
@@ -264,21 +274,21 @@ export function Account() {
                       kind="secondary"
                       onClick={() => change(s.id, 'paused')}
                     >
-                      Pause
+                      {t('Pause')}
                     </Button>
                   ) : (
                     <Button
                       kind="secondary"
                       onClick={() => change(s.id, 'active')}
                     >
-                      Resume
+                      {t('Resume')}
                     </Button>
                   )}
                   <Button
                     kind="secondary"
                     onClick={() => change(s.id, 'cancelled')}
                   >
-                    Cancel
+                    {t('Cancel')}
                   </Button>
                 </div>
               </div>
@@ -286,28 +296,36 @@ export function Account() {
         )}
       </Card>
       <Card className="p-5">
-        <h2 className="mb-3 text-xl font-semibold text-ink">Your orders</h2>
+        <h2 className="mb-3 text-xl font-semibold text-ink">
+          {t('Your orders')}
+        </h2>
         {!orders ? <Spinner /> : null}
         {orders && !orders.length ? (
-          <p className="text-sm text-fg-muted">No orders yet.</p>
+          <p className="text-sm text-fg-muted">{t('No orders yet.')}</p>
         ) : null}
         <ul className="divide-y divide-border-token">
           {orders?.map((o) => (
             <li key={o.id}>
               <Link
                 to={`/account/orders/${o.id}`}
-                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm hover:text-brand"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 text-sm hover:text-brand"
               >
-                <span className="font-semibold">{o.reference}</span>
-                <span className="text-fg-muted">{formatDate(o.createdAt)}</span>
-                <span className="flex-1 truncate text-fg-muted">
+                <span>
+                  <span className="font-semibold">{o.reference}</span>{' '}
+                  <span className="text-fg-muted">
+                    {formatDate(o.createdAt)}
+                  </span>
+                </span>
+                <span className="text-right font-semibold">
+                  {money(o.quote.total)}
+                </span>
+                <span className="truncate text-fg-muted">
                   {o.quote.lines.map((l) => l.title).join(', ')}
                 </span>
-                <Badge tone={STATUS_TONE[o.status]}>
-                  {statusLabel[o.status]}
-                </Badge>
-                <span className="w-20 text-right font-semibold">
-                  {money(o.quote.total)}
+                <span className="justify-self-end">
+                  <Badge tone={STATUS_TONE[o.status]}>
+                    {t(statusLabel[o.status])}
+                  </Badge>
                 </span>
               </Link>
             </li>

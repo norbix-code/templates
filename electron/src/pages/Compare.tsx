@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Compare up to three products side by side.
 
 import { Link } from 'react-router-dom';
@@ -33,7 +34,7 @@ export function ComparePage() {
       ),
     ],
     ['Brand', (i) => items[i].brand],
-    ['Level', (i) => levelLabel[items[i].level]],
+    ['Level', (i) => t(levelLabel[items[i].level])],
     ['Options', (i) => items[i].variants.map((v) => v.title).join(', ')],
     [
       'Code',
@@ -54,12 +55,14 @@ export function ComparePage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs items={[['Home', '/'], ['Compare']]} />
-      <h1 className="text-[34px] font-semibold text-ink">Compare</h1>
+      <h1 className="text-[34px] font-semibold text-ink">{t('Compare')}</h1>
       {!items.length ? (
         <p className="mt-6 text-fg-muted">
-          Tick “Compare” on up to three products to see them side by side.{' '}
+          {t(
+            'Tick “Compare” on up to three products to see them side by side.',
+          )}{' '}
           <Link to="/shop" className="font-semibold text-ink underline">
-            Browse the shop
+            {t('Browse the shop')}
           </Link>
         </p>
       ) : (
@@ -92,14 +95,14 @@ export function ComparePage() {
                           add({ sku: p.variants[0].sku, quantity: 1 })
                         }
                       >
-                        <Icon name="bag" className="h-4 w-4" /> Add
+                        <Icon name="bag" className="h-4 w-4" /> {t('Add')}
                       </Button>
                       <Button
                         kind="secondary"
                         className="min-h-9 px-3"
                         onClick={() => toggleCompare(p.slug)}
                       >
-                        Remove
+                        {t('Remove')}
                       </Button>
                     </div>
                   </th>
@@ -110,7 +113,7 @@ export function ComparePage() {
               {rows.map(([label, cell], r) => (
                 <tr key={r}>
                   <th className="py-3 pr-4 text-left align-top font-medium text-ink">
-                    {label}
+                    {label ? t(label) : ''}
                   </th>
                   {items.map((p, i) => (
                     <td

@@ -71,7 +71,15 @@ hours the order is cancelled and its parts go back on the shelf. The link has a
 
 **Sign in** (top right) to see your orders and pay a monthly box. Create an
 account with your email and a password of 12+ characters; "Forgot password?"
-emails a reset link.
+emails a reset link. The language you pick (**LT | EN** in the header or on
+the account page) is kept in this browser and on your account, so it follows
+you to any device you sign in on. Lithuanian is the default.
+
+**Test logins:** `npm run seed -- --users` makes a customer and a warehouse
+login from `demo-logins.local` (git-ignored; copy `demo-logins.example`). The
+passwords stay in that file.
+
+![Account with order history](../screenshots/11-account-desktop.png)
 
 ### The Monthly learning kit box
 
@@ -95,6 +103,11 @@ Sign in with a staff login; **Warehouse** appears in the header (`/staff`):
   press + to restock. The low-stock alert for that SKU closes itself.
 - A **low-stock email** goes to the warehouse address (`STAFF_EMAIL`) when a SKU
   falls to its threshold, at most once a day per SKU.
+- **Price, Cheapest in LT, Margin** per SKU: the price `npm run prices` set,
+  the cheapest Lithuanian shop it found, and the margin over the supplier
+  cost (green 30%+, amber 15%+, red below; "–" when the cost is unknown).
+
+![Warehouse](../screenshots/12-warehouse-desktop.png)
 
 ## In Norbix Cloud (the shop owner)
 

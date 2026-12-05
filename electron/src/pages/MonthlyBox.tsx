@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The Monthly learning kit box: what is in it, and subscribing (signed in).
 
 import { useState } from 'react';
@@ -29,7 +30,7 @@ export function MonthlyBoxPage() {
   if (!box)
     return (
       <p className="py-20 text-center text-fg-muted">
-        The monthly box is not on sale right now.
+        {t('The monthly box is not on sale right now.')}
       </p>
     );
 
@@ -58,9 +59,9 @@ export function MonthlyBoxPage() {
         <h1 className="text-[34px] font-semibold text-ink">{box.title}</h1>
         <p className="mt-2 max-w-2xl text-lg text-fg-muted">{box.summary}</p>
         <p className="mt-4 text-sm text-fg-muted">
-          Every month we make your box order and email you; you pay it with one
-          click in your account and we ship it to your parcel locker. Pause or
-          cancel whenever you like.
+          {t(
+            'Every month we make your box order and email you; you pay it with one click in your account and we ship it to your parcel locker. Pause or cancel whenever you like.',
+          )}
         </p>
         <ol className="mt-6 space-y-3">
           {box.themes.map((t) => (
@@ -89,17 +90,20 @@ export function MonthlyBoxPage() {
         </div>
         <p className="text-3xl font-black">
           {money(box.price)}
-          <span className="text-base font-medium text-fg-muted"> a month</span>
+          <span className="text-base font-medium text-fg-muted">
+            {' '}
+            {t('a month')}
+          </span>
         </p>
         <p className="text-sm text-fg-muted">
-          Delivery to a parcel locker is included.
+          {t('Delivery to a parcel locker is included.')}
         </p>
         {!me.signedIn ? (
           <Link
             to="/account?next=/monthly-box"
             className="block rounded-token bg-brand py-3 text-center font-semibold text-white"
           >
-            Sign in to subscribe
+            {t('Sign in to subscribe')}
           </Link>
         ) : (
           <form onSubmit={subscribe} className="space-y-4">
@@ -115,7 +119,7 @@ export function MonthlyBoxPage() {
                     checked={carrier === c}
                     onChange={() => (setCarrier(c), setLockerId(''))}
                   />
-                  {c === 'dpd' ? 'DPD' : 'Omniva'} locker
+                  {c === 'dpd' ? 'DPD' : 'Omniva'} {t('locker')}
                 </label>
               ))}
             </div>
@@ -124,7 +128,7 @@ export function MonthlyBoxPage() {
               value={lockerId}
               onChange={setLockerId}
             />
-            <Field label="Phone">
+            <Field label={t('Phone')}>
               <input
                 required
                 className={inputClass}
@@ -140,7 +144,7 @@ export function MonthlyBoxPage() {
                 onChange={(e) => setTerms(e.target.checked)}
                 className="mt-0.5"
               />{' '}
-              I accept the terms. I can pause or cancel any month.
+              {t('I accept the terms. I can pause or cancel any month.')}
             </label>
             {error ? <Notice tone="error">{error}</Notice> : null}
             <Button
@@ -149,7 +153,7 @@ export function MonthlyBoxPage() {
               className="w-full py-3"
               disabled={busy || !lockerId}
             >
-              {busy ? 'One moment…' : 'Start my monthly box'}
+              {busy ? t('One moment…') : t('Start my monthly box')}
             </Button>
           </form>
         )}

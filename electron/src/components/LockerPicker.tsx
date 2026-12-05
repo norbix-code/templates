@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Choose a DPD or Omniva parcel locker: a city, then search by name or street.
 
 import { useMemo, useState } from 'react';
@@ -31,10 +32,12 @@ export function LockerPicker({
   const chosen = parcelLockers.find((l) => l.id === value);
   return (
     <div className="space-y-3">
-      <span className="block text-sm font-medium text-ink">Parcel locker</span>
+      <span className="block text-sm font-medium text-ink">
+        {t('Parcel locker')}
+      </span>
       <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
         <select
-          aria-label="City"
+          aria-label={t('City')}
           className={inputClass}
           value={city}
           onChange={(e) => setCity(e.target.value)}
@@ -49,9 +52,9 @@ export function LockerPicker({
             className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
           />
           <input
-            aria-label="Search lockers"
+            aria-label={t('Search lockers')}
             className={`${inputClass} pl-11`}
-            placeholder="Shop, street or locker name"
+            placeholder={t('Shop, street or locker name')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -66,10 +69,10 @@ export function LockerPicker({
       <div
         className="max-h-60 overflow-auto rounded-token border border-border-token"
         role="listbox"
-        aria-label="Parcel lockers"
+        aria-label={t('Parcel lockers')}
       >
         {lockers.length === 0 ? (
-          <p className="p-4 text-sm text-fg-subtle">No lockers match.</p>
+          <p className="p-4 text-sm text-fg-subtle">{t('No lockers match.')}</p>
         ) : null}
         {lockers.map((l) => (
           <button

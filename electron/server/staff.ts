@@ -22,8 +22,9 @@ export function requireStaff(customer: Customer | undefined): Customer {
 
 export async function warehouse() {
   const client = serviceClient();
-  const [stock, alerts, open, recent] = await Promise.all([
+  const [stock, variants, alerts, open, recent] = await Promise.all([
     findAll(client, 'stock'),
+    findAll(client, 'variants'),
     findSome(client, 'stock_alerts', { handled: false }, 50),
     findSome(client, 'orders', { status: 'paid' }, 50),
     findSome(
@@ -40,7 +41,12 @@ export async function warehouse() {
     email: String(o.email),
     name: `${o.first_name ?? ''} ${o.last_name ?? ''}`.trim(),
     total: fromMoney(o.total),
-    delivery: `${o.carrier === 'dpd' ? 'DPD' : 'Omniva'} ${o.delivery_method === 'locker' ? `locker: ${o.locker_name}` : `courier: ${o.city}, ${o.country}`}`,
+    carrier: o.carrier === 'dpd' ? 'DPD' : 'Omniva',
+    method: o.delivery_method === 'locker' ? 'locker' : 'courier',
+    place:
+      o.delivery_method === 'locker'
+        ? String(o.locker_name ?? '')
+        : `${o.city}, ${o.country}`,
     items: ((o.items ?? []) as Record<string, unknown>[]).map(
       (i) =>
         `${i.quantity} × ${i.title}${i.variant_title ? ` (${i.variant_title})` : ''}`,
@@ -50,9 +56,11 @@ export async function warehouse() {
       Number((o._meta as { createdOn?: number })?.createdOn ?? 0),
     ).toISOString(),
   });
+  const market = new Map(variants.map((v) => [String(v.sku), v]));
   return {
     stock: stock
       .map((s) => ({
+        ...marketOf(market.get(String(s.sku))),
         sku: String(s.sku),
         product: String(s.product_title),
         variant: String(s.variant_title),
@@ -100,4 +108,21 @@ export async function bookShipment(id: string) {
     { status: 'paid' },
   );
   return { tracking };
+}
+
+/** Price, cheapest Lithuanian competitor, landed cost and margin of one SKU (npm run prices). */
+function marketOf(v: Record<string, unknown> | undefined) {
+  if (!v) return {};
+  const price = fromMoney(v.price);
+  const cost = v.cost ? fromMoney(v.cost) : undefined;
+  return {
+    price,
+    cost,
+    margin: cost ? Math.round(((price - cost) / price) * 100) : undefined,
+    competitorPrice: v.competitor_price
+      ? fromMoney(v.competitor_price)
+      : undefined,
+    competitorSite: v.competitor_site ? String(v.competitor_site) : undefined,
+    pricingNote: v.pricing_note ? String(v.pricing_note) : undefined,
+  };
 }

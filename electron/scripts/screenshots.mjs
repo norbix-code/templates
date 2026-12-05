@@ -5,9 +5,10 @@
 //
 //   node scripts/screenshots.mjs [--base http://localhost:3215]
 
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { translate } from '../src/i18n.ts';
 
 const argv = process.argv.slice(2);
 const BASE = argv.includes('--base')
@@ -34,22 +35,48 @@ const CART = {
   giftDeclined: false,
 };
 
-async function shoot(name, size, url, { full = false, before } = {}) {
-  const page = await browser.newPage({
+// Test logins, read without printing them.
+const LOGINS = path.resolve(import.meta.dirname, '../demo-logins.local');
+const login = existsSync(LOGINS)
+  ? Object.fromEntries(
+      readFileSync(LOGINS, 'utf8')
+        .split('\n')
+        .filter((l) => l.includes('=') && !l.trim().startsWith('#'))
+        .map((l) => [
+          l.slice(0, l.indexOf('=')).trim(),
+          l.slice(l.indexOf('=') + 1).trim(),
+        ]),
+    )
+  : {};
+
+async function shoot(
+  name,
+  size,
+  url,
+  { full = false, before, lang = 'lt', state } = {},
+) {
+  const context = await browser.newContext({
     viewport: SIZES[size],
     deviceScaleFactor: size === 'phone' ? 2 : 1,
+    storageState: state,
   });
-  await page.addInitScript((cart) => {
-    localStorage.setItem('electron-cart-v1', JSON.stringify(cart));
-    localStorage.setItem(
-      'electron-compare-v1',
-      JSON.stringify([
-        'raspberry-pi-pico-2-w',
-        'espressif-esp32-s3-devkitc-1',
-        'arduino-nano-esp32',
-      ]),
-    );
-  }, CART);
+  const page = await context.newPage();
+  await page.addInitScript(
+    ({ cart, lang, shopping }) => {
+      localStorage.setItem('electron-lang', lang);
+      if (!shopping) return; // account and warehouse: no cart, no compare bar
+      localStorage.setItem('electron-cart-v1', JSON.stringify(cart));
+      localStorage.setItem(
+        'electron-compare-v1',
+        JSON.stringify([
+          'raspberry-pi-pico-2-w',
+          'espressif-esp32-s3-devkitc-1',
+          'arduino-nano-esp32',
+        ]),
+      );
+    },
+    { cart: CART, lang, shopping: !state },
+  );
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
   // Scroll through once so lazy pictures load, then back to the top.
   await page.evaluate(async () => {
@@ -65,9 +92,56 @@ async function shoot(name, size, url, { full = false, before } = {}) {
     path: path.join(OUT, `${name}-${size}.png`),
     fullPage: full,
   });
-  await page.close();
+  await context.close();
   console.log(`  ${name}-${size}.png`);
 }
+
+/** A signed-in browser state for a test login (cookies only). */
+async function signedIn(who) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(BASE);
+  const ok = await page.evaluate(
+    async (body) =>
+      (
+        await fetch('/api/auth/sign-in', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+      ).ok,
+    { email: login[`${who}_EMAIL`], password: login[`${who}_PASSWORD`] },
+  );
+  if (!ok) throw new Error(`Sign-in failed for the ${who} test login`);
+  const state = await context.storageState();
+  await context.close();
+  return { state, page: null };
+}
+
+async function payOrder(token, state) {
+  const context = await browser.newContext({ storageState: state });
+  const pay = await context.newPage();
+  await pay.addInitScript(() => localStorage.setItem('electron-lang', 'lt'));
+  await pay.goto(`${BASE}/orders/${token}`, { waitUntil: 'networkidle' });
+  await pay
+    .getByRole('button', {
+      name: new RegExp(
+        `^${translate('lt', 'Pay {amount}', { amount: '' }).trim()} `,
+      ),
+    })
+    .click();
+  await pay
+    .getByText(
+      translate(
+        'lt',
+        'Thank you! The order is paid; a confirmation email is on its way. We pack it within one working day.',
+      ),
+    )
+    .waitFor({ timeout: 30000 });
+  await context.close();
+}
+
+const L = (text) => translate('lt', text);
 
 // One guest order for the receipt shots, to an Omniva locker in Vilnius.
 const directory = JSON.parse(
@@ -79,35 +153,40 @@ const directory = JSON.parse(
 const locker = directory.lockers.find(
   (l) => l.carrier === 'omniva' && l.city === 'Vilnius',
 );
-const page = await browser.newPage();
-await page.goto(BASE);
-const order = await page.evaluate(
-  async ({ cart, lockerId }) => {
-    const r = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        idempotencyKey: crypto.randomUUID(),
-        lines: cart.lines,
-        delivery: 'locker',
-        carrier: 'omniva',
-        lockerId,
-        remindMe: true,
-        acceptedTerms: true,
-        customer: {
-          firstName: 'Sophie',
-          lastName: 'Walker',
-          email: 'sophie.walker@example.com',
-          phone: '+44 7700 900123',
-        },
-      }),
-    });
-    return r.json();
-  },
-  { cart: CART, lockerId: locker.id },
-);
-await page.close();
-if (!order.token) throw new Error(`Order failed: ${JSON.stringify(order)}`);
+async function placeOrder(customer, state) {
+  const context = await browser.newContext({ storageState: state });
+  const page = await context.newPage();
+  await page.goto(BASE);
+  const order = await page.evaluate(
+    async ({ cart, lockerId, customer }) => {
+      const r = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          idempotencyKey: crypto.randomUUID(),
+          lines: cart.lines,
+          delivery: 'locker',
+          carrier: 'omniva',
+          lockerId,
+          remindMe: true,
+          acceptedTerms: true,
+          customer,
+        }),
+      });
+      return r.json();
+    },
+    { cart: CART, lockerId: locker.id, customer },
+  );
+  await context.close();
+  if (!order.token) throw new Error(`Order failed: ${JSON.stringify(order)}`);
+  return order;
+}
+const order = await placeOrder({
+  firstName: 'Sophie',
+  lastName: 'Walker',
+  email: 'sophie.walker@example.com',
+  phone: '+44 7700 900123',
+});
 
 for (const size of ['desktop', 'phone']) {
   await shoot('01-home', size, '/', { full: size === 'desktop' });
@@ -124,14 +203,16 @@ for (const size of ['desktop', 'phone']) {
   await shoot('06-checkout', size, '/checkout', {
     full: size === 'desktop',
     before: async (p) => {
-      await p.getByRole('textbox', { name: 'First name' }).fill('Sophie');
-      await p.getByRole('textbox', { name: 'Last name' }).fill('Walker');
+      await p.getByRole('textbox', { name: L('First name') }).fill('Sophie');
+      await p.getByRole('textbox', { name: L('Last name') }).fill('Walker');
       await p
-        .getByRole('textbox', { name: 'Email' })
+        .getByRole('textbox', { name: L('Email') })
         .fill('sophie.walker@example.com');
-      await p.getByRole('textbox', { name: 'Phone' }).fill('+44 7700 900123');
       await p
-        .getByRole('listbox', { name: 'Parcel lockers' })
+        .getByRole('textbox', { name: L('Phone') })
+        .fill('+44 7700 900123');
+      await p
+        .getByRole('listbox', { name: L('Parcel lockers') })
         .getByRole('option')
         .nth(2)
         .click();
@@ -148,13 +229,41 @@ for (const size of ['desktop', 'phone']) {
 }
 
 // Pay it (simulated), then the paid receipt.
-const pay = await browser.newPage();
-await pay.goto(`${BASE}/orders/${order.token}`, { waitUntil: 'networkidle' });
-await pay.getByRole('button', { name: /^Pay / }).click();
-await pay.getByText('Thank you! The order is paid').waitFor({ timeout: 30000 });
-await pay.close();
+await payOrder(order.token);
 for (const size of ['desktop', 'phone'])
   await shoot('08-order-paid', size, `/orders/${order.token}`);
+
+// The same shop in English.
+for (const size of ['desktop', 'phone']) {
+  await shoot('01-home-en', size, '/', { lang: 'en' });
+  await shoot('03-product-raspberry-pi-5-en', size, '/p/raspberry-pi-5', {
+    lang: 'en',
+  });
+}
+
+// Signed in: one paid order for the test customer, their account page, and
+// the Warehouse page for the staff login.
+if (login.CUSTOMER_EMAIL && login.WAREHOUSE_EMAIL) {
+  const customer = await signedIn('CUSTOMER');
+  const mine = await placeOrder(
+    {
+      firstName: login.CUSTOMER_FIRST_NAME,
+      lastName: login.CUSTOMER_LAST_NAME,
+      email: login.CUSTOMER_EMAIL,
+      phone: '+1 202 555 0143',
+    },
+    customer.state,
+  );
+  await payOrder(mine.token, customer.state);
+  const staff = await signedIn('WAREHOUSE');
+  for (const size of ['desktop', 'phone']) {
+    await shoot('11-account', size, '/account', { state: customer.state });
+    await shoot('12-warehouse', size, '/staff', {
+      state: staff.state,
+      full: size === 'desktop',
+    });
+  }
+} else console.log('No test logins in demo-logins.local: skipped 11 and 12.');
 
 await browser.close();
 console.log(`Screenshots in ${OUT}`);

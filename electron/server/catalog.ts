@@ -14,17 +14,26 @@ import { fromMoney, recordId, refId, serviceClient } from './norbix.ts';
 import { findAll, type Row } from './records.ts';
 
 const CACHE_MS = 20_000;
-let cached: { at: number; catalog: Catalog } | undefined;
-let loading: Promise<Catalog> | undefined;
+// One cache per language (Norbix answers translatable fields in the asked one).
+const cached = new Map<string, { at: number; catalog: Catalog }>();
+const loading = new Map<string, Promise<Catalog>>();
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 const strings = (v: unknown) =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+/** A {lt, en} value (not a Norbix translatable field) in the asked language. */
+const pick = (v: unknown, lang: string) =>
+  typeof v === 'string'
+    ? v
+    : str(
+        (v as Record<string, unknown> | undefined)?.[lang] ??
+          (v as Record<string, unknown> | undefined)?.en,
+      );
 const num = (v: unknown) =>
   typeof v === 'number' && Number.isFinite(v) ? v : 0;
 
-async function load(): Promise<Catalog> {
-  const client = serviceClient();
+async function load(lang: string): Promise<Catalog> {
+  const client = serviceClient(lang);
   const [terms, products, variants, bundles, promotions, boxes, stock] =
     await Promise.all([
       findTerms(client),
@@ -66,7 +75,10 @@ async function load(): Promise<Catalog> {
       tags: strings(p.tags),
       summary: str(p.summary),
       description: str(p.description),
-      specs: strings(p.specs),
+      specs: str(p.specs)
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean),
       image: str(p.image) || `/products/${str(p.slug)}.svg`,
       featured: p.featured === true,
       variants: variantsOf.get(recordId(p)) ?? [],
@@ -75,6 +87,7 @@ async function load(): Promise<Catalog> {
 
   const box = boxes[0];
   return {
+    lang: lang === 'en' ? 'en' : 'lt',
     categories: terms.map((t) => ({
       slug: str(t.slug),
       title: str(t.name),
@@ -115,8 +128,8 @@ async function load(): Promise<Catalog> {
           themes: (Array.isArray(box.themes) ? box.themes : []).map(
             (t: Row) => ({
               month: String(t.month ?? ''),
-              title: str(t.title),
-              summary: str(t.summary),
+              title: pick(t.title, lang),
+              summary: pick(t.summary, lang),
             }),
           ),
         }
@@ -134,17 +147,21 @@ async function findTerms(
   return ((answer.list as { items?: Row[] } | undefined)?.items ?? []) as Row[];
 }
 
-/** The catalogue as the shop sells it now. `fresh` skips the cache (checkout). */
-export async function getCatalog(fresh = false): Promise<Catalog> {
-  if (!fresh && cached && Date.now() - cached.at < CACHE_MS)
-    return cached.catalog;
-  loading ??= load().finally(() => (loading = undefined));
-  const catalog = await loading;
-  cached = { at: Date.now(), catalog };
+/** The catalogue as the shop sells it now, in `lang`. `fresh` skips the cache (checkout). */
+export async function getCatalog(fresh = false, lang = 'lt'): Promise<Catalog> {
+  const hit = cached.get(lang);
+  if (!fresh && hit && Date.now() - hit.at < CACHE_MS) return hit.catalog;
+  let job = loading.get(lang);
+  if (!job) {
+    job = load(lang).finally(() => loading.delete(lang));
+    loading.set(lang, job);
+  }
+  const catalog = await job;
+  cached.set(lang, { at: Date.now(), catalog });
   return catalog;
 }
 
 /** After a stock change: the next page view reads the shelf again. */
 export function forgetCatalog() {
-  cached = undefined;
+  cached.clear();
 }

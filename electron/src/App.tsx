@@ -1,3 +1,4 @@
+import { t } from './i18n.ts';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout.tsx';
@@ -18,16 +19,17 @@ import { useStore } from './store.tsx';
 
 export function App() {
   const { pathname } = useLocation();
-  const { catalogError } = useStore();
+  const { catalogError, lang } = useStore();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <Layout>
+    // Keyed by language: a switch redraws every page in the new language.
+    <Layout key={lang}>
       {catalogError ? (
         <div className="mx-auto max-w-7xl px-5 pt-6 sm:px-8">
           <Notice tone="error">
-            The shop cannot read its catalogue: {catalogError}
+            {t('The shop cannot read its catalogue:')} {catalogError}
           </Notice>
         </div>
       ) : null}
@@ -51,7 +53,7 @@ export function App() {
           path="*"
           element={
             <p className="py-20 text-center text-fg-muted">
-              This page does not exist.
+              {t('This page does not exist.')}
             </p>
           }
         />

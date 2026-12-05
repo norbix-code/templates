@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Checkout, laid out like the storefront this shop was rebuilt from: numbered
 // sections (your details, delivery, confirm) and the order summary on the
 // right. The server prices the cart again, holds the stock and returns the
@@ -98,16 +99,16 @@ export function Checkout() {
       <div className="mx-auto max-w-xl px-5 py-24 text-center">
         <Icon name="bag" className="mx-auto h-10 w-10 text-accent" />
         <h1 className="mt-4 text-[32px] font-semibold text-ink">
-          Your cart is still empty
+          {t('Your cart is still empty')}
         </h1>
         <p className="mt-2 text-fg-muted">
-          Find the parts for your next project.
+          {t('Find the parts for your next project.')}
         </p>
         <Link
           to="/bundles"
           className="mt-6 inline-flex h-12 items-center gap-2 rounded-token bg-accent px-6 font-semibold text-white"
         >
-          Start with a bundle <Icon name="arrow" className="h-5 w-5" />
+          {t('Start with a bundle')} <Icon name="arrow" className="h-5 w-5" />
         </Link>
       </div>
     );
@@ -147,28 +148,30 @@ export function Checkout() {
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs items={[['Home', '/'], ['Cart', '/cart'], ['Checkout']]} />
       <h1 className="text-[34px] font-semibold text-ink sm:text-[44px]">
-        Let’s get your parts on their way.
+        {t('Let’s get your parts on their way.')}
       </h1>
       <form
         onSubmit={placeOrder}
         className="mt-10 grid gap-10 lg:grid-cols-[1fr_420px]"
       >
         <div className="space-y-10">
-          <Step n={1} title="Your details">
+          <Step n={1} title={t('Your details')}>
             {!me.signedIn ? (
               <p className="mb-5 text-sm text-fg-muted">
-                Have an account?{' '}
+                {t('Have an account?')}{' '}
                 <Link
                   to="/account?next=/checkout"
                   className="font-semibold text-ink underline"
                 >
-                  Sign in
+                  {t('Sign in')}
                 </Link>{' '}
-                to keep this order in your history, or check out as a guest.
+                {t(
+                  'to keep this order in your history, or check out as a guest.',
+                )}
               </p>
             ) : null}
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="First name">
+              <Field label={t('First name')}>
                 <input
                   required
                   className={inputClass}
@@ -177,7 +180,7 @@ export function Checkout() {
                   autoComplete="given-name"
                 />
               </Field>
-              <Field label="Last name">
+              <Field label={t('Last name')}>
                 <input
                   required
                   className={inputClass}
@@ -187,7 +190,7 @@ export function Checkout() {
                 />
               </Field>
               <div className="sm:col-span-2">
-                <Field label="Email">
+                <Field label={t('Email')}>
                   <input
                     required
                     type="email"
@@ -200,8 +203,8 @@ export function Checkout() {
               </div>
               <div className="sm:col-span-2">
                 <Field
-                  label="Phone"
-                  hint="The carrier texts the locker code to it"
+                  label={t('Phone')}
+                  hint={t('The carrier texts the locker code to it')}
                 >
                   <input
                     required
@@ -216,7 +219,7 @@ export function Checkout() {
             </div>
           </Step>
 
-          <Step n={2} title="Delivery">
+          <Step n={2} title={t('Delivery')}>
             <div className="grid gap-3 sm:grid-cols-2">
               {deliveryOptions.map((o) => (
                 <label
@@ -236,16 +239,16 @@ export function Checkout() {
                         name={o.method === 'locker' ? 'locker' : 'truck'}
                         className="h-4 w-4"
                       />{' '}
-                      {o.label}
+                      {t(o.label)}
                     </span>
                     <span className="mt-1 block text-sm text-fg-muted">
                       {o.method === 'locker'
-                        ? 'Pick up from a locker in Lithuania'
-                        : 'To your door in the EU'}
+                        ? t('Pick up from a locker in Lithuania')
+                        : t('To your door in the EU')}
                     </span>
                     <span className="mt-2 block font-semibold text-accent">
                       {quote.shipping === 0
-                        ? 'Free'
+                        ? t('Free')
                         : o.method === 'locker'
                           ? '€2.99'
                           : '€4.99'}
@@ -263,7 +266,7 @@ export function Checkout() {
                 />
               ) : (
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Country">
+                  <Field label={t('Country')}>
                     <select
                       className={inputClass}
                       value={form.country}
@@ -276,7 +279,7 @@ export function Checkout() {
                       ))}
                     </select>
                   </Field>
-                  <Field label="City">
+                  <Field label={t('City')}>
                     <input
                       required
                       className={inputClass}
@@ -285,7 +288,7 @@ export function Checkout() {
                       autoComplete="address-level2"
                     />
                   </Field>
-                  <Field label="Street and number">
+                  <Field label={t('Street and number')}>
                     <input
                       required
                       className={inputClass}
@@ -294,7 +297,7 @@ export function Checkout() {
                       autoComplete="street-address"
                     />
                   </Field>
-                  <Field label="Postcode">
+                  <Field label={t('Postcode')}>
                     <input
                       required
                       className={inputClass}
@@ -307,12 +310,13 @@ export function Checkout() {
               )}
             </div>
             <p className="mt-4 text-xs text-fg-subtle">
-              Booking the parcel with the carrier is simulated in this example
-              shop.
+              {t(
+                'Booking the parcel with the carrier is simulated in this example shop.',
+              )}
             </p>
           </Step>
 
-          <Step n={3} title="Confirm">
+          <Step n={3} title={t('Confirm')}>
             <div className="space-y-3 text-sm text-ink">
               <label className="flex items-start gap-3">
                 <input
@@ -322,8 +326,9 @@ export function Checkout() {
                   className="mt-0.5 h-4 w-4 accent-[var(--admin-ink)]"
                 />
                 <span>
-                  If I do not finish paying, remind me by email (at most twice).
-                  The parts stay on hold for 72 hours.
+                  {t(
+                    'If I do not finish paying, remind me by email (at most twice). The parts stay on hold for 72 hours.',
+                  )}
                 </span>
               </label>
               <label className="flex items-start gap-3">
@@ -335,7 +340,9 @@ export function Checkout() {
                   className="mt-0.5 h-4 w-4 accent-[var(--admin-ink)]"
                 />
                 <span>
-                  I accept the terms of sale and the 14-day right to return.
+                  {t(
+                    'I accept the terms of sale and the 14-day right to return.',
+                  )}
                 </span>
               </label>
             </div>
@@ -344,7 +351,9 @@ export function Checkout() {
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-token-lg border border-border-token bg-soft p-6 sm:p-7">
-            <h2 className="text-2xl font-semibold text-ink">Your order</h2>
+            <h2 className="text-2xl font-semibold text-ink">
+              {t('Your order')}
+            </h2>
             <div className="mt-2">
               <CartLines compact readOnly />
             </div>
@@ -362,22 +371,22 @@ export function Checkout() {
               className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-token bg-accent font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
             >
               {busy ? (
-                'Placing the order…'
+                t('Placing the order…')
               ) : (
                 <>
-                  Place order · {money(quote.total)}{' '}
+                  {t('Place order ·')} {money(quote.total)}{' '}
                   <Icon name="arrow" className="h-5 w-5" />
                 </>
               )}
             </button>
             {!ready ? (
               <p className="mt-2 text-center text-xs text-fg-subtle">
-                Choose a parcel locker first.
+                {t('Choose a parcel locker first.')}
               </p>
             ) : null}
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-fg-subtle">
-              <Icon name="shield" className="h-4 w-4" /> You pay on the next
-              page. Parts are held for 72 hours.
+              <Icon name="shield" className="h-4 w-4" />{' '}
+              {t('You pay on the next page. Parts are held for 72 hours.')}
             </p>
           </div>
         </aside>

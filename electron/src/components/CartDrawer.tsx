@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The cart, sliding in from the right: lines, the free-delivery bar, totals.
 
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
@@ -22,11 +23,11 @@ export function FreeDeliveryBar() {
       <p className="flex items-center gap-2 text-sm text-ink">
         <Icon name="truck" className="h-4 w-4 text-brand" />
         {done ? (
-          <strong>Free delivery to your door or locker.</strong>
+          <strong>{t('Free delivery to your door or locker.')}</strong>
         ) : (
           <span>
-            <strong>{money(quote.freeShippingRemaining)}</strong> more for free
-            delivery
+            <strong>{money(quote.freeShippingRemaining)}</strong>{' '}
+            {t('more for free delivery')}
           </span>
         )}
       </p>
@@ -49,11 +50,11 @@ export function CartDrawer() {
         <DialogPanel className="flex w-full flex-col bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-border-token px-6 py-5">
             <DialogTitle className="font-display text-xl font-semibold text-ink">
-              Your cart
+              {t('Your cart')}
             </DialogTitle>
             <button
               onClick={() => setCartOpen(false)}
-              aria-label="Close the cart"
+              aria-label={t('Close the cart')}
               className="text-fg-muted hover:text-ink"
             >
               <Icon name="close" />
@@ -76,7 +77,7 @@ export function CartDrawer() {
                 className="mt-4 flex h-12 items-center justify-between rounded-token bg-accent px-5 font-semibold text-white hover:bg-accent-hover"
               >
                 <span className="flex items-center gap-2">
-                  <Icon name="bag" className="h-5 w-5" /> Checkout
+                  <Icon name="bag" className="h-5 w-5" /> {t('Checkout')}
                 </span>
                 <span>{money(quote.total)}</span>
               </Link>
@@ -85,7 +86,7 @@ export function CartDrawer() {
                 onClick={() => setCartOpen(false)}
                 className="mt-3 block text-center text-sm font-medium text-ink underline-offset-4 hover:underline"
               >
-                View cart and discount codes
+                {t('View cart and discount codes')}
               </Link>
             </div>
           ) : null}

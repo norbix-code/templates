@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Compare: up to three products side by side (as electronics shops offer).
 // The bar shows while something is ticked; the table is the /compare page.
 
@@ -30,7 +31,7 @@ export function CompareBar() {
               <span className="max-w-[9rem] truncate">{p!.title}</span>
               <button
                 onClick={() => toggleCompare(p!.slug)}
-                aria-label={`Remove ${p!.title}`}
+                aria-label={t('Remove {name}', { name: p!.title })}
               >
                 <Icon name="close" className="h-3.5 w-3.5" />
               </button>
@@ -41,7 +42,7 @@ export function CompareBar() {
           to="/compare"
           className="inline-flex h-10 shrink-0 items-center rounded-token bg-ink px-4 text-sm font-semibold text-white"
         >
-          Compare {items.length}
+          {t('Compare')} {items.length}
         </Link>
       </div>
     </div>

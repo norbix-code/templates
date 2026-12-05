@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The frame of every page, laid out like the storefront Electron was rebuilt
 // from: an announcement bar, a header with the menu left, the word mark in the
 // middle and search / account / cart right, and a soft footer with a wave.
@@ -11,6 +12,7 @@ import { useStore } from '../store.tsx';
 import { CartDrawer } from './CartDrawer.tsx';
 import { CompareBar } from './CompareBar.tsx';
 import { Icon } from './Icon.tsx';
+import { LangSwitch } from './LangSwitch.tsx';
 
 const navLink =
   'flex items-center gap-1 text-[15px] font-medium text-ink hover:text-brand';
@@ -58,7 +60,8 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
                 onClick={onClose}
                 className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand"
               >
-                All {products.length} <Icon name="arrow" className="h-4 w-4" />
+                {t('All')} {products.length}{' '}
+                <Icon name="arrow" className="h-4 w-4" />
               </Link>
             </div>
           );
@@ -67,15 +70,16 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
       <div className="bg-soft">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-3 text-sm">
           <span className="text-fg-muted">
-            Not sure what to pick? A bundle has everything for the first
-            project.
+            {t(
+              'Not sure what to pick? A bundle has everything for the first project.',
+            )}
           </span>
           <Link
             to="/bundles"
             onClick={onClose}
             className="font-semibold text-accent"
           >
-            See the bundles →
+            {t('See the bundles →')}
           </Link>
         </div>
       </div>
@@ -115,14 +119,16 @@ function Search({ onClose }: { onClose: () => void }) {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Product, brand or code: Pico 2, servo, EL-PI5-8GB…"
-            aria-label="Search"
+            placeholder={t(
+              'Product, brand or code: Pico 2, servo, EL-PI5-8GB…',
+            )}
+            aria-label={t('Search')}
             className="h-12 flex-1 bg-transparent text-[15px] outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t('Close search')}
             className="text-fg-subtle hover:text-ink"
           >
             <Icon name="close" />
@@ -164,7 +170,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       <DialogPanel className="fixed inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-white p-6">
         <div className="mb-6 flex items-center justify-between">
           <span className="wordmark text-3xl">Electron</span>
-          <button onClick={onClose} aria-label="Close menu">
+          <button onClick={onClose} aria-label={t('Close menu')}>
             <Icon name="close" />
           </button>
         </div>
@@ -173,7 +179,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             to="/bundles"
             className="flex justify-between rounded-token px-3 py-3 font-semibold text-accent"
           >
-            Bundles <Icon name="right" />
+            {t('Bundles')} <Icon name="right" />
           </Link>
           {catalog?.categories.map((c) => (
             <Link
@@ -188,24 +194,25 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             to="/monthly-box"
             className="flex justify-between rounded-token px-3 py-3 font-medium text-ink hover:bg-soft"
           >
-            Monthly kit box{' '}
+            {t('Monthly kit box')}{' '}
             <Icon name="right" className="h-5 w-5 text-fg-subtle" />
           </Link>
           <Link
             to="/account"
             className="mt-4 flex items-center gap-2 border-t border-border-token px-3 pt-5 text-fg-muted"
           >
-            <Icon name="user" /> {me.signedIn ? 'My account' : 'Sign in'}
+            <Icon name="user" /> {me.signedIn ? t('My account') : t('Sign in')}
           </Link>
           {me.isStaff ? (
             <Link
               to="/staff"
               className="flex items-center gap-2 px-3 py-3 font-semibold text-accent"
             >
-              <Icon name="box" /> Warehouse
+              <Icon name="box" /> {t('Warehouse')}
             </Link>
           ) : null}
         </nav>
+        <LangSwitch className="mt-6 w-fit" />
       </DialogPanel>
     </Dialog>
   );
@@ -241,12 +248,12 @@ export function TrustBar({ dark = false }: { dark?: boolean }) {
               <p
                 className={`text-sm font-semibold ${dark ? 'text-white' : 'text-ink'}`}
               >
-                {title}
+                {t(title)}
               </p>
               <p
                 className={`text-xs ${dark ? 'text-blue-100/80' : 'text-fg-subtle'}`}
               >
-                {text}
+                {t(text)}
               </p>
             </div>
           </div>
@@ -272,15 +279,15 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="bg-soft text-[13px] tracking-wide text-ink">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-6 px-5 py-2 sm:justify-between sm:px-8">
           <span className="hidden text-fg-muted sm:block">
-            Order by 14:00 · ships the same day
+            {t('Order by 14:00 · ships the same day')}
           </span>
           <span className="font-semibold uppercase">
-            Free delivery to parcel lockers from €75
+            {t('Free delivery to parcel lockers from €75')}
           </span>
           <span className="hidden text-fg-muted sm:block">
             {config?.payments === 'simulated'
-              ? 'Demo shop · payments simulated'
-              : 'Secure payment'}
+              ? t('Demo shop · payments simulated')
+              : t('Secure payment')}
           </span>
         </div>
       </div>
@@ -291,7 +298,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 className="lg:hidden"
                 onClick={() => setMobile(true)}
-                aria-label="Menu"
+                aria-label={t('Menu')}
               >
                 <Icon name="menu" className="h-6 w-6" />
               </button>
@@ -301,52 +308,53 @@ export function Layout({ children }: { children: ReactNode }) {
                 onMouseEnter={() => setPanel('menu')}
                 aria-expanded={panel === 'menu'}
               >
-                Shop <Icon name="chevron" className="h-4 w-4" />
+                {t('Shop')} <Icon name="chevron" className="h-4 w-4" />
               </button>
               <NavLink to="/bundles" className={`${navLink} hidden lg:flex`}>
-                Bundles
+                {t('Bundles')}
               </NavLink>
               <NavLink
                 to="/monthly-box"
                 className={`${navLink} hidden lg:flex`}
               >
-                Monthly kit box
+                {t('Monthly kit box')}
               </NavLink>
             </nav>
             <Link
               to="/"
               className="wordmark text-[34px] sm:text-[40px]"
-              aria-label="Electron home"
+              aria-label={t('Electron home')}
             >
               Electron
             </Link>
             <div className="flex items-center justify-end gap-1 sm:gap-3">
+              <LangSwitch className="hidden sm:flex" />
               {me.isStaff ? (
                 <NavLink
                   to="/staff"
                   className="hidden rounded-full bg-orange-50 px-3 py-1.5 text-sm font-semibold text-accent sm:block"
                 >
-                  Warehouse
+                  {t('Warehouse')}
                 </NavLink>
               ) : null}
               <button
                 onClick={() => setPanel(panel === 'search' ? '' : 'search')}
                 className="grid h-10 w-10 place-items-center text-ink hover:text-brand"
-                aria-label="Search"
+                aria-label={t('Search')}
               >
                 <Icon name="search" />
               </button>
               <Link
                 to="/account"
                 className="hidden h-10 w-10 place-items-center text-ink hover:text-brand sm:grid"
-                aria-label={me.signedIn ? 'My account' : 'Sign in'}
+                aria-label={me.signedIn ? t('My account') : t('Sign in')}
               >
                 <Icon name="user" />
               </Link>
               <button
                 onClick={() => setCartOpen(true)}
                 className="relative grid h-10 w-10 place-items-center text-ink hover:text-brand"
-                aria-label={`Cart, ${count} items`}
+                aria-label={t('Cart, {n} items', { n: count })}
               >
                 <Icon name="bag" />
                 {count ? (
@@ -369,31 +377,32 @@ export function Layout({ children }: { children: ReactNode }) {
             <div>
               <div className="wordmark text-[44px]">Electron</div>
               <p className="mt-3 max-w-sm text-sm text-fg-muted">
-                Boards, sensors, robot parts and learning kits for makers,
-                students and schools.
+                {t(
+                  'Boards, sensors, robot parts and learning kits for makers, students and schools.',
+                )}
               </p>
             </div>
             <div className="text-right">
               <p className="text-sm text-fg-muted">
-                Not sure which board fits your project?
+                {t('Not sure which board fits your project?')}
               </p>
               <Link
                 to="/bundles"
                 className="mt-2 inline-flex h-11 items-center rounded-token bg-accent px-5 text-sm font-semibold text-white hover:bg-accent-hover"
               >
-                Start with a bundle
+                {t('Start with a bundle')}
               </Link>
             </div>
           </div>
           <div className="grid gap-8 py-10 text-sm sm:grid-cols-4">
             <div>
               <p className="font-display text-base font-semibold text-ink">
-                Shop
+                {t('Shop')}
               </p>
               <ul className="mt-3 space-y-2 text-fg-muted">
                 <li>
                   <Link to="/c/microcontrollers" className="hover:text-ink">
-                    Microcontrollers
+                    {t('Microcontrollers')}
                   </Link>
                 </li>
                 <li>
@@ -401,44 +410,47 @@ export function Layout({ children }: { children: ReactNode }) {
                     to="/c/single-board-computers"
                     className="hover:text-ink"
                   >
-                    Raspberry Pi
+                    {t('Raspberry Pi')}
                   </Link>
                 </li>
                 <li>
                   <Link to="/c/sensors" className="hover:text-ink">
-                    Sensors
+                    {t('Sensors')}
                   </Link>
                 </li>
                 <li>
                   <Link to="/c/learning-kits" className="hover:text-ink">
-                    Learning kits
+                    {t('Learning kits')}
                   </Link>
                 </li>
               </ul>
             </div>
             <div>
               <p className="font-display text-base font-semibold text-ink">
-                Help
+                {t('Help')}
               </p>
               <ul className="mt-3 space-y-2 text-fg-muted">
                 <li>
-                  Delivery: DPD and Omniva parcel lockers €2.99, courier €4.99,
-                  free from €75
+                  {t(
+                    'Delivery: DPD and Omniva parcel lockers €2.99, courier €4.99, free from €75',
+                  )}
                 </li>
-                <li>Returns: 14 days, unused and in its box</li>
+                <li>{t('Returns: 14 days, unused and in its box')}</li>
                 <li>
                   <Link to="/account" className="hover:text-ink">
-                    My orders
+                    {t('My orders')}
                   </Link>
                 </li>
               </ul>
             </div>
             <div>
               <p className="font-display text-base font-semibold text-ink">
-                Payment
+                {t('Payment')}
               </p>
               <p className="mt-3 text-fg-muted">
-                Card or bank link through Norbix Payments (Montonio or Neopay).
+                {t(
+                  'Card or bank link through Norbix Payments (Montonio or Neopay).',
+                )}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {['Visa', 'Mastercard', 'Bank link', 'Apple Pay'].map((m) => (
@@ -453,24 +465,27 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
             <div>
               <p className="font-display text-base font-semibold text-ink">
-                About this shop
+                {t('About this shop')}
               </p>
               <p className="mt-3 text-fg-muted">
-                An open-source example built on Norbix: its own shop instead of
-                a hosted platform.{' '}
+                {t(
+                  'An open-source example built on Norbix: its own shop instead of a hosted platform.',
+                )}{' '}
                 <a
                   className="text-brand underline"
                   href="https://github.com/norbix-code/templates/tree/main/electron"
                 >
-                  Code on GitHub
+                  {t('Code on GitHub')}
                 </a>
               </p>
             </div>
           </div>
           <p className="border-t border-border-token py-6 text-xs text-fg-subtle">
-            © 2026 Electron, an example shop.{' '}
+            {t('© 2026 Electron, an example shop.')}{' '}
             {config?.payments === 'simulated'
-              ? 'Payments are simulated and emails go to a sandbox: nothing is charged or shipped.'
+              ? t(
+                  'Payments are simulated and emails go to a sandbox: nothing is charged or shipped.',
+                )
               : ''}
           </p>
         </div>

@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FreeDeliveryBar } from '../components/CartDrawer.tsx';
@@ -16,7 +17,7 @@ export function CartPage() {
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs items={[['Home', '/'], ['Cart']]} />
       <h1 className="text-[34px] font-semibold text-ink sm:text-[40px]">
-        Your cart
+        {t('Your cart')}
       </h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_400px]">
         <div>
@@ -36,13 +37,13 @@ export function CartPage() {
             >
               <input
                 className={inputClass}
-                placeholder="Discount code"
-                aria-label="Discount code"
+                placeholder={t('Discount code')}
+                aria-label={t('Discount code')}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />
               <Button kind="secondary" type="submit" className="h-12">
-                Apply
+                {t('Apply')}
               </Button>
             </form>
             {cart.coupon && quoteError ? (
@@ -52,12 +53,12 @@ export function CartPage() {
             ) : null}
             {cart.coupon && !quoteError ? (
               <p className="mt-3 text-sm text-success-fg">
-                Code {cart.coupon} applied.{' '}
+                {t('Code')} {cart.coupon} {t('applied.')}{' '}
                 <button
                   className="underline"
                   onClick={() => (setCart({ coupon: '' }), setCode(''))}
                 >
-                  Remove
+                  {t('Remove')}
                 </button>
               </p>
             ) : null}
@@ -68,7 +69,7 @@ export function CartPage() {
               to="/checkout"
               className={`mt-5 flex h-12 items-center justify-between rounded-token bg-accent px-5 font-semibold text-white hover:bg-accent-hover ${quote?.lines.length ? '' : 'pointer-events-none opacity-50'}`}
             >
-              <span>Checkout</span>
+              <span>{t('Checkout')}</span>
               <span className="flex items-center gap-2">
                 {money(quote?.total ?? 0)}{' '}
                 <Icon name="arrow" className="h-5 w-5" />
@@ -76,28 +77,30 @@ export function CartPage() {
             </Link>
           </div>
           <div className="rounded-token-lg border border-border-token p-6 text-sm text-fg-muted">
-            <p className="font-semibold text-ink">Offers in your cart</p>
+            <p className="font-semibold text-ink">{t('Offers in your cart')}</p>
             <ul className="mt-3 space-y-2">
               {multiBuy ? (
                 <li className="flex gap-2">
                   <Icon name="tag" className="h-4 w-4 shrink-0 text-accent" />{' '}
-                  {multiBuy.minDistinct} different sensors, motor parts or
-                  accessories: {multiBuy.percent}% off them
+                  {multiBuy.minDistinct}{' '}
+                  {t('different sensors, motor parts or accessories:')}{' '}
+                  {multiBuy.percent}
+                  {t('% off them')}
                 </li>
               ) : null}
               {gift?.threshold ? (
                 <li className="flex gap-2">
                   <Icon name="gift" className="h-4 w-4 shrink-0 text-accent" />{' '}
-                  Free jumper wires from {money(gift.threshold)}
+                  {t('Free jumper wires from')} {money(gift.threshold)}
                 </li>
               ) : null}
               <li className="flex gap-2">
                 <Icon name="box" className="h-4 w-4 shrink-0 text-accent" />{' '}
-                Bundles are already cheaper than their parts
+                {t('Bundles are already cheaper than their parts')}
               </li>
               <li className="flex gap-2">
                 <Icon name="tag" className="h-4 w-4 shrink-0 text-accent" />{' '}
-                Code MAKER10: 10% off single items
+                {t('Code MAKER10: 10% off single items')}
               </li>
             </ul>
           </div>

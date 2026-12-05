@@ -1,37 +1,73 @@
 {
   "key": "categories",
   "name": "Product categories",
-  "description": "The shop's aisles. A product has one. The term's slug is used in the shop address: /c/<slug>.",
+  "description": "The shop's aisles. A product has one. The term's slug is used in the shop address: /c/<slug>. Names and descriptions in Lithuanian and English.",
   "terms": [
     {
-      "name": "Microcontrollers",
       "slug": "microcontrollers",
-      "description": "Arduino, ESP32, Raspberry Pi Pico and micro:bit boards: small chips that run one program."
+      "name": {
+        "lt": "Mikrovaldikliai",
+        "en": "Microcontrollers"
+      },
+      "description": {
+        "lt": "Arduino, Raspberry Pi Pico, ESP32 ir micro:bit plokštės realiems įrenginiams programuoti.",
+        "en": "Arduino, ESP32, Raspberry Pi Pico and micro:bit boards: small chips that run one program."
+      }
     },
     {
-      "name": "Single-board computers",
       "slug": "single-board-computers",
-      "description": "Raspberry Pi computers that run Linux, from the Zero 2 W to the Pi 5."
+      "name": {
+        "lt": "Vienos plokštės kompiuteriai",
+        "en": "Single-board computers"
+      },
+      "description": {
+        "lt": "Raspberry Pi ir Linux plokštės, kuriose veikia pilnavertė operacinė sistema.",
+        "en": "Raspberry Pi computers that run Linux, from the Zero 2 W to the Pi 5."
+      }
     },
     {
-      "name": "Sensors",
       "slug": "sensors",
-      "description": "Distance, motion, temperature, humidity, light and line sensors that plug into any board."
+      "name": {
+        "lt": "Jutikliai",
+        "en": "Sensors"
+      },
+      "description": {
+        "lt": "Atstumo, judesio, klimato, linijos ir dirvožemio drėgmės matavimui.",
+        "en": "Distance, motion, temperature, humidity, light and line sensors that plug into any board."
+      }
     },
     {
-      "name": "Motors and robotics",
       "slug": "motors-robotics",
-      "description": "Servos, gear motors, steppers, motor drivers and robot chassis."
+      "name": {
+        "lt": "Varikliai ir robotika",
+        "en": "Motors and robotics"
+      },
+      "description": {
+        "lt": "Servovarikliai, varikliai su reduktoriais, žingsniniai varikliai, valdikliai ir važiuoklės – kad viskas judėtų.",
+        "en": "Servos, gear motors, steppers, motor drivers and robot chassis."
+      }
     },
     {
-      "name": "Learning kits",
       "slug": "learning-kits",
-      "description": "Boxes with a board, parts and a project book: the easiest way to start."
+      "name": {
+        "lt": "Mokomieji rinkiniai",
+        "en": "Learning kits"
+      },
+      "description": {
+        "lt": "Rinkiniai su projektų instrukcijomis pradedantiesiems, šeimoms ir klasėms.",
+        "en": "Boxes with a board, parts and a project book: the easiest way to start."
+      }
     },
     {
-      "name": "Accessories",
       "slug": "accessories",
-      "description": "Power supplies, cases, cooling, memory cards, breadboards, wires and tools."
+      "name": {
+        "lt": "Priedai",
+        "en": "Accessories"
+      },
+      "description": {
+        "lt": "Maitinimo šaltiniai, dėklai, atminties kortelės, laidai, komponentai ir įrankiai.",
+        "en": "Power supplies, cases, cooling, memory cards, breadboards, wires and tools."
+      }
     }
   ]
 }

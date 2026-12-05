@@ -13,7 +13,12 @@
       "title": {
         "title": "Title",
         "type": "string",
-        "maxLength": 160
+        "maxLength": 160,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "slug": {
         "title": "Address name",
@@ -56,19 +61,31 @@
       "summary": {
         "title": "One-line summary",
         "type": "string",
-        "maxLength": 240
+        "maxLength": 240,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "description": {
         "title": "Description",
         "type": "string",
-        "maxLength": 2000
+        "maxLength": 2000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "specs": {
-        "title": "Specs (one per item)",
-        "type": "array",
-        "uniqueItems": true,
-        "items": {
-          "type": "string"
+        "title": "Specs (one per line)",
+        "type": "string",
+        "maxLength": 2000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
         }
       },
       "image": {
@@ -190,12 +207,12 @@
                 }
               },
               {
-                "colSpan": 6,
+                "colSpan": 12,
                 "element": {
                   "fieldId": "specs",
                   "meta": {
-                    "widget": "tags",
-                    "label": "Specs (one per item)"
+                    "widget": "textarea",
+                    "label": "Specs (one per line)"
                   }
                 }
               },

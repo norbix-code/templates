@@ -10,7 +10,16 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { api } from './api.ts';
+import { api, setApiLanguage } from './api.ts';
+import { setFormatLanguage } from './domain/format.ts';
+import {
+  LANG_KEY,
+  isLang,
+  setCurrentLang,
+  storedLang,
+  translate,
+  type Lang,
+} from './i18n.ts';
 import { calculateQuote } from './domain/pricing.ts';
 import type { CartLine, Catalog, Quote, ShopConfig } from './domain/types.ts';
 
@@ -22,6 +31,7 @@ export interface Me {
   lastName?: string;
   displayName?: string;
   isStaff?: boolean;
+  language?: string;
 }
 
 interface Cart {
@@ -31,6 +41,10 @@ interface Cart {
 }
 
 interface Store {
+  lang: Lang;
+  /** Switch the language: kept in this browser, and on the account when signed in. */
+  setLang: (lang: Lang) => void;
+  t: (text: string, vars?: Record<string, string | number>) => string;
   catalog: Catalog | null;
   catalogError: string;
   config: ShopConfig | null;
@@ -72,7 +86,13 @@ function readCart(): Cart {
   return { lines: [], coupon: '', giftDeclined: false };
 }
 
+// The first language: this browser's last choice, else Lithuanian.
+const firstLang = storedLang();
+setApiLanguage(firstLang);
+setFormatLanguage(firstLang);
+
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(firstLang);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [catalogError, setCatalogError] = useState('');
   const [config, setConfig] = useState<ShopConfig | null>(null);
@@ -103,19 +123,52 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCatalogError((e as Error).message);
     }
   }, []);
-  const refreshMe = useCallback(
-    async () =>
-      setMe(await api<Me>('/api/auth/me').catch(() => ({ signedIn: false }))),
-    [],
-  );
+  // After signing in: the account's language (if it has one) becomes the shop's.
+  const refreshMe = useCallback(async () => {
+    const who = await api<Me>('/api/auth/me').catch(
+      () => ({ signedIn: false }) as Me,
+    );
+    setMe(who);
+    if (who.signedIn && isLang(who.language)) applyLang(who.language, false);
+    // applyLang only sets state and storage
+  }, []);
 
   useEffect(() => {
+    api<Me>('/api/auth/me').then(
+      (who) => {
+        setMe(who);
+        // Signed in with a language on the account: use it (it may come from another device).
+        if (who.signedIn && isLang(who.language))
+          applyLang(who.language, false);
+      },
+      () => setMe({ signedIn: false }),
+    );
+    api<ShopConfig>('/api/config').then(setConfig, () => undefined);
+    // Once, at start.
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
     api<Catalog>('/api/catalog').then(setCatalog, (e: Error) =>
       setCatalogError(e.message),
     );
-    api<Me>('/api/auth/me').then(setMe, () => setMe({ signedIn: false }));
-    api<ShopConfig>('/api/config').then(setConfig, () => undefined);
-  }, []);
+  }, [lang]);
+
+  function applyLang(next: Lang, saveOnAccount: boolean) {
+    setCurrentLang(next);
+    setApiLanguage(next);
+    setFormatLanguage(next);
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch {
+      // private mode: the choice lasts for this page only
+    }
+    setLangState(next);
+    if (saveOnAccount)
+      void api('/api/account/language', { language: next }).catch(
+        () => undefined,
+      );
+  }
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(cart));
@@ -151,6 +204,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [catalog, cart]);
 
   const value: Store = {
+    lang,
+    setLang: (next) => applyLang(next, me.signedIn),
+    t: (text, vars) => translate(lang, text, vars),
     catalog,
     catalogError,
     config,

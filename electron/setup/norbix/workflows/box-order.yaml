@@ -53,17 +53,23 @@ steps:
         var themes = b.themes;
         var theme = themes[(int)((number - 1) % themes.Count)];
         long price = (long)Math.Round((double)b.price.value * 100);
+        string lang = s.language != null && (string)s.language == "en" ? "en" : "lt";
+        // Theme texts are {lt, en}: take the subscriber's language.
+        string themeTitle = lang == "en" ? (string)theme.title.en : (string)theme.title.lt;
+        string themeSummary = lang == "en" ? (string)theme.summary.en : (string)theme.summary.lt;
+        string boxName = (lang == "en" ? "Monthly kit box " : "Mėnesio rinkinys ") + number + ": " + themeTitle;
         var lines = new List<object>();
         string items = "";
         foreach (var part in ((string)theme.parts).Split(',')) {
           var p = part.Split('*');
           lines.Add(Nbf.Record("sku", p[0].Trim(), "quantity", long.Parse(p[1].Trim())));
         }
-        items = "1|Monthly kit box " + number + ": " + (string)theme.title + "|€" + (price / 100.0).ToString("0.00");
+        items = "1|" + boxName + "|€" + (price / 100.0).ToString("0.00");
         var order = Nbf.Record(
           "reference", "EL-BOX-" + (now / 1000).ToString("X"),
           "status", "awaiting-payment",
           "source", "monthly-box",
+          "language", lang,
           "buyer", (string)s.customer,
           "has_account", true,
           "subscription", (string)s._id,
@@ -71,7 +77,7 @@ steps:
           "first_name", (string)s.first_name,
           "last_name", (string)s.last_name,
           "phone", (string)s.phone,
-          "items", new List<object> { Nbf.Record("type", "bundle", "sku", "", "bundle", "monthly-box", "title", "Monthly kit box " + number + ": " + (string)theme.title, "variant_title", (string)theme.summary, "quantity", 1, "unit_price", price, "line_total", price, "discount", 0) },
+          "items", new List<object> { Nbf.Record("type", "bundle", "sku", "", "bundle", "monthly-box", "title", boxName, "variant_title", themeSummary, "quantity", 1, "unit_price", price, "line_total", price, "discount", 0) },
           "stock_lines", lines,
           "subtotal", Nbf.Record("value", price / 100.0, "currency", "EUR"),
           "discount", Nbf.Record("value", 0, "currency", "EUR"),
@@ -96,8 +102,9 @@ steps:
           "email", (string)s.email,
           "first_name", (string)s.first_name,
           "number", number.ToString(),
-          "theme", (string)theme.title,
-          "summary", (string)theme.summary,
+          "language", lang,
+          "theme", themeTitle,
+          "summary", themeSummary,
           "items", items,
           "total", "€" + (price / 100.0).ToString("0.00"));
   - id: isDue
@@ -133,17 +140,39 @@ steps:
     config:
       expression: |-
         var p = Steps.plan.Output;
-        return Nbf.Record("email", (string)p.email, "first_name", (string)p.first_name, "number", (string)p.number,
+        return Nbf.Record("language", (string)p.language, "email", (string)p.email, "first_name", (string)p.first_name, "number", (string)p.number,
           "theme", (string)p.theme, "summary", (string)p.summary, "items", (string)p.items, "total", (string)p.total,
           "link", "${appUrl}/account/orders/" + (string)Steps.insert.Output.id);
   - id: email
+    kind: condition
+    name: 'Email "Monthly box ready", which language?'
+    uses: [who]
+    then: emailEn
+    else: emailLt
+    config:
+      expression: return (string)Steps.who.Output.language == "en";
+  - id: emailEn
     kind: email.send
-    name: Email "Monthly box ready"
+    name: Email "Monthly box ready" (en)
     uses: [who]
     action:
       integrationId: ${emailIntegrationId}
       templateId: ${templates.boxReady}
       type: Email
+      language: en
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: emailLt
+    kind: email.send
+    name: Email "Monthly box ready" (lt)
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.boxReady}
+      type: Email
+      language: lt
       deliverySettings:
         recipientsSourceType: Email
         recipients:

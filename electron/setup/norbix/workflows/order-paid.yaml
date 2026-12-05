@@ -49,10 +49,13 @@ steps:
             + ((string)i.variant_title != "" ? " (" + (string)i.variant_title + ")" : "")
             + "|" + (amount == 0 ? "free" : "€" + (amount / 100.0).ToString("0.00"));
         }
+        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
         string provider = (string)Request.provider;
         if (provider == null || provider == "") provider = "Norbix Payments";
         string delivery = ((string)o.carrier == "dpd" ? "DPD" : "Omniva") + " "
-          + ((string)o.delivery_method == "locker" ? "parcel locker " + (string)o.locker_name : "courier to " + (string)o.address + ", " + (string)o.city);
+          + ((string)o.delivery_method == "locker"
+            ? (lang == "en" ? "parcel locker " : "paštomatas ") + (string)o.locker_name
+            : (lang == "en" ? "courier to " : "kurjeris: ") + (string)o.address + ", " + (string)o.city);
         bool account = o.has_account != null && (bool)o.has_account;
         return Nbf.Record(
           "open", (string)o.status == "awaiting-payment",
@@ -63,7 +66,8 @@ steps:
           "items", items,
           "total", "€" + ((double)o.total.value).ToString("0.00"),
           "delivery", delivery,
-          "provider", provider == "Simulated" ? "Simulated payment (no money moved)" : provider,
+          "language", lang,
+          "provider", provider == "Simulated" ? (lang == "en" ? "Simulated payment (no money moved)" : "Imituotas mokėjimas (pinigai nepervesti)") : provider,
           "link", "${appUrl}" + (account ? "/account/orders/" + (string)o._id : "/"),
           "paid", Nbf.Record("status", "paid", "paid_at", now, "stock_state", "sold", "payment_provider", provider));
   - id: isOpen
@@ -99,13 +103,35 @@ steps:
       update:
         state: paid
   - id: email
+    kind: condition
+    name: 'Email "Order paid", which language?'
+    uses: [who]
+    then: emailEn
+    else: emailLt
+    config:
+      expression: return (string)Steps.who.Output.language == "en";
+  - id: emailEn
     kind: email.send
-    name: Email "Order paid"
+    name: Email "Order paid" (en)
     uses: [who]
     action:
       integrationId: ${emailIntegrationId}
       templateId: ${templates.orderPaid}
       type: Email
+      language: en
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: emailLt
+    kind: email.send
+    name: Email "Order paid" (lt)
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.orderPaid}
+      type: Email
+      language: lt
       deliverySettings:
         recipientsSourceType: Email
         recipients:

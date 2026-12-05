@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The cart lines and the totals, shared by the drawer, the cart page and checkout.
 
 import { money } from '../domain/format.ts';
@@ -16,7 +17,7 @@ export function CartLines({
   if (!quote?.lines.length)
     return (
       <p className="py-10 text-center text-sm text-fg-subtle">
-        Your cart is empty.
+        {t('Your cart is empty.')}
       </p>
     );
   const image = (sku?: string, bundle?: string) =>
@@ -44,7 +45,7 @@ export function CartLines({
                   className="mt-1 text-xs text-fg-subtle underline"
                   onClick={() => setCart({ giftDeclined: true })}
                 >
-                  No gift, thanks
+                  {t('No gift, thanks')}
                 </button>
               )
             ) : readOnly ? (
@@ -70,7 +71,9 @@ export function CartLines({
           </div>
           <div className="text-right text-sm">
             <p className="font-semibold">
-              {line.lineTotal ? money(line.lineTotal - line.discount) : 'Free'}
+              {line.lineTotal
+                ? money(line.lineTotal - line.discount)
+                : t('Free')}
             </p>
             {line.discount ? (
               <p className="text-xs text-fg-subtle line-through">
@@ -79,7 +82,7 @@ export function CartLines({
             ) : null}
             {line.listValue && line.listValue > line.lineTotal ? (
               <p className="text-xs text-accent">
-                worth {money(line.listValue)}
+                {t('worth')} {money(line.listValue)}
               </p>
             ) : null}
           </div>
@@ -91,7 +94,7 @@ export function CartLines({
             className="underline"
             onClick={() => setCart({ giftDeclined: false })}
           >
-            I want the free gift after all
+            {t('I want the free gift after all')}
           </button>
         </li>
       ) : null}
@@ -112,7 +115,7 @@ export function Totals({
   return (
     <dl className="space-y-1 text-sm">
       <div className="flex justify-between">
-        <dt className="text-fg-muted">Items</dt>
+        <dt className="text-fg-muted">{t('Items')}</dt>
         <dd>{money(quote.subtotal)}</dd>
       </div>
       {quote.discount ? (
@@ -122,17 +125,17 @@ export function Totals({
         </div>
       ) : null}
       <div className="flex justify-between">
-        <dt className="text-fg-muted">Delivery</dt>
+        <dt className="text-fg-muted">{t('Delivery')}</dt>
         <dd>
           {quote.shipping
             ? shippingKnown
               ? money(quote.shipping)
-              : `from ${money(quote.shipping)}`
-            : 'Free'}
+              : t('from {amount}', { amount: money(quote.shipping) })
+            : t('Free')}
         </dd>
       </div>
       <div className="flex justify-between border-t border-border-token pt-3 font-display text-lg font-semibold text-ink">
-        <dt>Total</dt>
+        <dt>{t('Total')}</dt>
         <dd>{money(quote.total)}</dd>
       </div>
     </dl>

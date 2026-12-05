@@ -145,6 +145,25 @@ function brand() {
   }
 }
 
+function languages() {
+  const live = norbix('project');
+  const item = live.item ?? live.project ?? live;
+  const have = (item.languages ?? []).map((l) => l.code ?? l).sort();
+  const want = [...project.languages].sort();
+  if (JSON.stringify(have) === JSON.stringify(want))
+    same(`languages ${want.join(', ')}`);
+  else
+    change(`languages ${project.languages.join(', ')}`, () =>
+      norbix('project', 'set-languages', ...project.languages),
+    );
+  const def = item.defaultLanguage ?? item.language;
+  if (def === project.defaultLanguage) same(`default language ${def}`);
+  else
+    change(`default language ${project.defaultLanguage}`, () =>
+      norbix('project', 'set-default-language', project.defaultLanguage),
+    );
+}
+
 function messaging() {
   const list = norbix('email', 'integrations');
   const sandbox = itemsOf(list).find((i) =>
@@ -351,13 +370,42 @@ function taxonomies() {
   if (!id) return;
   const terms = itemsOf(norbix('db', 'terms', id, '--page-size', '100'));
   for (const term of def.terms) {
+    // Match by slug or English name: Norbix may rewrite a slug from a new name.
     const live = terms.find(
-      (t) => t.name === term.name || t.slug === term.slug,
+      (t) => t.slug === term.slug || t.names?.en === term.name.en,
     );
-    if (live) same(`category ${term.name}`);
+    const doc = {
+      name: term.name,
+      description: term.description,
+      slug: term.slug,
+    };
+    if (!live)
+      change(`category ${term.name.en}`, () =>
+        norbix('db', 'term', 'create', id, '-d', JSON.stringify(doc)),
+      );
+    else if (
+      live.slug === term.slug &&
+      JSON.stringify(live.names) === JSON.stringify(term.name) &&
+      JSON.stringify(live.descriptions) === JSON.stringify(term.description)
+    )
+      same(`category ${term.name.en}`);
     else
-      change(`category ${term.name}`, () =>
-        norbix('db', 'term', 'create', id, '-d', JSON.stringify(term)),
+      change(
+        `category ${term.name.en}: names in ${Object.keys(term.name).join(', ')}`,
+        () =>
+          norbix(
+            'db',
+            'term',
+            'update',
+            id,
+            live.id,
+            '-s',
+            JSON.stringify({
+              name: term.name,
+              description: term.description,
+              slug: term.slug,
+            }),
+          ),
       );
   }
 }
@@ -625,33 +673,51 @@ function signUp() {
 function templates() {
   const manifest = readJson('templates/templates.json');
   const list = norbix('email', 'templates');
+  // Norbix re-indents the MJML it stores: compare the text, not the spaces.
+  const flat = (v) =>
+    String(v ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
   for (const [key, t] of Object.entries(manifest)) {
     const found =
       itemsOf(list).find((x) => idOf(x, 'tmpl_') === ids.templates?.[key]) ??
       findNamed(list, t.name);
     const id = found && idOf(found, 'tmpl_');
-    const content = {
-      subject: t.subject,
-      body: readText(`templates/${t.file}`),
-    };
+    // Every language of the template, sent together (English and Lithuanian).
+    const translations = [
+      ['en', t.subject, t.file],
+      ...(t.lt ? [['lt', t.lt.subject, t.lt.file]] : []),
+    ].map(([language, subject, file]) => ({
+      language,
+      content: {
+        subject,
+        body: { code: readText(`templates/${file}`), templateEngine: 'Mjml' },
+      },
+    }));
     if (id) {
       const live = norbix('email', 'template', id).item ?? {};
-      const liveContent =
-        live.translations?.find((x) => x.language === 'en')?.content ?? {};
-      // Norbix re-indents the MJML it stores: compare the text, not the spaces.
-      const flat = (s) => String(s).replace(/\s+/g, ' ').trim();
-      const fits = Object.entries(content).every(
-        ([k, v]) =>
-          flat(liveContent[k]?.code ?? liveContent[k] ?? '') === flat(v),
-      );
-      if (fits && (live.description ?? '') === t.description) {
-        same(`email template "${t.name}"`);
+      const fits =
+        (live.description ?? '') === t.description &&
+        translations.every((want) => {
+          const got =
+            live.translations?.find((x) => x.language === want.language)
+              ?.content ?? {};
+          return (
+            flat(got.subject) === flat(want.content.subject) &&
+            flat(got.body?.code) === flat(want.content.body.code)
+          );
+        });
+      if (fits) {
+        same(
+          `email template "${t.name}" (${translations.map((x) => x.language).join(', ')})`,
+        );
         keep(`templates.${key}`, id);
         continue;
       }
     }
+    const file = tmpFile(`${key}.translations.json`, translations);
     const answer = change(
-      `email template "${t.name}"${id ? ' (text from the file)' : ''}`,
+      `email template "${t.name}" (${translations.map((x) => x.language).join(', ')})${id ? ', text from the files' : ''}`,
       () =>
         norbix(
           'email',
@@ -661,10 +727,8 @@ function templates() {
           t.name,
           '--description',
           t.description,
-          '--subject',
-          t.subject,
-          '--body-file',
-          path.join(DEFINITION, 'templates', t.file),
+          '--translations',
+          `@${file}`,
           ...(id ? [] : ['--channel', 'Transactional', '--engine', 'Mjml']),
         ),
     );
@@ -851,6 +915,7 @@ function payments() {
 const STEPS = {
   modules,
   brand,
+  languages,
   messaging,
   files,
   taxonomies,

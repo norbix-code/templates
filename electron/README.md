@@ -9,7 +9,11 @@ parts. Around it, everything a real shop needs: product pages with variants,
 aisles with filters, a cart with promotions, customer accounts and order
 history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
 **warehouse stock** with low-stock alerts, **cart reminders** for unpaid
-orders, and a **Monthly learning kit box**.
+orders, and a **Monthly learning kit box**. It speaks **Lithuanian (default)
+and English**, and its prices come from the **market**: what Lithuanian shops
+charge for the same product and what it costs to buy from suppliers
+(AliExpress; Temu blocks automated reading), kept in a Price Tracker and turned into prices within a
+margin floor.
 
 It is the story of a small shop that leaves a hosted shop platform (Shopify,
 Magento) and runs **its own shop**: the shop owner's AI tool builds the shop
@@ -57,7 +61,9 @@ cp .env.example .env.local        # put in PROJECT_ID (and NORBIX_CLI_PROFILE, N
 norbix login --project <pr_…>     # once
 npm run setup -- --dry-run        # what it will change
 npm run setup                     # makes everything; writes API_KEY and the ids into .env.local
-npm run seed                      # the catalogue
+npm run seed                      # the catalogue (Lithuanian and English)
+npm run prices                    # prices from the market (setup/seed/market-prices.json or your Price Tracker)
+npm run profit                    # rough profit estimate → docs/profit-estimate.md
 npm run dev                       # http://localhost:3215
 ```
 
@@ -123,6 +129,9 @@ The data model and the flow of an order through the workflows:
 | Payments (Montonio / Neopay, test mode) | Payments |
 | Emails with the brand colours | Email (sandbox "Test Me" by default) |
 | Product photos (optional) | Files (your S3 bucket, keyless) |
+| Lithuanian and English: products, categories, bundles, emails | Project languages, translatable fields `{"lt": …, "en": …}`, email templates with two translations |
+| The shopper's language on their account | Membership (`userGeneralInfo.language`) |
+| Competitor and supplier prices, history | A second Norbix project, Price Tracker (watch items, sources, price snapshots); `npm run prices` |
 
 ### Design notes
 
@@ -180,6 +189,13 @@ Ask your AI to change the files in `setup/norbix` and run `npm run setup` again:
   `about:` line), e.g. an SMS when the parcel is in the locker.
 - **A promotion**: a record in the `promotions` collection (coupon, multi-buy,
   gift); the rules are in `src/domain/pricing.ts`.
+- **How prices follow the market**: `setup/norbix/pricing.json` (minimum
+  margin, how far below the cheapest Lithuanian shop, rounding), then
+  `npm run prices -- --dry-run` and `npm run prices`.
+- **A text on the pages**: English in the code, Lithuanian in
+  `src/i18n.lt.ts` (`npm test` fails if one is missing). A third language:
+  add it to `setup/norbix/project.json`, a dictionary next to `i18n.lt.ts`,
+  and its values in the catalogue and the email templates.
 - **Products, prices, stock**: in Norbix Cloud, or `setup/seed/catalog.json`
   and `npm run reset`.
 
@@ -215,9 +231,19 @@ Not real, on purpose:
   carriers (`npm run lockers`).
 - **The monthly kit box is not card-on-file billing.** Norbix Payments has no
   saved-card charging, so each month's box is an order the customer pays.
-- **The catalogue is a demo**: real product names and public specs, our own
-  short descriptions, made-up but plausible prices and stock. The pictures are
+- **The catalogue**: real products (names and public specs; our own short
+  descriptions in Lithuanian and English). **Prices follow the real
+  Lithuanian market of 2026-12-05** (`setup/seed/market-prices.json`:
+  anodas.lt, lemona.lt, varle.lt, pigu.lt, rde.lt and others, read by hand from
+  their public pages), within the margin rules. Purchase costs come from
+  AliExpress listings of the same day: mostly search-result "from" prices and
+  clones, so the cost is known only for generic parts; original branded boards
+  have no trustworthy supplier price there (Raspberry Pi resellers even ask
+  more than the Lithuanian retail). Stock counts are made up. Prices go stale:
+  re-read them and run `npm run prices`. The pictures are
   studio-style drawings (`npm run images`), no shop photos and no logos.
+- **Temu** could not be read (it shows a CAPTCHA to automated readers), so
+  there are no Temu supplier prices.
 - **Shop policies on the pages** (ships in 1 working day, 14-day returns,
   2-year warranty, order by 14:00) are example wording for a template: change
   them to your own.

@@ -38,7 +38,7 @@ export const settings = {
   ),
   ...Object.fromEntries(
     Object.entries(process.env).filter(([k]) =>
-      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|FILES_BUCKET|AWS_PROFILE|SENDGRID_FROM|SENDGRID_NAME|STAFF_EMAIL)$/.test(
+      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|FILES_BUCKET|AWS_PROFILE|SENDGRID_FROM|SENDGRID_NAME|STAFF_EMAIL|PRICE_TRACKER_PROJECT_ID|PRICE_TRACKER_PROFILE|PRICE_TRACKER_REGION)$/.test(
         k,
       ),
     ),
@@ -97,7 +97,12 @@ export class NorbixError extends Error {
 
 /** Runs `norbix <args> --json` for this project and returns the parsed answer. */
 export function norbix(...args) {
-  const run = spawnSync('norbix', [...args, ...cliFlags(), '--json'], {
+  return norbixWith(cliFlags(), ...args);
+}
+
+/** The same for another project (e.g. the price tracker): its own flags. */
+export function norbixWith(flags, ...args) {
+  const run = spawnSync('norbix', [...args, ...flags, '--json'], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });

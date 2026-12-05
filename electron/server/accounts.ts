@@ -19,6 +19,8 @@ export interface Customer {
   lastName: string;
   displayName: string;
   isStaff: boolean;
+  /** The language saved on the account (lt / en), if any. */
+  language?: string;
 }
 
 export function sessionCookie(
@@ -88,6 +90,10 @@ export async function currentCustomer(
         info.displayName ||
         [firstName, lastName].filter(Boolean).join(' ') ||
         String(user.email ?? ''),
+      language:
+        info.language === 'lt' || info.language === 'en'
+          ? info.language
+          : undefined,
       isStaff:
         !!settings.staffRoleId &&
         roleIds(full ?? {}).includes(settings.staffRoleId),
@@ -137,7 +143,7 @@ export async function signOut(req: IncomingMessage) {
   }
 }
 
-export async function register(body: Record<string, unknown>) {
+export async function register(body: Record<string, unknown>, lang = 'lt') {
   const address = email(body.email);
   const password = typeof body.password === 'string' ? body.password : '';
   if (password.length < 12 || password.length > 200)
@@ -151,7 +157,7 @@ export async function register(body: Record<string, unknown>) {
       userGeneralInfo: {
         firstName: text(body.firstName, 100),
         lastName: text(body.lastName, 100),
-        language: 'en',
+        language: lang,
         blockAllMarketingMessages: body.newsletter !== true,
       },
       ignoreUserRegistersAsRole: false,
@@ -194,4 +200,25 @@ export async function guestBuyer(): Promise<string> {
       'The payment could not be prepared. Please try again.',
     );
   return id;
+}
+
+/**
+ * Saves the shop language on the customer's login (Membership,
+ * userGeneralInfo.language), so it follows them to another device.
+ */
+export async function saveLanguage(customer: Customer, language: unknown) {
+  if (language !== 'lt' && language !== 'en')
+    throw new HttpError(400, 'Unknown language.');
+  const client = serviceClient();
+  const { user } = await client.api.membership.getUser({ id: customer.userId });
+  const info = (user?.generalInfo ?? {}) as Record<string, unknown>;
+  await client.api.membership.updateUser({
+    id: customer.userId,
+    userGeneralInfo: {
+      ...info,
+      language,
+      blockAllMarketingMessages: info.blockAllMarketingMessages === true,
+    },
+    ignoreUserRegistersAsRole: true,
+  });
 }

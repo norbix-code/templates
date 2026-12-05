@@ -38,9 +38,10 @@ export async function mySubscriptions(customer: Customer) {
 export async function subscribe(
   customer: Customer,
   body: Record<string, unknown>,
+  lang = 'lt',
 ) {
   const client = serviceClient();
-  const box = (await getCatalog()).monthlyBox;
+  const box = (await getCatalog(false, lang)).monthlyBox;
   if (!box) throw new HttpError(404, 'The monthly box is not on sale.');
   if (
     await findFirst(client, 'subscriptions', {
@@ -69,6 +70,7 @@ export async function subscribe(
     last_name: customer.lastName,
     phone,
     status: 'active',
+    language: lang,
     price: toMoney(box.price),
     // The first box is made right away (below); then every month.
     next_box_at: Date.now(),

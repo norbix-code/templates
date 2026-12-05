@@ -1,10 +1,11 @@
+import { t } from '../i18n.ts';
 // A product or a bundle in a grid: a tinted image well with badges, then the
 // brand, the name, the code, two key specs, the stock line and the price,
 // like the storefront this shop was rebuilt from, plus what electronics
 // buyers look for (a product code, key specs, compare).
 
 import { Link } from 'react-router-dom';
-import { money } from '../domain/format.ts';
+import { levelLabel, money } from '../domain/format.ts';
 import { bundleListValue } from '../domain/pricing.ts';
 import type { Bundle, Catalog, Product } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
@@ -45,9 +46,13 @@ export function ProductCard({
         />
         <span className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {off ? <Badge tone="accent">−{off}%</Badge> : null}
-          {product.featured ? <Badge tone="ink">Bestseller</Badge> : null}
+          {product.featured ? (
+            <Badge tone="ink">{t('Bestseller')}</Badge>
+          ) : null}
           {stock > 0 && stock <= 5 ? (
-            <Badge tone="grey">Last {stock}</Badge>
+            <Badge tone="grey">
+              {t('Last')} {stock}
+            </Badge>
           ) : null}
         </span>
       </Link>
@@ -60,9 +65,9 @@ export function ProductCard({
               checked={compare.includes(product.slug)}
               onChange={() => toggleCompare(product.slug)}
               className="accent-[var(--admin-ink)]"
-              aria-label={`Compare ${product.title}`}
+              aria-label={t('Compare {name}', { name: product.title })}
             />
-            <span className="hidden sm:inline">Compare</span>
+            <span className="hidden sm:inline">{t('Compare')}</span>
           </label>
         </div>
         <Link
@@ -85,7 +90,7 @@ export function ProductCard({
         <div className="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {prices.length > 1 ? (
-              <span className="mr-1 text-xs text-fg-subtle">from</span>
+              <span className="mr-1 text-xs text-fg-subtle">{t('from')}</span>
             ) : null}
             <Price
               cents={Math.min(...prices)}
@@ -98,16 +103,16 @@ export function ProductCard({
               className="min-h-10 w-full px-4 sm:w-auto"
               disabled={stock <= 0}
               onClick={() => add({ sku: first.sku, quantity: 1 })}
-              aria-label={`Add ${product.title} to the cart`}
+              aria-label={t('Add {name} to the cart', { name: product.title })}
             >
-              <Icon name="bag" className="h-4 w-4" /> Add
+              <Icon name="bag" className="h-4 w-4" /> {t('Add')}
             </Button>
           ) : (
             <Link
               to={`/p/${product.slug}`}
               className="inline-flex min-h-10 items-center justify-center rounded-token px-4 text-sm font-semibold text-ink ring-1 ring-inset ring-border-token hover:ring-ink"
             >
-              {product.variants.length} options
+              {product.variants.length} {t('options')}
             </Link>
           )}
         </div>
@@ -138,12 +143,18 @@ export function BundleCard({
           loading="lazy"
         />
         <span className="absolute left-3 top-3 flex gap-1.5">
-          <Badge tone="accent">Save {money(value - bundle.price)}</Badge>
-          <Badge tone="grey">{bundle.items.length} parts</Badge>
+          <Badge tone="accent">
+            {t('Save')} {money(value - bundle.price)}
+          </Badge>
+          <Badge tone="grey">
+            {bundle.items.length} {t('parts')}
+          </Badge>
         </span>
       </Link>
       <div className="flex flex-1 flex-col px-1 pt-4">
-        <span className="eyebrow">Bundle · {bundle.level}</span>
+        <span className="eyebrow">
+          {t('Bundle ·')} {t(levelLabel[bundle.level])}
+        </span>
         <Link
           to={`/b/${bundle.slug}`}
           className="mt-1.5 font-display text-xl font-semibold leading-snug text-ink hover:text-brand"
@@ -158,7 +169,7 @@ export function BundleCard({
             className="min-h-10 px-4"
             onClick={() => add({ bundle: bundle.slug, quantity: 1 })}
           >
-            <Icon name="bag" className="h-4 w-4" /> Add bundle
+            <Icon name="bag" className="h-4 w-4" /> {t('Add bundle')}
           </Button>
         </div>
       </div>

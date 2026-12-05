@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 import { Link, useParams } from 'react-router-dom';
 import { BundleCard } from '../components/Cards.tsx';
 import { Icon } from '../components/Icon.tsx';
@@ -13,12 +14,12 @@ export function BundlesPage() {
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs items={[['Home', '/'], ['Bundles']]} />
       <h1 className="text-[34px] font-semibold text-ink sm:text-[40px]">
-        Bundles: buy one and start
+        {t('Bundles: buy one and start')}
       </h1>
       <p className="mt-2 max-w-2xl text-fg-muted">
-        Each bundle is a first project: a board and the parts it needs, checked
-        to work together, for less than the parts cost one by one. Everything
-        ships in one parcel.
+        {t(
+          'Each bundle is a first project: a board and the parts it needs, checked to work together, for less than the parts cost one by one. Everything ships in one parcel.',
+        )}
       </p>
       <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {catalog.bundles.map((b) => (
@@ -37,7 +38,7 @@ export function BundlePage() {
   if (!bundle)
     return (
       <p className="py-24 text-center text-fg-muted">
-        This bundle is not sold any more.
+        {t('This bundle is not sold any more.')}
       </p>
     );
   const value = bundleListValue(catalog, bundle);
@@ -62,12 +63,13 @@ export function BundlePage() {
             className="aspect-square w-full object-contain p-[6%]"
           />
           <span className="absolute left-5 top-5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-            Save {money(value - bundle.price)}
+            {t('Save')} {money(value - bundle.price)}
           </span>
         </div>
         <div>
           <p className="eyebrow">
-            Bundle · {levelLabel[bundle.level]} · {bundle.items.length} parts
+            {t('Bundle ·')} {t(levelLabel[bundle.level])} ·{' '}
+            {bundle.items.length} {t('parts')}
           </p>
           <h1 className="mt-2 text-[30px] font-semibold leading-tight text-ink sm:text-[34px]">
             {bundle.title}
@@ -76,7 +78,7 @@ export function BundlePage() {
           <div className="mt-5">
             <Price cents={bundle.price} was={value} size="lg" />
             <span className="ml-3 text-xs text-fg-subtle">
-              parts one by one {money(value)}
+              {t('parts one by one')} {money(value)}
             </span>
           </div>
           <div className="mt-5">
@@ -90,8 +92,8 @@ export function BundlePage() {
             <span className="flex items-center gap-2">
               <Icon name="bag" className="h-5 w-5" />{' '}
               {canSell > 0
-                ? 'Add the bundle to the cart'
-                : 'A part is out of stock'}
+                ? t('Add the bundle to the cart')
+                : t('A part is out of stock')}
             </span>
             <span className="hidden border-l border-white/30 pl-4 sm:inline">
               {money(bundle.price)}
@@ -100,7 +102,9 @@ export function BundlePage() {
           <p className="mt-6 leading-relaxed text-fg-muted">
             {bundle.description}
           </p>
-          <h2 className="mt-8 text-xl font-semibold text-ink">In the box</h2>
+          <h2 className="mt-8 text-xl font-semibold text-ink">
+            {t('In the box')}
+          </h2>
           <ul className="mt-3 divide-y divide-border-token border-y border-border-token">
             {bundle.items.map((i) => {
               const found = findVariant(catalog, i.sku);

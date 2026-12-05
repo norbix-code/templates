@@ -98,20 +98,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The project's name is the logo: big, bold, brand to accent. */
+/* The project's name is the logo: big, bold, one colour (the brand blue). */
 .wordmark {
   font-family: var(--admin-font-display);
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1;
-  background: linear-gradient(
-    100deg,
-    var(--admin-primary) 15%,
-    var(--admin-accent) 95%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--admin-primary);
 }
 
 .eyebrow {

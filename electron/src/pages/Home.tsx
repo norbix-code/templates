@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The home page, in the section order of the storefront this shop was rebuilt
 // from: hero, the aisles as round tiles, a "not sure?" band, bundles by goal
 // (image and text taking turns), a trust bar, how it works, popular products
@@ -59,42 +60,43 @@ export function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:py-20">
           <div>
             <p className="text-sm font-medium tracking-wide text-orange-300">
-              Arduino · Raspberry Pi · ESP32 · micro:bit
+              {t('Arduino · Raspberry Pi · ESP32 · micro:bit')}
             </p>
             <h1 className="mt-4 text-[40px] font-semibold leading-[1.05] sm:text-[56px]">
-              Your first robot starts with one box.
+              {t('Your first robot starts with one box.')}
             </h1>
             <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-blue-100/85">
-              Bundles of boards, sensors and motors that work together, with
-              everything for the first project. Then add parts one by one as
-              your projects grow.
+              {t(
+                'Bundles of boards, sensors and motors that work together, with everything for the first project. Then add parts one by one as your projects grow.',
+              )}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/bundles"
                 className="inline-flex h-12 items-center gap-2 rounded-token bg-accent px-6 font-semibold text-white hover:bg-accent-hover"
               >
-                Find your bundle <Icon name="arrow" className="h-5 w-5" />
+                {t('Find your bundle')}{' '}
+                <Icon name="arrow" className="h-5 w-5" />
               </Link>
               <Link
                 to="/c/microcontrollers"
                 className="text-sm font-semibold text-white underline-offset-4 hover:underline"
               >
-                Or browse the boards
+                {t('Or browse the boards')}
               </Link>
             </div>
             <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-100/75">
               <span className="flex items-center gap-2">
                 <Icon name="check" className="h-4 w-4 text-orange-300" />{' '}
-                {catalog.products.length} products in stock
+                {catalog.products.length} {t('products in stock')}
               </span>
               <span className="flex items-center gap-2">
-                <Icon name="check" className="h-4 w-4 text-orange-300" /> Ships
-                in 1 working day
+                <Icon name="check" className="h-4 w-4 text-orange-300" />{' '}
+                {t('Ships in 1 working day')}
               </span>
               <span className="flex items-center gap-2">
-                <Icon name="check" className="h-4 w-4 text-orange-300" /> DPD
-                and Omniva lockers
+                <Icon name="check" className="h-4 w-4 text-orange-300" />{' '}
+                {t('DPD and Omniva lockers')}
               </span>
             </p>
           </div>
@@ -113,7 +115,7 @@ export function Home() {
               <div className="flex items-center justify-between gap-3 px-2 pt-4">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-orange-300">
-                    Bundle of the month
+                    {t('Bundle of the month')}
                   </p>
                   <p className="font-display text-lg font-semibold">
                     {hero.title}
@@ -161,20 +163,21 @@ export function Home() {
       <section className="bg-soft">
         <div className="mx-auto max-w-3xl px-5 py-14 text-center sm:px-8">
           <h2 className="text-[28px] font-semibold text-ink sm:text-[34px]">
-            Not sure which board to start with?
+            {t('Not sure which board to start with?')}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-fg-muted">
-            Start with a bundle: we picked a board and the parts for one project
-            that works on the first evening. Every part is also sold on its own.
+            {t(
+              'Start with a bundle: we picked a board and the parts for one project that works on the first evening. Every part is also sold on its own.',
+            )}
           </p>
           <Link
             to="/bundles"
             className="mt-6 inline-flex h-12 items-center rounded-token bg-accent px-6 font-semibold text-white hover:bg-accent-hover"
           >
-            See the {catalog.bundles.length} bundles
+            {t('See the')} {catalog.bundles.length} {t('bundles')}
           </Link>
           <p className="mt-3 text-xs text-fg-subtle">
-            Ships as one parcel · cheaper than the parts one by one
+            {t('Ships as one parcel · cheaper than the parts one by one')}
           </p>
         </div>
       </section>
@@ -183,11 +186,11 @@ export function Home() {
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="mb-10 text-center">
           <h2 className="text-[28px] font-semibold text-ink sm:text-[34px]">
-            Pick a bundle by what you want to build
+            {t('Pick a bundle by what you want to build')}
           </h2>
           <p className="mt-2 text-fg-muted">
-            Three of our {catalog.bundles.length} bundles, from first circuit to
-            first robot.
+            {t('Three of our')} {catalog.bundles.length}{' '}
+            {t('bundles, from first circuit to first robot.')}
           </p>
         </div>
         <div className="space-y-6">
@@ -206,7 +209,7 @@ export function Home() {
               </Link>
               <div className="p-8 sm:p-12">
                 <p className="eyebrow">
-                  {levelLabel[b.level]} · {b.items.length} parts
+                  {t(levelLabel[b.level])} · {b.items.length} {t('parts')}
                 </p>
                 <h3 className="mt-3 text-[26px] font-semibold leading-tight text-ink">
                   {b.title}
@@ -225,7 +228,7 @@ export function Home() {
                   ))}
                   {b.items.length > 4 ? (
                     <li className="pl-[18px] text-fg-subtle">
-                      and {b.items.length - 4} more
+                      {t('and')} {b.items.length - 4} {t('more')}
                     </li>
                   ) : null}
                 </ul>
@@ -234,14 +237,15 @@ export function Home() {
                     onClick={() => add({ bundle: b.slug, quantity: 1 })}
                     className="inline-flex h-12 items-center gap-2 rounded-token bg-accent px-5 font-semibold text-white hover:bg-accent-hover"
                   >
-                    <Icon name="bag" className="h-5 w-5" /> Add for{' '}
+                    <Icon name="bag" className="h-5 w-5" /> {t('Add for')}{' '}
                     {money(b.price)}
                   </button>
                   <Link
                     to={`/b/${b.slug}`}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-ink"
                   >
-                    What is in the box <Icon name="arrow" className="h-4 w-4" />
+                    {t('What is in the box')}{' '}
+                    <Icon name="arrow" className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -255,7 +259,7 @@ export function Home() {
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <h2 className="mb-10 text-center text-[28px] font-semibold text-ink sm:text-[34px]">
-          How it works
+          {t('How it works')}
         </h2>
         <div className="grid gap-5 md:grid-cols-3">
           {STEPS.map(([icon, title, text], i) => (
@@ -268,12 +272,14 @@ export function Home() {
                   <Icon name={icon} className="h-6 w-6" />
                 </span>
                 <span className="rounded-full bg-soft px-3 py-1 text-xs font-semibold text-fg-muted">
-                  Step {i + 1}
+                  {t('Step')} {i + 1}
                 </span>
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-ink">{title}</h3>
+              <h3 className="mt-5 text-lg font-semibold text-ink">
+                {t(title)}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                {text}
+                {t(text)}
               </p>
             </div>
           ))}
@@ -283,7 +289,7 @@ export function Home() {
       {/* Popular products, with tabs */}
       <section className="mx-auto max-w-7xl px-5 pb-8 sm:px-8">
         <h2 className="text-center text-[28px] font-semibold text-ink sm:text-[34px]">
-          Popular with makers
+          {t('Popular with makers')}
         </h2>
         <div className="mt-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none sm:justify-center">
           {[
@@ -309,7 +315,7 @@ export function Home() {
             to={tab ? `/c/${tab}` : '/shop'}
             className="inline-flex items-center gap-1 text-sm font-semibold text-ink"
           >
-            See all <Icon name="arrow" className="h-4 w-4" />
+            {t('See all')} <Icon name="arrow" className="h-4 w-4" />
           </Link>
         </div>
       </section>
@@ -320,10 +326,10 @@ export function Home() {
           <div className="grid overflow-hidden rounded-[24px] bg-ink text-white lg:grid-cols-2">
             <div className="p-8 sm:p-12">
               <p className="text-xs uppercase tracking-widest text-orange-300">
-                Monthly learning kit box
+                {t('Monthly learning kit box')}
               </p>
               <h2 className="mt-3 text-[30px] font-semibold leading-tight">
-                A new project every month, around one Pico 2 W.
+                {t('A new project every month, around one Pico 2 W.')}
               </h2>
               <ul className="mt-6 space-y-3 text-blue-100/85">
                 {catalog.monthlyBox.themes.slice(0, 3).map((t) => (
@@ -339,7 +345,8 @@ export function Home() {
                 to="/monthly-box"
                 className="mt-8 inline-flex h-12 items-center rounded-token bg-accent px-6 font-semibold text-white hover:bg-accent-hover"
               >
-                {money(catalog.monthlyBox.price)} a month · pause any time
+                {money(catalog.monthlyBox.price)}{' '}
+                {t('a month · pause any time')}
               </Link>
             </div>
             <div className="hidden bg-white/[.04] p-10 lg:block">

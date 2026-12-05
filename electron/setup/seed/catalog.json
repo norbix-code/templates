@@ -35,32 +35,56 @@
     {
       "slug": "microcontrollers",
       "title": "Microcontrollers",
-      "blurb": "Arduino, Raspberry Pi Pico, ESP32 and micro:bit boards for programming real-world gadgets."
+      "blurb": "Arduino, Raspberry Pi Pico, ESP32 and micro:bit boards for programming real-world gadgets.",
+      "lt": {
+        "title": "Mikrovaldikliai",
+        "blurb": "Arduino, Raspberry Pi Pico, ESP32 ir micro:bit plokštės realiems įrenginiams programuoti."
+      }
     },
     {
       "slug": "single-board-computers",
       "title": "Single-Board Computers",
-      "blurb": "Raspberry Pi and Linux boards that run a full operating system."
+      "blurb": "Raspberry Pi and Linux boards that run a full operating system.",
+      "lt": {
+        "title": "Vienos plokštės kompiuteriai",
+        "blurb": "Raspberry Pi ir Linux plokštės, kuriose veikia pilnavertė operacinė sistema."
+      }
     },
     {
       "slug": "sensors",
       "title": "Sensors",
-      "blurb": "Measure distance, motion, climate, lines and soil moisture."
+      "blurb": "Measure distance, motion, climate, lines and soil moisture.",
+      "lt": {
+        "title": "Jutikliai",
+        "blurb": "Atstumo, judesio, klimato, linijos ir dirvožemio drėgmės matavimui."
+      }
     },
     {
       "slug": "motors-robotics",
       "title": "Motors & Robotics",
-      "blurb": "Servos, gear motors, steppers, drivers and chassis to make things move."
+      "blurb": "Servos, gear motors, steppers, drivers and chassis to make things move.",
+      "lt": {
+        "title": "Varikliai ir robotika",
+        "blurb": "Servovarikliai, varikliai su reduktoriais, žingsniniai varikliai, valdikliai ir važiuoklės – kad viskas judėtų."
+      }
     },
     {
       "slug": "learning-kits",
       "title": "Learning Kits",
-      "blurb": "Boxed kits with guided projects for beginners, families and classrooms."
+      "blurb": "Boxed kits with guided projects for beginners, families and classrooms.",
+      "lt": {
+        "title": "Mokomieji rinkiniai",
+        "blurb": "Rinkiniai su projektų instrukcijomis pradedantiesiems, šeimoms ir klasėms."
+      }
     },
     {
       "slug": "accessories",
       "title": "Accessories",
-      "blurb": "Power supplies, cases, storage, wires, components and tools."
+      "blurb": "Power supplies, cases, storage, wires, components and tools.",
+      "lt": {
+        "title": "Priedai",
+        "blurb": "Maitinimo šaltiniai, dėklai, atminties kortelės, laidai, komponentai ir įrankiai."
+      }
     }
   ],
   "products": [
@@ -98,9 +122,22 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 34,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino UNO R4 WiFi",
+        "summary": "Klasikinės UNO formos plokštė su Wi-Fi ir integruota LED matrica.",
+        "description": "Dabartinis UNO flagmanas: greita 32 bitų plokštė su įprastu shield išdėstymu, Wi-Fi ir Bluetooth bei 12x8 LED matrica, kuri iš karto parodo rezultatą.",
+        "specs": [
+          "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+          "ESP32-S3 koprocesorius Wi-Fi + Bluetooth LE ryšiui",
+          "256 KB flash, 32 KB SRAM",
+          "12x8 raudonų LED matrica, Qwiic jungtis",
+          "USB-C, 5 V logika, 6–24 V įėjimas"
+        ]
+      }
     },
     {
       "slug": "arduino-uno-r4-minima",
@@ -129,9 +166,22 @@
           "price": 2190,
           "compareAtPrice": null,
           "stock": 27,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino UNO R4 Minima",
+        "summary": "Nebrangi 32 bitų UNO plokštė pirmiesiems projektams.",
+        "description": "Paprasta 32 bitų UNO plokštė pagrindams išmokti. Tas pats kontaktų išdėstymas ir suderinamumas su shield moduliais kaip klasikinės UNO, tik daugiau atminties ir modernus USB-C lizdas.",
+        "specs": [
+          "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+          "256 KB flash, 32 KB SRAM",
+          "14 skaitmeninių I/O, 6 analoginiai įėjimai, 12 bitų DAC",
+          "CAN magistralė, USB-C",
+          "5 V logika, 6–24 V įėjimas"
+        ]
+      }
     },
     {
       "slug": "arduino-nano-r4",
@@ -160,7 +210,8 @@
           "price": 1390,
           "compareAtPrice": null,
           "stock": 22,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Be kontaktų"
         },
         {
           "title": "With headers",
@@ -168,9 +219,22 @@
           "price": 1490,
           "compareAtPrice": null,
           "stock": 18,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Su kontaktais"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Nano R4",
+        "summary": "UNO R4 galia mažame, maketinei plokštei patogiame Nano formate.",
+        "description": "Naujausia Nano plokštė talpina UNO R4 lustą vos 45 x 18 mm dydžio plokštėje, todėl prototipą galima perkelti į maketinę plokštę ar mažą korpusą neperrašant kodo.",
+        "specs": [
+          "Renesas RA4M1, Arm Cortex-M4 @ 48 MHz",
+          "21 skaitmeninis I/O, 8 analoginiai įėjimai, 1 DAC",
+          "Qwiic I2C jungtis, RGB LED",
+          "USB-C, 5 V logika",
+          "45 x 18 mm"
+        ]
+      }
     },
     {
       "slug": "arduino-nano-esp32",
@@ -199,7 +263,8 @@
           "price": 1990,
           "compareAtPrice": null,
           "stock": 15,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Be kontaktų"
         },
         {
           "title": "With headers",
@@ -207,9 +272,22 @@
           "price": 2190,
           "compareAtPrice": null,
           "stock": 12,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Su kontaktais"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Nano ESP32",
+        "summary": "Nano dydžio ESP32-S3 plokštė prie tinklo jungiamiems projektams.",
+        "description": "Mažas Nano formatas su ESP32-S3 lustu: Wi-Fi ir Bluetooth jūsų IoT projektams. Programuokite Arduino IDE arba pereikite prie MicroPython.",
+        "specs": [
+          "ESP32-S3 (u-blox NORA-W106), dviejų branduolių @ 240 MHz",
+          "16 MB flash, 8 MB PSRAM",
+          "Wi-Fi 4 + Bluetooth LE",
+          "3.3 V logika, USB-C",
+          "45 x 18 mm"
+        ]
+      }
     },
     {
       "slug": "arduino-nano-every",
@@ -238,9 +316,22 @@
           "price": 1590,
           "compareAtPrice": null,
           "stock": 40,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Su kontaktais"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Nano Every",
+        "summary": "Nebrangi 5 V Nano plokštė paprastiems projektams.",
+        "description": "Patikima ir nebrangi 5 V Nano plokštė, veikianti su daugeliu klasikinių Arduino programų ir bibliotekų. Puikus pasirinkimas nedideliems projektams, kai reikia kelių plokščių.",
+        "specs": [
+          "Microchip ATmega4809 @ 20 MHz",
+          "48 KB flash, 6 KB SRAM",
+          "22 skaitmeniniai I/O, 8 analoginiai įėjimai",
+          "Micro-USB, 5 V logika",
+          "45 x 18 mm"
+        ]
+      }
     },
     {
       "slug": "arduino-mega-2560-rev3",
@@ -269,9 +360,22 @@
           "price": 4490,
           "compareAtPrice": null,
           "stock": 9,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Mega 2560 Rev3",
+        "summary": "Daug kontaktų dideliems projektams.",
+        "description": "Kai UNO kontaktų nebeužtenka, padeda Mega. Dešimtys įėjimų ir išėjimų bei keturi nuoseklieji prievadai – todėl ji populiari 3D spausdintuvuose ir didesniuose robotuose.",
+        "specs": [
+          "Microchip ATmega2560 @ 16 MHz",
+          "256 KB flash, 8 KB SRAM",
+          "54 skaitmeniniai I/O (15 PWM), 16 analoginių įėjimų",
+          "4 aparatiniai UART",
+          "5 V logika, 7–12 V įėjimas"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-pico-2",
@@ -300,7 +404,8 @@
           "price": 490,
           "compareAtPrice": 550,
           "stock": 60,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Pico 2 (be kontaktų)"
         },
         {
           "title": "Pico 2 H (with headers)",
@@ -308,9 +413,22 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 44,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Pico 2 H (su kontaktais)"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi Pico 2",
+        "summary": "Maža ir nebrangi RP2350 mikrovaldiklio plokštė.",
+        "description": "Maža, labai prieinamos kainos plokštė su RP2350 lustu. Programuokite MicroPython, tiesiog nutempdami failus per USB, arba naudokite C/C++, kai reikia daugiau spartos.",
+        "specs": [
+          "RP2350, dvigubas Arm Cortex-M33 arba RISC-V @ 150 MHz",
+          "520 KB SRAM, 4 MB flash",
+          "26 GPIO, 3 ADC, 12 PIO būsenų mašinų",
+          "Micro-USB, 3.3 V logika",
+          "51 x 21 mm"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-pico-2-w",
@@ -339,7 +457,8 @@
           "price": 790,
           "compareAtPrice": null,
           "stock": 38,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Pico 2 W (be kontaktų)"
         },
         {
           "title": "Pico 2 WH (with headers)",
@@ -347,9 +466,22 @@
           "price": 890,
           "compareAtPrice": null,
           "stock": 3,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Pico 2 WH (su kontaktais)"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi Pico 2 W",
+        "summary": "Pico 2 su integruotu Wi-Fi ir Bluetooth.",
+        "description": "Viskas, ką siūlo Pico 2, plius integruotas Wi-Fi ir Bluetooth: jutiklių duomenys keliauja tiesiai į jūsų telefoną, valdymo skydelį ar išmaniųjų namų sistemą.",
+        "specs": [
+          "RP2350 @ 150 MHz, 520 KB SRAM, 4 MB flash",
+          "Infineon CYW43439: 2.4 GHz Wi-Fi 4 + Bluetooth 5.2",
+          "26 GPIO, 3 ADC",
+          "Micro-USB, 3.3 V logika",
+          "51 x 21 mm"
+        ]
+      }
     },
     {
       "slug": "espressif-esp32-s3-devkitc-1",
@@ -386,9 +518,22 @@
           "price": 1690,
           "compareAtPrice": null,
           "stock": 26,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "N8R8"
         }
-      ]
+      ],
+      "lt": {
+        "title": "ESP32-S3-DevKitC-1",
+        "summary": "Oficiali ESP32-S3 kūrimo plokštė su gausia atmintimi.",
+        "description": "Paties Espressif ESP32-S3 etaloninė plokštė. Papildoma PSRAM atmintis ir vektorinės instrukcijos – puikus pagrindas kameros, garso ir nedideliems mašininio mokymosi projektams.",
+        "specs": [
+          "ESP32-S3-WROOM-1 N8R8, dviejų branduolių Xtensa LX7 @ 240 MHz",
+          "8 MB flash, 8 MB PSRAM",
+          "Wi-Fi 4 + Bluetooth 5 LE",
+          "Du USB-C lizdai (UART ir natyvusis USB)",
+          "RGB LED, 3.3 V logika"
+        ]
+      }
     },
     {
       "slug": "espressif-esp32-c6-devkitc-1",
@@ -426,9 +571,22 @@
           "price": 1190,
           "compareAtPrice": null,
           "stock": 31,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "N8"
         }
-      ]
+      ],
+      "lt": {
+        "title": "ESP32-C6-DevKitC-1",
+        "summary": "Wi-Fi 6, Thread ir Zigbee išmaniųjų namų projektams.",
+        "description": "RISC-V kūrimo plokštė, palaikanti Wi-Fi 6, Bluetooth LE, Thread ir Zigbee – natūrali pradžia Matter ir kitiems išmaniųjų namų eksperimentams.",
+        "specs": [
+          "ESP32-C6-WROOM-1 N8, RISC-V @ 160 MHz",
+          "8 MB flash",
+          "Wi-Fi 6 (2.4 GHz), Bluetooth 5 LE, IEEE 802.15.4",
+          "Du USB-C lizdai",
+          "3.3 V logika"
+        ]
+      }
     },
     {
       "slug": "bbc-microbit-v2",
@@ -464,7 +622,8 @@
           "price": 1790,
           "compareAtPrice": null,
           "stock": 46,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 plokštė"
         },
         {
           "title": "Club 10-pack",
@@ -472,9 +631,22 @@
           "price": 16490,
           "compareAtPrice": null,
           "stock": 4,
-          "threshold": 2
+          "threshold": 2,
+          "title_lt": "Būrelio pakuotė, 10 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "BBC micro:bit V2",
+        "summary": "Mokyklų mėgstamiausia: šviesos diodai, jutikliai ir garsas – viskas integruota.",
+        "description": "Kišeninis kompiuteris, sukurtas mokykloms. Vaikai jį programuoja blokais arba Python ir iškart mato rezultatą LED matricoje, garsiakalbyje ir integruotuose jutikliuose.",
+        "specs": [
+          "Nordic nRF52833, Arm Cortex-M4 @ 64 MHz",
+          "5x5 LED matrica, 2 mygtukai, jutiklinis logotipas",
+          "Akselerometras, kompasas, mikrofonas, garsiakalbis",
+          "Bluetooth LE, radijo ryšys",
+          "Kraštinė jungtis, maitinimas iš baterijų"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-5",
@@ -504,7 +676,8 @@
           "price": 9290,
           "compareAtPrice": null,
           "stock": 12,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "2 GB"
         },
         {
           "title": "4 GB",
@@ -512,7 +685,8 @@
           "price": 12690,
           "compareAtPrice": null,
           "stock": 21,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "4 GB"
         },
         {
           "title": "8 GB",
@@ -520,7 +694,8 @@
           "price": 19790,
           "compareAtPrice": null,
           "stock": 14,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "8 GB"
         },
         {
           "title": "16 GB",
@@ -528,9 +703,23 @@
           "price": 37990,
           "compareAtPrice": null,
           "stock": 0,
-          "threshold": 2
+          "threshold": 2,
+          "title_lt": "16 GB"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 5",
+        "summary": "Greičiausias Raspberry Pi – nuo 2 GB iki 16 GB RAM.",
+        "description": "Pilnavertis stalinio lygio kompiuteris banko kortelės dydžio. Veikia su Raspberry Pi OS, valdo du 4K ekranus, o PCIe leidžia prijungti spartų NVMe diską.",
+        "specs": [
+          "Broadcom BCM2712, keturių branduolių Cortex-A76 @ 2.4 GHz",
+          "LPDDR4X RAM: 2, 4, 8 arba 16 GB",
+          "Dvi 4Kp60 micro-HDMI jungtys",
+          "2x USB 3.0, 2x USB 2.0, Gigabit Ethernet",
+          "Wi-Fi 5, Bluetooth 5.0, PCIe 2.0 x1",
+          "Reikalingas 5 V / 5 A USB-C maitinimo šaltinis"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-500",
@@ -559,7 +748,8 @@
           "price": 20990,
           "compareAtPrice": null,
           "stock": 8,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "US išdėstymas – tik kompiuteris"
         },
         {
           "title": "US layout – desktop kit",
@@ -567,9 +757,22 @@
           "price": 23490,
           "compareAtPrice": null,
           "stock": 6,
-          "threshold": 2
+          "threshold": 2,
+          "title_lt": "US išdėstymas – stalinio kompiuterio rinkinys"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 500",
+        "summary": "Pilnas Raspberry Pi 5 kompiuteris, integruotas į klaviatūrą.",
+        "description": "Prijunkite ekraną ir pelę – ir turite pilnavertį stalinį kompiuterį. Klaviatūroje slypi Raspberry Pi 5 su 8 GB RAM: puikiai tinka klasėms ir namų darbams.",
+        "specs": [
+          "Raspberry Pi 5 platforma, BCM2712 @ 2.4 GHz",
+          "8 GB LPDDR4X RAM",
+          "Integruota kompaktiška klaviatūra",
+          "2x micro-HDMI, 3x USB, Gigabit Ethernet",
+          "Wi-Fi 5, Bluetooth 5.0, 40 kontaktų GPIO"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-4-model-b",
@@ -598,7 +801,8 @@
           "price": 7990,
           "compareAtPrice": null,
           "stock": 7,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "2 GB"
         },
         {
           "title": "3 GB",
@@ -606,7 +810,8 @@
           "price": 9990,
           "compareAtPrice": null,
           "stock": 10,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "3 GB"
         },
         {
           "title": "4 GB",
@@ -614,7 +819,8 @@
           "price": 11690,
           "compareAtPrice": null,
           "stock": 11,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "4 GB"
         },
         {
           "title": "8 GB",
@@ -622,9 +828,22 @@
           "price": 18990,
           "compareAtPrice": null,
           "stock": 2,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "8 GB"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 4 Model B",
+        "summary": "Patikrintas ir plačiai palaikomas Raspberry Pi.",
+        "description": "Gerai žinomas Pi 4 vis dar gaminamas, o jam yra milžiniškas kiekis instrukcijų ir priedų. Puikus pasirinkimas medijos centrams, serveriams ir jau veikiančioms klasių sistemoms.",
+        "specs": [
+          "Broadcom BCM2711, keturių branduolių Cortex-A72 @ 1.8 GHz",
+          "2, 3, 4 arba 8 GB LPDDR4",
+          "2x micro-HDMI (iki 4Kp60)",
+          "2x USB 3.0, 2x USB 2.0, Gigabit Ethernet",
+          "Wi-Fi 5, Bluetooth 5.0, USB-C maitinimas"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-zero-2-w",
@@ -653,7 +872,8 @@
           "price": 1890,
           "compareAtPrice": null,
           "stock": 0,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Zero 2 W"
         },
         {
           "title": "Zero 2 WH (with header)",
@@ -661,9 +881,22 @@
           "price": 2190,
           "compareAtPrice": null,
           "stock": 5,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Zero 2 WH (su kontaktais)"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi Zero 2 W",
+        "summary": "Mažytis Linux kompiuteris ankštoms vietoms.",
+        "description": "Keturių branduolių Linux kompiuteris, mažesnis už kramtomosios gumos plokštelę. Puikiai tinka kameroms, jutikliams ir įrenginiams, kur pilno dydžio Pi netelpa.",
+        "specs": [
+          "RP3A0, keturių branduolių Cortex-A53 @ 1 GHz",
+          "512 MB LPDDR2",
+          "Mini-HDMI, micro-USB OTG, CSI kameros jungtis",
+          "2.4 GHz Wi-Fi, Bluetooth 4.2",
+          "65 x 30 mm"
+        ]
+      }
     },
     {
       "slug": "arduino-uno-q",
@@ -699,7 +932,8 @@
           "price": 6490,
           "compareAtPrice": null,
           "stock": 9,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "2 GB / 16 GB"
         },
         {
           "title": "4 GB / 32 GB",
@@ -707,9 +941,22 @@
           "price": 8490,
           "compareAtPrice": null,
           "stock": 4,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "4 GB / 32 GB"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino UNO Q",
+        "summary": "UNO formos plokštė su Linux ir realaus laiko mikrovaldikliu.",
+        "description": "Sujungia Linux palaikantį Qualcomm procesorių ir STM32 mikrovaldiklį įprastame UNO formate: viena plokštė gali vykdyti DI programas ir realiuoju laiku valdyti įrangą.",
+        "specs": [
+          "Qualcomm Dragonwing QRB2210, keturių branduolių Cortex-A53",
+          "STM32U585 mikrovaldiklis (Cortex-M33)",
+          "2 GB RAM / 16 GB eMMC arba 4 GB / 32 GB",
+          "Wi-Fi 5, Bluetooth 5.1, USB-C su vaizdo išvestimi",
+          "Su UNO suderinami kontaktai, Qwiic jungtis"
+        ]
+      }
     },
     {
       "slug": "hc-sr04-ultrasonic-sensor",
@@ -738,7 +985,8 @@
           "price": 390,
           "compareAtPrice": null,
           "stock": 58,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -746,7 +994,8 @@
           "price": 1690,
           "compareAtPrice": null,
           "stock": 20,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "5 vnt. pakuotė"
         },
         {
           "title": "10-pack",
@@ -754,9 +1003,22 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 9,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "10 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "HC-SR04 ultragarsinis atstumo jutiklis",
+        "summary": "Atstumą matuoja garsu – robotų klasika.",
+        "description": "Siunčia trumpą ultragarso signalą ir matuoja aido laiką, taip nustatydamas atstumą iki objekto. Populiariausias jutiklis kliūčių vengiantiems robotams ir parkavimo pagalbininkams.",
+        "specs": [
+          "Matavimo atstumas apie 2–400 cm",
+          "Skiriamoji geba apie 3 mm",
+          "40 kHz ultragarso keitikliai",
+          "Trigger / Echo kontaktai, 5 V maitinimas",
+          "45 x 20 mm"
+        ]
+      }
     },
     {
       "slug": "adafruit-bme280",
@@ -784,9 +1046,21 @@
           "price": 1690,
           "compareAtPrice": null,
           "stock": 24,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Adafruit BME280 temperatūros, drėgmės ir slėgio jutiklis",
+        "summary": "Trys orų rodmenys iš vieno mažyčio lusto.",
+        "description": "Tikslus aplinkos jutiklis, matuojantis temperatūrą, drėgmę ir oro slėgį. Pagal slėgį galima apskaičiuoti ir aukštį – puikiai tinka orų stotelėms.",
+        "specs": [
+          "Bosch BME280 jutiklis",
+          "Temperatūra ±1 °C, drėgmė ±3 %, slėgis ±1 hPa",
+          "I2C arba SPI sąsaja",
+          "Veikia su 3–5 V, STEMMA QT jungtys"
+        ]
+      }
     },
     {
       "slug": "adafruit-bme680",
@@ -814,9 +1088,21 @@
           "price": 2290,
           "compareAtPrice": null,
           "stock": 6,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Adafruit BME680 oro kokybės jutiklis",
+        "summary": "Orų jutiklis su patalpų oro kokybės (dujų) matavimu.",
+        "description": "Prie įprastų temperatūros, drėgmės ir slėgio matavimų prideda dujų jutiklį, kuris parodo santykinę patalpų oro kokybę. Tinka kambario stebėjimui ir išmaniųjų namų skydeliams.",
+        "specs": [
+          "Bosch BME680 jutiklis",
+          "Temperatūra, drėgmė, slėgis ir LOJ dujos",
+          "I2C arba SPI sąsaja",
+          "Veikia su 3–5 V, STEMMA QT jungtys"
+        ]
+      }
     },
     {
       "slug": "dht22-temperature-humidity-sensor",
@@ -845,7 +1131,8 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 42,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -853,9 +1140,22 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 11,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "DHT22 (AM2302) temperatūros ir drėgmės modulis",
+        "summary": "Paprastas temperatūros ir drėgmės matavimas vienu laidu.",
+        "description": "Paprastas ir populiarus jutiklis patalpų klimato projektams. Reikia tik vieno duomenų kontakto, o paruoštos bibliotekos yra Arduino, MicroPython ir Raspberry Pi.",
+        "specs": [
+          "Temperatūra nuo −40 iki 80 °C, ±0.5 °C",
+          "Drėgmė 0–100 % RH, ±2–5 %",
+          "Vieno laido skaitmeninis išėjimas",
+          "3.3–5 V maitinimas",
+          "Vienas matavimas kas 2 sekundes"
+        ]
+      }
     },
     {
       "slug": "sparkfun-icm-20948-9dof-imu",
@@ -884,9 +1184,22 @@
           "price": 2390,
           "compareAtPrice": null,
           "stock": 7,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "SparkFun 9DoF IMU modulis – ICM-20948 (Qwiic)",
+        "summary": "Akselerometras, giroskopas ir kompasas vienoje plokštėje.",
+        "description": "Seka judesį, pasisukimą ir kryptį visomis trimis ašimis. Naudokite robotams balansuoti, stabilizatoriams ar judesiui registruoti – su Qwiic kabeliais ir be litavimo.",
+        "specs": [
+          "TDK InvenSense ICM-20948",
+          "3 ašių akselerometras, giroskopas ir magnetometras",
+          "I2C (Qwiic) arba SPI",
+          "1.8–3.3 V logika",
+          "Integruotas skaitmeninis judesio procesorius"
+        ]
+      }
     },
     {
       "slug": "hc-sr501-pir-motion-sensor",
@@ -914,7 +1227,8 @@
           "price": 290,
           "compareAtPrice": null,
           "stock": 50,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -922,9 +1236,21 @@
           "price": 1190,
           "compareAtPrice": null,
           "stock": 14,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "HC-SR501 PIR judesio jutiklis",
+        "summary": "Aptinka patalpoje judančius žmones.",
+        "description": "Fiksuoja kūno šilumos judėjimą ir įjungia išėjimą – puikiai tinka automatiniam apšvietimui, paprastoms signalizacijoms ar projektui pažadinti tik tada, kai kas nors praeina.",
+        "specs": [
+          "Aptikimo atstumas iki maždaug 7 m, 110° kampas",
+          "Reguliuojamas jautrumas ir išlaikymo laikas",
+          "Skaitmeninis 3.3 V išėjimas",
+          "4.5–20 V maitinimas"
+        ]
+      }
     },
     {
       "slug": "adafruit-vl53l0x-tof-sensor",
@@ -961,9 +1287,22 @@
           "price": 1790,
           "compareAtPrice": null,
           "stock": 19,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Adafruit VL53L0X lazerinis (ToF) atstumo jutiklis",
+        "summary": "Lazerinis atstumo matavimas mažyčiame korpuse.",
+        "description": "Atstumą matuoja nematomu lazerio impulsu: rodmenys siauri ir tikslūs, jų neiškraipo minkšti ar kampu pasvirę paviršiai, kaip būna su ultragarsiniais jutikliais.",
+        "specs": [
+          "ST VL53L0X ToF jutiklis",
+          "Matavimo atstumas apie 30–1200 mm",
+          "940 nm 1 klasės lazeris",
+          "I2C, STEMMA QT jungtys",
+          "3–5 V maitinimas"
+        ]
+      }
     },
     {
       "slug": "tcrt5000-5-channel-line-sensor",
@@ -992,9 +1331,22 @@
           "price": 790,
           "compareAtPrice": null,
           "stock": 33,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "5 kanalų linijos sekimo jutiklis (TCRT5000)",
+        "summary": "Leidžia robotui sekti juodą liniją.",
+        "description": "Penki infraraudonųjų spindulių jutikliai eilėje atskiria tamsią liniją nuo šviesių grindų, todėl robotas pats vairuoja trasa.",
+        "specs": [
+          "5x TCRT5000 atspindžio IR jutikliai",
+          "Atskiras skaitmeninis išėjimas kiekvienam kanalui",
+          "Reguliuojamas slenkstis",
+          "3.3–5 V maitinimas",
+          "Tvirtinimo skylės daugumai važiuoklių"
+        ]
+      }
     },
     {
       "slug": "capacitive-soil-moisture-sensor",
@@ -1022,7 +1374,8 @@
           "price": 390,
           "compareAtPrice": null,
           "stock": 45,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -1030,9 +1383,21 @@
           "price": 1490,
           "compareAtPrice": null,
           "stock": 16,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Talpinis dirvožemio drėgmės jutiklis v2.0",
+        "summary": "Žino, kada augalams reikia vandens.",
+        "description": "Matuoja dirvožemio drėgmę be atvirų metalinių elektrodų, todėl nekorozuoja kaip pigūs varžiniai jutikliai. Tinka laistymo priminimams ar automatiniam laistymui.",
+        "specs": [
+          "Talpinis matavimas, atsparus korozijai",
+          "Analoginis išėjimas",
+          "3.3–5.5 V maitinimas",
+          "Apie 98 x 23 mm"
+        ]
+      }
     },
     {
       "slug": "ds18b20-waterproof-temperature-probe",
@@ -1061,7 +1426,8 @@
           "price": 390,
           "compareAtPrice": null,
           "stock": 36,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -1069,9 +1435,22 @@
           "price": 1590,
           "compareAtPrice": null,
           "stock": 2,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "DS18B20 vandeniui atsparus temperatūros zondas",
+        "summary": "Sandarus temperatūros zondas vandeniui, dirvožemiui ar lauko sąlygoms.",
+        "description": "Zondas su nerūdijančio plieno antgaliu ir 1 m kabeliu, temperatūrą matuojantis skaitmeniniu būdu. Keli zondai gali dalintis vienu duomenų kontaktu – patogu stebint lauką ar akvariumą.",
+        "specs": [
+          "Maxim DS18B20 jutiklis",
+          "Nuo −55 iki 125 °C, ±0.5 °C (nuo −10 iki 85 °C)",
+          "1-Wire skaitmeninė sąsaja",
+          "3–5.5 V maitinimas",
+          "1 m kabelis, nerūdijančio plieno antgalis"
+        ]
+      }
     },
     {
       "slug": "towerpro-sg90-micro-servo",
@@ -1099,7 +1478,8 @@
           "price": 290,
           "compareAtPrice": null,
           "stock": 57,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -1107,7 +1487,8 @@
           "price": 1290,
           "compareAtPrice": null,
           "stock": 23,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "5 vnt. pakuotė"
         },
         {
           "title": "10-pack",
@@ -1115,9 +1496,21 @@
           "price": 2290,
           "compareAtPrice": null,
           "stock": 8,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "10 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "TowerPro SG90 mikro servovariklis",
+        "summary": "Mažas ir lengvas servovariklis judančioms dalims.",
+        "description": "Mažytis hobio servovariklis, pagal komandą pasisukantis nurodytu kampu. Puikiai tinka rodyklėms, vėliavėlėms, mažoms rankoms ir pirmajam judančiam projektui.",
+        "specs": [
+          "Pasisukimas apie 180°",
+          "Sukimo momentas apie 1.8 kg·cm esant 4.8 V",
+          "Svoris 9 g",
+          "PWM valdymas, 4.8–6 V"
+        ]
+      }
     },
     {
       "slug": "towerpro-mg996r-servo",
@@ -1146,7 +1539,8 @@
           "price": 790,
           "compareAtPrice": null,
           "stock": 25,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -1154,9 +1548,22 @@
           "price": 3490,
           "compareAtPrice": null,
           "stock": 4,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "TowerPro MG996R servovariklis su metalinėmis pavaromis",
+        "summary": "Galingas servovariklis su metalinėmis pavaromis robotų rankoms.",
+        "description": "Pilno dydžio servovariklis su metalinėmis pavaromis darbams, kuriems reikia tikros jėgos: robotų rankoms, griebtuvams ir didesnių modelių vairavimui.",
+        "specs": [
+          "Pasisukimas apie 180°",
+          "Stabdymo sukimo momentas apie 9.4 kg·cm esant 4.8 V",
+          "Metalinės pavaros, du rutuliniai guoliai",
+          "PWM valdymas, 4.8–7.2 V",
+          "Svoris 55 g"
+        ]
+      }
     },
     {
       "slug": "n20-micro-gear-motor",
@@ -1184,7 +1591,8 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 30,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "100 RPM"
         },
         {
           "title": "300 RPM",
@@ -1192,9 +1600,21 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 27,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "300 RPM"
         }
-      ]
+      ],
+      "lt": {
+        "title": "N20 mikro variklis su metaliniu reduktoriumi, 6 V",
+        "summary": "Kompaktiškas variklis su reduktoriumi mini robotams.",
+        "description": "Nykščio dydžio nuolatinės srovės variklis su metaliniu reduktoriumi. Pasirinkite jūsų projektui tinkamą greitį – nuo lėto ir galingo iki greito ir vikraus.",
+        "specs": [
+          "6 V DC šepetėlinis variklis",
+          "Metalinis reduktorius, 3 mm D formos ašis",
+          "Korpusas apie 12 x 10 x 25 mm",
+          "Pasirinkite 100 arba 300 RPM"
+        ]
+      }
     },
     {
       "slug": "tt-gear-motor-wheel",
@@ -1222,7 +1642,8 @@
           "price": 590,
           "compareAtPrice": null,
           "stock": 40,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Pora"
         },
         {
           "title": "4-pack",
@@ -1230,9 +1651,21 @@
           "price": 990,
           "compareAtPrice": null,
           "stock": 18,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "4 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "TT variklis su reduktoriumi ir ratu",
+        "summary": "Geltonasis robotų automobilių variklis su ratu.",
+        "description": "Standartinis plastikinis variklis su reduktoriumi, naudojamas daugumoje pradedančiųjų robotų automobilių, su tinkamu ratu su gumine padanga greitam surinkimui.",
+        "specs": [
+          "3–6 V DC variklis, 1:48 reduktorius",
+          "Apie 200 RPM esant 6 V",
+          "Dvipusė ašis",
+          "65 mm ratas komplekte"
+        ]
+      }
     },
     {
       "slug": "nema-17-stepper-motor",
@@ -1261,9 +1694,22 @@
           "price": 1290,
           "compareAtPrice": null,
           "stock": 17,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "NEMA 17 žingsninis variklis, 1.5 A",
+        "summary": "Tikslus judesys spausdintuvams ir CNC staklėms.",
+        "description": "Standartinio dydžio žingsninis variklis 3D spausdintuvams, braižytuvams ir kameros slankikliams. Juda tiksliais žingsniais, todėl padėtį galima valdyti be jutiklių.",
+        "specs": [
+          "NEMA 17 korpusas (42 x 42 mm)",
+          "1.8° žingsnis (200 žingsnių/apsisukimui)",
+          "Vardinė srovė apie 1.5 A vienai fazei",
+          "Laikymo momentas apie 0.4 N·m",
+          "4 laidų bipolinis, nuimamas kabelis"
+        ]
+      }
     },
     {
       "slug": "pololu-a4988-stepper-driver",
@@ -1292,7 +1738,8 @@
           "price": 890,
           "compareAtPrice": null,
           "stock": 22,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         },
         {
           "title": "5-pack",
@@ -1300,9 +1747,22 @@
           "price": 3990,
           "compareAtPrice": null,
           "stock": 6,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "5 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Pololu A4988 žingsninio variklio valdiklis",
+        "summary": "Paprastas žingsnio / krypties valdiklis NEMA 17 varikliams.",
+        "description": "Maža, laiko patikrinta valdiklio plokštė bipoliniams žingsniniams varikliams. Žingsnio ir krypties impulsus siųskite iš bet kurio mikrovaldiklio, o srovę nustatykite derinamuoju rezistoriumi.",
+        "specs": [
+          "Allegro A4988 valdiklio lustas",
+          "8–35 V variklio maitinimas",
+          "Iki maždaug 1 A vienai fazei be aušinimo",
+          "Mikrožingsniai iki 1/16",
+          "3.3 ir 5 V logika"
+        ]
+      }
     },
     {
       "slug": "bigtreetech-tmc2209-driver",
@@ -1331,7 +1791,8 @@
           "price": 890,
           "compareAtPrice": null,
           "stock": 15,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         },
         {
           "title": "4-pack",
@@ -1339,9 +1800,22 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 5,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "4 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "BIGTREETECH TMC2209 V1.3 žingsninio variklio valdiklis",
+        "summary": "Tylus ir sklandus žingsninio variklio valdiklis su UART valdymu.",
+        "description": "Modernus valdiklis, su kuriuo žingsniniai varikliai veikia beveik tyliai, o srovę ir nustatymus galima keisti programiškai. Populiarus 3D spausdintuvų patobulinimas.",
+        "specs": [
+          "Trinamic TMC2209",
+          "Iki maždaug 2 A RMS vienai fazei",
+          "StealthChop2 tylusis režimas, StallGuard4",
+          "Konfigūravimas per UART",
+          "Mikrožingsniai iki 1/256"
+        ]
+      }
     },
     {
       "slug": "l298n-dual-motor-driver",
@@ -1370,9 +1844,22 @@
           "price": 490,
           "compareAtPrice": null,
           "stock": 38,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "L298N dvigubo H tilto variklių valdiklio modulis",
+        "summary": "Tvirtas valdiklis dviem DC varikliams.",
+        "description": "Klasikinis modulis su radiatoriumi, sukantis du DC variklius pirmyn ir atgal arba valdantis vieną žingsninį variklį. Didesnis ir mažiau efektyvus, bet atlaidus klaidoms ir lengvai prijungiamas.",
+        "specs": [
+          "ST L298N dvigubas H tiltas",
+          "Variklio maitinimas 5–35 V",
+          "Iki 2 A vienam kanalui",
+          "Integruotas 5 V reguliatorius",
+          "Varžtiniai gnybtai"
+        ]
+      }
     },
     {
       "slug": "sparkfun-tb6612fng-motor-driver",
@@ -1401,9 +1888,22 @@
           "price": 1290,
           "compareAtPrice": null,
           "stock": 28,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Su kontaktais"
         }
-      ]
+      ],
+      "lt": {
+        "title": "SparkFun variklių valdiklis – dvigubas TB6612FNG",
+        "summary": "Mažas ir efektyvus valdiklis dviem varikliams.",
+        "description": "Kompaktiškas dviejų variklių valdiklis, kuris švaisto gerokai mažiau energijos nei senesni moduliai, todėl baterijos tarnauja ilgiau. Idealus mažiems dviračiams robotams.",
+        "specs": [
+          "Toshiba TB6612FNG",
+          "Variklio maitinimas iki 15 V",
+          "1.2 A vienam kanalui (3.2 A pikas)",
+          "PWM greičio valdymas, budėjimo režimo kontaktas",
+          "2.7–5.5 V logika"
+        ]
+      }
     },
     {
       "slug": "adafruit-drv8833-motor-driver",
@@ -1432,9 +1932,22 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 31,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Adafruit DRV8833 DC / žingsninių variklių valdiklis",
+        "summary": "Mažytis valdiklis žemos įtampos varikliams.",
+        "description": "Maketinei plokštei patogus valdiklis dviem mažiems DC varikliams arba vienam žingsniniam. Puikiai veikia su 3.3 V plokštėmis, pvz., Pico, ir maitinamas AA baterijomis.",
+        "specs": [
+          "TI DRV8833 dvigubas H tiltas",
+          "Variklio maitinimas 2.7–10.8 V",
+          "1.2 A vienam kanalui (2 A pikas)",
+          "Integruota apsauga",
+          "Patogus maketinei plokštei"
+        ]
+      }
     },
     {
       "slug": "adafruit-pca9685-servo-driver",
@@ -1462,9 +1975,21 @@
           "price": 1790,
           "compareAtPrice": null,
           "stock": 12,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Adafruit 16 kanalų PWM / servovariklių valdiklis (PCA9685)",
+        "summary": "Valdykite iki 16 servovariklių dviem laidais.",
+        "description": "Atlaisvina mikrovaldiklį nuo servovariklių laiko skaičiavimo. Prijunkite per I2C ir valdykite iki 16 servovariklių ar LED – patogu robotų rankoms, heksapodams ir šviesų šou.",
+        "specs": [
+          "NXP PCA9685, 12 bitų PWM",
+          "16 kanalų, galima jungti grandine",
+          "I2C sąsaja",
+          "3–5 V logika, atskiras servovariklių maitinimo gnybtas"
+        ]
+      }
     },
     {
       "slug": "2wd-robot-chassis-kit",
@@ -1492,9 +2017,21 @@
           "price": 1490,
           "compareAtPrice": null,
           "stock": 26,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "2WD roboto automobilio važiuoklės rinkinys",
+        "summary": "Dviračio roboto pagrindas jūsų pirmajam robotui.",
+        "description": "Akrilinis pagrindas su dviem TT varikliais su reduktoriais, ratais, atraminiu ratuku ir baterijų dėklu. Pridėkite plokštę, valdiklį ir jutiklius – ir turėsite judantį robotą.",
+        "specs": [
+          "Akrilinė plokštė su tvirtinimo skylėmis",
+          "2x TT varikliai su reduktoriais ir ratais",
+          "Priekinis atraminis ratukas",
+          "4x AA baterijų laikiklis, varžtai ir tarpikliai"
+        ]
+      }
     },
     {
       "slug": "4wd-robot-chassis-kit",
@@ -1522,9 +2059,21 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 10,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "4WD roboto automobilio važiuoklės rinkinys",
+        "summary": "Tvirtas keturračio roboto pagrindas su vieta plėtrai.",
+        "description": "Dviejų aukštų važiuoklė su keturiais varomaisiais ratais – geresnis sukibimas ir vietos papildomoms plokštėms, jutikliams bei didesnei baterijai.",
+        "specs": [
+          "Dviejų aukštų akrilinė važiuoklė",
+          "4x TT varikliai su reduktoriais ir ratais",
+          "Tvirtinimo skylės UNO ir Pi plokštėms",
+          "Baterijų laikiklis, varžtai ir tarpikliai"
+        ]
+      }
     },
     {
       "slug": "arduino-starter-kit",
@@ -1552,9 +2101,21 @@
           "price": 10490,
           "compareAtPrice": 11690,
           "stock": 11,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Daugiakalbis leidimas"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Starter Kit",
+        "summary": "Oficialus rinkinys su spausdinta projektų knyga.",
+        "description": "Paties Arduino rinkinys dėžutėje: plokštė, maketinė plokštė, komponentai ir kietais viršeliais knyga, žingsnis po žingsnio vedanti per 15 projektų – nuo mirksinčios lemputės iki paprasto muzikos instrumento.",
+        "specs": [
+          "Arduino UNO plokštė komplekte",
+          "Spausdinta projektų knyga su 15 projektų",
+          "Maketinė plokštė, varikliai, jutikliai, LED, LCD",
+          "Daugiakalbis leidimas"
+        ]
+      }
     },
     {
       "slug": "elegoo-uno-r3-super-starter-kit",
@@ -1582,9 +2143,21 @@
           "price": 3990,
           "compareAtPrice": 4490,
           "stock": 24,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "ELEGOO UNO R3 Super Starter Kit",
+        "summary": "Biudžetui draugiška dėžutė, pilna detalių.",
+        "description": "Geros vertės rinkinys su UNO suderinama plokšte, didele dėže detalių ir atsisiunčiamomis pamokomis. Populiarus tarp savamokslių, kurie nori daug eksperimentuoti.",
+        "specs": [
+          "Su UNO R3 suderinama plokštė",
+          "Daugiau nei 200 komponentų, įskaitant LCD, servovariklį, jutiklius",
+          "Atsisiunčiamos pamokos",
+          "Laikymo dėžutė"
+        ]
+      }
     },
     {
       "slug": "bbc-microbit-v2-go",
@@ -1612,9 +2185,21 @@
           "price": 1990,
           "compareAtPrice": null,
           "stock": 52,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "BBC micro:bit V2 Go",
+        "summary": "Viskas, ko reikia programuoti nuo pirmos dienos.",
+        "description": "Paruoštas rinkinys su micro:bit V2, USB kabeliu, baterijų laikikliu ir baterijomis. Išpakuokite, prijunkite ir per kelias minutes pradėkite programuoti.",
+        "specs": [
+          "BBC micro:bit V2 plokštė",
+          "USB kabelis",
+          "2x AAA baterijų laikiklis ir baterijos",
+          "Greitos pradžios lapelis"
+        ]
+      }
     },
     {
       "slug": "kitronik-inventors-kit-pico",
@@ -1642,9 +2227,21 @@
           "price": 3490,
           "compareAtPrice": null,
           "stock": 13,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Tik rinkinys"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Kitronik Inventor's Kit for Raspberry Pi Pico",
+        "summary": "MicroPython eksperimentai su instrukcijomis Pico plokštei.",
+        "description": "Komponentų rinkinys dėžutėje ir vadovas su žingsnis po žingsnio eksperimentais MicroPython mokytis su Pico. Galima rinktis su plokšte arba be jos.",
+        "specs": [
+          "Maketinė plokštė, LED, garsinis signalizatorius, variklis, jutikliai",
+          "Spausdintas eksperimentų vadovas",
+          "Pasirinkus tik rinkinį, plokštė nepridedama",
+          "Komplekte su plokšte pridedama Pico 2 H"
+        ]
+      }
     },
     {
       "slug": "elegoo-smart-robot-car-kit-v4",
@@ -1679,9 +2276,22 @@
           "price": 6990,
           "compareAtPrice": null,
           "stock": 7,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "ELEGOO Smart Robot Car Kit V4.0",
+        "summary": "Pilnas robotas automobilis su kamera ir jutikliais.",
+        "description": "Pilnas roboto automobilio rinkinys, mokantis linijos sekimo, kliūčių vengimo ir nuotolinio valdymo. Komplekte – kameros modulis ir valdymas programėle dar didesniam smagumui.",
+        "specs": [
+          "Su UNO R3 suderinamas valdiklis",
+          "Ultragarsinis jutiklis, linijos sekimo modulis, kamera",
+          "4WD važiuoklė su TT varikliais",
+          "Įkraunamų baterijų blokas ir kroviklis",
+          "Valdymas programėle ir IR pulteliu"
+        ]
+      }
     },
     {
       "slug": "arduino-alvik",
@@ -1710,9 +2320,22 @@
           "price": 15990,
           "compareAtPrice": null,
           "stock": 3,
-          "threshold": 2
+          "threshold": 2,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Arduino Alvik",
+        "summary": "Surinktas mokomasis robotas klasėms.",
+        "description": "Surinktas, jutiklių pilnas robotas, sukurtas mokykloms. Programuokite MicroPython arba Arduino IDE ir tyrinėkite navigaciją, jutiklius ir paprastas DI sąvokas.",
+        "specs": [
+          "Nano ESP32 valdiklis",
+          "ToF atstumo, spalvos, linijos ir IMU jutikliai",
+          "Du varikliai su reduktoriais ir enkoderiais",
+          "Įkraunama baterija",
+          "LEGO Technic ir servovariklių tvirtinimo taškai"
+        ]
+      }
     },
     {
       "slug": "seeed-grove-beginner-kit-arduino",
@@ -1740,9 +2363,21 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 19,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Seeed Grove Beginner Kit for Arduino",
+        "summary": "Prijunk ir naudok: jutikliai be maketinės plokštės.",
+        "description": "Dešimt iš anksto sujungtų modulių vienoje plokštėje – besimokantieji gali iškart išbandyti jutiklius ir išėjimus be jungimo klaidų. Vėliau modulius galima išlaužti savo projektams.",
+        "specs": [
+          "Su Arduino suderinama plokštė vienoje PCB",
+          "10 Grove modulių, įskaitant OLED, garsinį signalizatorių, šviesos ir garso jutiklius",
+          "Grove kabeliai komplekte",
+          "Internetinio kurso medžiaga"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-27w-usb-c-power-supply",
@@ -1770,7 +2405,8 @@
           "price": 1390,
           "compareAtPrice": null,
           "stock": 48,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Baltas"
         },
         {
           "title": "Black",
@@ -1778,9 +2414,21 @@
           "price": 1390,
           "compareAtPrice": null,
           "stock": 22,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Juodas"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 27W USB-C maitinimo šaltinis",
+        "summary": "Oficialus maitinimo šaltinis, atveriantis visą Pi 5 USB galią.",
+        "description": "Oficialus Raspberry Pi 5 maitinimo šaltinis. Tiekia 5 A esant 5.1 V, todėl Pi gali visa galia maitinti USB diskus ir priedus.",
+        "specs": [
+          "Išėjimas 5.1 V / 5 A (27 W) USB-C PD",
+          "Taip pat palaiko 9, 12 ir 15 V",
+          "ES kištukas, 1.2 m kabelis",
+          "Baltas arba juodas"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-45w-usb-c-power-supply",
@@ -1808,9 +2456,21 @@
           "price": 1690,
           "compareAtPrice": null,
           "stock": 15,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Baltas"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 45W USB-C maitinimo šaltinis",
+        "summary": "Galingesnis oficialus USB-C maitinimo šaltinis.",
+        "description": "Galingesnis oficialus USB-C maitinimo šaltinis, tinkantis Raspberry Pi 5 ir kitiems USB-C įrenginiams, pvz., planšetėms ir mažiems nešiojamiesiems kompiuteriams.",
+        "specs": [
+          "Iki 45 W USB-C Power Delivery",
+          "5.1 V / 5 A profilis Raspberry Pi 5",
+          "ES kištukas",
+          "Baltas"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-5-case",
@@ -1838,7 +2498,8 @@
           "price": 1090,
           "compareAtPrice": null,
           "stock": 37,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Raudonas / baltas"
         },
         {
           "title": "Black",
@@ -1846,9 +2507,21 @@
           "price": 1090,
           "compareAtPrice": null,
           "stock": 29,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "Juodas"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi 5 dėklas",
+        "summary": "Oficialus surenkamas dėklas su integruotu ventiliatoriumi.",
+        "description": "Oficialus dviejų dalių Raspberry Pi 5 dėklas su temperatūros valdomu ventiliatoriumi ir patogia prieiga prie visų jungčių bei microSD lizdo.",
+        "specs": [
+          "Tinka Raspberry Pi 5",
+          "Integruotas aušinimo ventiliatorius",
+          "Sukraunamas dangtelis",
+          "Raudonas / baltas arba juodas"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-active-cooler",
@@ -1876,9 +2549,21 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 44,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi aktyvusis aušintuvas",
+        "summary": "Užspaudžiamas radiatorius su ventiliatoriumi Raspberry Pi 5.",
+        "description": "Leidžia Raspberry Pi 5 veikti visu greičiu net esant didelei apkrovai. Tvirtinamas spyruokliniais kaiščiais ir jungiamas prie plokštės ventiliatoriaus jungties.",
+        "specs": [
+          "Aliuminio radiatorius su radialiniu ventiliatoriumi",
+          "PWM ventiliatoriaus greičio valdymas",
+          "Spyruokliniai tvirtinimo kaiščiai",
+          "Skirtas Raspberry Pi 5"
+        ]
+      }
     },
     {
       "slug": "raspberry-pi-microsd-card",
@@ -1906,7 +2591,8 @@
           "price": 1190,
           "compareAtPrice": null,
           "stock": 55,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "32 GB"
         },
         {
           "title": "64 GB",
@@ -1914,7 +2600,8 @@
           "price": 1690,
           "compareAtPrice": null,
           "stock": 40,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "64 GB"
         },
         {
           "title": "128 GB",
@@ -1922,9 +2609,21 @@
           "price": 2690,
           "compareAtPrice": null,
           "stock": 9,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "128 GB"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi microSD kortelė (A2)",
+        "summary": "Sparti, patikrinta atmintis jūsų Pi.",
+        "description": "Oficialios sparčiosios A2 klasės microSD kortelės, išbandytos su Raspberry Pi. Galima įsigyti tuščią arba su įrašyta Raspberry Pi OS, paruošta paleisti.",
+        "specs": [
+          "A2, U3, V30 klasė",
+          "Išbandyta su Raspberry Pi 5",
+          "Palaiko SDR104 magistralės režimą",
+          "32, 64 arba 128 GB"
+        ]
+      }
     },
     {
       "slug": "micro-hdmi-to-hdmi-cable",
@@ -1952,9 +2651,21 @@
           "price": 590,
           "compareAtPrice": null,
           "stock": 39,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "Baltas, 1 m"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Raspberry Pi Micro-HDMI–HDMI kabelis, 1 m",
+        "summary": "Prijunkite Pi 4 arba Pi 5 prie monitoriaus.",
+        "description": "Oficialus kabelis Raspberry Pi 4, 5 ar 500 micro-HDMI jungčiai prijungti prie įprasto HDMI ekrano ar televizoriaus.",
+        "specs": [
+          "Micro-HDMI (D tipo) – HDMI (A tipo)",
+          "Palaiko 4Kp60",
+          "1 m ilgio",
+          "Baltas"
+        ]
+      }
     },
     {
       "slug": "solderless-breadboard-830",
@@ -1982,7 +2693,8 @@
           "price": 390,
           "compareAtPrice": null,
           "stock": 60,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "1 vnt."
         },
         {
           "title": "3-pack",
@@ -1990,9 +2702,21 @@
           "price": 990,
           "compareAtPrice": null,
           "stock": 25,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "3 vnt. pakuotė"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Maketinė plokštė be litavimo, 830 taškų",
+        "summary": "Junkite grandines be litavimo.",
+        "description": "Pilno dydžio maketinė plokštė greitam prototipų kūrimui. Įstatykite komponentus ir laidus, išbandykite idėją ir perstatykite kiek tik norite.",
+        "specs": [
+          "830 jungimo taškų",
+          "Po dvi maitinimo linijas kiekvienoje pusėje",
+          "Lipni nugarėlė",
+          "Apie 165 x 55 mm"
+        ]
+      }
     },
     {
       "slug": "dupont-jumper-wire-set",
@@ -2020,7 +2744,8 @@
           "price": 590,
           "compareAtPrice": null,
           "stock": 34,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "10 cm"
         },
         {
           "title": "20 cm",
@@ -2028,7 +2753,8 @@
           "price": 790,
           "compareAtPrice": null,
           "stock": 51,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "20 cm"
         },
         {
           "title": "30 cm",
@@ -2036,9 +2762,21 @@
           "price": 990,
           "compareAtPrice": null,
           "stock": 8,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "30 cm"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Dupont jungiamųjų laidų rinkinys (120 vnt.)",
+        "summary": "Laidai su kištukais ir lizdais bet kokiam maketinės plokštės projektui.",
+        "description": "Trys juostos po 40 jungiamųjų laidų: kištukas–kištukas, kištukas–lizdas ir lizdas–lizdas. Atplėškite tiek, kiek reikia plokštėms, jutikliams ir maketinėms plokštėms sujungti.",
+        "specs": [
+          "3x 40 laidų: M-M, M-F, F-F",
+          "2.54 mm Dupont galai",
+          "Įvairių spalvų",
+          "Pasirinkite 10, 20 arba 30 cm ilgį"
+        ]
+      }
     },
     {
       "slug": "resistor-assortment-600",
@@ -2066,9 +2804,21 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 32,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "600 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Rezistorių rinkinys, 600 vnt.",
+        "summary": "Visos dažniausios rezistorių vertės vienoje dėžutėje.",
+        "description": "Trisdešimt dažniausių verčių po dvidešimt vienetų, pažymėtų ir surūšiuotų. Užtenka LED, pull-up rezistoriams, įtampos dalikliams ir beveik bet kuriai pradedančiojo grandinei.",
+        "specs": [
+          "600 metalo plėvelės rezistorių",
+          "30 verčių nuo 10 Ω iki 1 MΩ",
+          "1 % tolerancija, 1/4 W",
+          "Pažymėta laikymo dėžutė"
+        ]
+      }
     },
     {
       "slug": "led-assortment-5mm",
@@ -2096,9 +2846,21 @@
           "price": 590,
           "compareAtPrice": null,
           "stock": 27,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "300 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "5 mm LED rinkinys (300 vnt.)",
+        "summary": "Ryškūs šviesos diodai šešių spalvų.",
+        "description": "Daug įprastų spalvų 5 mm šviesos diodų indikatoriams, šviesoforams ir šviesų šou. Kartu su rezistorių rinkiniu – ir galite pradėti.",
+        "specs": [
+          "300 LED, 5 mm",
+          "Raudona, žalia, mėlyna, geltona, balta, oranžinė",
+          "Įprasta tiesioginė srovė 20 mA",
+          "Surūšiuota laikymo dėžutė"
+        ]
+      }
     },
     {
       "slug": "soldering-starter-kit",
@@ -2127,9 +2889,22 @@
           "price": 2990,
           "compareAtPrice": null,
           "stock": 0,
-          "threshold": 3
+          "threshold": 3,
+          "title_lt": "Standartinis"
         }
-      ]
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys pradedantiesiems su reguliuojamu lituokliu, 60 W",
+        "summary": "Viskas, ko reikia pirmiesiems kontaktams prilituoti.",
+        "description": "Lituoklis su reguliuojama temperatūra, stovu, atsarginiais antgaliais, lydmetaliu ir atlitavimo siurbliu. Užtenka kontaktams prie plokščių prilituoti ir paprastiems remontams.",
+        "specs": [
+          "60 W lituoklis, reguliuojama 200–450 °C",
+          "Stovas su valymo kempinėle",
+          "5 skirtingi antgaliai",
+          "Bešvinis lydmetalis, atlitavimo siurblys",
+          "ES kištukas"
+        ]
+      }
     },
     {
       "slug": "aa-battery-holder",
@@ -2157,7 +2932,8 @@
           "price": 190,
           "compareAtPrice": null,
           "stock": 46,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "4x AA"
         },
         {
           "title": "6x AA",
@@ -2165,9 +2941,21 @@
           "price": 290,
           "compareAtPrice": null,
           "stock": 21,
-          "threshold": 10
+          "threshold": 10,
+          "title_lt": "6x AA"
         }
-      ]
+      ],
+      "lt": {
+        "title": "AA baterijų laikiklis su jungikliu",
+        "summary": "Nešiojamas maitinimas robotams ir įrenginiams.",
+        "description": "Baterijų dėklas su įjungimo / išjungimo jungikliu ir laidais – puikiai tinka robotų automobiliams ir lauko projektams maitinti. Baterijos nepridedamos.",
+        "specs": [
+          "Talpina 4x arba 6x AA elementus",
+          "Įjungimo / išjungimo jungiklis",
+          "Prijungimo laidai",
+          "Baterijos nepridedamos"
+        ]
+      }
     },
     {
       "slug": "kitronik-edge-connector-breakout-microbit",
@@ -2195,9 +2983,21 @@
           "price": 690,
           "compareAtPrice": null,
           "stock": 24,
-          "threshold": 5
+          "threshold": 5,
+          "title_lt": "1 vnt."
         }
-      ]
+      ],
+      "lt": {
+        "title": "Kitronik micro:bit kontaktų išvedimo plokštė",
+        "summary": "Prieiga prie visų micro:bit kontaktų iš maketinės plokštės.",
+        "description": "Įstatykite micro:bit ir gaukite visus jos kontaktus standartinėse jungtyse – maketines plokštes, jutiklius ir servovariklius galėsite jungti jungiamaisiais laidais.",
+        "specs": [
+          "Tinka BBC micro:bit V1 ir V2",
+          "Visi kraštinės jungties kontaktai išvesti į 2.54 mm kontaktus",
+          "Maitinimo ir įžeminimo linijos",
+          "Surinkta, litavimo nereikia"
+        ]
+      }
     }
   ],
   "bundles": [
@@ -2239,7 +3039,12 @@
           "quantity": 1
         }
       ],
-      "sort": 1
+      "sort": 1,
+      "lt": {
+        "title": "Roboto pradžios rinkinys",
+        "promise": "Per savaitgalį sukurkite robotą, kuris seka liniją ir apvažiuoja kliūtis.",
+        "description": "Viskas pirmajam dviračiam robotui: UNO R4 WiFi „smegenys“, 2WD važiuoklė su varikliais, variklių valdiklis, „akys“ (ultragarsinis jutiklis) ir linijos jutiklis. Litavimo nereikia – tik keturių AA baterijų ir atsuktuvo."
+      }
     },
     {
       "slug": "raspberry-pi-5-desktop-bundle",
@@ -2271,7 +3076,12 @@
           "quantity": 1
         }
       ],
-      "sort": 2
+      "sort": 2,
+      "lt": {
+        "title": "Raspberry Pi 5 stalinio kompiuterio rinkinys",
+        "promise": "Pilnas ir tylus Pi 5 kompiuteris: tereikia ekrano, klaviatūros ir pelės.",
+        "description": "Pilnas ir tylus Linux stalinis kompiuteris: Raspberry Pi 5 su 8 GB, oficialus dėklas su ventiliatoriumi, 27 W maitinimo šaltinis, 64 GB kortelė ir HDMI kabelis. Pridėkite klaviatūrą, pelę ir ekraną."
+      }
     },
     {
       "slug": "weather-station-bundle",
@@ -2303,7 +3113,12 @@
           "quantity": 1
         }
       ],
-      "sort": 3
+      "sort": 3,
+      "lt": {
+        "title": "Orų stotelės rinkinys",
+        "promise": "Temperatūra, drėgmė ir slėgis jūsų telefone per Wi-Fi.",
+        "description": "Matuokite temperatūrą, drėgmę ir oro slėgį viduje bei lauke ir stebėkite duomenis telefone per Wi-Fi. Pagrindas – ESP32-S3, BME280 ir vandeniui atsparus zondas."
+      }
     },
     {
       "slug": "first-circuits-microbit-bundle",
@@ -2343,7 +3158,12 @@
           "quantity": 1
         }
       ],
-      "sort": 4
+      "sort": 4,
+      "lt": {
+        "title": "Pirmųjų grandinių rinkinys (micro:bit)",
+        "promise": "Vaikai uždega LED, suka servovariklį ir programuoja pirmąjį įrenginį – be litavimo.",
+        "description": "Nuo 8 metų: micro:bit Go, adapteris maketinei plokštei, LED, rezistoriai ir mažas servovariklis pirmiesiems mirksintiems, pypsintiems ir judantiems projektams MakeCode aplinkoje."
+      }
     },
     {
       "slug": "pico-2-w-smart-home-bundle",
@@ -2383,7 +3203,12 @@
           "quantity": 1
         }
       ],
-      "sort": 5
+      "sort": 5,
+      "lt": {
+        "title": "Pico 2 W išmaniųjų namų rinkinys",
+        "promise": "Stebėkite judesį, klimatą ir ištroškusius augalus, o pranešimus gaukite per Wi-Fi.",
+        "description": "Maži Wi-Fi jutikliai namams: Pico 2 WH su kontaktais, temperatūros ir drėgmės, judesio, dirvožemio drėgmės jutikliai ir servovariklis daiktams atidaryti – viskas ant maketinės plokštės."
+      }
     },
     {
       "slug": "classroom-pack-microbit",
@@ -2415,7 +3240,12 @@
           "quantity": 2
         }
       ],
-      "sort": 6
+      "sort": 6,
+      "lt": {
+        "title": "Klasės rinkinys (10 × micro:bit)",
+        "promise": "Aprūpinkite 10–20 mokinių klasę visam praktinio programavimo pusmečiui.",
+        "description": "Dešimt micro:bit Go rinkinių su išvedimo plokštėmis, maketinėmis plokštėmis, laidais ir LED: užtenka 20 mokinių klasei, dirbančiai poromis."
+      }
     }
   ],
   "promotions": [
@@ -2424,7 +3254,8 @@
       "kind": "coupon",
       "code": "MAKER10",
       "percent": 10,
-      "active": true
+      "active": true,
+      "title_lt": "Kūrėjų kodas"
     },
     {
       "title": "Parts bin",
@@ -2432,14 +3263,16 @@
       "percent": 10,
       "min_distinct": 3,
       "categories": ["sensors", "motors-robotics", "accessories"],
-      "active": true
+      "active": true,
+      "title_lt": "Detalių dėžė"
     },
     {
       "title": "Free jumper wires",
       "kind": "gift",
       "threshold": 6000,
       "gift_sku": "EL-JUMPER-10",
-      "active": true
+      "active": true,
+      "title_lt": "Nemokami jungiamieji laidai"
     }
   ],
   "monthlyBox": {
@@ -2452,38 +3285,66 @@
         "month": 1,
         "title": "Hello, hardware",
         "summary": "Set up the Pico 2 W, blink LEDs and read a button with MicroPython.",
-        "parts": "EL-PICO2-WH*1,EL-BB830-1*1,EL-JUMPER-20*1,EL-LED-300*1,EL-RES-600*1"
+        "parts": "EL-PICO2-WH*1,EL-BB830-1*1,EL-JUMPER-20*1,EL-LED-300*1,EL-RES-600*1",
+        "lt": {
+          "title": "Labas, elektronika",
+          "summary": "Paruoškite Pico 2 W, įžiebkite mirksinčius LED ir nuskaitykite mygtuką su MicroPython."
+        }
       },
       {
         "month": 2,
         "title": "Room climate monitor",
         "summary": "Measure temperature, humidity and pressure and show them on a web page.",
-        "parts": "EL-BME280*1,EL-DHT22-1*1,EL-DS18B20-1*1,EL-JUMPER-10*1"
+        "parts": "EL-BME280*1,EL-DHT22-1*1,EL-DS18B20-1*1,EL-JUMPER-10*1",
+        "lt": {
+          "title": "Kambario klimato stebėjimas",
+          "summary": "Matuokite temperatūrą, drėgmę ir slėgį ir rodykite juos tinklalapyje."
+        }
       },
       {
         "month": 3,
         "title": "Motion alarm",
         "summary": "Detect movement and distance, flash lights, wave a flag and send a Wi-Fi alert to your phone.",
-        "parts": "EL-PIR-1*1,EL-HCSR04-1*1,EL-VL53L0X*1,EL-SG90-1*1,EL-LED-300*1"
+        "parts": "EL-PIR-1*1,EL-HCSR04-1*1,EL-VL53L0X*1,EL-SG90-1*1,EL-LED-300*1",
+        "lt": {
+          "title": "Judesio signalizacija",
+          "summary": "Aptikite judesį ir atstumą, mirksėkite šviesomis, mojuokite vėliavėle ir siųskite Wi-Fi pranešimą į telefoną."
+        }
       },
       {
         "month": 4,
         "title": "Make it move",
         "summary": "Drive servos and small motors to build a waving flag and a mini fan.",
-        "parts": "EL-SG90-1*3,EL-TT-4*1,EL-N20-100*1,EL-DRV8833*1,EL-BATT-4AA*1"
+        "parts": "EL-SG90-1*3,EL-TT-4*1,EL-N20-100*1,EL-DRV8833*1,EL-BATT-4AA*1",
+        "lt": {
+          "title": "Priverskite judėti",
+          "summary": "Valdykite servovariklius ir mažus variklius: sukurkite mojuojančią vėliavėlę ir mini ventiliatorių."
+        }
       },
       {
         "month": 5,
         "title": "Plant guardian",
         "summary": "Watch soil moisture and temperature and get a reminder when plants are thirsty.",
-        "parts": "EL-SOIL-1*2,EL-DS18B20-1*1,EL-DHT22-1*1,EL-SG90-1*1,EL-BATT-4AA*1,EL-BB830-1*1,EL-JUMPER-10*1"
+        "parts": "EL-SOIL-1*2,EL-DS18B20-1*1,EL-DHT22-1*1,EL-SG90-1*1,EL-BATT-4AA*1,EL-BB830-1*1,EL-JUMPER-10*1",
+        "lt": {
+          "title": "Augalų sargas",
+          "summary": "Stebėkite dirvožemio drėgmę ir temperatūrą ir gaukite priminimą, kai augalai ištroškę."
+        }
       },
       {
         "month": 6,
         "title": "Line-following robot",
         "summary": "Combine earlier parts with a chassis and line sensor to build a self-driving robot.",
-        "parts": "EL-CHASSIS-2WD*1,EL-LINE-5CH*1,EL-DRV8833*1,EL-HCSR04-1*1"
+        "parts": "EL-CHASSIS-2WD*1,EL-LINE-5CH*1,EL-DRV8833*1,EL-HCSR04-1*1",
+        "lt": {
+          "title": "Liniją sekantis robotas",
+          "summary": "Sujunkite ankstesnes dalis su važiuokle ir linijos jutikliu ir sukurkite savarankiškai važiuojantį robotą."
+        }
       }
-    ]
+    ],
+    "lt": {
+      "title": "Mėnesio mokomasis rinkinys",
+      "summary": "Kas mėnesį – naujas praktinis elektronikos projektas su viena Pico 2 W plokšte, kuri lieka jums."
+    }
   }
 }

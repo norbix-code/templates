@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // An aisle (/c/:category) or the whole shop (/shop?q=…).
 // The page head and the grid follow the storefront this shop was rebuilt
 // from; the filters follow electronics shops: stock, brand and spec filters
@@ -147,15 +148,15 @@ export function Shop() {
 
   const filters = (
     <div>
-      <Group title="Availability">
+      <Group title={t('Availability')}>
         <Check
           checked={stockOnly}
           onChange={() => setStockOnly(!stockOnly)}
-          label="In stock, ships in 1 working day"
+          label={t('In stock, ships in 1 working day')}
           count={base.filter(inStock).length}
         />
       </Group>
-      <Group title="Brand">
+      <Group title={t('Brand')}>
         {brands.map((b) => (
           <Check
             key={b}
@@ -169,13 +170,13 @@ export function Shop() {
         ))}
       </Group>
       {facetCounts(base).map((f) => (
-        <Group key={f.key} title={f.title}>
+        <Group key={f.key} title={t(f.title)}>
           {f.options.map((o) => (
             <Check
               key={o.value}
               checked={!!picks[f.key]?.includes(o.value)}
               onChange={() => toggle(f.key, o.value)}
-              label={o.label}
+              label={t(o.label)}
               count={
                 base.filter(
                   (p) => f.values(p).includes(o.value) && matches(p, f.key),
@@ -185,13 +186,13 @@ export function Shop() {
           ))}
         </Group>
       ))}
-      <Group title="Level">
+      <Group title={t('Level')}>
         {(['beginner', 'intermediate', 'advanced'] as const).map((l) => (
           <Check
             key={l}
             checked={!!picks.level?.includes(l)}
             onChange={() => toggle('level', l)}
-            label={levelLabel[l]}
+            label={t(levelLabel[l])}
             count={
               base.filter((p) => p.level === l && matches(p, 'level')).length
             }
@@ -201,7 +202,8 @@ export function Shop() {
     </div>
   );
 
-  const title = aisle?.title ?? (q ? `Results for “${q}”` : 'All products');
+  const title =
+    aisle?.title ?? (q ? t('Results for “{q}”', { q }) : t('All products'));
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs items={[['Home', '/'], [title]]} />
@@ -209,7 +211,7 @@ export function Shop() {
         {title}
       </h1>
       <p className="mt-2 max-w-2xl text-fg-muted">
-        {aisle?.blurb ?? `${base.length} products`}
+        {aisle?.blurb ?? t('{n} products', { n: base.length })}
       </p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[250px_1fr]">
@@ -221,23 +223,24 @@ export function Shop() {
                 onClick={() => setFiltersOpen(true)}
                 className="inline-flex h-10 items-center gap-2 rounded-token px-4 text-sm font-semibold text-ink ring-1 ring-inset ring-border-token lg:hidden"
               >
-                <Icon name="filter" className="h-4 w-4" /> Filters
+                <Icon name="filter" className="h-4 w-4" /> {t('Filters')}
               </button>
               <span className="text-sm text-fg-muted">
-                Showing <strong className="text-ink">{shown.length}</strong> of{' '}
+                {t('Showing')}{' '}
+                <strong className="text-ink">{shown.length}</strong> {t('of')}{' '}
                 {base.length}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <select
-                aria-label="Sort"
+                aria-label={t('Sort')}
                 className="h-10 rounded-token border border-border-token bg-white px-3 text-sm text-ink"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
               >
                 {Object.entries(SORTS).map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v}
+                    {t(v)}
                   </option>
                 ))}
               </select>
@@ -246,7 +249,7 @@ export function Shop() {
                   <button
                     key={l}
                     onClick={() => setLayout(l)}
-                    aria-label={`${l} view`}
+                    aria-label={t(l === 'grid' ? 'Grid view' : 'List view')}
                     aria-pressed={layout === l}
                     className={`grid h-10 w-10 place-items-center ${layout === l ? 'bg-ink text-white' : 'text-fg-muted hover:text-ink'}`}
                   >
@@ -267,7 +270,7 @@ export function Shop() {
                   {FACETS.find((f) => f.key === g)?.options.find(
                     (o) => o.value === v,
                   )?.label ??
-                    levelLabel[v] ??
+                    t(levelLabel[v]) ??
                     v}{' '}
                   <Icon name="close" className="h-3 w-3" />
                 </button>
@@ -276,7 +279,7 @@ export function Shop() {
                 onClick={() => setPicks({})}
                 className="text-xs font-medium text-fg-muted underline"
               >
-                Clear all
+                {t('Clear all')}
               </button>
             </div>
           ) : null}
@@ -293,7 +296,7 @@ export function Shop() {
           </div>
           {!shown.length ? (
             <p className="py-20 text-center text-fg-muted">
-              Nothing matches these filters.
+              {t('Nothing matches these filters.')}
             </p>
           ) : null}
         </div>
@@ -308,11 +311,11 @@ export function Shop() {
         <DialogPanel className="fixed inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-white px-6 pb-24 pt-6">
           <div className="flex items-center justify-between">
             <p className="font-display text-xl font-semibold text-ink">
-              Filters
+              {t('Filters')}
             </p>
             <button
               onClick={() => setFiltersOpen(false)}
-              aria-label="Close filters"
+              aria-label={t('Close filters')}
             >
               <Icon name="close" />
             </button>
@@ -322,7 +325,7 @@ export function Shop() {
             onClick={() => setFiltersOpen(false)}
             className="fixed bottom-4 left-6 right-[calc(14%+1.5rem)] h-12 max-w-[calc(24rem-3rem)] rounded-token bg-ink font-semibold text-white"
           >
-            Show {shown.length} products
+            {t('Show')} {shown.length} {t('products')}
           </button>
         </DialogPanel>
       </Dialog>

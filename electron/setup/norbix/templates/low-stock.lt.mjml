@@ -1,0 +1,33 @@
+<mjml>
+  <mj-head>
+    <mj-title>Mažas likutis</mj-title>
+    <mj-attributes>
+      <mj-all font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-text font-weight="400" font-size="16px" color="#0F172A" line-height="24px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F1F5F9" width="600px">
+    <mj-section background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' padding="20px 24px">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="32px" font-weight="800" letter-spacing="-0.5px" padding-bottom="0">Electron</mj-text>
+        <mj-text color='@Model.Nbf.BrandAccentColorOrDefault("#EA580C")' font-size="14px" font-weight="600" padding-top="2px">Plokštės, jutikliai, robotai ir rinkiniai</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="28px 24px 24px 24px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold">Mažas likutis: @Model.Steps.who.Output.sku</mj-text>
+        <mj-text padding-top="14px"><strong>@Model.Steps.who.Output.product</strong> liko <strong>@Model.Steps.who.Output.available</strong> vnt. (riba: @Model.Steps.who.Output.threshold).</mj-text>
+        <mj-text>Užsakykite daugiau iš tiekėjo ir papildykite likutį sandėlio puslapyje; įspėjimas užsidarys pats.</mj-text>
+        <mj-button href="@Model.Steps.who.Output.link" background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' color="#ffffff" font-size="15px" border-radius="8px" align="left" padding="14px 0 18px 0">Atidaryti sandėlio puslapį</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 24px 20px 24px">
+      <mj-column>
+        <mj-text align="center" color="#64748B" font-size="12px" line-height="18px">
+          Electron · pavyzdinė parduotuvė su Norbix<br />
+          Jei kas negerai, tiesiog atsakykite į šį laišką.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // /recover#<key>: the link in a cart reminder email. Puts the saved cart back.
 
 import { useEffect, useState } from 'react';
@@ -36,22 +37,28 @@ export function Recover() {
   if (preview.state !== 'active')
     return (
       <Card className="mx-auto my-16 max-w-lg p-6 text-center">
-        <p>This saved cart is no longer open ({preview.state}).</p>
+        <p>
+          {t('This saved cart is no longer open (')}
+          {preview.state}).
+        </p>
         <Link to="/" className="mt-4 inline-block text-brand underline">
-          Back to the shop
+          {t('Back to the shop')}
         </Link>
       </Card>
     );
   return (
     <Card className="mx-auto my-16 max-w-lg space-y-4 p-6">
-      <h1 className="text-[28px] font-semibold text-ink">Welcome back</h1>
+      <h1 className="text-[28px] font-semibold text-ink">
+        {t('Welcome back')}
+      </h1>
       <p className="text-fg-muted">
-        Your cart is ready: {preview.lines.length} item
+        {t('Your cart is ready:')} {preview.lines.length} {t('item')}
         {preview.lines.length === 1 ? '' : 's'}.
         {preview.code ? (
           <>
             {' '}
-            Your code <strong>{preview.code}</strong> is added: 10% off.
+            {t('Your code')} <strong>{preview.code}</strong>{' '}
+            {t('is added: 10% off.')}
           </>
         ) : null}
       </p>
@@ -68,10 +75,10 @@ export function Recover() {
           navigate('/checkout');
         }}
       >
-        Back to my cart
+        {t('Back to my cart')}
       </Button>
       {stopped ? (
-        <Notice tone="success">No more reminders for this cart.</Notice>
+        <Notice tone="success">{t('No more reminders for this cart.')}</Notice>
       ) : (
         <button
           className="w-full text-sm text-fg-muted underline"
@@ -80,7 +87,7 @@ export function Recover() {
             setStopped(true)
           )}
         >
-          Stop the reminders
+          {t('Stop the reminders')}
         </button>
       )}
     </Card>

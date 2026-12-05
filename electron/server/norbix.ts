@@ -5,7 +5,7 @@ import { Norbix, NORBIX_API_URL, NORBIX_HUB_URL } from '@norbix.ai/ts';
 import { settings } from './config.ts';
 import { HttpError } from './http.ts';
 
-function base() {
+function base(language = 'en') {
   return {
     projectId: settings.projectId,
     env: settings.norbixEnv,
@@ -13,18 +13,21 @@ function base() {
       api: process.env.API_BASE_URL || NORBIX_API_URL,
       hub: process.env.HUB_BASE_URL || NORBIX_HUB_URL,
     },
-    language: 'en',
+    language,
   };
 }
 
 /** The shop server itself (service user "Electron web shop", role Shop server). */
-export function serviceClient(): Norbix {
+export function serviceClient(language = 'en'): Norbix {
   if (!settings.apiKey || !settings.projectId)
     throw new HttpError(
       503,
       'The shop is not connected to Norbix yet (PROJECT_ID / API_KEY).',
     );
-  return new Norbix({ ...base(), apiKey: settings.apiKey }, { envSource: {} });
+  return new Norbix(
+    { ...base(language), apiKey: settings.apiKey },
+    { envSource: {} },
+  );
 }
 
 /** Anonymous calls: sign in, sign up, password reset. */

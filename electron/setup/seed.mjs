@@ -96,16 +96,16 @@ export function loadCatalog({ force = false } = {}) {
   insertAll(
     'products',
     catalog.products.map((p) => ({
-      title: p.title,
+      title: { en: p.title, lt: p.lt.title },
       slug: p.slug,
       brand: p.brand,
       category: terms[p.category],
       kind: p.kind,
       level: p.level,
       tags: p.tags,
-      summary: p.summary,
-      description: p.description,
-      specs: p.specs,
+      summary: { en: p.summary, lt: p.lt.summary },
+      description: { en: p.description, lt: p.lt.description },
+      specs: { en: p.specs.join('\n'), lt: p.lt.specs.join('\n') },
       image: p.image,
       featured: p.featured,
       sort: p.sort,
@@ -122,7 +122,7 @@ export function loadCatalog({ force = false } = {}) {
     catalog.products.flatMap((p) =>
       p.variants.map((v, i) => ({
         product: productId[p.slug],
-        title: v.title,
+        title: { en: v.title, lt: v.title_lt },
         sku: v.sku,
         price: money(v.price),
         ...(v.compareAtPrice
@@ -155,17 +155,37 @@ export function loadCatalog({ force = false } = {}) {
   );
   insertAll(
     'bundles',
-    catalog.bundles.map((b) => ({ ...b, price: money(b.price), active: true })),
+    catalog.bundles.map(({ lt, ...b }) => ({
+      ...b,
+      title: { en: b.title, lt: lt.title },
+      promise: { en: b.promise, lt: lt.promise },
+      description: { en: b.description, lt: lt.description },
+      price: money(b.price),
+      active: true,
+    })),
   );
   insertAll(
     'promotions',
-    catalog.promotions.map((p) => ({
+    catalog.promotions.map(({ title_lt, ...p }) => ({
       ...p,
+      title: { en: p.title, lt: title_lt },
       ...(p.threshold ? { threshold: money(p.threshold) } : {}),
     })),
   );
+  const box = catalog.monthlyBox;
   insertAll('monthly_box', [
-    { ...catalog.monthlyBox, price: money(catalog.monthlyBox.price) },
+    {
+      title: { en: box.title, lt: box.lt.title },
+      summary: { en: box.summary, lt: box.lt.summary },
+      bundle: box.bundle,
+      price: money(box.price),
+      themes: box.themes.map((t) => ({
+        month: t.month,
+        title: { en: t.title, lt: t.lt.title },
+        summary: { en: t.summary, lt: t.lt.summary },
+        parts: t.parts,
+      })),
+    },
   ]);
 }
 

@@ -86,6 +86,8 @@ export interface MonthlyBox {
 }
 
 export interface Catalog {
+  /** The language the texts are in (the server answers in the asked one). */
+  lang?: 'lt' | 'en';
   categories: Category[];
   products: Product[];
   bundles: Bundle[];

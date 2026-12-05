@@ -42,6 +42,12 @@
         "values": ["active", "paused", "cancelled"],
         "multiple": false
       },
+      "language": {
+        "title": "Language",
+        "source": "enum",
+        "values": ["lt", "en"],
+        "multiple": false
+      },
       "price": {
         "title": "Price per month",
         "type": "object",
@@ -177,6 +183,16 @@
                   "meta": {
                     "widget": "select",
                     "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "language",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Language"
                   }
                 }
               },

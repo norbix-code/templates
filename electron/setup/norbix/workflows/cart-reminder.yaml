@@ -57,6 +57,7 @@ steps:
           items += (items == "" ? "" : "\n") + i.quantity + "|" + (string)i.title + "|" + (amount == 0 ? "free" : "€" + (amount / 100.0).ToString("0.00"));
         }
         var expires = DateTime.Parse("1970-01-01T00:00:00Z").AddHours((long)r.expires_at / 3600000.0);
+        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
         return Nbf.Record(
           "send", !sent && (string)o.status == "awaiting-payment",
           "second", second,
@@ -65,7 +66,8 @@ steps:
           "items", items,
           "code", (string)r.code,
           "link", (string)r.link,
-          "expires", expires.ToString("d MMMM, HH:mm") + " UTC",
+          "language", lang,
+          "expires", expires.ToString("yyyy-MM-dd HH:mm") + " UTC",
           "mark", second ? Nbf.Record("second_sent", true) : Nbf.Record("first_sent", true),
           "condition", second ? Nbf.Record("second_sent", false) : Nbf.Record("first_sent", false));
   - id: send
@@ -96,25 +98,69 @@ steps:
     config:
       expression: return (bool)Steps.who.Output.second;
   - id: firstEmail
+    kind: condition
+    name: 'Email "Cart reminder", which language?'
+    uses: [who]
+    then: firstEmailEn
+    else: firstEmailLt
+    config:
+      expression: return (string)Steps.who.Output.language == "en";
+  - id: firstEmailEn
     kind: email.send
-    name: Email "Cart reminder"
+    name: Email "Cart reminder" (en)
     uses: [who]
     action:
       integrationId: ${emailIntegrationId}
       templateId: ${templates.cartReminder}
       type: Email
+      language: en
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: firstEmailLt
+    kind: email.send
+    name: Email "Cart reminder" (lt)
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.cartReminder}
+      type: Email
+      language: lt
       deliverySettings:
         recipientsSourceType: Email
         recipients:
           - '@Model.Steps.who.Output.email'
   - id: secondEmail
+    kind: condition
+    name: 'Email "Cart reminder with a code", which language?'
+    uses: [who]
+    then: secondEmailEn
+    else: secondEmailLt
+    config:
+      expression: return (string)Steps.who.Output.language == "en";
+  - id: secondEmailEn
     kind: email.send
-    name: Email "Cart reminder with a code"
+    name: Email "Cart reminder with a code" (en)
     uses: [who]
     action:
       integrationId: ${emailIntegrationId}
       templateId: ${templates.cartReminderCode}
       type: Email
+      language: en
+      deliverySettings:
+        recipientsSourceType: Email
+        recipients:
+          - '@Model.Steps.who.Output.email'
+  - id: secondEmailLt
+    kind: email.send
+    name: Email "Cart reminder with a code" (lt)
+    uses: [who]
+    action:
+      integrationId: ${emailIntegrationId}
+      templateId: ${templates.cartReminderCode}
+      type: Email
+      language: lt
       deliverySettings:
         recipientsSourceType: Email
         recipients:

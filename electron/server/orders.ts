@@ -92,6 +92,7 @@ function deliveryFields(d: DeliveryDetails) {
 export async function placeOrder(
   body: Record<string, unknown>,
   customer?: Customer,
+  lang = 'lt',
 ) {
   const key = body.idempotencyKey;
   if (typeof key !== 'string' || !/^[0-9a-f-]{36}$/i.test(key))
@@ -104,7 +105,7 @@ export async function placeOrder(
   if (earlier) return { token, reference: String(earlier.reference) };
 
   const input = validate(body);
-  const catalog = await getCatalog(true);
+  const catalog = await getCatalog(true, lang);
   const recoveryCodeValid = await checkRecoveryCode(input.coupon, input.lines);
   const quote = calculateQuote(catalog, input.lines, {
     delivery: input.delivery,
@@ -128,6 +129,8 @@ export async function placeOrder(
       reference: reference(),
       status: 'awaiting-payment',
       source: 'shop',
+      // Emails about this order go out in this language.
+      language: lang,
       ...(customer
         ? { buyer: customer.userId, has_account: true }
         : { has_account: false }),

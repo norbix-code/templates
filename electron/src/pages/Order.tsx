@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // The receipt page (/orders/:token): status, items, delivery, and "Pay".
 
 import { useCallback, useEffect, useState } from 'react';
@@ -45,21 +46,27 @@ export function OrderView_({
     <div className="mx-auto max-w-3xl space-y-5 px-5 py-10 sm:px-8">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-[34px] font-semibold text-ink">
-          Order {current.reference}
+          {t('Order')} {current.reference}
         </h1>
         <Badge tone={STATUS_TONE[current.status]}>
-          {statusLabel[current.status]}
+          {t(statusLabel[current.status])}
         </Badge>
       </div>
       {current.status === 'awaiting-payment' && current.canPay ? (
         <Card className="space-y-3 border-amber-200 bg-amber-50 p-5">
           <p className="font-semibold">
-            Your parts are on hold until {formatDateTime(current.holdUntil!)}.
+            {t('Your parts are on hold until')}{' '}
+            {formatDateTime(current.holdUntil!)}.
           </p>
           <p className="text-sm text-fg-muted">
             {config?.payments === 'simulated'
-              ? 'This example shop simulates the payment: the button marks the order paid the way a real payment would (Norbix workflow "Order paid"). No money moves.'
-              : `You pay on ${config?.paymentProvider}'s secure page and come back here.`}
+              ? t(
+                  'This example shop simulates the payment: the button marks the order paid the way a real payment would (Norbix workflow "Order paid"). No money moves.',
+                )
+              : t(
+                  'You pay on the secure page of {provider} and come back here.',
+                  { provider: config?.paymentProvider ?? '' },
+                )}
           </p>
           <Button
             className="w-full py-3 sm:w-auto"
@@ -67,26 +74,35 @@ export function OrderView_({
             onClick={onPay}
           >
             {busy
-              ? 'One moment…'
-              : `Pay ${money(current.quote.total)}${config?.payments === 'simulated' ? ' (simulated)' : ''}`}
+              ? t('One moment…')
+              : t(
+                  config?.payments === 'simulated'
+                    ? 'Pay {amount} (simulated)'
+                    : 'Pay {amount}',
+                  { amount: money(current.quote.total) },
+                )}
           </Button>
           {error ? <Notice tone="error">{error}</Notice> : null}
         </Card>
       ) : null}
       {current.status === 'paid' ? (
         <Notice tone="success">
-          Thank you! The order is paid; a confirmation email is on its way. We
-          pack it within one working day.
+          {t(
+            'Thank you! The order is paid; a confirmation email is on its way. We pack it within one working day.',
+          )}
         </Notice>
       ) : null}
       {current.status === 'shipped' ? (
         <Notice tone="success">
-          Shipped. Tracking number: {current.tracking} (simulated booking).
+          {t('Shipped. Tracking number:')} {current.tracking}{' '}
+          {t('(simulated booking).')}
         </Notice>
       ) : null}
       {current.status === 'cancelled' ? (
         <Notice>
-          This order was not paid in time; its parts went back on the shelf.
+          {t(
+            'This order was not paid in time; its parts went back on the shelf.',
+          )}
         </Notice>
       ) : null}
       <Card className="p-5">
@@ -100,7 +116,7 @@ export function OrderView_({
                 ) : null}
               </span>
               <span className="whitespace-nowrap">
-                {l.lineTotal ? money(l.lineTotal - l.discount) : 'Free'}
+                {l.lineTotal ? money(l.lineTotal - l.discount) : t('Free')}
               </span>
             </li>
           ))}
@@ -113,29 +129,31 @@ export function OrderView_({
             </div>
           ) : null}
           <div className="flex justify-between">
-            <dt className="text-fg-muted">Delivery</dt>
+            <dt className="text-fg-muted">{t('Delivery')}</dt>
             <dd>
-              {current.quote.shipping ? money(current.quote.shipping) : 'Free'}
+              {current.quote.shipping
+                ? money(current.quote.shipping)
+                : t('Free')}
             </dd>
           </div>
           <div className="flex justify-between text-base font-bold">
-            <dt>Total</dt>
+            <dt>{t('Total')}</dt>
             <dd>{money(current.quote.total)}</dd>
           </div>
         </dl>
       </Card>
       {d ? (
         <Card className="p-5 text-sm">
-          <p className="font-semibold">Delivery</p>
+          <p className="font-semibold">{t('Delivery')}</p>
           <p className="mt-1 text-fg-muted">
             {d.carrierName}{' '}
             {d.method === 'locker'
-              ? `parcel locker: ${d.lockerName}, ${d.address}, ${d.city}`
-              : `courier: ${d.address}, ${d.postalCode} ${d.city}, ${d.country}`}
+              ? `${t('parcel locker')}: ${d.lockerName}, ${d.address}, ${d.city}`
+              : `${t('courier')}: ${d.address}, ${d.postalCode} ${d.city}, ${d.country}`}
           </p>
           <p className="mt-2 text-fg-subtle">
-            Ordered {formatDateTime(current.createdAt)} · confirmation to{' '}
-            {current.email}
+            {t('Ordered')} {formatDateTime(current.createdAt)}{' '}
+            {t('· confirmation to')} {current.email}
           </p>
         </Card>
       ) : null}

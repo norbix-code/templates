@@ -1,22 +1,26 @@
-// Small display helpers shared by the browser and the server.
+// Small display helpers shared by the browser and the server. Numbers and
+// dates follow the shop's current language (set by the store on change).
 
-const euro = new Intl.NumberFormat('en-IE', {
-  style: 'currency',
-  currency: 'EUR',
-});
+let locale = 'lt-LT';
+export function setFormatLanguage(lang: 'lt' | 'en') {
+  locale = lang === 'lt' ? 'lt-LT' : 'en-IE';
+}
 
-/** 2490 → "€24.90" */
-export const money = (cents: number) => euro.format(cents / 100);
+/** 2490 → "24,90 €" (Lithuanian) or "€24.90" (English) */
+export const money = (cents: number) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
+    cents / 100,
+  );
 
 export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', {
+  new Date(iso).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
 
 export const formatDateTime = (iso: string) =>
-  new Date(iso).toLocaleString('en-GB', {
+  new Date(iso).toLocaleString(locale, {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',

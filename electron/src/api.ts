@@ -9,10 +9,19 @@ export class ApiError extends Error {
   }
 }
 
+/** The shop's language, sent with every request (the server answers in it). */
+let language = 'lt';
+export const setApiLanguage = (lang: string) => {
+  language = lang;
+};
+
 export async function api<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    headers: {
+      'X-Shop-Language': language,
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: 'same-origin',
   });

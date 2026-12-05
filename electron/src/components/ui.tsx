@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // Small building blocks used on every page.
 
 import type { ReactNode } from 'react';
@@ -59,10 +60,14 @@ export function StockLine({ available }: { available?: number }) {
   if (available === undefined) return null;
   const [dot, text, when] =
     available <= 0
-      ? ['bg-rose-500', 'Out of stock', 'back soon']
+      ? ['bg-rose-500', t('Out of stock'), t('back soon')]
       : available <= 5
-        ? ['bg-amber-500', `Only ${available} left`, 'ships in 1 working day']
-        : ['bg-emerald-500', 'In stock', 'ships in 1 working day'];
+        ? [
+            'bg-amber-500',
+            t('Only {n} left', { n: available }),
+            t('ships in 1 working day'),
+          ]
+        : ['bg-emerald-500', t('In stock'), t('ships in 1 working day')];
   return (
     <span className="inline-flex items-center gap-2 text-sm">
       <span className={`h-2 w-2 rounded-full ${dot}`} />
@@ -164,7 +169,9 @@ export function Notice({
 
 export function Spinner() {
   return (
-    <div className="py-24 text-center text-sm text-fg-subtle">Loading…</div>
+    <div className="py-24 text-center text-sm text-fg-subtle">
+      {t('Loading…')}
+    </div>
   );
 }
 
@@ -184,7 +191,7 @@ export function QuantityInput({
     >
       <button
         type="button"
-        aria-label="One less"
+        aria-label={t('One less')}
         className="grid h-full w-10 place-items-center text-fg-muted hover:text-ink"
         onClick={() => onChange(value - 1)}
       >
@@ -195,7 +202,7 @@ export function QuantityInput({
       </span>
       <button
         type="button"
-        aria-label="One more"
+        aria-label={t('One more')}
         className="grid h-full w-10 place-items-center text-fg-muted hover:text-ink"
         onClick={() => onChange(value + 1)}
       >
@@ -209,17 +216,17 @@ export function Breadcrumbs({ items }: { items: [string, string?][] }) {
   return (
     <nav
       className="mb-6 flex flex-wrap items-center gap-2 text-xs text-fg-subtle"
-      aria-label="Breadcrumbs"
+      aria-label={t('Breadcrumbs')}
     >
       {items.map(([label, href], i) => (
         <span key={label} className="flex items-center gap-2">
           {i ? <span>/</span> : null}
           {href ? (
             <a href={href} className="hover:text-ink">
-              {label}
+              {t(label)}
             </a>
           ) : (
-            <span className="text-fg-muted">{label}</span>
+            <span className="text-fg-muted">{t(label)}</span>
           )}
         </span>
       ))}

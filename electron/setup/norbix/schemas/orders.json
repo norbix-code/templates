@@ -21,6 +21,12 @@
         "values": ["awaiting-payment", "paid", "shipped", "cancelled"],
         "multiple": false
       },
+      "language": {
+        "title": "Language",
+        "source": "enum",
+        "values": ["lt", "en"],
+        "multiple": false
+      },
       "source": {
         "title": "From",
         "source": "enum",
@@ -296,6 +302,16 @@
                   "meta": {
                     "widget": "select",
                     "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "language",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Language"
                   }
                 }
               },

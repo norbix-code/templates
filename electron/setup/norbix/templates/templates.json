@@ -3,30 +3,50 @@
     "file": "order-paid.mjml",
     "name": "Order paid",
     "description": "Electron: thank you, the order is paid. Values from the workflow step \"who\": first_name, reference, items (lines \"qty|title|amount\"), total, delivery, provider, link.",
-    "subject": "Order @Model.Steps.who.Output.reference is paid, thank you"
+    "subject": "Order @Model.Steps.who.Output.reference is paid, thank you",
+    "lt": {
+      "file": "order-paid.lt.mjml",
+      "subject": "Užsakymas @Model.Steps.who.Output.reference apmokėtas, ačiū"
+    }
   },
   "cartReminder": {
     "file": "cart-reminder.mjml",
     "name": "Cart reminder",
     "description": "Electron: first cart reminder (24 h). Values from \"who\": first_name, items, expires, link.",
-    "subject": "Your Electron cart is waiting for you"
+    "subject": "Your Electron cart is waiting for you",
+    "lt": {
+      "file": "cart-reminder.lt.mjml",
+      "subject": "Jūsų Electron krepšelis laukia"
+    }
   },
   "cartReminderCode": {
     "file": "cart-reminder-code.mjml",
     "name": "Cart reminder with a code",
     "description": "Electron: second cart reminder (48 h) with a 10% code. Values from \"who\": first_name, items, expires, code, link.",
-    "subject": "10% off to finish your Electron order"
+    "subject": "10% off to finish your Electron order",
+    "lt": {
+      "file": "cart-reminder-code.lt.mjml",
+      "subject": "10 % nuolaida užbaigti Electron užsakymą"
+    }
   },
   "lowStock": {
     "file": "low-stock.mjml",
     "name": "Low stock alert",
     "description": "Electron: to the warehouse when a SKU reaches its threshold. Values from \"who\": sku, product, available, threshold, link.",
-    "subject": "Low stock: @Model.Steps.who.Output.sku (@Model.Steps.who.Output.available left)"
+    "subject": "Low stock: @Model.Steps.who.Output.sku (@Model.Steps.who.Output.available left)",
+    "lt": {
+      "file": "low-stock.lt.mjml",
+      "subject": "Mažas likutis: @Model.Steps.who.Output.sku (liko @Model.Steps.who.Output.available)"
+    }
   },
   "boxReady": {
     "file": "box-ready.mjml",
     "name": "Monthly box ready",
     "description": "Electron: this month's Monthly learning kit box order is ready to pay. Values from \"who\": first_name, theme, summary, number, items, total, link.",
-    "subject": "Your Electron kit box: @Model.Steps.who.Output.theme"
+    "subject": "Your Electron kit box: @Model.Steps.who.Output.theme",
+    "lt": {
+      "file": "box-ready.lt.mjml",
+      "subject": "Jūsų Electron rinkinys: @Model.Steps.who.Output.theme"
+    }
   }
 }

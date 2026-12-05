@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 // A product page, laid out like the storefront this shop was rebuilt from:
 // the picture left; right the aisle, the name, the price, the options as
 // pills, the stock and delivery line, an offer box, the quantity and one big
@@ -55,7 +56,7 @@ export function ProductPage() {
   if (!product)
     return (
       <p className="py-24 text-center text-fg-muted">
-        This product is not in the shop any more.
+        {t('This product is not in the shop any more.')}
       </p>
     );
 
@@ -85,7 +86,7 @@ export function ProductPage() {
       <Breadcrumbs
         items={[
           ['Home', '/'],
-          [aisle?.title ?? 'Shop', `/c/${product.category}`],
+          [aisle?.title ?? t('Shop'), `/c/${product.category}`],
           [product.title],
         ]}
       />
@@ -99,7 +100,7 @@ export function ProductPage() {
             />
             {product.featured ? (
               <span className="absolute left-5 top-5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
-                Bestseller
+                {t('Bestseller')}
               </span>
             ) : null}
           </div>
@@ -137,13 +138,15 @@ export function ProductPage() {
               was={variant.compareAtPrice}
               size="lg"
             />
-            <span className="ml-3 text-xs text-fg-subtle">incl. VAT</span>
+            <span className="ml-3 text-xs text-fg-subtle">
+              {t('incl. VAT')}
+            </span>
           </div>
 
           {product.variants.length > 1 ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <span className="w-full text-sm text-fg-muted sm:w-auto">
-                Options
+                {t('Options')}
               </span>
               {product.variants.map((v) => (
                 <button
@@ -166,7 +169,7 @@ export function ProductPage() {
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
             <StockLine available={left} />
             <span className="font-mono text-xs text-fg-subtle">
-              Code {variant.sku}
+              {t('Code')} {variant.sku}
             </span>
           </div>
 
@@ -176,7 +179,7 @@ export function ProductPage() {
               {multiBuy ? (
                 <p className="text-sm">
                   <strong className="text-emerald-800">
-                    Any 3 different{' '}
+                    {t('Any 3 different')}{' '}
                     {multiBuy.categories
                       ?.map((c) =>
                         catalog.categories
@@ -184,22 +187,22 @@ export function ProductPage() {
                           ?.title.toLowerCase(),
                       )
                       .join(', ')}
-                    : save {multiBuy.percent}%
+                    {t(': save')} {multiBuy.percent}%
                   </strong>
                   <span className="block text-emerald-800/80">
-                    The discount is added in the cart.
+                    {t('The discount is added in the cart.')}
                   </span>
                 </p>
               ) : (
                 <p className="text-sm">
                   <strong className="text-emerald-800">
-                    Also in the {inBundles[0].title}
+                    {t('Also in the')} {inBundles[0].title}
                   </strong>
                   <Link
                     to={`/b/${inBundles[0].slug}`}
                     className="block text-emerald-800/80 underline"
                   >
-                    a first project in one box, cheaper than its parts
+                    {t('a first project in one box, cheaper than its parts')}
                   </Link>
                 </p>
               )}
@@ -220,7 +223,7 @@ export function ProductPage() {
             >
               <span className="flex items-center gap-2 whitespace-nowrap">
                 <Icon name="bag" className="h-5 w-5" />{' '}
-                {left > 0 ? 'Add to cart' : 'Out of stock'}
+                {left > 0 ? t('Add to cart') : t('Out of stock')}
               </span>
               <span className="hidden border-l border-white/30 pl-4 sm:inline">
                 {money(variant.price * quantity)}
@@ -234,7 +237,7 @@ export function ProductPage() {
               onChange={() => toggleCompare(product.slug)}
               className="accent-[var(--admin-ink)]"
             />
-            Compare with other products
+            {t('Compare with other products')}
           </label>
 
           <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border-token py-5">
@@ -242,8 +245,8 @@ export function ProductPage() {
               <div key={title} className="flex items-start gap-3">
                 <Icon name={icon} className="mt-0.5 h-5 w-5 text-brand" />
                 <div className="text-sm">
-                  <p className="font-semibold text-ink">{title}</p>
-                  <p className="text-fg-subtle">{text}</p>
+                  <p className="font-semibold text-ink">{t(title)}</p>
+                  <p className="text-fg-subtle">{t(text)}</p>
                 </div>
               </div>
             ))}
@@ -275,7 +278,7 @@ export function ProductPage() {
                   onClick={() => setTab(k)}
                   className={`-mb-px border-b-2 pb-3 ${tab === k ? 'border-ink font-semibold text-ink' : 'border-transparent text-fg-subtle hover:text-ink'}`}
                 >
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
@@ -287,12 +290,12 @@ export function ProductPage() {
                     {[
                       ['Brand', product.brand],
                       ['Product code', variant.sku],
-                      ['Level', levelLabel[product.level]],
+                      ['Level', t(levelLabel[product.level])],
                       ...product.specs.map((s, i) => [i ? '' : 'Specs', s]),
                     ].map(([k, v], i) => (
                       <tr key={i}>
                         <th className="w-36 py-2.5 pr-4 text-left align-top font-medium text-ink">
-                          {k}
+                          {k ? t(k) : ''}
                         </th>
                         <td className="py-2.5">{v}</td>
                       </tr>
@@ -303,13 +306,18 @@ export function ProductPage() {
               {tab === 'delivery' ? (
                 <ul className="list-disc space-y-1.5 pl-5">
                   <li>
-                    DPD or Omniva parcel locker in Lithuania €2.99; courier to
-                    an EU address €4.99; free from €75.
+                    {t(
+                      'DPD or Omniva parcel locker in Lithuania €2.99; courier to an EU address €4.99; free from €75.',
+                    )}
                   </li>
                   <li>
-                    In-stock items ship within one working day (order by 14:00).
+                    {t(
+                      'In-stock items ship within one working day (order by 14:00).',
+                    )}
                   </li>
-                  <li>Return unused items in their box within 14 days.</li>
+                  <li>
+                    {t('Return unused items in their box within 14 days.')}
+                  </li>
                 </ul>
               ) : null}
             </div>
@@ -320,7 +328,7 @@ export function ProductPage() {
       {mates.length ? (
         <section className="mt-16 rounded-[24px] bg-soft p-6 sm:p-10">
           <h2 className="text-2xl font-semibold text-ink">
-            Frequently bought together
+            {t('Frequently bought together')}
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             {set.map((p, i) => (
@@ -344,7 +352,9 @@ export function ProductPage() {
               </div>
             ))}
             <div className="ml-auto text-right">
-              <p className="text-sm text-fg-muted">All {set.length}</p>
+              <p className="text-sm text-fg-muted">
+                {t('All')} {set.length}
+              </p>
               <p className="font-display text-2xl font-semibold text-ink">
                 {money(setTotal)}
               </p>
@@ -359,7 +369,8 @@ export function ProductPage() {
                 }
                 className="mt-2 inline-flex h-11 items-center gap-2 rounded-token bg-ink px-5 text-sm font-semibold text-white"
               >
-                <Icon name="bag" className="h-4 w-4" /> Add all {set.length}
+                <Icon name="bag" className="h-4 w-4" /> {t('Add all')}{' '}
+                {set.length}
               </button>
             </div>
           </div>
@@ -369,7 +380,7 @@ export function ProductPage() {
       {inBundles.length ? (
         <section className="mt-16">
           <h2 className="mb-6 text-2xl font-semibold text-ink">
-            In these bundles
+            {t('In these bundles')}
           </h2>
           <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {inBundles.map((b) => (
@@ -382,7 +393,7 @@ export function ProductPage() {
       {related.length ? (
         <section className="mt-16">
           <h2 className="mb-6 text-2xl font-semibold text-ink">
-            More in {aisle?.title}
+            {t('More in')} {aisle?.title}
           </h2>
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
             {related.map((p) => (

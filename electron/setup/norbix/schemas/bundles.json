@@ -13,7 +13,12 @@
       "title": {
         "title": "Title",
         "type": "string",
-        "maxLength": 120
+        "maxLength": 120,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "slug": {
         "title": "Address name",
@@ -24,12 +29,22 @@
       "promise": {
         "title": "Promise (one line)",
         "type": "string",
-        "maxLength": 200
+        "maxLength": 200,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "description": {
         "title": "Description",
         "type": "string",
-        "maxLength": 2000
+        "maxLength": 2000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "level": {
         "title": "Level",

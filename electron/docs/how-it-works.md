@@ -82,3 +82,54 @@ src/pages/     the pages; src/components/ the shared parts
 setup/         the Norbix project as files and the scripts that apply them
 scripts/       draw the product pictures, refresh the parcel lockers, screenshots
 ```
+
+## Two languages
+
+Lithuanian is the default, English the second (`setup/norbix/project.json`,
+applied as the project's languages).
+
+- **Catalogue**: product names, summaries, descriptions, specs, variant names,
+  bundles and promotions are Norbix *translatable fields*: one field holds
+  `{"lt": "…", "en": "…"}`. The server asks Norbix in the shopper's language
+  (the SDK client's `language`) and gets the right text back; it keeps one
+  catalogue cache per language. Category names are taxonomy terms with a name
+  per language. The monthly box's projects keep `{lt, en}` inside their list.
+- **Pages**: English in the code (`t('…')`), Lithuanian in `src/i18n.lt.ts`.
+  The server's own messages (errors, stock warnings) are translated in
+  `server/messages.ts` from the `X-Shop-Language` header.
+- **Where the choice is kept**: in the browser (localStorage), so it stays for
+  the whole visit and the next one; and, for a signed-in customer, on their
+  Norbix login (`userGeneralInfo.language`, `POST /api/account/language`).
+  Signing in on another device switches the shop to the account's language.
+- **Emails**: each order and subscription keeps its language; every email
+  template has a Lithuanian and an English translation, and the workflow sends
+  the one that matches.
+
+## Market prices
+
+```
+Lithuanian shops ──┐                          ┌─> variants: price, cost, cheapest competitor, note
+(anodas, varle…)   ├─> Price Tracker project ─┤   (npm run prices, rules in pricing.json)
+AliExpress, Temu ──┘   watch items · sources   └─> Warehouse page: price, cheapest in LT, margin
+                       · price snapshots
+```
+
+- The research (which shops sell the same product, at what price; where it can
+  be bought) goes in with `npm run prices -- --import <files>`: into
+  `setup/seed/market-prices.json` and, when `PRICE_TRACKER_PROJECT_ID` is set,
+  into that project: per variant one **Sell** watch item (its sources are the
+  Lithuanian shops) and one **Buy** watch item (its sources are the supplier
+  listings), each source with its last price and a price snapshot.
+- `npm run prices` reads the latest prices and sets each variant's price: 2%
+  below the cheapest Lithuanian shop selling the same original product, never
+  below the landed cost (supplier price + shipping spread over the pack +
+  handling) plus a 30% margin, rounded to .90. A clone listing never sets the
+  cost of an original branded board; an approximate match never sets a price.
+- Reading prices again on a schedule is the Price Tracker's job; its automatic
+  page reading is not built yet (it needs web search and page reading in its
+  workflows), so for now a person or an AI tool rereads the sources and runs
+  `npm run prices`.
+- `npm run profit` puts the China cost, the cheapest Lithuanian price and our
+  price side by side and estimates a month at 50, 150 and 400 orders
+  ([profit-estimate.md](profit-estimate.md)); the assumptions are at the top
+  of `setup/profit.mjs`.

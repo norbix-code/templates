@@ -6,6 +6,7 @@ import { calculateQuote, InputError } from '../src/domain/pricing.ts';
 import type { ShopConfig } from '../src/domain/types.ts';
 import {
   currentCustomer,
+  saveLanguage,
   register,
   requestPasswordReset,
   requireCustomer,
@@ -16,6 +17,7 @@ import {
 import { getCatalog } from './catalog.ts';
 import { norbixReady, settings } from './config.ts';
 import { HttpError, readBody, sendJson } from './http.ts';
+import { localize } from './messages.ts';
 import {
   customerOrder,
   customerOrders,
@@ -37,6 +39,10 @@ import {
   subscribe,
 } from './subscriptions.ts';
 import { paymentLabel } from './payments.ts';
+
+/** The shopper's language: the X-Shop-Language header, else Lithuanian. */
+export const langOf = (req: IncomingMessage) =>
+  req.headers['x-shop-language'] === 'en' ? 'en' : 'lt';
 
 // A few tries per minute per address for sign-in, more for the rest.
 const buckets = new Map<string, { count: number; until: number }>();
@@ -70,7 +76,7 @@ route('GET', '/api/config', async (): Promise<ShopConfig> => ({
   norbixReady: norbixReady(),
 }));
 
-route('GET', '/api/catalog', () => getCatalog());
+route('GET', '/api/catalog', (req) => getCatalog(false, langOf(req)));
 
 route('POST', '/api/quote', async (req) => {
   const body = await readBody(req);
@@ -78,7 +84,7 @@ route('POST', '/api/quote', async (req) => {
     body.coupon,
     body.lines as never,
   );
-  return calculateQuote(await getCatalog(), body.lines, {
+  return calculateQuote(await getCatalog(false, langOf(req)), body.lines, {
     delivery: body.delivery === 'courier' ? 'courier' : 'locker',
     coupon: typeof body.coupon === 'string' ? body.coupon : '',
     giftDeclined: body.giftDeclined === true,
@@ -89,7 +95,7 @@ route('POST', '/api/quote', async (req) => {
 
 route('POST', '/api/checkout', async (req) => {
   const customer = await currentCustomer(req);
-  return placeOrder(await readBody(req), customer);
+  return placeOrder(await readBody(req), customer, langOf(req));
 });
 
 route('GET', '/api/orders/:token', async (_req, _res, [token]) =>
@@ -124,7 +130,7 @@ route('POST', '/api/auth/sign-in', async (req, res) => {
 });
 route('POST', '/api/auth/register', async (req, res) => {
   rateLimit(req, 'auth');
-  const session = await register(await readBody(req));
+  const session = await register(await readBody(req), langOf(req));
   res.setHeader('Set-Cookie', sessionCookie(session));
   return { ok: true };
 });
@@ -139,6 +145,13 @@ route('POST', '/api/auth/reset', async (req) => {
   return { ok: true };
 });
 
+route('POST', '/api/account/language', async (req) => {
+  await saveLanguage(
+    await requireCustomer(req),
+    (await readBody(req)).language,
+  );
+  return { ok: true };
+});
 route('GET', '/api/account/orders', async (req) =>
   customerOrders(await requireCustomer(req)),
 );
@@ -152,7 +165,7 @@ route('GET', '/api/account/subscriptions', async (req) =>
   mySubscriptions(await requireCustomer(req)),
 );
 route('POST', '/api/account/subscriptions', async (req) =>
-  subscribe(await requireCustomer(req), await readBody(req)),
+  subscribe(await requireCustomer(req), await readBody(req), langOf(req)),
 );
 route('POST', '/api/account/subscriptions/:id', async (req, _res, [id]) =>
   changeSubscription(
@@ -217,13 +230,12 @@ export async function handleApi(
         ? e.status!
         : 502;
     if (!known) console.error(`${method} ${url.pathname} failed:`, e.message);
-    sendJson(res, status, {
-      error: known
-        ? e.message
-        : status === 502
-          ? 'The shop could not reach its backend. Please try again.'
-          : 'Not allowed.',
-    });
+    const message = known
+      ? e.message
+      : status === 502
+        ? 'The shop could not reach its backend. Please try again.'
+        : 'Not allowed.';
+    sendJson(res, status, { error: localize(message, langOf(req)) });
     return true;
   }
 }

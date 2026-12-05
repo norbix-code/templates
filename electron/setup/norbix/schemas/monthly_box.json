@@ -13,7 +13,12 @@
       "title": {
         "title": "Title",
         "type": "string",
-        "maxLength": 120
+        "maxLength": 120,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "price": {
         "title": "Price per month",
@@ -30,7 +35,12 @@
       "summary": {
         "title": "Summary",
         "type": "string",
-        "maxLength": 300
+        "maxLength": 300,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "bundle": {
         "title": "Bundle slug sent each month",
@@ -48,10 +58,26 @@
               "type": "integer"
             },
             "title": {
-              "type": "string"
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              }
             },
             "summary": {
-              "type": "string"
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              }
             },
             "parts": {
               "type": "string"
