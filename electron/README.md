@@ -261,8 +261,9 @@ Not real, on purpose:
   pins and libraries before you publish them as your own. The sauna project
   only measures and alerts; it never switches the heater.
 - **The makers and their builds** are fictional people and stories, written
-  for this template by an AI tool. A creator is a profile record, not an
-  account. The designs are shown as "free to copy", but there are no print
+  for this template by an AI tool; the code in the build logs was not run on
+  hardware. A creator is a profile record, not an account (city and country
+  are translated by the shop's word list, `src/i18n.lt.ts`). The designs are shown as "free to copy", but there are no print
   files or code to download yet (they would live in Norbix Files), and there
   are no paid designs: a design you pay for is a digital item without a parcel,
   which the cart and orders do not handle yet.

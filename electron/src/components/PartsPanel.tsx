@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { NOUNS, t, tn } from '../i18n.ts';
 import { money } from '../domain/format.ts';
-import { findVariant } from '../domain/pricing.ts';
+import { inStock, linesOf, linesTotal } from '../domain/parts.ts';
 import type { BuildPart, Catalog } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 import { Icon } from './Icon.tsx';
@@ -10,30 +10,6 @@ import { Button, StockLine } from './ui.tsx';
 // one line; "Add all" adds every line that can be had. When a part is sold
 // out, the first alternative in stock takes its place. Prices are only shown
 // here: the server prices the cart again.
-
-type Found = NonNullable<ReturnType<typeof findVariant>>;
-
-const inStock = (f: Found | undefined) => (f?.variant.available ?? 0) > 0;
-
-interface Line {
-  part: BuildPart;
-  main: Found;
-  alternatives: Found[];
-  /** What "Add all" adds: the part, or an alternative when it is sold out. */
-  pick: Found | undefined;
-}
-
-export function linesOf(catalog: Catalog, parts: BuildPart[]): Line[] {
-  return parts.flatMap((part) => {
-    const main = findVariant(catalog, part.sku);
-    if (!main) return [];
-    const alternatives = part.alternatives
-      .map((sku) => findVariant(catalog, sku))
-      .filter((x): x is Found => !!x);
-    const pick = inStock(main) ? main : alternatives.find(inStock);
-    return [{ part, main, alternatives, pick }];
-  });
-}
 
 function AddButton({
   sku,
@@ -68,10 +44,7 @@ export function PartsPanel({
 }) {
   const { add } = useStore();
   const lines = linesOf(catalog, parts);
-  const total = lines.reduce(
-    (n, l) => n + (l.pick ?? l.main).variant.price * l.part.quantity,
-    0,
-  );
+  const total = linesTotal(lines);
   const ready = lines.filter((l) => l.pick);
   return (
     <div className="rounded-token-lg border border-border-token bg-surface p-5">

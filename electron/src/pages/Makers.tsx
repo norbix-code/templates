@@ -9,7 +9,8 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api.ts';
 import { BundleCard } from '../components/Cards.tsx';
 import { Markdown } from '../components/Markdown.tsx';
-import { PartsPanel, linesOf } from '../components/PartsPanel.tsx';
+import { PartsPanel } from '../components/PartsPanel.tsx';
+import { buildParts, linesOf, linesTotal } from '../domain/parts.ts';
 import { Breadcrumbs, Spinner } from '../components/ui.tsx';
 import { levelLabel, money } from '../domain/format.ts';
 import { PILLARS, pillarOf } from '../domain/pillars.ts';
@@ -65,10 +66,7 @@ const buildSkus = (b: BuildSummary) => [
 
 /** What the parts cost now (display only: the cart prices them again). */
 const partsTotal = (catalog: Catalog, b: BuildSummary) =>
-  linesOf(catalog, b.parts).reduce(
-    (n, l) => n + (l.pick ?? l.main).variant.price * l.part.quantity,
-    0,
-  );
+  linesTotal(linesOf(catalog, buildParts(b)));
 
 function StatusChip({ build }: { build: BuildSummary }) {
   return build.status === 'building' ? (
@@ -114,7 +112,7 @@ export function BuildCard({
       </p>
       <p className="mt-2 text-xs font-medium text-fg-subtle">
         {t(levelLabel[build.level])} · {t('{n} h', { n: build.hours })} ·{' '}
-        {tn(build.parts.length, ...NOUNS.part)} ·{' '}
+        {tn(buildParts(build).length, ...NOUNS.part)} ·{' '}
         {money(partsTotal(catalog, build))}
       </p>
     </Link>
@@ -312,12 +310,7 @@ export function BuildPage() {
     )
     .slice(0, 3);
   // Filament is a part too: one spool each.
-  const parts = [
-    ...build.parts,
-    ...build.filaments
-      .filter((sku) => !build.parts.some((p) => p.sku === sku))
-      .map((sku) => ({ sku, quantity: 1, alternatives: [] })),
-  ];
+  const parts = buildParts(build);
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <Breadcrumbs
