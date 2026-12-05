@@ -19,8 +19,8 @@ guards them.
 | C2  | Account list and detail show "expired" through one read-only lookup that fails safe | **Yes** | the list and detail badges used the stored status | both use `shownStatus()` from the same `toView()` (no extra call). Fails safe: no hold time, paid, shipped or a monthly box (`stock_state: none`) is never expired | `/api/account/orders` (Olivia): `EL-CE0F628D awaiting-payment True`; phone screenshot: badge "Nebegalioja", button "Užsisakyti iš naujo" |
 | C3  | Test by backdating one test order's own records | done | `db update orders --id 6b13f66cab6c26f0daaef587 {hold_until}` and `cart_recoveries --id 6b13f66cab6c26f0daaef588 {expires_at}`, each `--dry-run` first; then "Release order" started for that `orderId` only (not the sweep) | — | run `wfr_1jqBg62sLhDwLBR3xFYSQ1`: cancelled, stock `58 → 59`, recovery `expired` |
 | D   | Privacy policy mentions Shopify | **No** | Electron has no privacy-policy page (no route in `src/App.tsx`). "Shopify" appears only in the README's story. Note: the account form says "I accept the terms and the privacy notice" with no notice to link to | none (legal text is the owner's) | `grep -rni shopify src server` empty |
-| E1  | Test orders stored as live and taking real stock | **By design** | the whole project is a demo shop with demo stock; a simulated payment is stored as `payment_provider: Simulated`, and the receipt, banner and email say no money moved | none | order `EL-692F4CAD`: `payment_provider: Simulated`, email "Imituotas mokėjimas (pinigai nepervesti)" |
-| E2  | Checkout copy says "test payment" | **Partly** | simulated copy is shown only when `payments: simulated` (correct). But "(test mode)" was hard-coded: `paymentLabel()` and `payment-received.yaml` (`provider: Norbix Payments (test mode)`, which lands on the order and in the email) even with live keys | `PAYMENT_TEST_MODE` (default `true`, `.env.example`): "(test mode)" only while it is true; the workflow says `Norbix Payments` | test `says "test mode" only while…`; live workflow `Payment received` republished |
+| E1  | Test orders stored as live and taking real stock | **Partly** | the whole project is a demo shop with demo stock, and a simulated payment is stored as `payment_provider: Simulated` (receipt, banner and email say no money moved). But a sandbox-key payment through "Payment received" would have been stored and emailed as plain "Norbix Payments" once "(test mode)" was taken out (E2) | "Payment received" writes `${paymentLabel}`, filled by `setup/apply.mjs` from `PAYMENT_TEST_MODE` (the server's switch): "Norbix Payments (test mode)" until it is `false` | live `Payment received`: `provider: "Norbix Payments (test mode)"`; order `EL-692F4CAD`: `payment_provider: Simulated` |
+| E2  | Checkout copy says "test payment" | **Partly** | simulated copy is shown only when `payments: simulated` (correct). But "(test mode)" was hard-coded in `paymentLabel()` and in `payment-received.yaml`, so it would stay on pages, orders and emails with live keys | `PAYMENT_TEST_MODE` (default `true`, `.env.example`) drives both the server's label and the workflow's `${paymentLabel}` | tests `says "test mode" only while…`; live workflow republished (see E1) |
 | E3  | Cart-recovery code length; where the stop-reminders link lives | **Partly** | code `COMEBACK-` + 12 hex (48 bits), bound to the cart and only after the 2nd email: fine. The stop button was only on the page behind "Back to my cart"; the emails had no stop link | every reminder email (en, lt, both kinds) has "Stop these reminders" → `/recover?stop=1#…`; that page puts the stop button first (one click; a mail scanner opening the link stops nothing) | order `EL-B75442A0`: reminder run `wfr_3gJRXE0UahnjDgVOm0p9Jd`, campaign `cmp_37jbdflVeQlurYHT5KjmAM` Completed with `recover?stop=1#` in it; click → recovery `stopped` |
 | E4  | "Nuolaida: −0.00" and "3.00 EUR" in emails instead of "3,00 €" | **Yes (money format)** | no discount line is printed when it is 0, but the Lithuanian emails printed `€66.90` and `free` (run `wfr_2MwqX72…`). Also the checkout's delivery prices were hard-coded `€2.99` / `€4.99` | `order-paid`, `cart-reminder`, `box-order` format by language: `6,90 €` / `nemokamai` (lt), `€6.90` / `free` (en); checkout uses `money(SHIPPING[…])` | run `wfr_4usdxMTZcW1cTtW33z6TUy`: `"1\|Raspberry Pi Pico 2 (…)\|6,90 €"`, `"total": "9,89 €"`; checkout shows `2,99 €`, `4,99 €` |
 | E5  | "Found 1 results" pluralisation | **Yes** | `'{n} products'` (lt `{n} prekės` → "1 prekės"), "Show N products", cart "Krepšelis, prekių: N", bundle "{n} parts" ("1 dalys"), "N box" + `'es'` glued onto Lithuanian, "N item" + `'s'` on the recover page | `countOf()` / `tn()` in `src/i18n.ts` (en one/other, lt one/few/many) and `NOUNS` | `/shop?q=alvik` → "1 prekė"; cart button "Krepšelis, 1 prekė"; recover page "1 prekė"; test with 1, 2, 10–21, 101, 111 |
@@ -31,6 +31,7 @@ guards them.
 | F3  | Register / sign-in / reset | checked (no new users) | sign-in of both demo logins 200; wrong password 401; reset answers 200 for a known and a malformed address (does not reveal accounts); register not run, to create no user | — | API answers |
 | F4  | Forms | checked | cross-site POST → 403; checkout blocks submit until a locker is chosen ("Pirmiausia pasirinkite paštomatą."). **Note:** "remind me" is pre-ticked (`Checkout.tsx` `useState(true)`) | left as is (product decision) | — |
 | F5  | Gift cards | **No** | there are none (only a free-gift promotion) | — | `grep -i "gift card"` empty |
+| —   | Monthly box order past its 14-day window (found while fixing C) | **Yes** (behaviour change) | `toView` set `canPay` false once `hold_until` passed, so a box order (`stock_state: none`, parts are held only when paid) lost its Pay button though `payOwnOrder` would still take it | `canPay` stays true for `stock_state: none`; such an order is never "expired" | unit test (`isExpired(…, 'none')`); not run live (no subscriber record of this check) |
 | F6  | A late payment after the hold was released | **Yes** | "Order paid" on a cancelled order only logged "nothing changed": with real payments, money taken and no trace | `order-paid.yaml`: `late` → `markLate` (filter `status: cancelled`) writes `late_payment_at`, `payment_provider`, `payment_order_id`; `lateLog` warns; stock untouched. New field `orders.late_payment_at`. `/staff` shows "Paid after its hold ran out: refund or re-hold" | run `wfr_5caL6yERl4Y1GdmmzQeL6f` on `EL-CE0F628D`: `late_payment_at` set, still `cancelled`, stock stayed 59; `/api/staff/warehouse` → `paidLate: true` |
 
 ## Live definitions vs. the files
@@ -38,8 +39,16 @@ guards them.
 Baseline before any change: `npm run setup -- --dry-run` → "Nothing to
 change". Applied with `--only collections,templates,workflows` (7 changes:
 `orders` schema, templates "Cart reminder" and "Cart reminder with a code",
-workflows Order paid, Payment received, Cart reminder, Box order). After:
-`npm run setup -- --dry-run` → "Nothing to change" again (live = files).
+workflows Order paid, Payment received, Cart reminder, Box order), then
+`--only workflows` once more for `${paymentLabel}`. After the tests, the full
+`npm run setup -- --dry-run` → "Nothing to change" (live = files).
+
+Run live after the change: Order paid v5 (paid and late branches), Release
+order, Cart reminder (first, en). `norbix email template tokens` lists
+`Steps.who.Output.stop_link` for en and lt of both reminder templates. Box
+order v5 was run with a subscription id that matches nothing (`wfr_6i8jdsA0K7lWNIsXSuxqb8`:
+compiles, writes nothing); its new money format was **not** run on a real
+subscription. The Lithuanian reminder and the second reminder were not sent.
 
 ## The test order, end to end (`EL-692F4CAD`, guest, phone)
 
@@ -70,6 +79,13 @@ workflows Order paid, Payment received, Cart reminder, Box order). After:
 - Records written by hand, each by id: `orders/6b13f66c…f587` and
   `orders/6b13f6dc…5f46` `hold_until` backdated; `cart_recoveries/6b13f66c…f588`
   `expires_at` backdated. No aggregate or many-record write.
-- Definitions: a new version of the `orders` schema, 2 templates, 4 workflows.
-- No users, sessions other than demo sign-ins, keys or integrations were created.
-  `npm run reset` removes the orders and recoveries above.
+- `EL-CE0F628D` carries a made-up payment id `ord_defectcheck_late` (the late-payment
+  test), so `/staff` flags it "paid after its hold ran out" until `npm run reset`.
+- Definitions: a new version of the `orders` schema, 2 templates, 4 workflows
+  (Payment received published twice).
+- Workflow run `wfr_6i8jdsA0K7lWNIsXSuxqb8` (Box order, no subscription matched).
+- No users, keys or integrations were created. The demo logins were signed in
+  through the API and signed out again; Olivia's password still works after the
+  reset request. `npm run reset` removes the orders and recoveries above.
+- Local only: worktree `worktrees/templates/electron-rutina-defects` (branch
+  `electron/rutina-defects`) and Docker image `electron-defects-check`.

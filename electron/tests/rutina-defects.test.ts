@@ -197,8 +197,16 @@ describe('E. copy and formatting', () => {
     expect(paymentLabel({ ...settings, payments: 'simulated' })).toBe(
       'Simulated',
     );
-    expect(JSON.stringify(workflows['payment-received'])).not.toMatch(
-      /test mode/i,
+    // The workflow's label comes from the same switch (setup/apply.mjs).
+    expect(JSON.stringify(workflows['payment-received'])).toContain(
+      'provider":"${paymentLabel}"',
+    );
+    const apply = readFileSync(
+      path.resolve(import.meta.dirname, '../setup/apply.mjs'),
+      'utf8',
+    );
+    expect(apply).toMatch(
+      /ids\.paymentLabel =\s+settings\.PAYMENT_TEST_MODE === 'false'\s+\? 'Norbix Payments'\s+: 'Norbix Payments \(test mode\)'/,
     );
   });
 

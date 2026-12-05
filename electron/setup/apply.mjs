@@ -70,6 +70,12 @@ if (ids.projectId && ids.projectId !== PROJECT_ID) {
 ids.staffEmail =
   settings.STAFF_EMAIL || ids.staffEmail || 'warehouse@example.com';
 ids.appUrl = APP_URL;
+// What "Payment received" writes on the order and in the email: "(test mode)"
+// while the provider runs on sandbox keys (PAYMENT_TEST_MODE, as the server).
+ids.paymentLabel =
+  settings.PAYMENT_TEST_MODE === 'false'
+    ? 'Norbix Payments'
+    : 'Norbix Payments (test mode)';
 
 let changes = 0;
 const waiting = [];

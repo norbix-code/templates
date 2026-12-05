@@ -3,6 +3,8 @@
 # Norbix Payments says a payment order (ord_…) is paid (Montonio or Neopay, test
 # mode). The shop put its own order id in the payment order's metadata
 # (storeOrderId): start "Order paid" for it. Never runs while payments are simulated.
+# ${paymentLabel}: "Norbix Payments (test mode)" unless PAYMENT_TEST_MODE=false
+# (setup/apply.mjs), so a sandbox payment is stored and emailed as a test.
 
 schemaVersion: '1'
 name: Payment received
@@ -37,4 +39,4 @@ steps:
       payload:
         orderId: '@Model.Steps.which.Output.orderId'
         paymentOrderId: '@Model.Steps.which.Output.paymentOrderId'
-        provider: Norbix Payments
+        provider: ${paymentLabel}
