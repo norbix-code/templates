@@ -22,6 +22,32 @@ learning kits. It runs at `http://localhost:3215` (`npm run dev`).
 
 ![An aisle with filters](../screenshots/02-aisle-sensors-desktop.png)
 
+### Pick a project
+
+**Projects** (`/blog`) holds the guides, grouped by the three paths (learn to
+solder, 3D print your parts, build projects) and by theme (garden, garage, at
+home…). Every guide ends with **What you need**: each part with its price and
+stock, a + to add one, and **Add all to cart**. When a guide has a bundle, it
+is offered next to the list.
+
+![Projects and guides](../screenshots/13-projects-desktop.png)
+
+![A guide with its parts list](../screenshots/14-post-sauna-monitor-desktop.png)
+
+### See what makers built
+
+**Makers** (`/makers`) shows the creators and their builds, finished or still
+being built. A build page has the facts (level, hours, printing time and
+filament, dates), the dated **build log**, **What I learned**, **What I
+printed**, and **Make your own: the parts** with quantities. Under a part,
+**Also works** lists substitutes; when a part is sold out, **Add all** takes
+the first substitute in stock instead. Things the shop does not sell are listed
+apart. A creator's page shows their skills and all their builds.
+
+![Makers and their builds](../screenshots/15-makers-desktop.png)
+
+![A build](../screenshots/16-build-harbour-tug-desktop.png)
+
 ### Choose and add
 
 On a product page pick the version (RAM size, pack size, length…), see the stock

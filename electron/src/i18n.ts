@@ -96,6 +96,10 @@ export const NOUNS = {
     ['part', 'parts'],
     ['dalis', 'dalys', 'dalių'],
   ],
+  build: [
+    ['build', 'builds'],
+    ['projektas', 'projektai', 'projektų'],
+  ],
   box: [
     ['box', 'boxes'],
     ['rinkinys', 'rinkiniai', 'rinkinių'],

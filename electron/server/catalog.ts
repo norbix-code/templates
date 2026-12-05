@@ -3,8 +3,11 @@
 // the shelf. Kept for 20 seconds so a page view is not ten API calls.
 
 import type {
+  Build,
+  BuildSummary,
   Bundle,
   Catalog,
+  Creator,
   Level,
   Pillar,
   Post,
@@ -37,17 +40,29 @@ const num = (v: unknown) =>
 
 async function load(lang: string): Promise<Catalog> {
   const client = serviceClient(lang);
-  const [terms, products, variants, bundles, promotions, boxes, stock, posts] =
-    await Promise.all([
-      findTerms(client),
-      findAll(client, 'products'),
-      findAll(client, 'variants'),
-      findAll(client, 'bundles', { active: true }),
-      findAll(client, 'promotions', { active: true }),
-      findAll(client, 'monthly_box'),
-      findAll(client, 'stock'),
-      findAll(client, 'posts', { published: true }),
-    ]);
+  const [
+    terms,
+    products,
+    variants,
+    bundles,
+    promotions,
+    boxes,
+    stock,
+    posts,
+    creators,
+    builds,
+  ] = await Promise.all([
+    findTerms(client),
+    findAll(client, 'products'),
+    findAll(client, 'variants'),
+    findAll(client, 'bundles', { active: true }),
+    findAll(client, 'promotions', { active: true }),
+    findAll(client, 'monthly_box'),
+    findAll(client, 'stock'),
+    findAll(client, 'posts', { published: true }),
+    findAll(client, 'creators', { published: true }),
+    findAll(client, 'builds', { published: true }),
+  ]);
 
   const termSlug = new Map(terms.map((t) => [str(t.id), str(t.slug)]));
   const available = new Map(stock.map((s) => [str(s.sku), num(s.available)]));
@@ -93,6 +108,8 @@ async function load(lang: string): Promise<Catalog> {
   return {
     lang: lang === 'en' ? 'en' : 'lt',
     posts: posts.sort((a, b) => num(a.sort) - num(b.sort)).map(postSummary),
+    creators: creators.sort((a, b) => num(a.sort) - num(b.sort)).map(creatorOf),
+    builds: builds.sort((a, b) => num(a.sort) - num(b.sort)).map(buildSummary),
     categories: terms.map((t) => ({
       slug: str(t.slug),
       title: str(t.name),
@@ -155,6 +172,70 @@ function postSummary(p: Row): PostSummary {
     bundle: str(p.bundle) || undefined,
     publishedAt: num(p.published_at),
   };
+}
+
+function creatorOf(c: Row): Creator {
+  return {
+    slug: str(c.slug),
+    name: str(c.name),
+    tagline: str(c.tagline),
+    bio: str(c.bio),
+    city: str(c.city),
+    country: str(c.country),
+    since: num(c.since),
+    skills: strings(c.skills).filter((s): s is Pillar =>
+      ['solder', 'print', 'build'].includes(s),
+    ),
+  };
+}
+
+function buildSummary(b: Row): BuildSummary {
+  return {
+    slug: str(b.slug),
+    creator: str(b.creator),
+    title: str(b.title),
+    summary: str(b.summary),
+    level: (str(b.level) || 'beginner') as Level,
+    status: str(b.status) === 'building' ? 'building' : 'finished',
+    hours: num(b.hours),
+    started: str(b.started),
+    finished: str(b.finished) || undefined,
+    parts: (Array.isArray(b.parts) ? (b.parts as Row[]) : [])
+      .map((x) => ({
+        sku: str(x.sku),
+        quantity: Math.max(1, num(x.quantity)),
+        alternatives: strings(x.alternatives),
+      }))
+      .filter((x) => x.sku),
+    filaments: strings(b.filaments),
+    printHours: num(b.print_hours),
+    printGrams: num(b.print_grams),
+    bundle: str(b.bundle) || undefined,
+    posts: strings(b.posts),
+    publishedAt: num(b.published_at),
+  };
+}
+
+/** One build with its log, in `lang` (null when there is none). */
+export async function getBuild(
+  slug: string,
+  lang = 'lt',
+): Promise<Build | null> {
+  if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
+  const rows = await findAll(serviceClient(lang), 'builds', {
+    slug,
+    published: true,
+  });
+  const b = rows[0];
+  return b
+    ? {
+        ...buildSummary(b),
+        story: str(b.story),
+        lessons: str(b.lessons),
+        printed: str(b.printed),
+        notSold: str(b.not_sold),
+      }
+    : null;
 }
 
 /** One blog post with its body, in `lang` (null when there is none). */

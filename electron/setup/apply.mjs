@@ -424,6 +424,8 @@ const COLLECTIONS = [
   'promotions',
   'monthly_box',
   'posts',
+  'creators',
+  'builds',
   'stock',
   'stock_alerts',
   'subscriptions',

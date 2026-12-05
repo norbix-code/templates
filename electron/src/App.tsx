@@ -1,4 +1,5 @@
 import { BlogPage, PostPage } from './pages/Blog.tsx';
+import { BuildPage, CreatorPage, MakersPage } from './pages/Makers.tsx';
 import { t } from './i18n.ts';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
@@ -41,6 +42,9 @@ export function App() {
         <Route path="/p/:slug" element={<ProductPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<PostPage />} />
+        <Route path="/makers" element={<MakersPage />} />
+        <Route path="/makers/:slug" element={<CreatorPage />} />
+        <Route path="/builds/:slug" element={<BuildPage />} />
         <Route path="/bundles" element={<BundlesPage />} />
         <Route path="/b/:slug" element={<BundlePage />} />
         <Route path="/cart" element={<CartPage />} />

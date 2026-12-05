@@ -35,6 +35,8 @@ cart_recoveries ──1 orders                  subscriptions ──< orders (so
 stock_alerts (one per SKU per day)
 posts: title, summary, body (Markdown; all three translatable), pillar
        (solder | print | build), themes, level, minutes, products [SKU…], bundle
+creators ──< builds (by slug): story (dated log), lessons, printed, not_sold
+       (translatable), parts [{sku, quantity, alternatives [SKU…]}], filaments
 ```
 
 Times are Unix milliseconds (UTC). Money in Norbix is `{ value, currency: "EUR" }`;
@@ -108,6 +110,19 @@ with the catalogue (`/api/catalog`, without bodies); one post with its body is
 `/api/posts/:slug`. Edit or add posts in Cloud → Database → posts, or in
 `setup/seed/posts.json` for a fresh seed; `tests/blog.test.ts` checks that every
 SKU, bundle and link in the posts exists.
+
+## Makers and their builds
+
+`/makers` lists the creators (collection `creators`: a profile, not a sign-in)
+and their builds (collection `builds`). A build has a dated build log
+(`story`: Markdown where every `## 2026-05-02 · Title` heading becomes an entry
+on a timeline), `lessons`, `printed` (the printed parts with filament, grams
+and hours), `not_sold` (what else you need that the shop does not sell) and
+`parts`: SKUs with a quantity and the SKUs that also work. On the build page
+"Make your own: the parts" adds every line to the cart; when a part is sold
+out, the first alternative in stock takes its place. The filament the build
+used is added as one spool each. Seed data: `setup/seed/makers.json`;
+`tests/makers.test.ts` checks every SKU, alternative, link and log date.
 
 ## Two languages
 

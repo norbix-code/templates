@@ -10,7 +10,10 @@ together with ESP32, Arduino and Raspberry Pi boards, sensors and modules: for
 the garden, the garage, the sauna and your wrist. Its heart is the **blog of
 projects and guides** (15 posts in both languages), each ending in a parts list
 that goes to the cart in one click, and **bundles**: one project in one box,
-cheaper than its parts. Around it, everything a real shop needs: product pages with variants,
+cheaper than its parts, and **makers**: fictional creators who show a build
+start to finish (a harbour tug, a robot arm, an e-paper clock…) with a dated
+build log, what they learned, what they printed, and every part with
+alternatives, ready for the cart. Around it, everything a real shop needs: product pages with variants,
 aisles with filters, a cart with promotions, customer accounts and order
 history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
 **warehouse stock** with low-stock alerts, **cart reminders** for unpaid
@@ -44,7 +47,7 @@ working example, not a finished product.
    ```
 
 3. **What it will do and ask you.** It signs the Norbix CLI in (you approve in
-   the browser), runs `npm run setup` (10 collections, a category taxonomy,
+   the browser), runs `npm run setup` (13 collections, a category taxonomy,
    roles, 5 email templates, 9 workflows, 2 scheduled tasks, sandbox email) and
    `npm run seed` (59 products, 94 variants with stock, 6 bundles, 3
    promotions, the monthly box). Then it asks you:
@@ -129,7 +132,7 @@ The data model and the flow of an order through the workflows:
 | Need | Norbix module |
 | --- | --- |
 | Customer accounts, sign-in, password reset | Membership |
-| Catalogue, variants, bundles, promotions, stock, orders, blog posts | Database (11 collections, a category taxonomy) |
+| Catalogue, variants, bundles, promotions, stock, orders, blog posts, creators and their builds | Database (13 collections, a category taxonomy) |
 | Who may do what (the shop server, the workflows, warehouse staff) | Roles and policies, service users |
 | Order paid → email; payment received → order paid | Workflows, a payments trigger |
 | Cart reminders at 24 h / 48 h, stock back at 72 h | Scheduler + workflows |
@@ -257,6 +260,12 @@ Not real, on purpose:
   public product facts). The code sketches were not run on hardware: check
   pins and libraries before you publish them as your own. The sauna project
   only measures and alerts; it never switches the heater.
+- **The makers and their builds** are fictional people and stories, written
+  for this template by an AI tool. A creator is a profile record, not an
+  account. The designs are shown as "free to copy", but there are no print
+  files or code to download yet (they would live in Norbix Files), and there
+  are no paid designs: a design you pay for is a digital item without a parcel,
+  which the cart and orders do not handle yet.
 - **Shop policies on the pages** (ships in 1 working day, 14-day returns,
   2-year warranty, order by 14:00) are example wording for a template: change
   them to your own.

@@ -3,6 +3,8 @@ import type { Catalog } from '../src/domain/types.ts';
 
 export const catalog: Catalog = {
   posts: [],
+  creators: [],
+  builds: [],
   categories: [
     { slug: 'microcontrollers', title: 'Microcontrollers', blurb: '' },
     { slug: 'sensors', title: 'Sensors', blurb: '' },

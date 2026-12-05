@@ -221,6 +221,12 @@ for (const size of ['desktop', 'phone']) {
   });
   await shoot('07-order-awaiting-payment', size, `/orders/${order.token}`);
   await shoot('09-monthly-box', size, '/monthly-box');
+  await shoot('13-projects', size, '/blog');
+  await shoot('14-post-sauna-monitor', size, '/blog/sauna-temperature-monitor');
+  await shoot('15-makers', size, '/makers');
+  await shoot('16-build-harbour-tug', size, '/builds/harbour-tug-rc-boat', {
+    full: size === 'desktop',
+  });
   await shoot('10-compare', size, '/compare', {
     before: async (p) => {
       await p.evaluate(() => window.scrollTo(0, 0));
@@ -237,6 +243,9 @@ for (const size of ['desktop', 'phone'])
 for (const size of ['desktop', 'phone']) {
   await shoot('01-home-en', size, '/', { lang: 'en' });
   await shoot('03-product-raspberry-pi-5-en', size, '/p/raspberry-pi-5', {
+    lang: 'en',
+  });
+  await shoot('16-build-harbour-tug-en', size, '/builds/harbour-tug-rc-boat', {
     lang: 'en',
   });
 }

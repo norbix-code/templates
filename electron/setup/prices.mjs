@@ -103,7 +103,7 @@ function importResearch(files) {
     competitors: [...keep(before.competitors), ...competitors],
     suppliers: [...keep(before.suppliers), ...suppliers],
   };
-  if (!DRY) writeFileSync(MARKET_FILE, JSON.stringify(market, null, 1) + '\n');
+  if (!DRY) writeFileSync(MARKET_FILE, JSON.stringify(market, null, 2) + '\n');
   console.log(
     `Market file: ${competitors.length} competitor offers and ${suppliers.length} supplier listings for ${researched.size} SKUs added; ${market.competitors.length} + ${market.suppliers.length} in all ${DRY ? '(dry run, not written)' : `→ ${MARKET_FILE}`}`,
   );

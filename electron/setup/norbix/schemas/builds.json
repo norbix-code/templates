@@ -1,0 +1,412 @@
+{
+  "name": "builds",
+  "note": "Builds (/builds/:slug): a creator's project with a dated build log (## YYYY-MM-DD · title in Markdown), what they learned, what they printed, and the parts list. parts = SKUs from \"variants\", how many, and SKUs that also work. The design is free to copy; this demo has no files to download.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Builds",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 160,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "slug": {
+        "title": "Address name",
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "creator": {
+        "title": "Creator (address name)",
+        "type": "string",
+        "maxLength": 80
+      },
+      "summary": {
+        "title": "Summary",
+        "type": "string",
+        "maxLength": 400,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "story": {
+        "title": "Build log (Markdown)",
+        "type": "string",
+        "maxLength": 20000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "lessons": {
+        "title": "What they learned (Markdown)",
+        "type": "string",
+        "maxLength": 4000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "printed": {
+        "title": "Printed parts (Markdown)",
+        "type": "string",
+        "maxLength": 4000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "not_sold": {
+        "title": "Also needed, not sold here (Markdown)",
+        "type": "string",
+        "maxLength": 2000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "level": {
+        "title": "Level",
+        "source": "enum",
+        "values": ["beginner", "intermediate", "advanced"],
+        "multiple": false
+      },
+      "status": {
+        "title": "Status",
+        "source": "enum",
+        "values": ["finished", "building"],
+        "multiple": false
+      },
+      "hours": {
+        "title": "Hours spent",
+        "type": "integer",
+        "minimum": 0
+      },
+      "started": {
+        "title": "Started (YYYY-MM-DD)",
+        "type": "string",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "finished": {
+        "title": "Finished (YYYY-MM-DD)",
+        "type": "string",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "parts": {
+        "title": "Parts",
+        "type": "array",
+        "description": "SKUs from \"variants\", how many, and SKUs that also work",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "filaments": {
+        "title": "Filament (SKUs)",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "print_hours": {
+        "title": "Print time (hours)",
+        "type": "integer",
+        "minimum": 0
+      },
+      "print_grams": {
+        "title": "Filament (grams)",
+        "type": "integer",
+        "minimum": 0
+      },
+      "bundle": {
+        "title": "Bundle (address name)",
+        "type": "string",
+        "maxLength": 80
+      },
+      "posts": {
+        "title": "Related posts (address names)",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "published": {
+        "title": "Published",
+        "type": "boolean"
+      },
+      "published_at": {
+        "title": "Published at",
+        "type": "integer"
+      },
+      "sort": {
+        "title": "Order",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["title", "slug", "creator", "story"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Builds"
+    },
+    "tabs": [
+      {
+        "tabName": "Builds",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slug",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "creator",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Creator (address name)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "status",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Status"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Summary"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "story",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Build log (Markdown)"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "lessons",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "What they learned"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "printed",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Printed parts"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "not_sold",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Also needed, not sold here"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "level",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Level"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "hours",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Hours spent"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "started",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Started"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "finished",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Finished"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "filaments",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Filament (SKUs)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "print_hours",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Print time (hours)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "print_grams",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Filament (grams)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "bundle",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Bundle"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "posts",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Related posts"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "published",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Published"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "published_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Published at"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "creator", "status", "published"],
+    "primary": "title"
+  }
+}

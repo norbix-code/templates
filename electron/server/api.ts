@@ -14,7 +14,7 @@ import {
   signIn,
   signOut,
 } from './accounts.ts';
-import { getCatalog, getPost } from './catalog.ts';
+import { getBuild, getCatalog, getPost } from './catalog.ts';
 import { norbixReady, settings } from './config.ts';
 import { HttpError, readBody, sendJson } from './http.ts';
 import { localize } from './messages.ts';
@@ -81,6 +81,12 @@ route('GET', '/api/posts/:slug', async (req, _res, [slug]) => {
   const post = await getPost(slug, langOf(req));
   if (!post) throw new HttpError(404, 'This post does not exist.');
   return post;
+});
+
+route('GET', '/api/builds/:slug', async (req, _res, [slug]) => {
+  const build = await getBuild(slug, langOf(req));
+  if (!build) throw new HttpError(404, 'This build does not exist.');
+  return build;
 });
 
 route('POST', '/api/quote', async (req) => {

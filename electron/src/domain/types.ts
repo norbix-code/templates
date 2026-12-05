@@ -39,6 +39,53 @@ export interface Post extends PostSummary {
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 
+/** A maker who shows what they built (a profile, not a sign-in). */
+export interface Creator {
+  slug: string;
+  name: string;
+  tagline: string;
+  bio: string;
+  city: string;
+  country: string;
+  since: number;
+  skills: Pillar[];
+}
+
+/** One line of a build's parts list. */
+export interface BuildPart {
+  sku: string;
+  quantity: number;
+  /** SKUs that would also work. */
+  alternatives: string[];
+}
+
+/** A creator's project as listed (the log comes from /api/builds/:slug). */
+export interface BuildSummary {
+  slug: string;
+  creator: string;
+  title: string;
+  summary: string;
+  level: Level;
+  status: 'finished' | 'building';
+  hours: number;
+  started: string;
+  finished?: string;
+  parts: BuildPart[];
+  filaments: string[];
+  printHours: number;
+  printGrams: number;
+  bundle?: string;
+  posts: string[];
+  publishedAt: number;
+}
+
+export interface Build extends BuildSummary {
+  story: string;
+  lessons: string;
+  printed: string;
+  notSold: string;
+}
+
 export interface Category {
   slug: string;
   title: string;
@@ -114,6 +161,8 @@ export interface MonthlyBox {
 
 export interface Catalog {
   posts: PostSummary[];
+  creators: Creator[];
+  builds: BuildSummary[];
   /** The language the texts are in (the server answers in the asked one). */
   lang?: 'lt' | 'en';
   categories: Category[];

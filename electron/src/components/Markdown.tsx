@@ -107,12 +107,42 @@ export function inline(text: string): ReactNode[] {
   return out;
 }
 
-export function Markdown({ source }: { source: string }) {
+/**
+ * `log`: a build log. Every "## 2026-05-02 · Title" heading becomes a dated
+ * entry on a timeline line.
+ */
+export function Markdown({
+  source,
+  log = false,
+}: {
+  source: string;
+  log?: boolean;
+}) {
   return (
-    <div className="space-y-5 text-[17px] leading-[1.7] text-fg">
+    <div
+      className={`space-y-5 text-[17px] leading-[1.7] text-fg ${log ? 'border-l-2 border-border-token pl-6' : ''}`}
+    >
       {parseBlocks(source).map((b, i) => {
         switch (b.kind) {
-          case 'h2':
+          case 'h2': {
+            const dated =
+              log && b.text.match(/^(\d{4}-\d{2}-\d{2})\s*[·:-]\s*(.*)$/);
+            if (dated)
+              return (
+                <h2
+                  key={i}
+                  className="relative pt-6 text-[22px] font-semibold leading-tight text-ink"
+                >
+                  <span className="absolute -left-[33px] top-[30px] h-4 w-4 rounded-full border-[3px] border-surface bg-accent" />
+                  <time
+                    dateTime={dated[1]}
+                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-fg-subtle"
+                  >
+                    {dated[1]}
+                  </time>
+                  {inline(dated[2])}
+                </h2>
+              );
             return (
               <h2
                 key={i}
@@ -121,6 +151,7 @@ export function Markdown({ source }: { source: string }) {
                 {inline(b.text)}
               </h2>
             );
+          }
           case 'h3':
             return (
               <h3 key={i} className="pt-2 text-[20px] font-semibold text-ink">

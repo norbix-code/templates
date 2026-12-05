@@ -1,0 +1,199 @@
+{
+  "name": "creators",
+  "note": "Makers (/makers): people who show what they built. A profile, not a sign-in: a creator is not a Membership user in this demo.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Creators",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "maxLength": 80
+      },
+      "slug": {
+        "title": "Address name",
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "tagline": {
+        "title": "Tagline",
+        "type": "string",
+        "maxLength": 120,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "bio": {
+        "title": "About",
+        "type": "string",
+        "maxLength": 1500,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "city": {
+        "title": "City",
+        "type": "string",
+        "maxLength": 60
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "maxLength": 60
+      },
+      "since": {
+        "title": "Making since (year)",
+        "type": "integer",
+        "minimum": 1950,
+        "maximum": 2100
+      },
+      "skills": {
+        "title": "Skills (solder, print, build)",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "published": {
+        "title": "Published",
+        "type": "boolean"
+      },
+      "sort": {
+        "title": "Order",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["name", "slug"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Creators"
+    },
+    "tabs": [
+      {
+        "tabName": "Creators",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "name",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Name"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slug",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "tagline",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Tagline"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "bio",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "About"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "city",
+                  "meta": {
+                    "widget": "text",
+                    "label": "City"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "country",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Country"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "since",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Making since"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "skills",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Skills"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "published",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Published"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["name", "city", "country", "published"],
+    "primary": "name"
+  }
+}

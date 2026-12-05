@@ -5,6 +5,7 @@
 const LT: Record<string, string> = {
   'Not found.': 'Nerasta.',
   'This post does not exist.': 'Tokio įrašo nėra.',
+  'This build does not exist.': 'Tokio projekto nėra.',
   'Only paid orders are shipped.': 'Siunčiami tik apmokėti užsakymai.',
   'Order not found.': 'Užsakymas nerastas.',
   'Please accept the terms of sale.': 'Patvirtinkite pirkimo sąlygas.',

@@ -189,6 +189,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             {t('Projects and guides')} <Icon name="right" />
           </Link>
           <Link
+            to="/makers"
+            className="flex justify-between rounded-token px-3 py-3 font-semibold text-ink"
+          >
+            {t('Makers')} <Icon name="right" />
+          </Link>
+          <Link
             to="/bundles"
             className="flex justify-between rounded-token px-3 py-3 font-semibold text-accent"
           >
@@ -335,6 +341,9 @@ export function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/blog" className={`${navLink} hidden lg:flex`}>
                 {t('Projects')}
               </NavLink>
+              <NavLink to="/makers" className={`${navLink} hidden lg:flex`}>
+                {t('Makers')}
+              </NavLink>
               <NavLink to="/bundles" className={`${navLink} hidden lg:flex`}>
                 {t('Bundles')}
               </NavLink>
@@ -442,6 +451,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 <li>
                   <Link to="/blog" className="hover:text-ink">
                     {t('Projects and guides')}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/makers" className="hover:text-ink">
+                    {t('Makers and their builds')}
                   </Link>
                 </li>
               </ul>

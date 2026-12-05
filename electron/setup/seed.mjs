@@ -30,6 +30,9 @@ const catalog = JSON.parse(
 const posts = JSON.parse(
   readFileSync(path.join(ROOT, 'setup/seed/posts.json'), 'utf8'),
 );
+const makers = JSON.parse(
+  readFileSync(path.join(ROOT, 'setup/seed/makers.json'), 'utf8'),
+);
 const ids = loadIds();
 const money = (cents) => ({ value: cents / 100, currency: 'EUR' });
 
@@ -41,6 +44,8 @@ export const CATALOG_COLLECTIONS = [
   'monthly_box',
   'stock',
   'posts',
+  'creators',
+  'builds',
 ];
 
 const count = (c) => norbix('db', 'count', c).count ?? 0;
@@ -194,6 +199,54 @@ export function loadCatalog({ force = false } = {}) {
       title: { en: p.en.title, lt: p.lt.title },
       summary: { en: p.en.summary, lt: p.lt.summary },
       body: { en: p.en.body, lt: p.lt.body },
+    })),
+  );
+  // Makers: creators and their builds (profiles, not sign-ins).
+  insertAll(
+    'creators',
+    makers.creators.map((c) => ({
+      name: c.name,
+      slug: c.slug,
+      city: c.city,
+      country: c.country,
+      since: c.since,
+      skills: c.skills,
+      sort: c.sort,
+      published: true,
+      tagline: { en: c.en.tagline, lt: c.lt.tagline },
+      bio: { en: c.en.bio, lt: c.lt.bio },
+    })),
+  );
+  const both = (b, key) => ({ en: b.en[key] ?? '', lt: b.lt[key] ?? '' });
+  insertAll(
+    'builds',
+    makers.builds.map((b, i) => ({
+      slug: b.slug,
+      creator: b.creator,
+      level: b.level,
+      status: b.status,
+      hours: b.hours,
+      started: b.started,
+      ...(b.finished ? { finished: b.finished } : {}),
+      parts: b.parts.map((x) => ({
+        sku: x.sku,
+        quantity: x.qty,
+        alternatives: x.alternatives ?? [],
+      })),
+      filaments: b.filaments ?? [],
+      print_hours: b.print_hours ?? 0,
+      print_grams: b.print_grams ?? 0,
+      ...(b.bundle ? { bundle: b.bundle } : {}),
+      posts: b.posts ?? [],
+      sort: b.sort,
+      published: true,
+      published_at: Date.now() - (makers.builds.length - i) * day,
+      title: both(b, 'title'),
+      summary: both(b, 'summary'),
+      story: both(b, 'story'),
+      lessons: both(b, 'lessons'),
+      printed: both(b, 'printed'),
+      not_sold: both(b, 'not_sold'),
     })),
   );
   const box = catalog.monthlyBox;

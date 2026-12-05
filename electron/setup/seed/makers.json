@@ -1,0 +1,515 @@
+{
+  "creators": [
+    {
+      "slug": "ingrid-solberg",
+      "name": "Ingrid Solberg",
+      "city": "Bergen",
+      "country": "Norway",
+      "since": 2018,
+      "skills": ["solder", "print", "build"],
+      "sort": 1,
+      "en": {
+        "tagline": "A boat-builder's daughter who now prints her hulls",
+        "bio": "Ingrid grew up in her father's boat shed by the harbour in Bergen. Today she prints hulls instead of planking them and fills them with motors, servos and small Wi-Fi boards. She solders, tests everything in the bathtub first, and writes down every leak."
+      },
+      "lt": {
+        "tagline": "Laivadirbio dukra, kuri korpusus dabar spausdina",
+        "bio": "Ingrid užaugo tėvo valčių dirbtuvėje prie Bergeno uosto. Šiandien ji korpusus ne kala iš lentų, o spausdina ir pripildo juos varikliukų, servo ir mažų Wi-Fi plokščių. Ji lituoja, viską pirmiausia išbando vonioje ir užsirašo kiekvieną nutekėjimą."
+      }
+    },
+    {
+      "slug": "kwame-mensah",
+      "name": "Kwame Mensah",
+      "city": "Accra",
+      "country": "Ghana",
+      "since": 2021,
+      "skills": ["build", "print"],
+      "sort": 2,
+      "en": {
+        "tagline": "A teacher whose after-school club builds real robots",
+        "bio": "Kwame teaches physics at a secondary school in Accra and runs an after-school robotics club. The club has one 3D printer, a box of servos and a lot of curiosity. He picks projects that students can copy with pocket money and finish together."
+      },
+      "lt": {
+        "tagline": "Mokytojas, kurio būrelis po pamokų stato tikrus robotus",
+        "bio": "Kwame Akroje moko fizikos vidurinėje mokykloje ir veda robotikos būrelį po pamokų. Būrelis turi vieną 3D spausdintuvą, dėžę servo ir daug smalsumo. Jis renkasi projektus, kuriuos mokiniai gali pakartoti už kišenpinigius ir užbaigti kartu."
+      }
+    },
+    {
+      "slug": "aiko-tanaka",
+      "name": "Aiko Tanaka",
+      "city": "Osaka",
+      "country": "Japan",
+      "since": 2020,
+      "skills": ["solder", "print"],
+      "sort": 3,
+      "en": {
+        "tagline": "Graphic designer who solders small, quiet desk objects",
+        "bio": "Aiko is a graphic designer in Osaka. She learned to solder in 2020 with weekend kits and now designs small desk objects that look calm and do one job well. Her cases are printed in matte filament and always have a version 3."
+      },
+      "lt": {
+        "tagline": "Grafikos dizainerė, lituojanti mažus ir ramius stalo daiktus",
+        "bio": "Aiko – grafikos dizainerė iš Osakos. Lituoti išmoko 2020 m. su savaitgalio rinkiniais, o dabar kuria mažus stalo daiktus, kurie atrodo ramiai ir gerai atlieka vieną darbą. Jos korpusai spausdinami iš matinio plastiko ir visada turi trečią versiją."
+      }
+    },
+    {
+      "slug": "tomas-herrera",
+      "name": "Tomás Herrera",
+      "city": "Valencia",
+      "country": "Spain",
+      "since": 2017,
+      "skills": ["build", "print", "solder"],
+      "sort": 4,
+      "en": {
+        "tagline": "Retired electrician who automates his balcony tomatoes",
+        "bio": "Tomás spent forty years as an electrician and retired to a flat in Valencia with a sunny balcony. Since 2017 he builds small controllers for his plants, prints the parts in PETG and writes down every litre. He is strict about water and electricity in the same box."
+      },
+      "lt": {
+        "tagline": "Elektrikas pensininkas, automatizavęs pomidorus balkone",
+        "bio": "Tomás keturiasdešimt metų dirbo elektriku, o išėjęs į pensiją apsigyveno Valensijoje, bute su saulėtu balkonu. Nuo 2017 m. jis kuria mažus valdiklius augalams, detales spausdina iš PETG ir užsirašo kiekvieną litrą. Vandeniui ir elektrai vienoje dėžutėje jis labai griežtas."
+      }
+    }
+  ],
+  "builds": [
+    {
+      "slug": "harbour-tug-rc-boat",
+      "creator": "ingrid-solberg",
+      "level": "intermediate",
+      "status": "finished",
+      "hours": 40,
+      "started": "2026-04-11",
+      "finished": "2026-07-04",
+      "parts": [
+        {
+          "sku": "EL-NANO-ESP32-H",
+          "qty": 1,
+          "alternatives": ["EL-NANO-ESP32", "EL-ESP32C6-N8"]
+        },
+        {
+          "sku": "EL-N20-300",
+          "qty": 2,
+          "alternatives": ["EL-N20-100"]
+        },
+        {
+          "sku": "EL-DRV8833",
+          "qty": 1,
+          "alternatives": ["EL-TB6612"]
+        },
+        {
+          "sku": "EL-SG90-1",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-JUMPER-10",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "qty": 1,
+          "alternatives": ["EL-SOL-WIRE-63"]
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "qty": 1,
+          "alternatives": []
+        }
+      ],
+      "filaments": [
+        "EL-FIL-BBL-PETG-WHT",
+        "EL-FIL-PRUSA-PETG-ORG",
+        "EL-FIL-ESUN-TPU-BLK"
+      ],
+      "print_hours": 19,
+      "print_grams": 267,
+      "bundle": null,
+      "posts": [
+        "pla-petg-or-tpu",
+        "learn-to-solder-first-ten-joints",
+        "print-a-case-for-your-esp32"
+      ],
+      "sort": 1,
+      "en": {
+        "title": "Harbour tug, steered from a phone",
+        "summary": "A 38 cm 3D-printed harbour tug with two N20 motors, an SG90 rudder and an ESP32 that serves its own Wi-Fi control page. Two leaks and one brown-out later, she runs 50 minutes on a lake.",
+        "story": "My father built wooden boats in a shed by the harbour in Bergen. I grew up with the smell of tar and epoxy. This spring I wanted a harbour tug I could steer from my phone, with a hull I print instead of plank. Two N20 motors, an ESP32 that serves a small web page, one SG90 on the rudder. Here is the log, leaks included.\n\n## 2026-04-11 · A hull that fits the printer\nA real tug is short and wide, and that helps. My hull is 38 cm long and 13 cm wide. That is still too long for my print bed, so I split it into a bow half and a stern half with a 10 mm overlap lip.\n\nI printed both halves in PETG at 0.2 mm, with 4 walls and 20 % gyroid infill. PETG bends a little instead of cracking, and it does not go soft in the summer sun like PLA does (more in [PLA, PETG or TPU](/blog/pla-petg-or-tpu)). I glued the halves with two-part epoxy and pressed them flat on a board overnight. Then I brushed a thin coat of epoxy over the whole inside, the way my father sealed plywood.\n\n## 2026-04-26 · Electronics on the bench first\nNothing goes near water before it has run on the bench. The parts:\n- an [Arduino Nano ESP32](/p/arduino-nano-esp32) as a Wi-Fi access point, with a page of two sliders: speed and rudder;\n- a [DRV8833 driver](/p/adafruit-drv8833-motor-driver) for two [N20 gear motors](/p/n20-micro-gear-motor), one per propeller;\n- an [SG90 servo](/p/towerpro-sg90-micro-servo) on the rudder;\n- two 18650 cells in series with a protection board, a 3 A fuse, and a small buck converter down to 5 V for the board and the servo.\n\nI soldered it all onto a strip of perfboard and screwed it to a printed tray that sits high in the hull, away from any water in the bottom.\n\n> Safety: I never charge the cells inside the hull. They come out and go on a proper Li-ion charger, on a tile, where I can see them.\n\n## 2026-05-09 · Bathtub test and the first leak\nThe first float looked good. She sat level with 300 g of ballast in the bow. After ten minutes there was a puddle under the motor tray.\n\nThere were two leaks. The stern tubes, where the shafts leave the hull, were dry inside: I had forgotten the grease. And there was a line of pin-holes along the glue seam, where the lip had a gap of half a millimetre. I packed the stern tubes with marine grease, then ran a thin epoxy fillet along the seam, inside and out. The next test was dry after 30 minutes.\n\n> Safety: do leak tests with the battery unplugged, or with the electronics out of the hull. Water and lithium cells do not mix.\n\n## 2026-05-23 · Brown-out when the motors start\nBack in the water, the boat cut out every time I pushed the speed slider from zero to full. The phone lost the page, and the board came back a few seconds later.\n\nThat is a classic brown-out. Two motors starting at once pull a big current spike, the battery voltage dips, the 5 V rail dips with it, and the ESP32 resets. On the bench, with the multimeter on min/max, the 5 V rail fell to 3.9 V for a moment.\n\n## 2026-06-13 · The fix: soft start, a capacitor and a failsafe\nThree changes fixed it:\n1. A soft start in the code, so speed ramps up over about half a second.\n2. A 470 µF capacitor across the 5 V rail, right at the board.\n3. Separate wires from the battery to the motor driver and to the buck converter, so motor current does not run through the board's ground.\n\nI also added a failsafe. If the phone sends nothing for one second, both motors stop. A boat that keeps going when Wi-Fi drops is a boat you swim after.\n\n```cpp\nint current = 0;  // speed now, 0..255\nvoid loop() {\n  int target = speedFromPhone;\n  if (millis() - lastCommand > 1000) target = 0;  // failsafe\n  if (current < target) current += 5;\n  if (current > target) current -= 5;\n  setMotors(current);  // both N20 via the DRV8833\n  delay(10);\n}\n```\n\n## 2026-07-04 · Lake day\nA calm morning on a small lake above the city. She runs for about 50 minutes on one charge, and the phone keeps control up to about 40 m before the page starts to lag. For the first runs I kept a fishing line tied to the bow.\n\nNo leaks, no resets. My father looked at her for a long time and said the stern sits too low. He is right. The next hull gets 5 mm more beam at the back.",
+        "lessons": "- Test every seam in a bathtub before the electronics go in. Leaks hide in glue lines.\n- Grease the stern tubes. A dry stern tube is a leak.\n- Two motors starting at once can reset an ESP32. Ramp the speed, put a capacitor at the board and give the motors their own wires.\n- On water, a failsafe that stops the motors when the signal drops is not optional.\n- Use PETG for parts that sit in the sun or in water, and TPU for a soft hatch gasket.",
+        "printed": "- **Hull, two halves** — PETG, 160 g, 11 h 40 min, 0.2 mm layers\n- **Deck and wheelhouse** — PETG, 55 g, 3 h 50 min, 0.2 mm layers\n- **Motor mount and electronics tray** — PETG, 24 g, 1 h 30 min\n- **Rudder and servo link** — PETG, 6 g, 25 min\n- **Hatch gasket** — TPU, 8 g, 50 min\n- **Fenders** (optional) — TPU, 14 g, 1 h 10 min",
+        "not_sold": "- 2 × brass propellers (about 30 mm) and 2 × 2 mm stainless shafts\n- 2 × stern tubes (brass tube) and 2 small shaft couplers\n- 2 × 18650 Li-ion cells, a 2S holder with a protection board, and a proper Li-ion charger\n- a small buck converter (7.4 V to 5 V, 2 A)\n- a 470 µF / 16 V capacitor and a 3 A fuse with holder\n- marine grease and two-part epoxy\n- perfboard, silicone wire and ballast weights"
+      },
+      "lt": {
+        "title": "Uosto vilkikas, valdomas telefonu",
+        "summary": "38 cm ilgio 3D spausdintas uosto vilkikas su dviem N20 varikliais, SG90 vairu ir ESP32, kuris pats kuria Wi-Fi valdymo puslapį. Po dviejų nutekėjimų ir vieno įtampos kritimo jis ežere plaukioja 50 minučių.",
+        "story": "Mano tėtis Bergene, daržinėje prie uosto, statė medines valtis. Užaugau tarp dervos ir epoksido kvapo. Šį pavasarį panorau uosto vilkiko, kurį galėčiau vairuoti telefonu, o korpusą ne kalti iš lentų, o atsispausdinti. Du N20 varikliai, ESP32 su mažu valdymo puslapiu, vienas SG90 vairui. Štai mano žurnalas, su visais nutekėjimais.\n\n## 2026-04-11 · Korpusas, kuris telpa spausdintuve\nTikras vilkikas trumpas ir platus, ir tai padeda. Mano korpusas 38 cm ilgio ir 13 cm pločio. Vis tiek per ilgas mano spausdintuvo pagrindui, todėl padalijau jį į priekinę ir galinę puses su 10 mm užlaida.\n\nAbi puses spausdinau iš PETG: 0,2 mm sluoksniai, 4 sienelės, 20 % giroidinis užpildas. PETG truputį išlinksta, o ne skyla, ir vasaros saulėje nesuminkštėja kaip PLA (plačiau – [PLA, PETG ar TPU](/blog/pla-petg-or-tpu)). Puses suklijavau dviejų komponentų epoksidu ir per naktį prispaudžiau ant lygios lentos. Paskui visą vidų patepiau plonu epoksido sluoksniu – taip tėtis sandarindavo fanerą.\n\n## 2026-04-26 · Pirmiausia elektronika ant stalo\nPrie vandens niekas nekeliauja, kol neveikia ant stalo. Detalės:\n- [Arduino Nano ESP32](/p/arduino-nano-esp32) kaip Wi-Fi prieigos taškas su puslapiu, kuriame du slankikliai: greitis ir vairas;\n- [DRV8833 valdiklis](/p/adafruit-drv8833-motor-driver) dviem [N20 varikliams su reduktoriumi](/p/n20-micro-gear-motor), po vieną kiekvienam sraigtui;\n- [SG90 servo](/p/towerpro-sg90-micro-servo) vairui;\n- du nuosekliai sujungti 18650 elementai su apsaugos plokštele, 3 A saugiklis ir mažas žeminamasis keitiklis iki 5 V plokštei ir servo.\n\nViską sulitavau ant maketinės plokštės juostelės ir prisukau prie atspausdinto padėklo. Padėklas yra aukštai korpuse, toliau nuo vandens dugne.\n\n> Saugumas: elementų niekada nekraunu korpuse. Juos išimu ir kraunu tinkamu Li-ion krovikliu ant plytelės, kur juos matau.\n\n## 2026-05-09 · Bandymas vonioje ir pirmas nutekėjimas\nPirmą kartą vandenyje atrodė gerai. Su 300 g balasto priekyje vilkikas stovėjo lygiai. Po dešimties minučių po variklių padėklu telkšojo bala.\n\nNutekėjimų buvo du. Sraigtų velenų vamzdeliai, pro kuriuos velenai išeina iš korpuso, buvo sausi viduje: pamiršau tepalą. O išilgai klijų siūlės buvo eilė mažyčių skylučių, nes užlaidoje liko pusės milimetro tarpas. Vamzdelius prikimšau jūrinio tepalo, o siūlę iš vidaus ir iš išorės užtepiau plonu epoksido sluoksniu. Kitą kartą po 30 minučių viduje buvo sausa.\n\n> Saugumas: sandarumą tikrinkite atjungę bateriją arba išėmę elektroniką iš korpuso. Vanduo ir ličio elementai nedera.\n\n## 2026-05-23 · Įtampos kritimas, kai pasileidžia varikliai\nVėl vandenyje vilkikas užgesdavo kaskart, kai greičio slankiklį stumdavau nuo nulio iki galo. Telefonas prarasdavo puslapį, o plokštė atsigaudavo po kelių sekundžių.\n\nTai klasikinis įtampos kritimas. Du kartu pasileidžiantys varikliai trumpam paima didelę srovę, baterijos įtampa krenta, kartu krenta ir 5 V linija, ir ESP32 persikrauna. Ant stalo, su multimetru min/max režimu, 5 V linija akimirkai nukrito iki 3,9 V.\n\n## 2026-06-13 · Sprendimas: švelnus paleidimas, kondensatorius ir apsauga\nPadėjo trys pakeitimai:\n1. Švelnus paleidimas kode: greitis kyla per maždaug pusę sekundės.\n2. 470 µF kondensatorius ant 5 V linijos, prie pat plokštės.\n3. Atskiri laidai nuo baterijos iki variklių valdiklio ir iki keitiklio, kad variklių srovė neitų per plokštės įžeminimą.\n\nDar pridėjau apsaugą. Jei telefonas sekundę nieko nesiunčia, abu varikliai sustoja. Valtis, kuri plaukia toliau dingus Wi-Fi, yra valtis, kurios teks plaukti pasiimti.\n\n```cpp\nint current = 0;  // dabartinis greitis, 0..255\nvoid loop() {\n  int target = speedFromPhone;\n  if (millis() - lastCommand > 1000) target = 0;  // apsauga\n  if (current < target) current += 5;\n  if (current > target) current -= 5;\n  setMotors(current);  // abu N20 per DRV8833\n  delay(10);\n}\n```\n\n## 2026-07-04 · Diena ežere\nRami rytmetė ant mažo ežero virš miesto. Vienu įkrovimu vilkikas plaukioja apie 50 minučių, o telefonas jį valdo iki maždaug 40 m, kol puslapis pradeda vėluoti. Pirmus kartus prie pirmagalio buvo pririštas meškerės valas.\n\nJokių nutekėjimų, jokių persikrovimų. Tėtis ilgai į jį žiūrėjo ir pasakė, kad laivagalis per žemai. Jis teisus. Kitas korpusas gale bus 5 mm platesnis.",
+        "lessons": "- Kiekvieną siūlę patikrinkite vonioje, kol elektronika dar neįdėta. Nutekėjimai slepiasi klijų siūlėse.\n- Velenų vamzdelius užpildykite tepalu. Sausas vamzdelis – tai nutekėjimas.\n- Du kartu pasileidžiantys varikliai gali perkrauti ESP32. Greitį didinkite palaipsniui, prie plokštės dėkite kondensatorių, o varikliams veskite atskirus laidus.\n- Vandenyje apsauga, kuri sustabdo variklius dingus ryšiui, yra būtina.\n- Dalims saulėje ar vandenyje rinkitės PETG, o minkštam liuko tarpikliui – TPU.",
+        "printed": "- **Korpusas, dvi pusės** — PETG, 160 g, 11 h 40 min, 0,2 mm sluoksniai\n- **Denis ir vairinė** — PETG, 55 g, 3 h 50 min, 0,2 mm sluoksniai\n- **Variklių laikiklis ir elektronikos padėklas** — PETG, 24 g, 1 h 30 min\n- **Vairas ir servo trauklė** — PETG, 6 g, 25 min\n- **Liuko tarpiklis** — TPU, 8 g, 50 min\n- **Bortų apsaugos** (nebūtina) — TPU, 14 g, 1 h 10 min",
+        "not_sold": "- 2 × žalvariniai sraigtai (apie 30 mm) ir 2 × 2 mm nerūdijančio plieno velenai\n- 2 × velenų vamzdeliai (žalvarinis vamzdelis) ir 2 mažos movos\n- 2 × 18650 Li-ion elementai, 2S laikiklis su apsaugos plokštele ir tinkamas Li-ion kroviklis\n- mažas žeminamasis keitiklis (iš 7,4 V į 5 V, 2 A)\n- 470 µF / 16 V kondensatorius ir 3 A saugiklis su laikikliu\n- jūrinis tepalas ir dviejų komponentų epoksidas\n- maketinė plokštė, laidai silikonine izoliacija ir balasto svarmenys"
+      }
+    },
+    {
+      "slug": "four-servo-desk-robot-arm",
+      "creator": "kwame-mensah",
+      "level": "intermediate",
+      "status": "building",
+      "hours": 25,
+      "started": "2026-09-05",
+      "finished": null,
+      "parts": [
+        {
+          "sku": "EL-MG996R-1",
+          "qty": 2,
+          "alternatives": ["EL-MG996R-5"]
+        },
+        {
+          "sku": "EL-SG90-1",
+          "qty": 2,
+          "alternatives": ["EL-SG90-5"]
+        },
+        {
+          "sku": "EL-PCA9685",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-NANO-ESP32-H",
+          "qty": 1,
+          "alternatives": ["EL-UNO-R4-MINIMA", "EL-NANO-R4-H"]
+        },
+        {
+          "sku": "EL-BB830-1",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "qty": 1,
+          "alternatives": ["EL-JUMPER-30"]
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "qty": 1,
+          "alternatives": []
+        }
+      ],
+      "filaments": ["EL-FIL-ESUN-PLAP-BLK", "EL-FIL-ESUN-PLAP-RED"],
+      "print_hours": 14,
+      "print_grams": 223,
+      "bundle": null,
+      "posts": [
+        "build-your-first-robot",
+        "your-first-week-with-a-3d-printer",
+        "pla-petg-or-tpu"
+      ],
+      "sort": 2,
+      "en": {
+        "title": "Four-servo desk robot arm",
+        "summary": "An after-school club builds a printed desk robot arm with two MG996R and two SG90 servos on a PCA9685 driver. It moves smoothly now; teach-and-replay mode is next.",
+        "story": "Our club meets twice a week after classes. The students wanted a robot arm, but the ones you can buy are either toys or cost more than our budget for the whole year. So we are building one together: four servos, a PCA9685 driver and printed PLA parts. It is not finished. This is where we are.\n\n## 2026-09-05 · Choosing the servos\nTwo strong [MG996R metal-gear servos](/p/towerpro-mg996r-servo) go at the base and the shoulder, where the load is. Two [SG90 micro servos](/p/towerpro-sg90-micro-servo) go at the wrist and the gripper, where everything is light.\n\nAll four plug into an [Adafruit PCA9685 board](/p/adafruit-pca9685-servo-driver), so the microcontroller only needs two I2C wires. We used an [Arduino Nano ESP32](/p/arduino-nano-esp32) because the club already had one. An Arduino UNO R4 Minima works the same way. One rule from day one: the servos never take power from the board's USB.\n\n## 2026-09-19 · Printing, and a warped base\nThe base plate is 140 mm across. The first print lifted at the corners. The classroom fan was blowing straight at the printer. We turned the fan away, wiped the plate, added a 5 mm brim, and the second base came out flat.\n\nFor the screws on the turntable and the shoulder we used brass heat-set inserts. The students pressed them in with a soldering iron, which was a lesson in itself.\n\n> Safety: an iron hot enough for inserts burns skin in a second. One student at a time, the iron back in its stand after every insert, and a silicone mat under the work.\n\n## 2026-10-03 · First movement, and a lot of jitter\nFor the first test we ran everything from a USB power bank through the board. The arm twitched, the base shook, and the ESP32 reset every time the shoulder moved.\n\nThe students worked out why. An MG996R that is stalled or starting can draw more than 2 A, and USB gives far less. The voltage dropped, the servos lost their signal, and the board reset.\n\n## 2026-10-17 · Its own power supply\nThe servos now have their own 6 V, 5 A supply on the PCA9685's power terminal, with a 1000 µF capacitor across it. The ESP32 stays on USB, and the two grounds are joined. The jitter was gone at once.\n\nWe also stopped jumping straight to a target angle. Each servo moves one degree every 15 ms. The motion is smoother, the current peaks are smaller, and nothing slams into the end stops.\n\n```cpp\n#include <Adafruit_PWMServoDriver.h>\nAdafruit_PWMServoDriver pca;\nint pos[4] = {90, 90, 90, 90};\nvoid setup() { pca.begin(); pca.setPWMFreq(50); }\nvoid moveTo(int ch, int target) {\n  while (pos[ch] != target) {\n    pos[ch] += (target > pos[ch]) ? 1 : -1;\n    pca.setPWM(ch, 0, map(pos[ch], 0, 180, 110, 490));\n    delay(15);\n  }\n}\nvoid loop() { moveTo(1, 60); moveTo(1, 120); }\n```\n\n## 2026-11-07 · The shoulder is too weak\nWe gave the arm a 50 g payload, and the shoulder sagged and buzzed. So we did the torque maths on the board in class. With a 210 mm reach, the shoulder servo was working near its limit.\n\nWe shortened the upper arm from 120 to 95 mm and added a printed pocket behind the shoulder, filled with steel washers as a counterweight. Now it lifts 50 g without a sound. A shorter arm beat a stronger servo.\n\n## 2026-11-21 · What is next: teach and replay\nRight now the arm moves from four sliders on a laptop. Next is a teach-and-replay mode. We will print a small copy of the arm with a potentiometer in each joint. A student moves the copy by hand, the ESP32 records the positions ten times a second, and the real arm plays the movement back.\n\nWe also want a button that saves up to five moves, and soft TPU pads for the gripper. The target is the school fair in February. If you want a simpler first project for your own club, start with [build your first robot](/blog/build-your-first-robot).",
+        "lessons": "- Servos never take power from the microcontroller's USB. Give them their own 6 V supply and join the grounds.\n- Put the strong metal-gear servos where the load is, and the small ones only at the light end.\n- Move servos in small steps. You get less jerk, smaller current peaks and fewer resets.\n- Do the torque maths first. A shorter arm often beats a stronger servo.\n- Keep fans away from the printer, and use a brim on large flat PLA parts.",
+        "printed": "- **Base and turntable** — PLA+, 85 g, 5 h 00 min, 0.2 mm layers, 5 mm brim\n- **Shoulder bracket** — PLA+, 40 g, 2 h 30 min\n- **Upper arm, shortened to 95 mm** — PLA+, 38 g, 2 h 40 min\n- **Forearm** — PLA+, 30 g, 2 h 00 min\n- **Gripper with two fingers** — PLA+, 18 g, 1 h 20 min\n- **Counterweight pocket** — PLA+, 12 g, 50 min",
+        "not_sold": "- a 6 V, 5 A power supply (a 5 V USB supply is too weak for two MG996R)\n- a DC jack to screw terminal adapter and a 1000 µF / 16 V capacitor\n- a 608 skateboard bearing for the turntable\n- steel washers for the counterweight and a glue stick for the print bed\n- next step: 4 × 10 kΩ potentiometers for the teach-and-replay copy"
+      },
+      "lt": {
+        "title": "Keturių servo stalo roboto ranka",
+        "summary": "Būrelis po pamokų stato atspausdintą stalo roboto ranką su dviem MG996R ir dviem SG90 servo, valdomais per PCA9685. Ranka jau juda sklandžiai, toliau – „išmokyk ir pakartok“ režimas.",
+        "story": "Mūsų būrelis renkasi du kartus per savaitę po pamokų. Mokiniai norėjo roboto rankos, bet parduodamos būna arba žaislai, arba kainuoja daugiau nei visas mūsų metų biudžetas. Todėl statome patys, kartu: keturi servo, PCA9685 valdiklis ir atspausdintos PLA dalys. Ranka dar nebaigta. Štai kur esame.\n\n## 2026-09-05 · Renkamės servo\nDu stiprūs [MG996R servo su metalinėmis pavaromis](/p/towerpro-mg996r-servo) dedami prie pagrindo ir peties, kur didžiausia apkrova. Du [SG90 mikroservo](/p/towerpro-sg90-micro-servo) – prie riešo ir griebtuvo, kur viskas lengva.\n\nVisi keturi jungiami prie [Adafruit PCA9685 plokštės](/p/adafruit-pca9685-servo-driver), todėl mikrovaldikliui užtenka dviejų I2C laidų. Naudojome [Arduino Nano ESP32](/p/arduino-nano-esp32), nes būrelis jį jau turėjo. Arduino UNO R4 Minima veikia lygiai taip pat. Taisyklė nuo pirmos dienos: servo niekada nemaitinami iš plokštės USB.\n\n## 2026-09-19 · Spausdinimas ir persikreipęs pagrindas\nPagrindo plokštė yra 140 mm skersmens. Pirmojo spaudinio kampai atšoko nuo pagrindo. Klasės ventiliatorius pūtė tiesiai į spausdintuvą. Ventiliatorių nusukome, pagrindą nuvalėme, pridėjome 5 mm kraštą (brim), ir antras pagrindas išėjo lygus.\n\nVaržtams sukamojoje plokštėje ir petyje naudojome žalvarinius įlydomus įvorius. Mokiniai juos įspaudė lituokliu, ir tai buvo atskira pamoka.\n\n> Saugumas: lituoklis, pakankamai karštas įvoriams, nudegina odą per sekundę. Po vieną mokinį, po kiekvieno įvorio lituoklis grįžta į stovą, o po darbu – silikoninis kilimėlis.\n\n## 2026-10-03 · Pirmas judesys ir daug drebėjimo\nPirmam bandymui viską maitinome iš USB išorinės baterijos per plokštę. Ranka trūkčiojo, pagrindas drebėjo, o ESP32 persikraudavo kaskart, kai pajudėdavo petys.\n\nMokiniai patys išsiaiškino kodėl. Užstrigęs ar pajudantis MG996R gali imti daugiau nei 2 A, o USB duoda kur kas mažiau. Įtampa krito, servo prarado signalą, o plokštė persikrovė.\n\n## 2026-10-17 · Atskiras maitinimas\nDabar servo turi atskirą 6 V, 5 A maitinimo šaltinį, prijungtą prie PCA9685 maitinimo gnybtų, su 1000 µF kondensatoriumi. ESP32 lieka prie USB, o abu įžeminimai sujungti. Drebėjimas dingo iš karto.\n\nTaip pat nebešokinėjame iš karto į norimą kampą. Kiekvienas servo pasisuka vienu laipsniu kas 15 ms. Judesys sklandesnis, srovės šuoliai mažesni, ir niekas nesitrenkia į kraštines padėtis.\n\n```cpp\n#include <Adafruit_PWMServoDriver.h>\nAdafruit_PWMServoDriver pca;\nint pos[4] = {90, 90, 90, 90};\nvoid setup() { pca.begin(); pca.setPWMFreq(50); }\nvoid moveTo(int ch, int target) {\n  while (pos[ch] != target) {\n    pos[ch] += (target > pos[ch]) ? 1 : -1;\n    pca.setPWM(ch, 0, map(pos[ch], 0, 180, 110, 490));\n    delay(15);\n  }\n}\nvoid loop() { moveTo(1, 60); moveTo(1, 120); }\n```\n\n## 2026-11-07 · Petys per silpnas\nDavėme rankai pakelti 50 g krovinį, ir petys nusviro bei ėmė zyzti. Tad per pamoką lentoje suskaičiavome sukimo momentą. Kai ranka siekia 210 mm, peties servo dirbo prie pat savo ribos.\n\nViršutinę rankos dalį sutrumpinome nuo 120 iki 95 mm, o už peties pridėjome atspausdintą kišenę su plieninėmis poveržlėmis kaip atsvarą. Dabar ranka be garso pakelia 50 g. Trumpesnė ranka nugalėjo stipresnį servo.\n\n## 2026-11-21 · Kas toliau: išmokyk ir pakartok\nKol kas ranką valdome keturiais slankikliais nešiojamajame kompiuteryje. Toliau – „išmokyk ir pakartok“ režimas. Atsispausdinsime mažą rankos kopiją su potenciometru kiekviename sąnaryje. Mokinys ranka judina kopiją, ESP32 dešimt kartų per sekundę įrašo padėtis, o tikroji ranka judesį pakartoja.\n\nDar norime mygtuko, kuris išsaugotų iki penkių judesių, ir minkštų TPU pagalvėlių griebtuvui. Tikslas – mokyklos mugė vasarį. Jei savo būreliui norite paprastesnio pirmo projekto, pradėkite nuo [pirmojo roboto](/blog/build-your-first-robot).",
+        "lessons": "- Servo niekada nemaitinami iš mikrovaldiklio USB. Duokite jiems atskirą 6 V šaltinį ir sujunkite įžeminimus.\n- Stiprius servo su metalinėmis pavaromis dėkite ten, kur apkrova, o mažuosius – tik lengvajame gale.\n- Servo sukite mažais žingsniais. Mažiau trūkčiojimų, mažesni srovės šuoliai, rečiau persikrauna.\n- Pirmiausia suskaičiuokite sukimo momentą. Trumpesnė ranka dažnai geriau už stipresnį servo.\n- Ventiliatorius laikykite atokiau nuo spausdintuvo, o didelėms plokščioms PLA dalims naudokite kraštą (brim).",
+        "printed": "- **Pagrindas ir sukamoji plokštė** — PLA+, 85 g, 5 h 00 min, 0,2 mm sluoksniai, 5 mm kraštas (brim)\n- **Peties laikiklis** — PLA+, 40 g, 2 h 30 min\n- **Viršutinė rankos dalis, sutrumpinta iki 95 mm** — PLA+, 38 g, 2 h 40 min\n- **Dilbis** — PLA+, 30 g, 2 h 00 min\n- **Griebtuvas su dviem pirštais** — PLA+, 18 g, 1 h 20 min\n- **Atsvaro kišenė** — PLA+, 12 g, 50 min",
+        "not_sold": "- 6 V, 5 A maitinimo šaltinis (5 V USB šaltinio dviem MG996R nepakanka)\n- DC lizdo ir gnybtų adapteris bei 1000 µF / 16 V kondensatorius\n- 608 riedlentės guolis sukamajai plokštei\n- plieninės poveržlės atsvarui ir klijų pieštukas spausdinimo pagrindui\n- kitam žingsniui: 4 × 10 kΩ potenciometrai rankos kopijai „išmokyk ir pakartok“ režimui"
+      }
+    },
+    {
+      "slug": "e-paper-weather-desk-clock",
+      "creator": "aiko-tanaka",
+      "level": "intermediate",
+      "status": "finished",
+      "hours": 18,
+      "started": "2026-03-08",
+      "finished": "2026-05-17",
+      "parts": [
+        {
+          "sku": "EL-ESP32C6-N8",
+          "qty": 1,
+          "alternatives": ["EL-ESP32S3-N8R8", "EL-NANO-ESP32-H"]
+        },
+        {
+          "sku": "EL-EPD-154",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-BME280",
+          "qty": 1,
+          "alternatives": ["EL-BME680", "EL-DHT22-1"]
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "qty": 1,
+          "alternatives": ["EL-3DA-INSERT-KIT"]
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-BATT-4AA",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-JUMPER-10",
+          "qty": 1,
+          "alternatives": ["EL-JUMPER-20"]
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "qty": 1,
+          "alternatives": ["EL-SOL-WIRE-63"]
+        }
+      ],
+      "filaments": ["EL-FIL-BBL-MATTE-IVO"],
+      "print_hours": 6,
+      "print_grams": 81,
+      "bundle": null,
+      "posts": [
+        "print-a-case-for-your-esp32",
+        "greenhouse-climate-logger",
+        "pla-petg-or-tpu"
+      ],
+      "sort": 3,
+      "en": {
+        "title": "E-paper weather desk clock",
+        "summary": "An ESP32 desk clock on a 1.54\" e-paper screen that shows the time from the internet and the temperature and humidity of the room. It sleeps between updates and lives in a printed case with brass inserts.",
+        "story": "I wanted a desk clock that does not glow at night and tells me if the room is too dry. E-paper was the obvious choice: it holds the image with no power. This log covers about two months of evenings, three case versions and one honest look at battery life.\n\n## 2026-03-08 · Parts on the desk\n\nI picked the [ESP32-C6 DevKitC](/p/espressif-esp32-c6-devkitc-1) because it has Wi-Fi and a good deep sleep mode, the [1.54\" e-paper module](/p/waveshare-154-e-paper) and a [BME280](/p/adafruit-bme280) for temperature and humidity in the room. The plan: wake up once a minute, get the time, read the sensor, draw the screen, sleep again.\n\nThe e-paper module talks SPI and the BME280 talks I2C, so I wired both on a breadboard first. My first mistake was the BUSY pin. I had it on a pin that is also used during boot, and the board refused to start about one time in five. Moving BUSY to another GPIO fixed it.\n\n## 2026-03-21 · Time from the internet, weather from the room\n\nThe clock syncs time over NTP only once every six hours. Between syncs the chip keeps time itself in deep sleep. After a full day it was about four seconds off, which is fine for a desk.\n\nThe screen shows hour and minute in large digits, and below them temperature, humidity and a small \"dry\" mark when humidity drops under 35 %. The weather comes only from the sensor in the room. I like that it shows *my* room, not the city.\n\n```cpp\nvoid loop() {} // never runs\nvoid setup() {\n  bme.begin(0x77);\n  float t = bme.readTemperature();\n  float h = bme.readHumidity();\n  if (++wakeCount % 360 == 0) syncNtp();   // Wi-Fi only every 6 h\n  drawClock(t, h, wakeCount % 30 == 0);  // full refresh every 30 min\n  esp_sleep_enable_timer_wakeup(60ULL * 1000000);\n  esp_deep_sleep_start();\n}\n```\n\n## 2026-04-04 · Ghosting\n\nAfter a day of partial refreshes, the old digits stayed as grey shadows behind the new ones. This is called ghosting, and it is normal for e-paper. Partial refresh is fast and does not flash, but it does not fully clean the pixels.\n\nMy fix is in the sketch above: every 30th wake the screen does a full refresh, with the black-white flash. Once every half hour is a fair price. I also dropped the blinking colon between the digits, because each extra change makes ghosting worse.\n\n## 2026-04-19 · Case versions 1, 2 and 3\n\nVersion 1 was one box with snap-fit lid. The snaps broke the second time I opened it. Version 2 had screws straight into plastic, and the holes wore out after a few openings. Version 3 has [brass heat-set inserts](/p/brass-heat-set-inserts-m3) in the back, pressed in with the soldering iron at about 220 °C. Now I can open it as often as I want.\n\nI also moved the BME280 to the side wall with small vent slots. Inside the closed case, the board's own warmth made the room look 2 °C warmer than it was. With the vents and the sensor away from the ESP32 the error is now under 0.5 °C.\n\n> Tip: Press inserts in slowly and stop when they are flush. If you push too far, molten plastic fills the thread.\n\n## 2026-05-03 · Battery life, measured honestly\n\nI hoped for months on four AA cells. I measured the current with a cheap USB meter and a multimeter, so these numbers are estimates. An update with Wi-Fi takes about 4 seconds at around 100 mA. A normal update without Wi-Fi is about 2 seconds at 25 mA. But in deep sleep the dev board still draws around 1 mA, because of the voltage regulator and the power LED on the board.\n\nThat sleep current is the real problem. My estimate for four alkaline AA cells is about 6 to 8 weeks, not months. I removed the power LED, which helped a little. For now the clock lives on a USB-C phone charger, and the [AA holder](/p/aa-battery-holder) is for moving it around. A bare module with a better regulator is the next project.\n\n## 2026-05-17 · Finished, on my desk\n\nThe clock has been running for two weeks without a reset. It is quiet, it does not glow, and the \"dry\" mark reminded me to turn on the humidifier more than once. The guide [print a case for your ESP32](/blog/print-a-case-for-your-esp32) helped me a lot with version 3.",
+        "lessons": "- Check which pins the board uses at boot before you wire BUSY, CS or DC to them.\n- E-paper ghosting is normal: mix fast partial refreshes with a full refresh every 30 minutes or so.\n- Keep a temperature sensor away from the microcontroller and give it vent slots, or it measures the board, not the room.\n- Heat-set inserts turn a case you open once into a case you can open a hundred times.\n- A dev board's regulator and power LED can decide your battery life. Measure sleep current before you promise months.",
+        "printed": "- **Front shell with e-paper window** — PLA Matte, Ivory White, 38 g, 2 h 50 min, 0.2 mm layers\n- **Back cover with insert bosses and sensor vents** — PLA Matte, Ivory White, 31 g, 2 h 10 min, 0.2 mm layers\n- **Tilted stand foot** (optional) — PLA Matte, Ivory White, 12 g, 55 min, 0.2 mm layers",
+        "not_sold": "- USB-C cable and a 5 V phone charger for everyday power\n- 4 × AA alkaline cells (for the battery option)\n- Short hook-up wire and heat-shrink tubing\n- 4 small rubber feet"
+      },
+      "lt": {
+        "title": "E-popieriaus stalinis laikrodis su oro duomenimis",
+        "summary": "ESP32 stalinis laikrodis su 1,54\" e-popieriaus ekranu: laikas iš interneto, temperatūra ir drėgmė iš kambario. Tarp atnaujinimų jis miega, o gyvena atspausdintame korpuse su žalvarinėmis įvorėmis.",
+        "story": "Norėjau stalinio laikrodžio, kuris naktį nešviečia ir pasako, kai kambaryje per sausa. E-popierius buvo aiškus pasirinkimas: vaizdas lieka ir be srovės. Šis žurnalas apima maždaug du mėnesius vakarų, tris korpuso versijas ir vieną sąžiningą žvilgsnį į baterijos laiką.\n\n## 2026-03-08 · Detalės ant stalo\n\nPasirinkau [ESP32-C6 DevKitC](/p/espressif-esp32-c6-devkitc-1), nes ji turi Wi-Fi ir gerą gilaus miego režimą, [1,54\" e-popieriaus modulį](/p/waveshare-154-e-paper) ir [BME280](/p/adafruit-bme280) kambario temperatūrai ir drėgmei. Planas paprastas: kartą per minutę pabusti, gauti laiką, nuskaityti jutiklį, nupiešti ekraną ir vėl užmigti.\n\nE-popierius jungiamas per SPI, o BME280 – per I2C, todėl pirmiausia viską sujungiau ant maketinės plokštės. Pirmoji klaida buvo BUSY kontaktas. Jis buvo prijungtas prie kontakto, kurį plokštė naudoja paleidimo metu, ir maždaug kas penktą kartą ji nepasileisdavo. Perkėlus BUSY į kitą GPIO, viskas susitvarkė.\n\n## 2026-03-21 · Laikas iš interneto, oras iš kambario\n\nLaikrodis laiką per NTP sinchronizuoja tik kas šešias valandas. Tarp sinchronizacijų lustas pats skaičiuoja laiką giliame miege. Po paros jis buvo nukrypęs maždaug keturias sekundes – staliniam laikrodžiui to pakanka.\n\nEkrane dideliais skaitmenimis rodomos valandos ir minutės, o po jomis – temperatūra, drėgmė ir mažas ženkliukas „sausa“, kai drėgmė nukrenta žemiau 35 %. Oras imamas tik iš jutiklio kambaryje. Man patinka, kad jis rodo *mano* kambarį, o ne miestą.\n\n```cpp\nvoid loop() {} // niekada nevykdoma\nvoid setup() {\n  bme.begin(0x77);\n  float t = bme.readTemperature();\n  float h = bme.readHumidity();\n  if (++wakeCount % 360 == 0) syncNtp();   // Wi-Fi tik kas 6 val.\n  drawClock(t, h, wakeCount % 30 == 0);  // pilnas atnaujinimas kas 30 min.\n  esp_sleep_enable_timer_wakeup(60ULL * 1000000);\n  esp_deep_sleep_start();\n}\n```\n\n## 2026-04-04 · Šešėliai ekrane\n\nPo dienos dalinių atnaujinimų senieji skaitmenys liko kaip pilki šešėliai už naujųjų. Tai vadinama *ghosting* ir e-popieriui tai normalu. Dalinis atnaujinimas greitas ir nemirksi, bet pikselių iki galo neišvalo.\n\nSprendimas matyti kode aukščiau: kas trisdešimtą pabudimą ekranas atnaujinamas pilnai, su juodu baltu mirktelėjimu. Kartą per pusvalandį – sąžininga kaina. Taip pat atsisakiau mirksinčių taškų tarp skaitmenų, nes kiekvienas papildomas pokytis šešėlius tik padidina.\n\n## 2026-04-19 · Korpuso versijos 1, 2 ir 3\n\nPirmoji versija buvo dėžutė su užspaudžiamu dangteliu. Spaustukai lūžo antrą kartą atidarant. Antroje versijoje varžtai buvo sukami tiesiai į plastiką, ir po kelių kartų skylės išsitrynė. Trečioje versijoje gale yra [žalvarinės įlydomos įvorės](/p/brass-heat-set-inserts-m3), įspaustos lituokliu maždaug 220 °C temperatūroje. Dabar korpusą galiu atidaryti kiek noriu.\n\nBME280 perkėliau prie šoninės sienelės su mažais vėdinimo plyšiais. Uždarame korpuse pačios plokštės šiluma rodė kambarį 2 °C šiltesnį, nei buvo iš tikrųjų. Su plyšiais ir jutikliu toliau nuo ESP32 paklaida dabar mažesnė nei 0,5 °C.\n\n> Patarimas: Įvores spauskite lėtai ir sustokite, kai jos susilygina su paviršiumi. Įspaudus per giliai, išsilydęs plastikas užpildo sriegį.\n\n## 2026-05-03 · Baterijos laikas, išmatuotas sąžiningai\n\nTikėjausi mėnesių su keturiomis AA baterijomis. Srovę matavau pigiu USB matuokliu ir multimetru, todėl šie skaičiai yra tik įverčiai. Atnaujinimas su Wi-Fi trunka apie 4 sekundes ir ima maždaug 100 mA. Įprastas atnaujinimas be Wi-Fi – apie 2 sekundes ir 25 mA. Bet giliame miege kūrimo plokštė vis tiek ima apie 1 mA, nes joje yra įtampos reguliatorius ir maitinimo šviesos diodas.\n\nBūtent ši miego srovė ir yra tikroji bėda. Mano įvertis keturioms šarminėms AA baterijoms – maždaug 6–8 savaitės, o ne mėnesiai. Išlitavau maitinimo šviesos diodą, tai šiek tiek padėjo. Kol kas laikrodis maitinamas iš USB-C telefono įkroviklio, o [AA baterijų laikiklis](/p/aa-battery-holder) skirtas, kai noriu jį perkelti. Plikas modulis su geresniu reguliatoriumi bus kitas projektas.\n\n## 2026-05-17 · Baigta, stovi ant stalo\n\nLaikrodis jau dvi savaites veikia be nė vieno perkrovimo. Jis tylus, nešviečia, o ženkliukas „sausa“ ne kartą priminė įjungti drėkintuvą. Kuriant trečią versiją labai padėjo įrašas [atsispausdinkite korpusą savo ESP32](/blog/print-a-case-for-your-esp32).",
+        "lessons": "- Prieš jungdami BUSY, CS ar DC, patikrinkite, kuriuos kontaktus plokštė naudoja paleidimo metu.\n- E-popieriaus šešėliai yra normalu: greitus dalinius atnaujinimus derinkite su pilnu atnaujinimu maždaug kas 30 minučių.\n- Temperatūros jutiklį laikykite atokiau nuo mikrovaldiklio ir palikite vėdinimo plyšius, kitaip jis matuos plokštę, o ne kambarį.\n- Įlydomos įvorės paverčia korpusą, kurį atidarai kartą, korpusu, kurį gali atidaryti šimtą kartų.\n- Kūrimo plokštės reguliatorius ir maitinimo diodas gali nulemti baterijos laiką. Prieš žadėdami mėnesius, išmatuokite miego srovę.",
+        "printed": "- **Priekinė dalis su langeliu e-popieriui** — PLA Matte, dramblio kaulo baltumo, 38 g, 2 val. 50 min., 0,2 mm sluoksniai\n- **Galinis dangtelis su įvorių stoveliais ir jutiklio plyšiais** — PLA Matte, dramblio kaulo baltumo, 31 g, 2 val. 10 min., 0,2 mm sluoksniai\n- **Pakreipta kojelė** (nebūtina) — PLA Matte, dramblio kaulo baltumo, 12 g, 55 min., 0,2 mm sluoksniai",
+        "not_sold": "- USB-C laidas ir 5 V telefono įkroviklis kasdieniam maitinimui\n- 4 šarminės AA baterijos (jei norite maitinti iš baterijų)\n- Trumpi montažiniai laidai ir termosusitraukiantis vamzdelis\n- 4 mažos guminės kojelės"
+      }
+    },
+    {
+      "slug": "lighthouse-night-light",
+      "creator": "ingrid-solberg",
+      "level": "beginner",
+      "status": "finished",
+      "hours": 8,
+      "started": "2026-10-03",
+      "finished": "2026-10-18",
+      "parts": [
+        {
+          "sku": "EL-NANO-EVERY",
+          "qty": 1,
+          "alternatives": ["EL-NANO-R4-H", "EL-PICO2-H"]
+        },
+        {
+          "sku": "EL-WS2812-1M",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-RES-600",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "qty": 1,
+          "alternatives": ["EL-SOL-WIRE-63"]
+        }
+      ],
+      "filaments": [
+        "EL-FIL-BBL-PLA-WHT",
+        "EL-FIL-ESUN-PLAP-RED",
+        "EL-FIL-ESUN-PETG-CLR"
+      ],
+      "print_hours": 8,
+      "print_grams": 153,
+      "bundle": null,
+      "posts": [
+        "learn-to-solder-first-ten-joints",
+        "your-first-week-with-a-3d-printer",
+        "pla-petg-or-tpu"
+      ],
+      "sort": 4,
+      "en": {
+        "title": "Lighthouse night light",
+        "summary": "A striped printed lighthouse with a ring of 12 WS2812 LEDs and a Nano Every that sweeps a slow, warm beam. A beginner build made for a four-year-old nephew.",
+        "story": "My nephew is four. He is afraid of the dark, but he loves lighthouses since the ferry trip last summer. So his night light had to be a lighthouse, with a slow beam going round like the real one. It is a small, kind project: one evening of soldering, a few prints overnight, and a short sketch.\n\n## 2026-10-03 · A lighthouse, not a lamp\nThe plan: a 20 cm printed tower with red and white stripes, a clear lantern room on top, and a ring of WS2812 LEDs inside that makes a slow sweeping beam. Power comes from a USB phone charger. No batteries in a child's room.\n\nThe parts list is short:\n- an [Arduino Nano Every](/p/arduino-nano-every), because it runs on 5 V like the strip;\n- a [WS2812B strip](/p/ws2812b-led-strip), of which I used 12 LEDs (the rest went into the drawer);\n- one 330 Ω resistor from the [resistor assortment](/p/resistor-assortment-600) for the data line.\n\n## 2026-10-07 · Printing the tower\nI split the tower into three rings that stack, so each one prints without supports. White PLA, with a filament change at set layer heights for the red stripes. The base has a recess for the board and a slot for the USB cable.\n\nThe lantern room is transparent PETG, which scatters the light nicely. The first one was covered in strings. I dried the spool for four hours, lowered the nozzle by 10 °C and raised retraction a little. The second print came out clean. If you are new to this, [your first week with a 3D printer](/blog/your-first-week-with-a-3d-printer) covers most of these settings.\n\n## 2026-10-11 · Wiring and the sweeping beam\nI cut 12 LEDs off the strip and wrapped them round a printed core, facing out. Three short wires: 5 V, ground, and data from pin 6 through the 330 Ω resistor. Soldering the strip pads is the fiddly part. Tin the pads first, then the wires, and keep the iron there for one second, not five. If you want practice first, start with [your first ten joints](/blog/learn-to-solder-first-ten-joints).\n\nThe first test glowed green instead of warm white. My strip is GRB, not RGB. One word in the code fixed it. Then the beam: one bright LED with two dim neighbours, moving round once every four seconds.\n\n```cpp\n#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel ring(12, 6, NEO_GRB + NEO_KHZ800);\nvoid setup() { ring.begin(); ring.setBrightness(60); }\nvoid loop() {\n  for (int i = 0; i < 12; i++) {\n    ring.clear();\n    ring.setPixelColor(i, 255, 200, 120);\n    ring.setPixelColor((i + 1) % 12, 40, 30, 15);\n    ring.setPixelColor((i + 11) % 12, 40, 30, 15);\n    ring.show();\n    delay(330);\n  }\n}\n```\n\n> Safety: keep the brightness low. Twelve LEDs at full white can draw over 0.7 A and warm up the PLA. At brightness 60 the lantern stays cool, and that matters for a light that sits by a bed all night.\n\n## 2026-10-18 · Handing it over\nI glued the rings with a few drops of CA glue, so small hands cannot take it apart, and printed a clip that holds the cable so it cannot be pulled out of the board. The charger stays behind the bed, out of reach.\n\nHe called it \"the boat-keeper\". It runs every evening now, and my sister says bedtime is shorter. That is the best review I have had. If you build one, let the child pick the stripe colours. It becomes their lighthouse, not yours.",
+        "lessons": "- Check the colour order (RGB or GRB) before you blame the code.\n- A resistor on the data line and short wires save a lot of flicker.\n- Limit brightness in software. It saves current, heat and a child's eyes.\n- Print tall towers as rings that stack: no supports and fewer failed prints.\n- Dry PETG before printing clear parts. Wet filament strings.",
+        "printed": "- **Tower, three stacking rings** — PLA white with red stripes, 95 g, 4 h 40 min, 0.2 mm layers\n- **Base with board recess and cable slot** — PLA white, 38 g, 2 h 10 min\n- **Lantern room** — transparent PETG, 14 g, 1 h 05 min\n- **Roof cap** — PLA red, 6 g, 30 min",
+        "not_sold": "- a USB phone charger (5 V, at least 1 A) and a USB cable you can cut, or a USB breakout\n- CA glue (a few drops)\n- a short piece of heat-shrink tube"
+      },
+      "lt": {
+        "title": "Švyturys – naktinė lemputė",
+        "summary": "Dryžuotas atspausdintas švyturys su 12 WS2812 diodų žiedu ir Nano Every, kuris lėtai suka šiltą spindulį. Projektas pradedantiesiems, padarytas ketverių metų sūnėnui.",
+        "story": "Mano sūnėnui ketveri. Jis bijo tamsos, bet nuo pernykštės kelionės keltu myli švyturius. Tad naktinė lemputė turėjo būti švyturys, su lėtai besisukančiu spinduliu, kaip tikrame. Tai mažas ir mielas projektas: vienas vakaras litavimo, keli spaudiniai per naktį ir trumpas kodas.\n\n## 2026-10-03 · Švyturys, o ne lempa\nPlanas: 20 cm atspausdintas bokštas raudonomis ir baltomis juostomis, skaidri žibinto patalpa viršuje, o viduje – WS2812 šviesos diodų žiedas, kuris lėtai suka spindulį. Maitinimas – iš USB telefono kroviklio. Jokių baterijų vaiko kambaryje.\n\nDetalių nedaug:\n- [Arduino Nano Every](/p/arduino-nano-every), nes jis, kaip ir juosta, veikia su 5 V;\n- [WS2812B juosta](/p/ws2812b-led-strip), iš kurios panaudojau 12 diodų (likusi dalis nukeliavo į stalčių);\n- vienas 330 Ω rezistorius iš [rezistorių rinkinio](/p/resistor-assortment-600) duomenų linijai.\n\n## 2026-10-07 · Bokšto spausdinimas\nBokštą padalijau į tris vienas ant kito statomus žiedus, kad kiekvienas spausdintųsi be atramų. Baltas PLA, o raudonoms juostoms tam tikrame aukštyje pakeičiau giją. Pagrinde yra įduba plokštei ir anga USB laidui.\n\nŽibinto patalpa – iš skaidraus PETG, jis gražiai išsklaido šviesą. Pirmoji buvo visa apraizgyta plonais siūlais. Ritę džiovinau keturias valandas, antgalio temperatūrą sumažinau 10 °C ir šiek tiek padidinau įtraukimą. Antras spaudinys išėjo švarus. Jei tik pradedate, daugumą šių nustatymų rasite įraše [pirmoji savaitė su 3D spausdintuvu](/blog/your-first-week-with-a-3d-printer).\n\n## 2026-10-11 · Laidai ir besisukantis spindulys\nNukirpau 12 diodų nuo juostos ir apvyniojau aplink atspausdintą šerdį, kad šviestų į išorę. Trys trumpi laidai: 5 V, įžeminimas ir duomenys iš 6 kontakto per 330 Ω rezistorių. Sunkiausia – prilituoti laidus prie juostos kontaktų. Pirmiausia alavu padenkite kontaktus, paskui laidus, ir lituoklį laikykite vieną sekundę, ne penkias. Jei norite pasipraktikuoti, pradėkite nuo [pirmųjų dešimties jungčių](/blog/learn-to-solder-first-ten-joints).\n\nPer pirmą bandymą švietė žaliai, o ne šiltai baltai. Mano juosta GRB, ne RGB. Vienas žodis kode viską pataisė. Tada spindulys: vienas ryškus diodas su dviem blankiais kaimynais, apsisukantis kas keturias sekundes.\n\n```cpp\n#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel ring(12, 6, NEO_GRB + NEO_KHZ800);\nvoid setup() { ring.begin(); ring.setBrightness(60); }\nvoid loop() {\n  for (int i = 0; i < 12; i++) {\n    ring.clear();\n    ring.setPixelColor(i, 255, 200, 120);\n    ring.setPixelColor((i + 1) % 12, 40, 30, 15);\n    ring.setPixelColor((i + 11) % 12, 40, 30, 15);\n    ring.show();\n    delay(330);\n  }\n}\n```\n\n> Saugumas: ryškumą laikykite mažą. Dvylika diodų, šviečiančių visu baltu ryškumu, gali imti daugiau nei 0,7 A ir įkaitinti PLA. Esant ryškumui 60, žibintas lieka vėsus, o tai svarbu lemputei, kuri visą naktį stovi prie lovos.\n\n## 2026-10-18 · Dovana\nŽiedus suklijavau keliais lašais momentinių klijų, kad mažos rankos jų neišardytų, ir atsispausdinau spaustuką, kuris laiko laidą, kad jo nebūtų galima ištraukti iš plokštės. Kroviklis lieka už lovos, kur vaikas nepasiekia.\n\nJis pavadino jį „laivų sargu“. Dabar jis šviečia kas vakarą, o sesuo sako, kad užmigti pavyksta greičiau. Geresnio įvertinimo dar nesu gavusi. Jei darysite savo, leiskite vaikui išsirinkti juostų spalvas. Tada tai bus jo švyturys, ne jūsų.",
+        "lessons": "- Prieš kaltindami kodą, patikrinkite spalvų tvarką (RGB ar GRB).\n- Rezistorius duomenų linijoje ir trumpi laidai apsaugo nuo mirgėjimo.\n- Ryškumą ribokite programiškai. Taip taupote srovę, mažiau kaista, o ir vaiko akims maloniau.\n- Aukštus bokštus spausdinkite kaip vienas ant kito statomus žiedus: nereikia atramų, mažiau nepavykusių spaudinių.\n- Prieš spausdindami skaidrias dalis išdžiovinkite PETG. Drėgna gija tęsiasi siūlais.",
+        "printed": "- **Bokštas, trys statomi žiedai** — baltas PLA su raudonomis juostomis, 95 g, 4 h 40 min, 0,2 mm sluoksniai\n- **Pagrindas su įduba plokštei ir anga laidui** — baltas PLA, 38 g, 2 h 10 min\n- **Žibinto patalpa** — skaidrus PETG, 14 g, 1 h 05 min\n- **Stogelis** — raudonas PLA, 6 g, 30 min",
+        "not_sold": "- USB telefono kroviklis (5 V, ne mažiau 1 A) ir USB laidas, kurį galima nukirpti, arba USB jungties plokštelė\n- momentiniai klijai (keli lašai)\n- trumpas termosusitraukiančio vamzdelio gabalėlis"
+      }
+    },
+    {
+      "slug": "led-dice-game-night",
+      "creator": "aiko-tanaka",
+      "level": "beginner",
+      "status": "finished",
+      "hours": 5,
+      "started": "2026-09-05",
+      "finished": "2026-09-19",
+      "parts": [
+        {
+          "sku": "EL-KIT-DICE",
+          "qty": 2,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOLDER-KIT",
+          "qty": 1,
+          "alternatives": ["EL-SOL-PINECIL", "EL-SOL-T12"]
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "qty": 1,
+          "alternatives": ["EL-SOL-WIRE-63"]
+        },
+        {
+          "sku": "EL-SOL-FLUX",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOL-DESOLDER",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOL-HANDS",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-SOL-MAT",
+          "qty": 1,
+          "alternatives": []
+        }
+      ],
+      "filaments": ["EL-FIL-BBL-PLA-BLK", "EL-FIL-BBL-MATTE-CHA"],
+      "print_hours": 7,
+      "print_grams": 110,
+      "bundle": "soldering-starter-bundle",
+      "posts": [
+        "three-weekend-solder-kits",
+        "learn-to-solder-first-ten-joints",
+        "lead-free-or-leaded-solder"
+      ],
+      "sort": 5,
+      "en": {
+        "title": "Two LED dice for game night",
+        "summary": "Two solder-it-yourself LED dice in printed cases, with a hexagon dice tray for the game table. A short beginner build that taught me how to find and fix cold joints.",
+        "story": "Our board-game group lost a die under the sofa for the third time. I offered to make two electronic dice instead. It was a short project, two evenings of soldering and one of printing, but I learned more about bad joints than in any kit before.\n\n## 2026-09-05 · Two kits, one evening\n\nI ordered two [LED dice kits](/p/diy-led-dice-kit). Each one has a small board, seven LEDs, a few resistors, a chip and a push button. I used the [60 W soldering starter kit](/p/soldering-starter-kit) and lead-free wire, and I followed [three weekend solder kits](/blog/three-weekend-solder-kits) step by step.\n\nI start with the lowest parts: resistors first, then the chip socket, then LEDs and the button. LEDs have a long leg and a short leg, and the board shows which hole is which. I checked every LED twice before soldering. The first die took about an hour and a half.\n\n> Safety: The iron tip is around 350 °C. Always put it back in its stand, solder near an open window and wash your hands after handling solder.\n\n## 2026-09-06 · The die that showed only five\n\nThe first die worked at once. The second one never showed a six, and the middle LED blinked when I tapped the board. Under the magnifier I saw two joints that were dull and round, sitting on the pad like a ball. These are cold joints: the solder melted on the iron, but the pad and the leg were not hot enough.\n\nI reheated each one with a little [flux](/p/no-clean-flux-paste), held the iron on pad and leg together for two or three seconds, and fed in fresh solder. One joint had too much solder, so I removed it with the [desoldering wick](/p/desoldering-pump-and-wick) first. After that, all six faces worked. I rolled each die fifty times and wrote down the results, just to be sure no number was missing.\n\n> Tip: A good joint is shiny and shaped like a small volcano. A dull ball means reheat it.\n\n## 2026-09-12 · A tray and two cases\n\nThe bare boards looked fragile on the game table, so I designed two small cases in matte charcoal PLA: a base with a pocket for the board and batteries, and a lid with a hole over each LED and the button. The first lid was 0.3 mm too tight and cracked when I pressed it on. I added clearance and printed it again.\n\nThe dice tray is a hexagon with low walls, so the electronic dice and normal dice can sit in it together. I glued felt into the bottom to make it quiet. It took almost four hours to print, longer than the soldering.\n\n## 2026-09-19 · Game night\n\nBoth dice ran for the whole evening. People pressed the button much harder than I expected, and one lid came loose, so I now hold the lids with a small drop of glue. The batteries are still full a week later, because the dice switch off by themselves.\n\nNext time I want to try the clock kit. This project taught me to stop, look at every joint under good light, and fix it before I go on. You can see the [first ten joints guide](/blog/learn-to-solder-first-ten-joints) if you are starting out like I did.",
+        "lessons": "- Solder the lowest parts first, so the board lies flat while you work.\n- Check LED polarity twice before you solder. It is much harder to fix after.\n- A dull, round joint is a cold joint: reheat pad and leg together with a little flux.\n- Remove extra solder with wick before you add more.\n- Printed lids need about 0.3 mm of clearance, or they crack when you press them on.",
+        "printed": "- **Hexagon dice tray** — PLA Basic, Black, 64 g, 3 h 40 min, 0.2 mm layers\n- **Two dice cases, base and lid each** — PLA Matte, Charcoal, 46 g, 3 h 10 min, 0.16 mm layers",
+        "not_sold": "- Batteries for the dice (type as listed in the kit sheet)\n- A piece of self-adhesive felt for the tray bottom\n- A drop of glue to hold the lids"
+      },
+      "lt": {
+        "title": "Du LED kauliukai žaidimų vakarui",
+        "summary": "Du savo rankomis sulituoti LED kauliukai atspausdintuose korpusuose ir šešiakampis padėklas žaidimų stalui. Trumpas projektas pradedantiesiems, išmokęs rasti ir pataisyti šaltas jungtis.",
+        "story": "Mūsų stalo žaidimų kompanija trečią kartą pametė kauliuką po sofa. Pasisiūliau vietoj jo padaryti du elektroninius kauliukus. Projektas buvo trumpas – du vakarai litavimo ir vienas spausdinimo, – bet apie blogas jungtis išmokau daugiau nei su bet kuriuo ankstesniu rinkiniu.\n\n## 2026-09-05 · Du rinkiniai, vienas vakaras\n\nUžsisakiau du [LED kauliukų rinkinius](/p/diy-led-dice-kit). Kiekviename yra maža plokštė, septyni šviesos diodai, keli rezistoriai, lustas ir mygtukas. Naudojau [60 W litavimo pradžios rinkinį](/p/soldering-starter-kit) ir bešvinį lydmetalį, o žingsnis po žingsnio sekiau įrašą [trys savaitgalio litavimo rinkiniai](/blog/three-weekend-solder-kits).\n\nPradedu nuo žemiausių detalių: pirma rezistoriai, tada lusto lizdas, galiausiai šviesos diodai ir mygtukas. Šviesos diodai turi ilgą ir trumpą kojelę, o plokštėje pažymėta, kuri skylė kuriai. Prieš lituodama kiekvieną diodą patikrinau du kartus. Pirmasis kauliukas užtruko apie pusantros valandos.\n\n> Saugumas: Lituoklio antgalis įkaista iki maždaug 350 °C. Visada dėkite jį atgal į stovą, lituokite prie atviro lango ir po darbo su lydmetaliu nusiplaukite rankas.\n\n## 2026-09-06 · Kauliukas, kuris nemetė šešeto\n\nPirmasis kauliukas suveikė iš karto. Antrasis niekada nerodė šešeto, o vidurinis diodas mirksėjo, kai pabaksnodavau plokštę. Pro didinamąjį stiklą pamačiau dvi blankias, apvalias jungtis, gulinčias ant kontakto kaip rutuliukai. Tai šaltos jungtys: lydmetalis išsilydė ant lituoklio, bet kontaktas ir kojelė nebuvo pakankamai įkaitę.\n\nKiekvieną jų perkaitinau su trupučiu [fliuso](/p/no-clean-flux-paste), dvi ar tris sekundes laikiau lituoklį kartu ant kontakto ir kojelės ir pridėjau šviežio lydmetalio. Vienoje jungtyje lydmetalio buvo per daug, todėl pirmiausia jį nuėmiau [išlitavimo juostele](/p/desoldering-pump-and-wick). Po to veikė visos šešios pusės. Dėl viso pikto kiekvieną kauliuką „mečiau“ penkiasdešimt kartų ir užsirašiau rezultatus, kad įsitikinčiau, jog netrūksta nė vieno skaičiaus.\n\n> Patarimas: Gera jungtis blizga ir atrodo kaip mažas ugnikalnis. Blankus rutuliukas reiškia, kad ją reikia perkaitinti.\n\n## 2026-09-12 · Padėklas ir du korpusai\n\nPlikos plokštės ant žaidimų stalo atrodė trapios, todėl iš matinio anglies spalvos PLA suprojektavau du mažus korpusus: pagrindą su įduba plokštei ir baterijoms bei dangtelį su skylutėmis kiekvienam diodui ir mygtukui. Pirmasis dangtelis buvo 0,3 mm per ankštas ir užspaudžiant įskilo. Pridėjau tarpą ir atspausdinau iš naujo.\n\nKauliukų padėklas – šešiakampis žemomis sienelėmis, kad jame tilptų ir elektroniniai, ir paprasti kauliukai. Į dugną įklijavau veltinio, kad būtų tyliau. Spausdinimas truko beveik keturias valandas – ilgiau nei litavimas.\n\n## 2026-09-19 · Žaidimų vakaras\n\nAbu kauliukai veikė visą vakarą. Žmonės mygtuką spaudė daug stipriau, nei tikėjausi, ir vienas dangtelis atsilaisvino, todėl dabar dangtelius laikau mažu klijų lašu. Baterijos po savaitės vis dar pilnos, nes kauliukai išsijungia patys.\n\nKitą kartą noriu išbandyti laikrodžio rinkinį. Šis projektas išmokė sustoti, apžiūrėti kiekvieną jungtį gerai apšviestą ir ją pataisyti prieš einant toliau. Jei pradedate kaip aš, pažiūrėkite [pirmųjų dešimties jungčių gidą](/blog/learn-to-solder-first-ten-joints).",
+        "lessons": "- Pirmiausia lituokite žemiausias detales, kad plokštė dirbant gulėtų lygiai.\n- Prieš lituodami du kartus patikrinkite šviesos diodų poliškumą. Vėliau pataisyti daug sunkiau.\n- Blanki, apvali jungtis yra šalta: perkaitinkite kontaktą ir kojelę kartu su trupučiu fliuso.\n- Perteklinį lydmetalį pirma nuimkite juostele, tik tada pridėkite naujo.\n- Atspausdintiems dangteliams reikia maždaug 0,3 mm tarpo, kitaip užspaudžiant jie įskyla.",
+        "printed": "- **Šešiakampis kauliukų padėklas** — PLA Basic, juodas, 64 g, 3 val. 40 min., 0,2 mm sluoksniai\n- **Du kauliukų korpusai, kiekvienas su pagrindu ir dangteliu** — PLA Matte, anglies spalvos, 46 g, 3 val. 10 min., 0,16 mm sluoksniai",
+        "not_sold": "- Baterijos kauliukams (tipas nurodytas rinkinio instrukcijoje)\n- Lipnaus veltinio gabalėlis padėklo dugnui\n- Klijų lašas dangteliams pritvirtinti"
+      }
+    },
+    {
+      "slug": "balcony-tomato-station",
+      "creator": "tomas-herrera",
+      "level": "intermediate",
+      "status": "finished",
+      "hours": 30,
+      "started": "2026-04-04",
+      "finished": "2026-09-27",
+      "parts": [
+        {
+          "sku": "EL-PICO2-WH",
+          "qty": 1,
+          "alternatives": ["EL-PICO2-W"]
+        },
+        {
+          "sku": "EL-SOIL-5",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-RELAY-1CH",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-VALVE-12V",
+          "qty": 1,
+          "alternatives": ["EL-PUMP-5V"]
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "qty": 1,
+          "alternatives": ["EL-3DA-INSERT-KIT"]
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "qty": 1,
+          "alternatives": []
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "qty": 1,
+          "alternatives": ["EL-JUMPER-30"]
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "qty": 1,
+          "alternatives": ["EL-SOL-WIRE-63"]
+        }
+      ],
+      "filaments": ["EL-FIL-BBL-PETG-WHT", "EL-FIL-BBL-PETG-BLK"],
+      "print_hours": 11,
+      "print_grams": 135,
+      "bundle": "garden-watering-bundle",
+      "posts": ["automatic-garden-watering", "pla-petg-or-tpu"],
+      "sort": 6,
+      "en": {
+        "title": "Balcony tomato watering station",
+        "summary": "A Raspberry Pi Pico 2 W waters six balcony tomato pots by soil moisture through a 12 V valve and a printed PETG drip manifold, and logs every litre. One summer of results, including the night it flooded the balcony and how I fixed it.",
+        "story": "Six tomato plants in pots on a south-facing balcony in Valencia need water every day in July. I wanted a station that waters them by soil moisture, logs every litre, and never floods the neighbours below. It did flood once. This log is the honest version.\n\n## 2026-04-04 · The plan and the parts\n\nThe brain is a [Raspberry Pi Pico 2 WH](/p/raspberry-pi-pico-2-w). It has three analogue inputs, so I used three [capacitive soil sensors](/p/capacitive-soil-moisture-sensor), one for each pair of pots. Capacitive sensors do not corrode like the old forked ones. A [1-channel relay](/p/relay-module-1ch) switches a [12 V solenoid valve](/p/solenoid-valve-12v) on the balcony tap, and the water goes through a printed manifold into drip lines.\n\nThe 12 V comes from a closed plug-in adapter. No mains wire goes into my box. The box sits on the wall, high above the pots, and the socket is behind an RCD.\n\n> Safety: Water and mains do not mix. Keep 230 V outside the project, use a closed adapter, plug it into an RCD-protected socket and mount the box above any place water can reach.\n\n## 2026-04-25 · The valve that would not open\n\nOn the bench the valve clicked but almost no water came through. This cheap 1/2\" valve is pilot-operated: it needs some water pressure to open fully. My first idea was a rain barrel by gravity, and that is not enough pressure. I moved to the balcony tap with a pressure reducer and it opened cleanly.\n\nThe relay module also needed care. Its coil side wants 5 V, but the Pico gives 3.3 V on the input. It worked, but only because this board has an optocoupler that switches at 3.3 V. I added a diode across the valve coil to catch the spike when it switches off. Without it the Pico reset twice in one afternoon.\n\n## 2026-05-16 · Printed parts in PETG\n\nPLA goes soft in the sun, and my balcony reaches 50 °C on the rail in summer. Everything outside is [PETG](/blog/pla-petg-or-tpu). The sensor housings cover the electronics at the top of each sensor and leave only the probe in the soil. I sealed the cut edges of the sensor boards with nail varnish first, because water creeps in there.\n\nThe drip manifold has one inlet and six outlets. Version one leaked at every outlet. I printed it again with four walls, 0.16 mm layers and slower speed, then tested it at tap pressure in the sink for an hour. Dry.\n\n## 2026-06-20 · Logging and thresholds\n\nThe Pico reads each sensor every ten minutes and writes the value, the valve state and the litres to a small log. Litres are estimated from valve time, measured once with a bucket: about 1.1 litres per minute for all six drippers.\n\nEach sensor has its own threshold, because each pot dries at a different speed. One sensor read \"wet\" in air on hot days. That was the cable, too long and next to the valve wire. A shorter cable and averaging ten readings fixed it.\n\n## 2026-07-29 · The flood\n\nI was away for one night. A strong wind moved a pot and lifted one sensor out of the soil. In air it read \"dry\", so the code kept watering. The valve stayed open for almost three hours. The saucers overflowed, water ran across the floor and dripped on the balcony below. My neighbour was kind about it. I was not proud.\n\nThe fix has three layers. First, a hard timeout: the valve may stay open for 4 minutes at most per cycle, and 40 minutes per day. Second, a float switch in the lowest saucer: if it rises, the valve closes and stays locked until I press a button. Third, the code treats a sudden jump to \"very dry\" as a sensor fault, not as thirst.\n\n```python\nMAX_ON_S = 240\nDAY_LIMIT_S = 2400\ndef water(pot):\n    global used_today\n    if float_switch.value() == 0:      # saucer full\n        lock(\"float\"); return\n    if moisture(pot) > DRY_LIMIT[pot] + 15000:\n        lock(\"sensor\"); return         # likely out of soil\n    t = min(MAX_ON_S, DAY_LIMIT_S - used_today)\n    valve.on(); sleep(t); valve.off()\n    used_today += t\n```\n\n## 2026-09-27 · End of the season\n\nSince the fix there was no overflow, even in the August heat. The station gave about 850 litres over the season, not counting the roughly 200 litres of the flood night, and the plants gave me close to 14 kg of tomatoes. The float switch tripped twice, both times for real reasons. For next year I want to add a [DS18B20](/p/ds18b20-waterproof-temperature-probe) to water a bit more on the hottest days. The [automatic garden watering guide](/blog/automatic-garden-watering) is a good place to start your own.",
+        "lessons": "- Never trust one sensor with an open valve: add a hard time limit per cycle and per day.\n- Add a physical stop that does not depend on code, like a float switch in the lowest saucer.\n- Cheap pilot-operated solenoid valves need tap pressure; a rain barrel by gravity will not open them.\n- Put a diode across any valve or relay coil, or the spike will reset your board.\n- Outdoors in the sun, print in PETG and seal the cut edges of capacitive sensors.\n- Keep mains out of the box: a closed 12 V adapter on an RCD-protected socket, box mounted high.",
+        "printed": "- **Three soil sensor housings** — PETG HF, White, 42 g, 3 h 30 min, 0.2 mm layers\n- **Drip manifold, 1 in / 6 out** — PETG HF, Black, 36 g, 3 h 15 min, 0.16 mm layers, 4 walls\n- **Electronics tray with insert bosses** — PETG HF, White, 48 g, 3 h 40 min, 0.2 mm layers\n- **Float switch holder** — PETG HF, Black, 9 g, 45 min, 0.2 mm layers",
+        "not_sold": "- Closed 12 V / 1 A plug-in power adapter\n- Small buck converter 12 V to 5 V for the Pico and relay\n- 1N4007 diode across the valve coil\n- Float switch for the saucer and a reset push button\n- Waterproof IP65 junction box with cable glands\n- 4 mm drip tubing, 6 drip emitters, hose adapter and a pressure reducer for the tap\n- Nail varnish or conformal coating for the sensor edges"
+      },
+      "lt": {
+        "title": "Pomidorų laistymo stotelė balkone",
+        "summary": "Raspberry Pi Pico 2 W laisto šešis pomidorų vazonus balkone pagal dirvos drėgmę per 12 V vožtuvą ir atspausdintą PETG skirstytuvą bei užrašo kiekvieną litrą. Vienos vasaros rezultatai, įskaitant naktį, kai balkoną užliejo, ir kaip tai pataisiau.",
+        "story": "Šeši pomidorai vazonuose pietiniame balkone Valensijoje liepą nori vandens kasdien. Norėjau stotelės, kuri laistytų pagal dirvos drėgmę, užrašytų kiekvieną litrą ir niekada neužlietų kaimynų apačioje. Kartą ji vis dėlto užliejo. Čia sąžininga istorija.\n\n## 2026-04-04 · Planas ir detalės\n\nSmegenys – [Raspberry Pi Pico 2 WH](/p/raspberry-pi-pico-2-w). Ji turi tris analoginius įėjimus, todėl naudojau tris [talpinius dirvos jutiklius](/p/capacitive-soil-moisture-sensor) – po vieną kiekvienai vazonų porai. Talpiniai jutikliai nerūdija kaip seni šakutės formos. [Vieno kanalo relė](/p/relay-module-1ch) junginėja [12 V elektromagnetinį vožtuvą](/p/solenoid-valve-12v) ant balkono čiaupo, o vanduo per atspausdintą skirstytuvą teka į lašelines žarneles.\n\n12 V gaunu iš uždaro kištukinio adapterio. Į mano dėžutę neįeina nė vienas tinklo laidas. Dėžutė pakabinta ant sienos, gerokai aukščiau vazonų, o lizdas apsaugotas nuotėkio srovės jungikliu.\n\n> Saugumas: Vanduo ir tinklo įtampa nesiderina. Laikykite 230 V už projekto ribų, naudokite uždarą adapterį, junkite jį į lizdą su nuotėkio srovės jungikliu ir dėžutę kabinkite aukščiau, nei gali pasiekti vanduo.\n\n## 2026-04-25 · Vožtuvas, kuris neatsidarė\n\nAnt darbo stalo vožtuvas spragtelėjo, bet vandens beveik nepratekėjo. Šis pigus 1/2\" vožtuvas valdomas pilotiniu būdu: kad atsidarytų iki galo, jam reikia šiek tiek vandens slėgio. Pirmiausia galvojau apie lietaus vandens statinę, bet savitakos slėgio neužtenka. Prijungiau prie balkono čiaupo per slėgio reduktorių, ir vožtuvas ėmė atsidaryti švariai.\n\nRelės modulis irgi pareikalavo dėmesio. Jo ritės pusei reikia 5 V, o Pico į įėjimą duoda 3,3 V. Veikė, bet tik todėl, kad šioje plokštėje yra optronas, suveikiantis nuo 3,3 V. Lygiagrečiai vožtuvo ritei prijungiau diodą, kuris sugeria įtampos šuolį išjungiant. Be jo Pico per vieną popietę persikrovė du kartus.\n\n## 2026-05-16 · Atspausdintos detalės iš PETG\n\nPLA saulėje suminkštėja, o mano balkono turėklai vasarą įkaista iki 50 °C. Viskas, kas lauke, yra iš [PETG](/blog/pla-petg-or-tpu). Jutiklių korpusai uždengia elektroniką kiekvieno jutiklio viršuje, o dirvoje lieka tik zondas. Prieš tai jutiklių plokščių pjautinius kraštus padengiau nagų laku, nes būtent ten įsiskverbia vanduo.\n\nLašinimo skirstytuvas turi vieną įvadą ir šešis išvadus. Pirmoji versija varvėjo prie kiekvieno išvado. Atspausdinau iš naujo su keturiomis sienelėmis, 0,16 mm sluoksniais ir lėtesniu greičiu, tada valandą bandžiau kriauklėje prie čiaupo slėgio. Sausa.\n\n## 2026-06-20 · Žurnalas ir ribos\n\nPico kas dešimt minučių nuskaito kiekvieną jutiklį ir į mažą žurnalą įrašo vertę, vožtuvo būseną ir litrus. Litrai skaičiuojami iš vožtuvo atidarymo laiko, kurį kartą pamatavau su kibiru: apie 1,1 litro per minutę visiems šešiems lašintuvams kartu.\n\nKiekvienas jutiklis turi savo ribą, nes kiekvienas vazonas išdžiūsta skirtingu greičiu. Karštomis dienomis vienas jutiklis ore rodė „šlapia“. Kaltas buvo laidas – per ilgas ir šalia vožtuvo laido. Trumpesnis laidas ir dešimties matavimų vidurkis problemą išsprendė.\n\n## 2026-07-29 · Užliejimas\n\nVienai nakčiai buvau išvykęs. Stiprus vėjas pastūmė vazoną ir ištraukė vieną jutiklį iš žemės. Ore jis rodė „sausa“, todėl programa vis laistė. Vožtuvas išbuvo atidarytas beveik tris valandas. Padėkliukai persipildė, vanduo nubėgo per grindis ir lašėjo ant balkono apačioje. Kaimynas buvo supratingas. Aš savimi nesididžiavau.\n\nSprendimas turi tris lygius. Pirma, griežtas laiko limitas: vožtuvas per vieną ciklą gali būti atidarytas daugiausia 4 minutes, o per parą – 40 minučių. Antra, plūdinis jungiklis žemiausiame padėkliuke: jam pakilus, vožtuvas užsidaro ir lieka užrakintas, kol nepaspaudžiu mygtuko. Trečia, staigų šuolį į „labai sausa“ programa laiko jutiklio gedimu, o ne troškuliu.\n\n```python\nMAX_ON_S = 240\nDAY_LIMIT_S = 2400\ndef water(pot):\n    global used_today\n    if float_switch.value() == 0:      # padėkliukas pilnas\n        lock(\"float\"); return\n    if moisture(pot) > DRY_LIMIT[pot] + 15000:\n        lock(\"sensor\"); return         # tikriausiai ne žemėje\n    t = min(MAX_ON_S, DAY_LIMIT_S - used_today)\n    valve.on(); sleep(t); valve.off()\n    used_today += t\n```\n\n## 2026-09-27 · Sezono pabaiga\n\nPo pataisymo neužliejo nė karto, net per rugpjūčio karščius. Per sezoną stotelė išlaistė apie 850 litrų, neskaičiuojant maždaug 200 litrų tą užliejimo naktį, o augalai užaugino beveik 14 kg pomidorų. Plūdinis jungiklis suveikė du kartus, abu kartus dėl tikrų priežasčių. Kitiems metams noriu pridėti [DS18B20](/p/ds18b20-waterproof-temperature-probe), kad per didžiausius karščius laistytų šiek tiek daugiau. Savo stotelę pradėti verta nuo [automatinio laistymo gido](/blog/automatic-garden-watering).",
+        "lessons": "- Niekada nepasitikėkite vienu jutikliu, kai vožtuvas atidarytas: nustatykite griežtą laiko limitą ciklui ir parai.\n- Pridėkite fizinę apsaugą, nepriklausančią nuo programos, pavyzdžiui, plūdinį jungiklį žemiausiame padėkliuke.\n- Pigiems pilotiniams elektromagnetiniams vožtuvams reikia čiaupo slėgio; savitaka iš statinės jų neatidarys.\n- Lygiagrečiai vožtuvo ar relės ritei junkite diodą, kitaip įtampos šuolis perkraus plokštę.\n- Lauke, saulėje, spausdinkite iš PETG ir užsandarinkite talpinių jutiklių pjautinius kraštus.\n- Tinklo įtampą laikykite už dėžutės ribų: uždaras 12 V adapteris lizde su nuotėkio srovės jungikliu, dėžutė pakabinta aukštai.",
+        "printed": "- **Trys dirvos jutiklių korpusai** — PETG HF, baltas, 42 g, 3 val. 30 min., 0,2 mm sluoksniai\n- **Lašinimo skirstytuvas, 1 įvadas / 6 išvadai** — PETG HF, juodas, 36 g, 3 val. 15 min., 0,16 mm sluoksniai, 4 sienelės\n- **Elektronikos padėklas su įvorių stoveliais** — PETG HF, baltas, 48 g, 3 val. 40 min., 0,2 mm sluoksniai\n- **Plūdinio jungiklio laikiklis** — PETG HF, juodas, 9 g, 45 min., 0,2 mm sluoksniai",
+        "not_sold": "- Uždaras 12 V / 1 A kištukinis maitinimo adapteris\n- Mažas žeminantis keitiklis iš 12 V į 5 V, skirtas Pico ir relei\n- 1N4007 diodas lygiagrečiai vožtuvo ritei\n- Plūdinis jungiklis padėkliukui ir atstatymo mygtukas\n- Vandeniui atspari IP65 paskirstymo dėžutė su kabelių įvadais\n- 4 mm lašinimo žarnelė, 6 lašintuvai, žarnos adapteris ir slėgio reduktorius čiaupui\n- Nagų lakas arba apsauginė danga jutiklių kraštams"
+      }
+    }
+  ]
+}
