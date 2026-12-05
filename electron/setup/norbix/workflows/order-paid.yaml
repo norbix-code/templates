@@ -5,6 +5,10 @@
 # the shop server for a SIMULATED payment, with {orderId, provider, paymentOrderId}.
 #   order -> who (still awaiting payment?) -> markPaid (only if still awaiting:
 #   a second start changes nothing) -> stopReminders -> email "Order paid".
+#   A payment for an order whose hold already ran out (cancelled, stock back on
+#   the shelf) is not lost: late -> markLate writes late_payment_at and the
+#   payment on the order (staff refund it or re-hold the parts) and logs a warning.
+#   Money in the email follows the order's language: "66,90 €" (lt), "€66.90" (en).
 
 schemaVersion: '1'
 name: Order paid
@@ -42,14 +46,16 @@ steps:
         // Unix time in ms: whole hours since 1970 (the sandbox counts in hours), then minutes and seconds.
         var utc = DateTime.UtcNow;
         long now = (long)Nbf.HoursBetween(DateTime.Parse("1970-01-01T00:00:00Z"), utc) * 3600000 + utc.Minute * 60000 + utc.Second * 1000;
+        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
         string items = "";
         foreach (var i in o.items) {
           long amount = (long)i.line_total - (long)i.discount;
+          string sum = (amount / 100.0).ToString("0.00");
           items += (items == "" ? "" : "\n") + i.quantity + "|" + (string)i.title
             + ((string)i.variant_title != "" ? " (" + (string)i.variant_title + ")" : "")
-            + "|" + (amount == 0 ? "free" : "€" + (amount / 100.0).ToString("0.00"));
+            + "|" + (amount == 0 ? (lang == "en" ? "free" : "nemokamai") : (lang == "en" ? "€" + sum : sum.Replace(".", ",") + " €"));
         }
-        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
+        string total = ((double)o.total.value).ToString("0.00");
         string provider = (string)Request.provider;
         if (provider == null || provider == "") provider = "Norbix Payments";
         string delivery = ((string)o.carrier == "dpd" ? "DPD" : "Omniva") + " "
@@ -59,24 +65,26 @@ steps:
         bool account = o.has_account != null && (bool)o.has_account;
         return Nbf.Record(
           "open", (string)o.status == "awaiting-payment",
+          "late", (string)o.status == "cancelled",
           "id", (string)o._id,
           "email", (string)o.email,
           "first_name", (string)o.first_name,
           "reference", (string)o.reference,
           "items", items,
-          "total", "€" + ((double)o.total.value).ToString("0.00"),
+          "total", lang == "en" ? "€" + total : total.Replace(".", ",") + " €",
           "delivery", delivery,
           "language", lang,
           "provider", provider == "Simulated" ? (lang == "en" ? "Simulated payment (no money moved)" : "Imituotas mokėjimas (pinigai nepervesti)") : provider,
           "link", "${appUrl}" + (account ? "/account/orders/" + (string)o._id : "/"),
-          "paid", Nbf.Record("status", "paid", "paid_at", now, "stock_state", "sold", "payment_provider", provider));
+          "paid", Nbf.Record("status", "paid", "paid_at", now, "stock_state", "sold", "payment_provider", provider),
+          "latePaid", Nbf.Record("late_payment_at", now, "payment_provider", provider, "payment_order_id", Request.paymentOrderId == null ? "" : (string)Request.paymentOrderId));
   - id: isOpen
     kind: condition
     name: Still awaiting payment?
     about: Paid twice (a retry, a second webhook) changes nothing.
     uses: [who]
     then: markPaid
-    else: already
+    else: late
     config:
       expression: return (bool)Steps.who.Output.open;
   - id: markPaid
@@ -136,9 +144,39 @@ steps:
         recipientsSourceType: Email
         recipients:
           - '@Model.Steps.who.Output.email'
+  - id: late
+    kind: condition
+    name: Paid after its hold ran out?
+    about: The order was cancelled and its parts went back on the shelf before the money came.
+    uses: [who]
+    then: markLate
+    else: already
+    config:
+      expression: return (bool)Steps.who.Output.late;
+  - id: markLate
+    kind: database.update
+    name: Note the late payment
+    about: The order stays cancelled and the stock is not touched; staff refund it or re-hold the parts.
+    uses: [who]
+    next: lateLog
+    config:
+      collection: orders
+      id: '@Model.Request.orderId'
+      filter:
+        status: cancelled
+      update: '@Model.Steps.who.Output.latePaid'
+  - id: lateLog
+    kind: log
+    name: Late payment, for staff
+    config:
+      level: warn
+      message: 'A payment arrived for a cancelled order (its hold ran out): refund it or re-hold the parts.'
+      meta:
+        orderId: '@Model.Request.orderId'
+        paymentOrderId: '@Model.Request.paymentOrderId'
   - id: already
     kind: log
     name: Already paid
     config:
       level: info
-      message: The order was not awaiting payment; nothing changed.
+      message: The order was already paid; nothing changed.

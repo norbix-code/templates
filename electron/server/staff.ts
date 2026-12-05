@@ -52,6 +52,8 @@ export async function warehouse() {
         `${i.quantity} × ${i.title}${i.variant_title ? ` (${i.variant_title})` : ''}`,
     ),
     tracking: String(o.tracking ?? ''),
+    // Money came after the hold ran out (workflow "Order paid"): refund it or re-hold the parts.
+    paidLate: Boolean(o.late_payment_at),
     createdAt: new Date(
       Number((o._meta as { createdOn?: number })?.createdOn ?? 0),
     ).toISOString(),

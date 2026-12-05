@@ -27,6 +27,7 @@ interface StaffOrder {
   place: string;
   items: string[];
   tracking: string;
+  paidLate: boolean;
   createdAt: string;
 }
 interface Warehouse {
@@ -259,6 +260,11 @@ export function Staff() {
                 <span className="font-mono text-xs text-fg-subtle">
                   {o.tracking}
                 </span>
+              ) : null}
+              {o.paidLate ? (
+                <Badge tone="red">
+                  {t('Paid after its hold ran out: refund or re-hold')}
+                </Badge>
               ) : null}
               <Badge tone={STATUS_TONE[o.status]}>
                 {t(statusLabel[o.status])}

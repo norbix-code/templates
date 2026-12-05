@@ -30,7 +30,7 @@
           }
         </mj-table>
         <mj-button href="@Model.Steps.who.Output.link" background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' color="#ffffff" font-size="15px" border-radius="8px" align="left" padding="14px 0 18px 0">Back to my cart</mj-button>
-        <mj-text color="#475569" font-size="13px">You asked us to remind you. One more email at most; the page behind the button can stop the reminders.</mj-text>
+        <mj-text color="#475569" font-size="13px">You asked us to remind you. One more email at most. <a href="@Model.Steps.who.Output.stop_link" style="color:#475569">Stop these reminders</a></mj-text>
       </mj-column>
     </mj-section>
     <mj-section padding="8px 24px 20px 24px">

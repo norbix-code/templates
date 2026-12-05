@@ -12,7 +12,7 @@
   "cartReminder": {
     "file": "cart-reminder.mjml",
     "name": "Cart reminder",
-    "description": "Electron: first cart reminder (24 h). Values from \"who\": first_name, items, expires, link.",
+    "description": "Electron: first cart reminder (24 h). Values from \"who\": first_name, items, expires, link, stop_link.",
     "subject": "Your Electron cart is waiting for you",
     "lt": {
       "file": "cart-reminder.lt.mjml",
@@ -22,7 +22,7 @@
   "cartReminderCode": {
     "file": "cart-reminder-code.mjml",
     "name": "Cart reminder with a code",
-    "description": "Electron: second cart reminder (48 h) with a 10% code. Values from \"who\": first_name, items, expires, code, link.",
+    "description": "Electron: second cart reminder (48 h) with a 10% code. Values from \"who\": first_name, items, expires, code, link, stop_link.",
     "subject": "10% off to finish your Electron order",
     "lt": {
       "file": "cart-reminder-code.lt.mjml",

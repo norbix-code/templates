@@ -31,7 +31,7 @@
           }
         </mj-table>
         <mj-button href="@Model.Steps.who.Output.link" background-color='@Model.Nbf.BrandMainColorOrDefault("#1D4ED8")' color="#ffffff" font-size="15px" border-radius="8px" align="left" padding="14px 0 18px 0">Naudoti kodą</mj-button>
-        <mj-text color="#475569" font-size="13px">Tai paskutinis priminimas. Kodas galioja tik šiam krepšeliui.</mj-text>
+        <mj-text color="#475569" font-size="13px">Tai paskutinis priminimas. Kodas galioja tik šiam krepšeliui. <a href="@Model.Steps.who.Output.stop_link" style="color:#475569">Nebesiųsti priminimų</a></mj-text>
       </mj-column>
     </mj-section>
     <mj-section padding="8px 24px 20px 24px">

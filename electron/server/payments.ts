@@ -6,7 +6,8 @@
 //
 // PAYMENTS=norbix: Norbix Payments. The server makes a Norbix payment order
 // (ord_…) for the order total and opens the provider's hosted checkout
-// (Montonio: card or bank link; Neopay: bank link) in TEST mode. When the
+// (Montonio: card or bank link; Neopay: bank link), in TEST mode unless
+// PAYMENT_TEST_MODE=false (live keys). When the
 // provider reports the payment, Norbix starts the workflow "Payment received"
 // (trigger payments.order.paid), which starts "Order paid". The shop never
 // sees card or bank details.
@@ -25,9 +26,10 @@ export interface PayableOrder {
   paymentOrderId?: string;
 }
 
-export const paymentLabel = () =>
-  settings.payments === 'norbix'
-    ? `${settings.paymentProvider} (test mode)`
+/** What the shop calls the payment step: "(test mode)" only while it is one. */
+export const paymentLabel = (s: typeof settings = settings) =>
+  s.payments === 'norbix'
+    ? `${s.paymentProvider}${s.paymentTestMode ? ' (test mode)' : ''}`
     : 'Simulated';
 
 /** Starts "Order paid" for a simulated payment and waits briefly for it. */

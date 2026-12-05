@@ -1,4 +1,4 @@
-import { t } from '../i18n.ts';
+import { NOUNS, t, tn } from '../i18n.ts';
 // An aisle (/c/:category) or the whole shop (/shop?q=…).
 // The page head and the grid follow the storefront this shop was rebuilt
 // from; the filters follow electronics shops: stock, brand and spec filters
@@ -211,7 +211,7 @@ export function Shop() {
         {title}
       </h1>
       <p className="mt-2 max-w-2xl text-fg-muted">
-        {aisle?.blurb ?? t('{n} products', { n: base.length })}
+        {aisle?.blurb ?? tn(base.length, ...NOUNS.product)}
       </p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[250px_1fr]">
@@ -325,7 +325,7 @@ export function Shop() {
             onClick={() => setFiltersOpen(false)}
             className="fixed bottom-4 left-6 right-[calc(14%+1.5rem)] h-12 max-w-[calc(24rem-3rem)] rounded-token bg-ink font-semibold text-white"
           >
-            {t('Show')} {shown.length} {t('products')}
+            {t('Show')} {tn(shown.length, ...NOUNS.productShown)}
           </button>
         </DialogPanel>
       </Dialog>

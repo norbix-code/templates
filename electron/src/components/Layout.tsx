@@ -1,4 +1,4 @@
-import { t } from '../i18n.ts';
+import { NOUNS, t, tn } from '../i18n.ts';
 // The frame of every page, laid out like the storefront Electron was rebuilt
 // from: an announcement bar, a header with the menu left, the word mark in the
 // middle and search / account / cart right, and a soft footer with a wave.
@@ -354,7 +354,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 onClick={() => setCartOpen(true)}
                 className="relative grid h-10 w-10 place-items-center text-ink hover:text-brand"
-                aria-label={t('Cart, {n} items', { n: count })}
+                aria-label={`${t('Cart')}, ${tn(count, ...NOUNS.item)}`}
               >
                 <Icon name="bag" />
                 {count ? (

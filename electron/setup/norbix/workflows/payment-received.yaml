@@ -37,4 +37,4 @@ steps:
       payload:
         orderId: '@Model.Steps.which.Output.orderId'
         paymentOrderId: '@Model.Steps.which.Output.paymentOrderId'
-        provider: Norbix Payments (test mode)
+        provider: Norbix Payments

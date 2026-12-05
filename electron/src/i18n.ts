@@ -26,6 +26,28 @@ export function translate(
     : s;
 }
 
+/**
+ * A count with its noun in the right form: "1 product", "2 products";
+ * Lithuanian has three: 1 prekė, 2 prekės, 10 prekių (21 prekė, 12 prekių).
+ */
+export function countOf(
+  lang: Lang,
+  n: number,
+  en: [one: string, other: string],
+  lt: [one: string, few: string, many: string],
+): string {
+  if (lang === 'en') return `${n} ${n === 1 ? en[0] : en[1]}`;
+  const last = n % 10;
+  const tens = n % 100;
+  const form =
+    last === 1 && tens !== 11
+      ? lt[0]
+      : last >= 2 && last <= 9 && (tens < 12 || tens > 19)
+        ? lt[1]
+        : lt[2];
+  return `${n} ${form}`;
+}
+
 /** The language this browser chose last time (or the shop's default). */
 export function storedLang(): Lang {
   try {
@@ -47,3 +69,35 @@ export const currentLang = () => current;
 /** The text in the shop's current language. */
 export const t = (text: string, vars?: Record<string, string | number>) =>
   translate(current, text, vars);
+
+/** countOf() in the shop's current language. */
+export const tn = (
+  n: number,
+  en: [string, string],
+  lt: [string, string, string],
+) => countOf(current, n, en, lt);
+
+/** The nouns the pages count. */
+export const NOUNS = {
+  product: [
+    ['product', 'products'],
+    ['prekė', 'prekės', 'prekių'],
+  ],
+  /** "Show 3 products" (Lithuanian: accusative, rodyti 1 prekę / 3 prekes). */
+  productShown: [
+    ['product', 'products'],
+    ['prekę', 'prekes', 'prekių'],
+  ],
+  item: [
+    ['item', 'items'],
+    ['prekė', 'prekės', 'prekių'],
+  ],
+  part: [
+    ['part', 'parts'],
+    ['dalis', 'dalys', 'dalių'],
+  ],
+  box: [
+    ['box', 'boxes'],
+    ['rinkinys', 'rinkiniai', 'rinkinių'],
+  ],
+} satisfies Record<string, [[string, string], [string, string, string]]>;

@@ -2,6 +2,7 @@ import { t } from '../i18n.ts';
 // The receipt page (/orders/:token): status, items, delivery, and "Pay".
 
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../api.ts';
 import {
   Badge,
@@ -12,7 +13,8 @@ import {
   STATUS_TONE,
 } from '../components/ui.tsx';
 import { formatDateTime, money, statusLabel } from '../domain/format.ts';
-import type { OrderView } from '../domain/types.ts';
+import { shownStatus } from '../domain/orders.ts';
+import type { CartLine, OrderView } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 
 export function OrderView_({
@@ -22,7 +24,8 @@ export function OrderView_({
   order: OrderView;
   pay: () => Promise<{ paymentUrl?: string; paid?: boolean }>;
 }) {
-  const { config } = useStore();
+  const { config, setCart } = useStore();
+  const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [current, setCurrent] = useState(order);
@@ -41,16 +44,28 @@ export function OrderView_({
     }
   }
 
+  /** "Order again": the same items into the cart (free gifts are added again by the shop's rules). */
+  function orderAgain() {
+    const lines = current.quote.lines.flatMap((l): CartLine[] =>
+      l.type === 'item' && l.sku
+        ? [{ sku: l.sku, quantity: l.quantity }]
+        : l.type === 'bundle' && l.bundle && current.source === 'shop'
+          ? [{ bundle: l.bundle, quantity: l.quantity }]
+          : [],
+    );
+    setCart({ lines, coupon: '', giftDeclined: false });
+    navigate('/cart');
+  }
+
   const d = current.delivery;
+  const status = shownStatus(current);
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-5 py-10 sm:px-8">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-[34px] font-semibold text-ink">
           {t('Order')} {current.reference}
         </h1>
-        <Badge tone={STATUS_TONE[current.status]}>
-          {t(statusLabel[current.status])}
-        </Badge>
+        <Badge tone={STATUS_TONE[status]}>{t(statusLabel[status])}</Badge>
       </div>
       {current.status === 'awaiting-payment' && current.canPay ? (
         <Card className="space-y-3 border-amber-200 bg-amber-50 p-5">
@@ -98,11 +113,22 @@ export function OrderView_({
           {t('(simulated booking).')}
         </Notice>
       ) : null}
-      {current.status === 'cancelled' ? (
+      {current.expired ? (
+        <Card className="space-y-3 p-5">
+          <p className="font-semibold">
+            {t(
+              'This order has expired: it was not paid in time and its parts went back on the shelf.',
+            )}
+          </p>
+          {current.source === 'shop' ? (
+            <Button className="w-full py-3 sm:w-auto" onClick={orderAgain}>
+              {t('Order again')}
+            </Button>
+          ) : null}
+        </Card>
+      ) : current.status === 'cancelled' ? (
         <Notice>
-          {t(
-            'This order was not paid in time; its parts went back on the shelf.',
-          )}
+          {t('This order was cancelled; its parts went back on the shelf.')}
         </Notice>
       ) : null}
       <Card className="p-5">

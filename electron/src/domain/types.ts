@@ -197,6 +197,8 @@ export interface OrderView {
   /** When unpaid goods go back to the shelf. */
   holdUntil?: string;
   canPay: boolean;
+  /** Not paid before its hold ran out: order again (src/domain/orders.ts). */
+  expired: boolean;
 }
 
 export interface ShopConfig {

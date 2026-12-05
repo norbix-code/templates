@@ -19,7 +19,7 @@ import {
 } from '../components/ui.tsx';
 import { courierCountries, deliveryOptions } from '../domain/delivery.ts';
 import { money } from '../domain/format.ts';
-import { calculateQuote } from '../domain/pricing.ts';
+import { calculateQuote, SHIPPING } from '../domain/pricing.ts';
 import type { Carrier, DeliveryMethod } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 
@@ -249,9 +249,7 @@ export function Checkout() {
                     <span className="mt-2 block font-semibold text-accent">
                       {quote.shipping === 0
                         ? t('Free')
-                        : o.method === 'locker'
-                          ? '€2.99'
-                          : '€4.99'}
+                        : money(SHIPPING[o.method])}
                     </span>
                   </span>
                 </label>

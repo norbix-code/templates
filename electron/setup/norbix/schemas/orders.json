@@ -255,6 +255,12 @@
         "type": "string",
         "maxLength": 40
       },
+      "late_payment_at": {
+        "title": "Paid after its hold ran out",
+        "type": "integer",
+        "minimum": 16777216,
+        "description": "Unix time in milliseconds (UTC). The order was already cancelled and its stock back on the shelf: refund the payment or re-hold the parts."
+      },
       "receipt_hash": {
         "title": "Receipt key (hashed)",
         "type": "string",

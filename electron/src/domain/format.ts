@@ -32,6 +32,7 @@ export const statusLabel: Record<string, string> = {
   paid: 'Paid',
   shipped: 'Shipped',
   cancelled: 'Cancelled',
+  expired: 'Expired',
 };
 
 export const levelLabel: Record<string, string> = {

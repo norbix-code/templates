@@ -1,4 +1,4 @@
-import { t } from '../i18n.ts';
+import { NOUNS, t, tn } from '../i18n.ts';
 // Account: sign in / create an account (Norbix Membership), then the
 // customer's orders and their Monthly kit box.
 
@@ -21,6 +21,7 @@ import {
   STATUS_TONE,
 } from '../components/ui.tsx';
 import { formatDate, money, statusLabel } from '../domain/format.ts';
+import { shownStatus } from '../domain/orders.ts';
 import type { OrderView } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 import { LangSwitch } from '../components/LangSwitch.tsx';
@@ -262,8 +263,8 @@ export function Account() {
                 <div>
                   <Badge tone={STATUS_TONE[s.status]}>{s.status}</Badge>{' '}
                   <span className="ml-2">
-                    {money(s.price)} {t('a month ·')} {s.boxes} {t('box')}
-                    {s.boxes === 1 ? '' : 'es'} {t('so far · next box')}{' '}
+                    {money(s.price)} {t('a month ·')}{' '}
+                    {tn(s.boxes, ...NOUNS.box)} {t('so far · next box')}{' '}
                     {s.nextBoxAt ? formatDate(s.nextBoxAt) : '—'}
                   </span>
                   <p className="mt-1 text-fg-subtle">{s.delivery}</p>
@@ -323,8 +324,8 @@ export function Account() {
                   {o.quote.lines.map((l) => l.title).join(', ')}
                 </span>
                 <span className="justify-self-end">
-                  <Badge tone={STATUS_TONE[o.status]}>
-                    {t(statusLabel[o.status])}
+                  <Badge tone={STATUS_TONE[shownStatus(o)]}>
+                    {t(statusLabel[shownStatus(o)])}
                   </Badge>
                 </span>
               </Link>

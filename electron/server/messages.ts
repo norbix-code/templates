@@ -67,6 +67,8 @@ const LT: Record<string, string> = {
     'Paskyra su šiuo el. paštu jau yra. Prisijunkite.',
   'This code works for the cart from your reminder email only.':
     'Kodas galioja tik krepšeliui iš priminimo laiško.',
+  'This order has expired: it was not paid in time and its parts went back on the shelf. Please order again.':
+    'Šio užsakymo galiojimas baigėsi: jis nebuvo laiku apmokėtas, prekės grąžintos į lentyną. Užsisakykite iš naujo.',
   'This order can no longer be paid. Its items went back on the shelf.':
     'Šio užsakymo apmokėti nebegalima: prekės grąžintos į lentyną.',
   'The shop could not reach its backend. Please try again.':
