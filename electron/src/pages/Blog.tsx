@@ -1,4 +1,4 @@
-import { t } from '../i18n.ts';
+import { NOUNS, t, tn } from '../i18n.ts';
 // The blog: how-to posts that are the heart of the shop. /blog lists them by
 // path (solder, print, build) and theme; /blog/:slug shows one post with its
 // parts list (add one part or all of them) and the bundle it points to.
@@ -264,7 +264,7 @@ export function PostPage() {
             </ul>
             <div className="mt-2 flex items-center justify-between border-t border-border-token pt-4 text-sm">
               <span className="text-fg-muted">
-                {t('{n} parts', { n: parts.length })}
+                {tn(parts.length, ...NOUNS.part)}
               </span>
               <span className="font-semibold text-ink">{money(total)}</span>
             </div>

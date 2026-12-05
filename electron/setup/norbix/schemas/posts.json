@@ -14,7 +14,11 @@
         "title": "Title",
         "type": "string",
         "maxLength": 160,
-        "meta": { "translateOptions": { "translatable": true } }
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "slug": {
         "title": "Address name",
@@ -26,13 +30,21 @@
         "title": "Summary",
         "type": "string",
         "maxLength": 400,
-        "meta": { "translateOptions": { "translatable": true } }
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "body": {
         "title": "Body (Markdown)",
         "type": "string",
         "maxLength": 20000,
-        "meta": { "translateOptions": { "translatable": true } }
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
       },
       "pillar": {
         "title": "Pillar",
@@ -43,7 +55,9 @@
       "themes": {
         "title": "Themes",
         "type": "array",
-        "items": { "type": "string" }
+        "items": {
+          "type": "string"
+        }
       },
       "level": {
         "title": "Level",
@@ -59,7 +73,9 @@
       "products": {
         "title": "Parts list (SKUs)",
         "type": "array",
-        "items": { "type": "string" }
+        "items": {
+          "type": "string"
+        }
       },
       "bundle": {
         "title": "Bundle (address name)",
@@ -80,5 +96,155 @@
       }
     },
     "required": ["title", "slug", "body", "pillar"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Posts"
+    },
+    "tabs": [
+      {
+        "tabName": "Posts",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "title",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Title"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "slug",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Address name"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "summary",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Summary"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "body",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Text (Markdown)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "pillar",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Path"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "level",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Level"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "themes",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Themes"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "minutes",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Minutes"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "products",
+                  "meta": {
+                    "widget": "tags",
+                    "label": "Parts (SKUs)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "bundle",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Bundle (address name)"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "published",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "Published"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "published_at",
+                  "meta": {
+                    "widget": "datetime",
+                    "label": "Published at"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "sort",
+                  "meta": {
+                    "widget": "number",
+                    "label": "Order"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": ["title", "pillar", "level", "published"],
+    "primary": "title"
   }
 }
