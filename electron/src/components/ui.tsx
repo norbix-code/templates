@@ -82,6 +82,7 @@ export const STATUS_TONE: Record<string, keyof typeof TONES> = {
   paid: 'blue',
   shipped: 'green',
   cancelled: 'grey',
+  expired: 'grey',
   active: 'green',
   paused: 'amber',
 };

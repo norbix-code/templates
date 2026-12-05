@@ -64,7 +64,9 @@ steps:
           var p = part.Split('*');
           lines.Add(Nbf.Record("sku", p[0].Trim(), "quantity", long.Parse(p[1].Trim())));
         }
-        items = "1|" + boxName + "|€" + (price / 100.0).ToString("0.00");
+        string sum = (price / 100.0).ToString("0.00");
+        string money = lang == "en" ? "€" + sum : sum.Replace(".", ",") + " €";
+        items = "1|" + boxName + "|" + money;
         var order = Nbf.Record(
           "reference", "EL-BOX-" + (now / 1000).ToString("X"),
           "status", "awaiting-payment",
@@ -106,7 +108,7 @@ steps:
           "theme", themeTitle,
           "summary", themeSummary,
           "items", items,
-          "total", "€" + (price / 100.0).ToString("0.00"));
+          "total", money);
   - id: isDue
     kind: condition
     name: An active subscription?

@@ -57,11 +57,20 @@ the code counts in cents.
    "Payment received" → "Order paid".
 3. **Order paid**: marks the order `paid` only if it is still awaiting payment
    (a second payment event changes nothing), ends its cart reminders, emails
-   "Order paid".
+   "Order paid" (money as "9,89 €" in Lithuanian, "€9.89" in English). A
+   payment that arrives after the hold ran out (order already cancelled, stock
+   back on the shelf) is not dropped: the order gets `late_payment_at` and the
+   payment's ids, a warning is logged, and `/staff` shows "paid after its hold
+   ran out: refund or re-hold". Stock is not touched.
 4. **Not paid**: every 15 minutes "Cart reminders" sends the due reminders
    (each marked sent before it is sent, so never twice) and, for orders whose
    hold ran out, "Release order" cancels them and puts each line back
    ("Release stock line", again written only if the row did not change).
+   Every reminder has a "Stop these reminders" link (`/recover?stop=1#…`:
+   one click on that page stops them). From the moment the hold runs out the
+   receipt and the account show the order as **expired** with "Order again"
+   (the same items into the cart), and paying it answers 410 "expired, please
+   order again" (`src/domain/orders.ts`, one read-only rule for every page).
 5. **Ship**: on `/staff` a person books the shipment (simulated tracking
    number) → `shipped`.
 

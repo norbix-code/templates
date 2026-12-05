@@ -20,6 +20,8 @@ export const settings = {
   paymentIntegrationId: env.PAYMENT_INTEGRATION_ID ?? '',
   /** Neopay or Montonio: Norbix's own payment-order checkout works with these two. */
   paymentProvider: env.PAYMENT_PROVIDER || 'Montonio',
+  /** The connected provider runs on its sandbox keys (the default): the shop says "test mode". */
+  paymentTestMode: env.PAYMENT_TEST_MODE !== 'false',
   staffRoleId: env.STAFF_ROLE_ID ?? '',
   orderPaidWorkflowId: env.ORDER_PAID_WORKFLOW_ID ?? '',
   releaseOrderWorkflowId: env.RELEASE_ORDER_WORKFLOW_ID ?? '',

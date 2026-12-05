@@ -3,7 +3,8 @@
 # One reminder for one unpaid cart: {recoveryId, which: first|second}.
 # Started by "Cart reminders" (Scheduler). The second one carries the 10% code.
 #   recovery, order -> who -> still active and unpaid? -> mark it sent (only
-#   once) -> the email of that kind.
+#   once) -> the email of that kind. Every reminder carries a "stop the
+#   reminders" link (stop_link) next to "Back to my cart".
 
 schemaVersion: '1'
 name: Cart reminder
@@ -51,13 +52,15 @@ steps:
         var r = Steps.recovery.Output.items[0];
         var o = Steps.order.Output.items[0];
         bool sent = second ? (bool)r.second_sent : (bool)r.first_sent;
+        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
         string items = "";
         foreach (var i in o.items) {
           long amount = (long)i.line_total - (long)i.discount;
-          items += (items == "" ? "" : "\n") + i.quantity + "|" + (string)i.title + "|" + (amount == 0 ? "free" : "€" + (amount / 100.0).ToString("0.00"));
+          string sum = (amount / 100.0).ToString("0.00");
+          items += (items == "" ? "" : "\n") + i.quantity + "|" + (string)i.title + "|"
+            + (amount == 0 ? (lang == "en" ? "free" : "nemokamai") : (lang == "en" ? "€" + sum : sum.Replace(".", ",") + " €"));
         }
         var expires = DateTime.Parse("1970-01-01T00:00:00Z").AddHours((long)r.expires_at / 3600000.0);
-        string lang = o.language != null && (string)o.language == "en" ? "en" : "lt";
         return Nbf.Record(
           "send", !sent && (string)o.status == "awaiting-payment",
           "second", second,
@@ -66,6 +69,8 @@ steps:
           "items", items,
           "code", (string)r.code,
           "link", (string)r.link,
+          // The same page, opened on "Stop the reminders" (one click there; a mail scanner opening the link stops nothing).
+          "stop_link", ((string)r.link).Replace("/recover#", "/recover?stop=1#"),
           "language", lang,
           "expires", expires.ToString("yyyy-MM-dd HH:mm") + " UTC",
           "mark", second ? Nbf.Record("second_sent", true) : Nbf.Record("first_sent", true),

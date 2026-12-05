@@ -8,6 +8,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { Norbix } from '@norbix.ai/ts';
 import { resolveDelivery } from '../src/domain/delivery.ts';
+import { isExpired } from '../src/domain/orders.ts';
 import { calculateQuote, InputError } from '../src/domain/pricing.ts';
 import type {
   CheckoutInput,
@@ -219,7 +220,11 @@ function toView(row: Row): OrderView {
     tracking: String(row.tracking ?? '') || undefined,
     source: row.source === 'monthly-box' ? 'monthly-box' : 'shop',
     holdUntil: holdUntil ? new Date(holdUntil).toISOString() : undefined,
-    canPay: status === 'awaiting-payment' && holdUntil > Date.now(),
+    // A monthly box holds nothing yet: paying it holds its parts (payOwnOrder).
+    canPay:
+      status === 'awaiting-payment' &&
+      (holdUntil > Date.now() || row.stock_state === 'none'),
+    expired: isExpired(status, holdUntil, String(row.stock_state ?? '')),
   };
 }
 
@@ -264,6 +269,11 @@ async function payRow(client: Norbix, row: Row, returnUrl: string) {
   const view = toView(row);
   if (view.status === 'paid' || view.status === 'shipped')
     return { paid: true };
+  if (view.expired)
+    throw new HttpError(
+      410,
+      'This order has expired: it was not paid in time and its parts went back on the shelf. Please order again.',
+    );
   if (!view.canPay)
     throw new HttpError(
       409,

@@ -2,6 +2,22 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
+/**
+ * Headers on every answer. HSTS only when the shop is served over https in
+ * production (a browser ignores it on http, and localhost must stay http).
+ */
+export function securityHeaders(appUrl: string, production: boolean) {
+  const headers: Record<string, string> = {
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+    'X-Frame-Options': 'DENY',
+  };
+  if (production && appUrl.startsWith('https://'))
+    headers['Strict-Transport-Security'] =
+      'max-age=31536000; includeSubDomains';
+  return headers;
+}
+
 /** An error whose message is safe to show the customer. */
 export class HttpError extends Error {
   status: number;

@@ -11,7 +11,7 @@
 // - gift: goods worth `threshold` or more add one free gift (can be declined);
 // - shipping: parcel locker €2.99, courier €4.99, free from €75 after discounts.
 
-import { translate } from '../i18n.ts';
+import { countOf, NOUNS, translate } from '../i18n.ts';
 import type {
   Bundle,
   CartLine,
@@ -128,9 +128,11 @@ function priceLines(catalog: Catalog, lines: CartLine[]) {
         type: 'bundle',
         bundle: bundle.slug,
         title: bundle.title,
-        variantTitle: translate(catalog.lang ?? 'en', '{n} parts', {
-          n: bundle.items.length,
-        }),
+        variantTitle: countOf(
+          catalog.lang ?? 'en',
+          bundle.items.length,
+          ...NOUNS.part,
+        ),
         image: bundle.image,
         quantity: line.quantity,
         unitPrice: bundle.price,

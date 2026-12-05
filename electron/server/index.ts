@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { handleApi } from './api.ts';
 import { norbixReady, settings } from './config.ts';
+import { securityHeaders } from './http.ts';
 
 const root = path.resolve(
   import.meta.dirname,
@@ -36,10 +37,10 @@ const vite = settings.production
       appType: 'spa',
     });
 
+const headers = securityHeaders(settings.appUrl, settings.production);
 const server = createServer(async (req, res) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'same-origin');
-  res.setHeader('X-Frame-Options', 'DENY');
+  for (const [name, value] of Object.entries(headers))
+    res.setHeader(name, value);
   if (await handleApi(req, res)) return;
   if (vite) return vite.middlewares(req, res);
 

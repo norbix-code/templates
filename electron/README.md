@@ -99,9 +99,13 @@ The image runs on any container platform (it is the Node server with the built
 app; no other service). Set these variables there: `PROJECT_ID`, `API_KEY`,
 `APP_URL`, `STAFF_ROLE_ID`, `ORDER_PAID_WORKFLOW_ID`,
 `RELEASE_ORDER_WORKFLOW_ID`, `BOX_ORDER_WORKFLOW_ID`, and for real payments
-`PAYMENTS=norbix`, `PAYMENT_INTEGRATION_ID`, `PAYMENT_PROVIDER`. Then run
+`PAYMENTS=norbix`, `PAYMENT_INTEGRATION_ID`, `PAYMENT_PROVIDER` (and
+`PAYMENT_TEST_MODE=false` only with live keys: until then the shop says "test
+mode"). `GET /api/config` answers which mode runs (`payments`: `simulated` or
+`norbix`; there is no `/api/health`). Then run
 `APP_URL=https://… npm run setup` once: it saves the new address in Norbix
-(links in emails, the allowed origin). The API key expires after 90 days:
+(links in emails, the allowed origin). With an `https://` `APP_URL` in
+production the server also sends `Strict-Transport-Security`. The API key expires after 90 days:
 `npm run setup -- --new-api-key` issues a new one.
 
 ## Use it
