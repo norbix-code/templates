@@ -26,11 +26,16 @@ export function Recover() {
       setError(e.message),
     );
   }, [token]);
-  if (error) return <Notice tone="error">{error}</Notice>;
+  if (error)
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16">
+        <Notice tone="error">{error}</Notice>
+      </div>
+    );
   if (!preview) return <Spinner />;
   if (preview.state !== 'active')
     return (
-      <Card className="mx-auto max-w-lg p-6 text-center">
+      <Card className="mx-auto my-16 max-w-lg p-6 text-center">
         <p>This saved cart is no longer open ({preview.state}).</p>
         <Link to="/" className="mt-4 inline-block text-brand underline">
           Back to the shop
@@ -38,8 +43,8 @@ export function Recover() {
       </Card>
     );
   return (
-    <Card className="mx-auto max-w-lg space-y-4 p-6">
-      <h1 className="text-2xl font-bold">Welcome back</h1>
+    <Card className="mx-auto my-16 max-w-lg space-y-4 p-6">
+      <h1 className="text-[28px] font-semibold text-ink">Welcome back</h1>
       <p className="text-fg-muted">
         Your cart is ready: {preview.lines.length} item
         {preview.lines.length === 1 ? '' : 's'}.

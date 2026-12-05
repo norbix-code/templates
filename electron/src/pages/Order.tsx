@@ -42,9 +42,11 @@ export function OrderView_({
 
   const d = current.delivery;
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-5 px-5 py-10 sm:px-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold">Order {current.reference}</h1>
+        <h1 className="text-[34px] font-semibold text-ink">
+          Order {current.reference}
+        </h1>
         <Badge tone={STATUS_TONE[current.status]}>
           {statusLabel[current.status]}
         </Badge>
@@ -155,7 +157,12 @@ export function OrderPage() {
   useEffect(() => {
     void load();
   }, [load]);
-  if (error) return <Notice tone="error">{error}</Notice>;
+  if (error)
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16">
+        <Notice tone="error">{error}</Notice>
+      </div>
+    );
   if (!order) return <Spinner />;
   return (
     <OrderView_

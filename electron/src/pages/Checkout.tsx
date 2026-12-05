@@ -1,24 +1,48 @@
-// Checkout: contact, delivery (DPD / Omniva parcel locker or courier), place
-// the order. The server prices it again, holds the stock and returns the
+// Checkout, laid out like the storefront this shop was rebuilt from: numbered
+// sections (your details, delivery, confirm) and the order summary on the
+// right. The server prices the cart again, holds the stock and returns the
 // receipt page's address; paying happens there.
 
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.ts';
 import { CartLines, Totals } from '../components/CartParts.tsx';
+import { Icon } from '../components/Icon.tsx';
 import { LockerPicker } from '../components/LockerPicker.tsx';
 import {
-  Button,
-  Card,
+  Breadcrumbs,
   Field,
   inputClass,
   Notice,
   Spinner,
 } from '../components/ui.tsx';
 import { courierCountries, deliveryOptions } from '../domain/delivery.ts';
+import { money } from '../domain/format.ts';
 import { calculateQuote } from '../domain/pricing.ts';
 import type { Carrier, DeliveryMethod } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
+
+function Step({
+  n,
+  title,
+  children,
+}: {
+  n: number;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-b border-border-token pb-10">
+      <h2 className="mb-6 flex items-center gap-4 text-2xl font-semibold text-ink">
+        <span className="grid h-8 w-8 place-items-center rounded-full border border-border-token text-sm font-medium text-fg-muted">
+          {n}
+        </span>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export function Checkout() {
   const { catalog, cart, me, clearCart, reloadCatalog } = useStore();
@@ -52,38 +76,46 @@ export function Checkout() {
   const chosen = deliveryOptions.find((o) => o.id === option)!;
   const quote = useMemo(() => {
     if (!catalog) return null;
+    const options = {
+      delivery: chosen.method as DeliveryMethod,
+      giftDeclined: cart.giftDeclined,
+      allowShortStock: true,
+    };
     try {
       return calculateQuote(catalog, cart.lines, {
-        delivery: chosen.method as DeliveryMethod,
+        ...options,
         coupon: cart.coupon,
-        giftDeclined: cart.giftDeclined,
-        allowShortStock: true,
         recoveryCodeValid: true,
       });
     } catch {
-      return calculateQuote(catalog, cart.lines, {
-        delivery: chosen.method as DeliveryMethod,
-        giftDeclined: cart.giftDeclined,
-        allowShortStock: true,
-      });
+      return calculateQuote(catalog, cart.lines, options);
     }
   }, [catalog, cart, chosen]);
 
   if (!catalog || !quote) return <Spinner />;
   if (!quote.lines.length)
     return (
-      <p className="py-20 text-center text-fg-muted">
-        Your cart is empty.{' '}
-        <Link to="/bundles" className="text-brand underline">
-          Start with a bundle
+      <div className="mx-auto max-w-xl px-5 py-24 text-center">
+        <Icon name="bag" className="mx-auto h-10 w-10 text-accent" />
+        <h1 className="mt-4 text-[32px] font-semibold text-ink">
+          Your cart is still empty
+        </h1>
+        <p className="mt-2 text-fg-muted">
+          Find the parts for your next project.
+        </p>
+        <Link
+          to="/bundles"
+          className="mt-6 inline-flex h-12 items-center gap-2 rounded-token bg-accent px-6 font-semibold text-white"
+        >
+          Start with a bundle <Icon name="arrow" className="h-5 w-5" />
         </Link>
-        .
-      </p>
+      </div>
     );
   const set =
     (k: keyof typeof typed) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm({ ...typed, [k]: e.target.value });
+  const ready = chosen.method !== 'locker' || !!lockerId;
 
   async function placeOrder(e: React.FormEvent) {
     e.preventDefault();
@@ -112,187 +144,244 @@ export function Checkout() {
   }
 
   return (
-    <form onSubmit={placeOrder} className="grid gap-6 lg:grid-cols-[1fr_380px]">
-      <div className="space-y-6">
-        <h1 className="text-3xl font-bold">Checkout</h1>
-        {!me.signedIn ? (
-          <Notice>
-            Have an account?{' '}
-            <Link
-              to="/account?next=/checkout"
-              className="font-semibold underline"
-            >
-              Sign in
-            </Link>{' '}
-            to see this order in your history. Or check out as a guest.
-          </Notice>
-        ) : null}
-        <Card className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">Your details</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="First name">
-              <input
-                required
-                className={inputClass}
-                value={form.firstName}
-                onChange={set('firstName')}
-                autoComplete="given-name"
-              />
-            </Field>
-            <Field label="Last name">
-              <input
-                required
-                className={inputClass}
-                value={form.lastName}
-                onChange={set('lastName')}
-                autoComplete="family-name"
-              />
-            </Field>
-            <Field label="Email">
-              <input
-                required
-                type="email"
-                className={inputClass}
-                value={form.email}
-                onChange={set('email')}
-                autoComplete="email"
-              />
-            </Field>
-            <Field label="Phone" hint="For the parcel locker code">
-              <input
-                required
-                className={inputClass}
-                value={form.phone}
-                onChange={set('phone')}
-                autoComplete="tel"
-              />
-            </Field>
-          </div>
-        </Card>
-        <Card className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">Delivery</h2>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {deliveryOptions.map((o) => (
-              <label
-                key={o.id}
-                className={`flex cursor-pointer items-center justify-between rounded-token px-4 py-3 text-sm ring-1 ring-inset ${option === o.id ? 'bg-blue-50 ring-brand' : 'ring-border-token'}`}
-              >
-                <span className="flex items-center gap-2">
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <Breadcrumbs items={[['Home', '/'], ['Cart', '/cart'], ['Checkout']]} />
+      <h1 className="text-[34px] font-semibold text-ink sm:text-[44px]">
+        Let’s get your parts on their way.
+      </h1>
+      <form
+        onSubmit={placeOrder}
+        className="mt-10 grid gap-10 lg:grid-cols-[1fr_420px]"
+      >
+        <div className="space-y-10">
+          <Step n={1} title="Your details">
+            {!me.signedIn ? (
+              <p className="mb-5 text-sm text-fg-muted">
+                Have an account?{' '}
+                <Link
+                  to="/account?next=/checkout"
+                  className="font-semibold text-ink underline"
+                >
+                  Sign in
+                </Link>{' '}
+                to keep this order in your history, or check out as a guest.
+              </p>
+            ) : null}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="First name">
+                <input
+                  required
+                  className={inputClass}
+                  value={form.firstName}
+                  onChange={set('firstName')}
+                  autoComplete="given-name"
+                />
+              </Field>
+              <Field label="Last name">
+                <input
+                  required
+                  className={inputClass}
+                  value={form.lastName}
+                  onChange={set('lastName')}
+                  autoComplete="family-name"
+                />
+              </Field>
+              <div className="sm:col-span-2">
+                <Field label="Email">
+                  <input
+                    required
+                    type="email"
+                    className={inputClass}
+                    value={form.email}
+                    onChange={set('email')}
+                    autoComplete="email"
+                  />
+                </Field>
+              </div>
+              <div className="sm:col-span-2">
+                <Field
+                  label="Phone"
+                  hint="The carrier texts the locker code to it"
+                >
+                  <input
+                    required
+                    className={inputClass}
+                    placeholder="+370"
+                    value={form.phone}
+                    onChange={set('phone')}
+                    autoComplete="tel"
+                  />
+                </Field>
+              </div>
+            </div>
+          </Step>
+
+          <Step n={2} title="Delivery">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {deliveryOptions.map((o) => (
+                <label
+                  key={o.id}
+                  className={`flex cursor-pointer gap-3 rounded-token-lg border p-5 transition ${option === o.id ? 'border-ink bg-soft' : 'border-border-token hover:border-fg-subtle'}`}
+                >
                   <input
                     type="radio"
                     name="delivery"
                     checked={option === o.id}
                     onChange={() => (setOption(o.id), setLockerId(''))}
+                    className="mt-1 h-4 w-4 accent-[var(--admin-ink)]"
                   />
-                  {o.label}
-                </span>
-                <span className="text-fg-muted">
-                  {o.method === 'locker' ? '€2.99' : '€4.99'}
+                  <span>
+                    <span className="flex items-center gap-2 font-semibold text-ink">
+                      <Icon
+                        name={o.method === 'locker' ? 'locker' : 'truck'}
+                        className="h-4 w-4"
+                      />{' '}
+                      {o.label}
+                    </span>
+                    <span className="mt-1 block text-sm text-fg-muted">
+                      {o.method === 'locker'
+                        ? 'Pick up from a locker in Lithuania'
+                        : 'To your door in the EU'}
+                    </span>
+                    <span className="mt-2 block font-semibold text-accent">
+                      {quote.shipping === 0
+                        ? 'Free'
+                        : o.method === 'locker'
+                          ? '€2.99'
+                          : '€4.99'}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <div className="mt-6">
+              {chosen.method === 'locker' ? (
+                <LockerPicker
+                  carrier={chosen.carrier as Carrier}
+                  value={lockerId}
+                  onChange={setLockerId}
+                />
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Country">
+                    <select
+                      className={inputClass}
+                      value={form.country}
+                      onChange={set('country')}
+                    >
+                      {Object.entries(courierCountries).map(([code, name]) => (
+                        <option key={code} value={code}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field label="City">
+                    <input
+                      required
+                      className={inputClass}
+                      value={form.city}
+                      onChange={set('city')}
+                      autoComplete="address-level2"
+                    />
+                  </Field>
+                  <Field label="Street and number">
+                    <input
+                      required
+                      className={inputClass}
+                      value={form.address}
+                      onChange={set('address')}
+                      autoComplete="street-address"
+                    />
+                  </Field>
+                  <Field label="Postcode">
+                    <input
+                      required
+                      className={inputClass}
+                      value={form.postalCode}
+                      onChange={set('postalCode')}
+                      autoComplete="postal-code"
+                    />
+                  </Field>
+                </div>
+              )}
+            </div>
+            <p className="mt-4 text-xs text-fg-subtle">
+              Booking the parcel with the carrier is simulated in this example
+              shop.
+            </p>
+          </Step>
+
+          <Step n={3} title="Confirm">
+            <div className="space-y-3 text-sm text-ink">
+              <label className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  checked={remindMe}
+                  onChange={(e) => setRemindMe(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[var(--admin-ink)]"
+                />
+                <span>
+                  If I do not finish paying, remind me by email (at most twice).
+                  The parts stay on hold for 72 hours.
                 </span>
               </label>
-            ))}
-          </div>
-          {chosen.method === 'locker' ? (
-            <LockerPicker
-              carrier={chosen.carrier as Carrier}
-              value={lockerId}
-              onChange={setLockerId}
-            />
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Country">
-                <select
-                  className={inputClass}
-                  value={form.country}
-                  onChange={set('country')}
-                >
-                  {Object.entries(courierCountries).map(([code, name]) => (
-                    <option key={code} value={code}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="City">
+              <label className="flex items-start gap-3">
                 <input
+                  type="checkbox"
                   required
-                  className={inputClass}
-                  value={form.city}
-                  onChange={set('city')}
-                  autoComplete="address-level2"
+                  checked={terms}
+                  onChange={(e) => setTerms(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[var(--admin-ink)]"
                 />
-              </Field>
-              <Field label="Street and number">
-                <input
-                  required
-                  className={inputClass}
-                  value={form.address}
-                  onChange={set('address')}
-                  autoComplete="street-address"
-                />
-              </Field>
-              <Field label="Postcode">
-                <input
-                  required
-                  className={inputClass}
-                  value={form.postalCode}
-                  onChange={set('postalCode')}
-                  autoComplete="postal-code"
-                />
-              </Field>
+                <span>
+                  I accept the terms of sale and the 14-day right to return.
+                </span>
+              </label>
             </div>
-          )}
-          <p className="text-xs text-fg-subtle">
-            Parcel booking with the carrier is simulated in this example shop.
-          </p>
-        </Card>
-        <Card className="space-y-3 p-5 text-sm">
-          <label className="flex items-start gap-2">
-            <input
-              type="checkbox"
-              checked={remindMe}
-              onChange={(e) => setRemindMe(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>
-              If I do not finish paying, remind me by email (at most twice). The
-              parts stay on hold for 72 hours.
-            </span>
-          </label>
-          <label className="flex items-start gap-2">
-            <input
-              type="checkbox"
-              required
-              checked={terms}
-              onChange={(e) => setTerms(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>
-              I accept the terms of sale and the 14-day right to return.
-            </span>
-          </label>
-        </Card>
-      </div>
-      <div className="lg:pt-14">
-        <Card className="space-y-4 p-5 lg:sticky lg:top-36">
-          <h2 className="text-lg font-semibold">Order</h2>
-          <CartLines compact readOnly />
-          <Totals quote={quote} shippingKnown />
-          {error ? <Notice tone="error">{error}</Notice> : null}
-          <Button
-            type="submit"
-            className="w-full py-3"
-            disabled={busy || (chosen.method === 'locker' && !lockerId)}
-          >
-            {busy ? 'Placing the order…' : 'Place order and pay'}
-          </Button>
-          {chosen.method === 'locker' && !lockerId ? (
-            <p className="text-center text-xs text-fg-subtle">
-              Choose a parcel locker first.
+          </Step>
+        </div>
+
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="rounded-token-lg border border-border-token bg-soft p-6 sm:p-7">
+            <h2 className="text-2xl font-semibold text-ink">Your order</h2>
+            <div className="mt-2">
+              <CartLines compact readOnly />
+            </div>
+            <div className="mt-2 border-t border-border-token pt-4">
+              <Totals quote={quote} shippingKnown />
+            </div>
+            {error ? (
+              <div className="mt-4">
+                <Notice tone="error">{error}</Notice>
+              </div>
+            ) : null}
+            <button
+              type="submit"
+              disabled={busy || !ready}
+              className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-token bg-accent font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+            >
+              {busy ? (
+                'Placing the order…'
+              ) : (
+                <>
+                  Place order · {money(quote.total)}{' '}
+                  <Icon name="arrow" className="h-5 w-5" />
+                </>
+              )}
+            </button>
+            {!ready ? (
+              <p className="mt-2 text-center text-xs text-fg-subtle">
+                Choose a parcel locker first.
+              </p>
+            ) : null}
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-fg-subtle">
+              <Icon name="shield" className="h-4 w-4" /> You pay on the next
+              page. Parts are held for 72 hours.
             </p>
-          ) : null}
-        </Card>
-      </div>
-    </form>
+          </div>
+        </aside>
+      </form>
+    </div>
   );
 }

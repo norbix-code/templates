@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0F9FF"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient></defs>
-<rect width="400" height="300" fill="url(#bg)"/>
-<g opacity=".08" stroke="#0F172A"><path d="M0 0 H400"/><path d="M0 0 V300"/><path d="M0 40 H400"/><path d="M50 0 V300"/><path d="M0 80 H400"/><path d="M100 0 V300"/><path d="M0 120 H400"/><path d="M150 0 V300"/><path d="M0 160 H400"/><path d="M200 0 V300"/><path d="M0 200 H400"/><path d="M250 0 V300"/><path d="M0 240 H400"/><path d="M300 0 V300"/><path d="M0 280 H400"/><path d="M350 0 V300"/><path d="M0 320 H400"/><path d="M400 0 V300"/></g>
-<ellipse cx="200" cy="255" rx="140" ry="14" fill="#0F172A" opacity=".08"/>
-<rect x="120" y="90" width="160" height="120" rx="10" fill="#1D4ED8"/><path d="M193.81926220841706 164.4985635066405 H189.51270476914942 V106.98157681617886" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><path d="M222.2009873157367 153.44747574999928 H149.8706214595586 V133.08181499596685" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><path d="M186.82249458041042 124.9336956301704 H206.68477781116962 V191.99378392659128" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><path d="M265.47029526904225 155.5245194816962 H162.96198841184378 V138.37359847966582" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><path d="M131.0366280004382 162.25533462129533 H254.96236870530993 V156.69670305214822" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><path d="M163.20337140467018 131.66824895888567 H205.70567039772868 V108.21630253922194" stroke="#BFDBFE" stroke-width="2" fill="none" opacity=".45"/><rect x="175" y="125" width="47.07526813261211" height="34.211549672763795" rx="4" fill="#E2E8F0"/><rect x="140" y="195" width="5" height="5" rx="1" fill="#FACC15"/><rect x="154" y="195" width="5" height="5" rx="1" fill="#FACC15"/><rect x="168" y="195" width="5" height="5" rx="1" fill="#FACC15"/><rect x="182" y="195" width="5" height="5" rx="1" fill="#FACC15"/><rect x="196" y="195" width="5" height="5" rx="1" fill="#FACC15"/><rect x="210" y="195" width="5" height="5" rx="1" fill="#FACC15"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img"><defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0f172a" flood-opacity=".18"/>
+    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".22"/>
+  </filter>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f1f5f9"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+  <linearGradient id="black" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#111827"/></linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+</defs><g><g filter="url(#shadow)"><path d="M200 300 C 360 260, 380 520, 560 470" stroke="#111827" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="540" y="440" width="180" height="52" rx="26" fill="url(#metal)" /><path d="M200 300 L120 230" stroke="#ef4444" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M200 300 L120 250" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M200 300 L120 270" stroke="#111827" stroke-width="6" fill="none" stroke-linecap="round"/></g></g></svg>

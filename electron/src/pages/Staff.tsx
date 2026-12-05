@@ -62,7 +62,12 @@ export function Staff() {
         The Warehouse page is for shop staff. Sign in with a staff login.
       </Notice>
     );
-  if (error) return <Notice tone="error">{error}</Notice>;
+  if (error)
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16">
+        <Notice tone="error">{error}</Notice>
+      </div>
+    );
   if (!data) return <Spinner />;
   const low = data.stock.filter((s) => s.available <= s.threshold);
   const rows = data.stock.filter(
@@ -72,16 +77,18 @@ export function Staff() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8">
       <div>
-        <h1 className="text-3xl font-bold">Warehouse</h1>
+        <h1 className="text-[34px] font-semibold text-ink">Warehouse</h1>
         <p className="text-sm text-fg-muted">
           {data.toShip.length} paid orders to ship · {low.length} SKUs at or
           below their threshold · {data.alerts.length} open alerts
         </p>
       </div>
       <Card className="p-5">
-        <h2 className="mb-3 text-lg font-semibold">To pack and ship</h2>
+        <h2 className="mb-3 text-xl font-semibold text-ink">
+          To pack and ship
+        </h2>
         {!data.toShip.length ? (
           <p className="text-sm text-fg-muted">Nothing to ship. 🎉</p>
         ) : null}
@@ -115,7 +122,7 @@ export function Staff() {
       </Card>
       <Card className="p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Stock</h2>
+          <h2 className="text-xl font-semibold text-ink">Stock</h2>
           <input
             className={`${inputClass} max-w-xs`}
             placeholder="Filter by SKU or product"
@@ -191,7 +198,9 @@ export function Staff() {
         </div>
       </Card>
       <Card className="p-5">
-        <h2 className="mb-3 text-lg font-semibold">Other recent orders</h2>
+        <h2 className="mb-3 text-xl font-semibold text-ink">
+          Other recent orders
+        </h2>
         <ul className="divide-y divide-border-token text-sm">
           {data.recent.map((o) => (
             <li

@@ -39,11 +39,26 @@ async function shoot(name, size, url, { full = false, before } = {}) {
     viewport: SIZES[size],
     deviceScaleFactor: size === 'phone' ? 2 : 1,
   });
-  await page.addInitScript(
-    (cart) => localStorage.setItem('electron-cart-v1', JSON.stringify(cart)),
-    CART,
-  );
+  await page.addInitScript((cart) => {
+    localStorage.setItem('electron-cart-v1', JSON.stringify(cart));
+    localStorage.setItem(
+      'electron-compare-v1',
+      JSON.stringify([
+        'raspberry-pi-pico-2-w',
+        'espressif-esp32-s3-devkitc-1',
+        'arduino-nano-esp32',
+      ]),
+    );
+  }, CART);
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
+  // Scroll through once so lazy pictures load, then back to the top.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
   await page.waitForTimeout(600);
   if (before) await before(page);
   await page.screenshot({
@@ -96,13 +111,18 @@ if (!order.token) throw new Error(`Order failed: ${JSON.stringify(order)}`);
 
 for (const size of ['desktop', 'phone']) {
   await shoot('01-home', size, '/', { full: size === 'desktop' });
-  await shoot('02-aisle-sensors', size, '/c/sensors');
-  await shoot('03-product-raspberry-pi-5', size, '/p/raspberry-pi-5');
+  await shoot('02-aisle-sensors', size, '/c/sensors', {
+    full: size === 'desktop',
+  });
+  await shoot('03-product-raspberry-pi-5', size, '/p/raspberry-pi-5', {
+    full: size === 'desktop',
+  });
   await shoot('04-bundle-robot-starter', size, '/b/robot-starter-bundle', {
     full: size === 'desktop',
   });
   await shoot('05-cart', size, '/cart');
   await shoot('06-checkout', size, '/checkout', {
+    full: size === 'desktop',
     before: async (p) => {
       await p.getByRole('textbox', { name: 'First name' }).fill('Sophie');
       await p.getByRole('textbox', { name: 'Last name' }).fill('Walker');
@@ -120,6 +140,11 @@ for (const size of ['desktop', 'phone']) {
   });
   await shoot('07-order-awaiting-payment', size, `/orders/${order.token}`);
   await shoot('09-monthly-box', size, '/monthly-box');
+  await shoot('10-compare', size, '/compare', {
+    before: async (p) => {
+      await p.evaluate(() => window.scrollTo(0, 0));
+    },
+  });
 }
 
 // Pay it (simulated), then the paid receipt.

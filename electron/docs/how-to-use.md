@@ -9,17 +9,26 @@ learning kits. It runs at `http://localhost:3215` (`npm run dev`).
 
 - **Bundles** (first tab): a first project in one box, cheaper than its parts.
   Each bundle page lists what is inside, with links to each part.
-- **Aisles**: Microcontrollers, Raspberry Pi, Sensors, Robotics, Learning kits,
-  Accessories. Filter by brand, level, features (wifi, python, i2c…), price
-  and "in stock only"; sort by price or name.
-- **Search** in the header: "pico", "servo", "raspberry pi 5"…
+- **Shop** (top left) opens a menu of the six aisles: Microcontrollers,
+  Single-board computers, Sensors, Motors and robotics, Learning kits,
+  Accessories. In an aisle, filter by availability, brand, connectivity,
+  logic voltage, interface, programming language, memory and level (each with
+  how many products match); sort by price or name; switch grid / list. On a
+  phone the filters open from the "Filters" button.
+- **Search** (magnifier, top right) shows matches as you type: "pico",
+  "servo", or a product code such as `EL-PI5-8GB`.
+- **Compare**: tick "Compare" on up to three products; a bar at the bottom
+  opens them side by side.
 
 ![An aisle with filters](../screenshots/02-aisle-sensors-desktop.png)
 
 ### Choose and add
 
 On a product page pick the version (RAM size, pack size, length…), see the stock
-("Only 3 left" when it is low) and add it. The cart slides in.
+and when it ships, and add it with the wide orange button. The tabs hold the
+description, a specs table and delivery; below are "frequently bought
+together" (add all with one click), the bundles it is in and more from its
+aisle. The cart slides in from the right with a free-delivery bar.
 
 ![A product with variants](../screenshots/03-product-raspberry-pi-5-desktop.png)
 
@@ -34,8 +43,9 @@ On a product page pick the version (RAM size, pack size, length…), see the sto
 
 ### Check out
 
-Your details, then **DPD or Omniva parcel locker** (choose a city, search a
-street or shop) or **courier** to an EU address. Tick "remind me" if you might
+Three numbered steps: **1 your details**, **2 delivery**: a DPD or Omniva
+parcel locker (choose a city, search a street or shop) or a courier to an EU
+address, and **3 confirm**. Tick "remind me" if you might
 not finish paying. "Place order and pay" holds your parts for 72 hours and
 opens the receipt page.
 
@@ -71,6 +81,8 @@ ready" and pay it in your account (one click). Pause, resume or cancel under
 Account.
 
 ![Monthly box](../screenshots/09-monthly-box-desktop.png)
+
+![Compare](../screenshots/10-compare-desktop.png)
 
 ## As warehouse staff (role "Shop staff")
 

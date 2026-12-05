@@ -1,12 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { BundleCard } from '../components/Cards.tsx';
-import {
-  Badge,
-  Button,
-  Price,
-  Spinner,
-  StockBadge,
-} from '../components/ui.tsx';
+import { Icon } from '../components/Icon.tsx';
+import { Breadcrumbs, Price, Spinner, StockLine } from '../components/ui.tsx';
 import { levelLabel, money } from '../domain/format.ts';
 import { bundleListValue, findVariant } from '../domain/pricing.ts';
 import { useStore } from '../store.tsx';
@@ -15,14 +10,17 @@ export function BundlesPage() {
   const { catalog } = useStore();
   if (!catalog) return <Spinner />;
   return (
-    <div>
-      <h1 className="text-3xl font-bold">Bundles: buy one and start</h1>
-      <p className="mt-2 max-w-3xl text-fg-muted">
-        Each bundle is a first project: parts that work together, checked by us,
-        at less than the parts cost one by one. Everything is in stock together,
-        so it ships as one parcel.
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <Breadcrumbs items={[['Home', '/'], ['Bundles']]} />
+      <h1 className="text-[34px] font-semibold text-ink sm:text-[40px]">
+        Bundles: buy one and start
+      </h1>
+      <p className="mt-2 max-w-2xl text-fg-muted">
+        Each bundle is a first project: a board and the parts it needs, checked
+        to work together, for less than the parts cost one by one. Everything
+        ships in one parcel.
       </p>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {catalog.bundles.map((b) => (
           <BundleCard key={b.slug} bundle={b} catalog={catalog} />
         ))}
@@ -38,7 +36,7 @@ export function BundlePage() {
   const bundle = catalog.bundles.find((b) => b.slug === slug);
   if (!bundle)
     return (
-      <p className="py-20 text-center text-fg-muted">
+      <p className="py-24 text-center text-fg-muted">
         This bundle is not sold any more.
       </p>
     );
@@ -52,72 +50,80 @@ export function BundlePage() {
     ),
   );
   return (
-    <div>
-      <nav className="mb-4 text-sm text-fg-subtle">
-        <Link to="/" className="hover:text-brand">
-          Home
-        </Link>{' '}
-        /{' '}
-        <Link to="/bundles" className="hover:text-brand">
-          Bundles
-        </Link>{' '}
-        / {bundle.title}
-      </nav>
-      <div className="grid gap-8 md:grid-cols-2">
-        <img
-          src={bundle.image}
-          alt={bundle.title}
-          className="w-full rounded-token-lg border border-orange-200 shadow-sm"
-        />
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <Breadcrumbs
+        items={[['Home', '/'], ['Bundles', '/bundles'], [bundle.title]]}
+      />
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="relative overflow-hidden rounded-[24px] bg-tint lg:sticky lg:top-28 lg:self-start">
+          <img
+            src={bundle.image}
+            alt={bundle.title}
+            className="aspect-square w-full object-contain p-[6%]"
+          />
+          <span className="absolute left-5 top-5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+            Save {money(value - bundle.price)}
+          </span>
+        </div>
         <div>
-          <div className="flex gap-2">
-            <Badge tone="orange">Bundle</Badge>
-            <Badge>{levelLabel[bundle.level]}</Badge>
-          </div>
-          <h1 className="mt-3 text-3xl font-bold">{bundle.title}</h1>
-          <p className="mt-2 text-lg text-fg-muted">{bundle.promise}</p>
-          <div className="mt-5 flex items-center gap-3 text-2xl">
-            <Price cents={bundle.price} was={value} />
-            <span className="rounded-full bg-accent px-3 py-1 text-sm font-bold text-white">
-              Save {money(value - bundle.price)}
+          <p className="eyebrow">
+            Bundle · {levelLabel[bundle.level]} · {bundle.items.length} parts
+          </p>
+          <h1 className="mt-2 text-[30px] font-semibold leading-tight text-ink sm:text-[34px]">
+            {bundle.title}
+          </h1>
+          <p className="mt-3 text-fg-muted">{bundle.promise}</p>
+          <div className="mt-5">
+            <Price cents={bundle.price} was={value} size="lg" />
+            <span className="ml-3 text-xs text-fg-subtle">
+              parts one by one {money(value)}
             </span>
           </div>
-          <div className="mt-4">
-            <StockBadge available={canSell} />
+          <div className="mt-5">
+            <StockLine available={canSell} />
           </div>
-          <Button
-            kind="accent"
-            className="mt-5 w-full py-3"
+          <button
             disabled={canSell <= 0}
             onClick={() => add({ bundle: bundle.slug, quantity: 1 })}
+            className="mt-6 flex h-12 w-full items-center justify-between rounded-token bg-accent px-5 font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
           >
-            {canSell > 0
-              ? 'Add the bundle to the cart'
-              : 'A part is out of stock'}
-          </Button>
+            <span className="flex items-center gap-2">
+              <Icon name="bag" className="h-5 w-5" />{' '}
+              {canSell > 0
+                ? 'Add the bundle to the cart'
+                : 'A part is out of stock'}
+            </span>
+            <span className="hidden border-l border-white/30 pl-4 sm:inline">
+              {money(bundle.price)}
+            </span>
+          </button>
           <p className="mt-6 leading-relaxed text-fg-muted">
             {bundle.description}
           </p>
-          <h2 className="mt-6 font-semibold">In the box</h2>
-          <ul className="mt-2 divide-y divide-border-token rounded-token-lg border border-border-token bg-surface">
+          <h2 className="mt-8 text-xl font-semibold text-ink">In the box</h2>
+          <ul className="mt-3 divide-y divide-border-token border-y border-border-token">
             {bundle.items.map((i) => {
               const found = findVariant(catalog, i.sku);
               return (
-                <li key={i.sku} className="flex items-center gap-3 p-3 text-sm">
+                <li
+                  key={i.sku}
+                  className="flex items-center gap-4 py-3 text-sm"
+                >
                   <img
                     src={found?.product.image}
                     alt=""
-                    className="h-12 w-16 rounded-token object-cover"
+                    className="h-16 w-16 rounded-token bg-tint object-contain p-1"
                   />
                   <div className="flex-1">
                     <Link
                       to={`/p/${found?.product.slug}`}
-                      className="font-medium hover:text-brand"
+                      className="font-medium text-ink hover:text-brand"
                     >
-                      {i.quantity} × {found?.product.title}
+                      {i.quantity > 1 ? `${i.quantity} × ` : ''}
+                      {found?.product.title}
                     </Link>
-                    <p className="text-xs text-fg-subtle">
-                      {found?.variant.title}
+                    <p className="font-mono text-[11px] text-fg-subtle">
+                      {i.sku} · {found?.variant.title}
                     </p>
                   </div>
                   <span className="text-fg-muted">

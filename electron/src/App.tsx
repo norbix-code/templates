@@ -5,6 +5,7 @@ import { Notice } from './components/ui.tsx';
 import { Account, AccountOrder } from './pages/Account.tsx';
 import { BundlePage, BundlesPage } from './pages/Bundles.tsx';
 import { CartPage } from './pages/Cart.tsx';
+import { ComparePage } from './pages/Compare.tsx';
 import { Checkout } from './pages/Checkout.tsx';
 import { Home } from './pages/Home.tsx';
 import { MonthlyBoxPage } from './pages/MonthlyBox.tsx';
@@ -24,7 +25,7 @@ export function App() {
   return (
     <Layout>
       {catalogError ? (
-        <div className="mb-4">
+        <div className="mx-auto max-w-7xl px-5 pt-6 sm:px-8">
           <Notice tone="error">
             The shop cannot read its catalogue: {catalogError}
           </Notice>
@@ -38,6 +39,7 @@ export function App() {
         <Route path="/bundles" element={<BundlesPage />} />
         <Route path="/b/:slug" element={<BundlePage />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/compare" element={<ComparePage />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/orders/:token" element={<OrderPage />} />
         <Route path="/account" element={<Account />} />

@@ -1,8 +1,13 @@
-// Choose a DPD or Omniva parcel locker: pick a city, then search by name or street.
+// Choose a DPD or Omniva parcel locker: a city, then search by name or street.
 
 import { useMemo, useState } from 'react';
-import { findLockers, lockerCities } from '../domain/delivery.ts';
+import {
+  findLockers,
+  lockerCities,
+  parcelLockers,
+} from '../domain/delivery.ts';
 import type { Carrier } from '../domain/types.ts';
+import { Icon } from './Icon.tsx';
 import { inputClass } from './ui.tsx';
 
 export function LockerPicker({
@@ -20,35 +25,51 @@ export function LockerPicker({
   );
   const [query, setQuery] = useState('');
   const lockers = useMemo(
-    () => findLockers(carrier, city, query).slice(0, 60),
+    () => findLockers(carrier, city, query).slice(0, 50),
     [carrier, city, query],
   );
+  const chosen = parcelLockers.find((l) => l.id === value);
   return (
-    <div className="grid gap-3 sm:grid-cols-[1fr_1.4fr]">
-      <select
-        aria-label="City"
-        className={inputClass}
-        value={city}
-        onChange={(e) => setCity(e.target.value)}
-      >
-        {cities.map((c) => (
-          <option key={c}>{c}</option>
-        ))}
-      </select>
-      <input
-        aria-label="Search lockers"
-        className={inputClass}
-        placeholder="Search: shop, street…"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+    <div className="space-y-3">
+      <span className="block text-sm font-medium text-ink">Parcel locker</span>
+      <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
+        <select
+          aria-label="City"
+          className={inputClass}
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+        >
+          {cities.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+        <div className="relative">
+          <Icon
+            name="search"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
+          />
+          <input
+            aria-label="Search lockers"
+            className={`${inputClass} pl-11`}
+            placeholder="Shop, street or locker name"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      </div>
+      {chosen ? (
+        <p className="flex items-center gap-2 rounded-token bg-tint px-4 py-3 text-sm text-ink">
+          <Icon name="check" className="h-4 w-4 text-brand" />{' '}
+          <strong>{chosen.name}</strong>, {chosen.address}, {chosen.city}
+        </p>
+      ) : null}
       <div
-        className="max-h-56 overflow-auto rounded-token border border-border-token sm:col-span-2"
+        className="max-h-60 overflow-auto rounded-token border border-border-token"
         role="listbox"
         aria-label="Parcel lockers"
       >
         {lockers.length === 0 ? (
-          <p className="p-3 text-sm text-fg-subtle">No lockers match.</p>
+          <p className="p-4 text-sm text-fg-subtle">No lockers match.</p>
         ) : null}
         {lockers.map((l) => (
           <button
@@ -57,11 +78,17 @@ export function LockerPicker({
             aria-selected={value === l.id}
             key={l.id}
             onClick={() => onChange(l.id)}
-            className={`block w-full border-b border-border-token px-3 py-2 text-left text-sm last:border-0 ${value === l.id ? 'bg-blue-50 font-medium text-brand' : 'hover:bg-slate-50'}`}
+            className={`flex w-full items-start gap-3 border-b border-border-token px-4 py-3 text-left text-sm last:border-0 ${value === l.id ? 'bg-tint' : 'hover:bg-soft'}`}
           >
-            {l.name}
-            <span className="block text-xs text-fg-subtle">
-              {l.address}, {l.city}
+            <Icon
+              name="locker"
+              className="mt-0.5 h-4 w-4 shrink-0 text-fg-subtle"
+            />
+            <span>
+              <span className="block font-medium text-ink">{l.name}</span>
+              <span className="text-xs text-fg-subtle">
+                {l.address}, {l.city}
+              </span>
             </span>
           </button>
         ))}

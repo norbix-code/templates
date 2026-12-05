@@ -53,9 +53,9 @@ export function MonthlyBoxPage() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_420px]">
+    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_420px]">
       <div>
-        <h1 className="text-3xl font-bold">{box.title}</h1>
+        <h1 className="text-[34px] font-semibold text-ink">{box.title}</h1>
         <p className="mt-2 max-w-2xl text-lg text-fg-muted">{box.summary}</p>
         <p className="mt-4 text-sm text-fg-muted">
           Every month we make your box order and email you; you pay it with one
@@ -79,7 +79,14 @@ export function MonthlyBoxPage() {
           ))}
         </ol>
       </div>
-      <Card className="h-fit space-y-4 p-6 lg:sticky lg:top-36">
+      <Card className="h-fit space-y-4 p-6 lg:sticky lg:top-28">
+        <div className="-mx-2 -mt-2 overflow-hidden rounded-token-lg bg-tint">
+          <img
+            src={catalog.bundles.find((b) => b.slug.includes('pico'))?.image}
+            alt=""
+            className="aspect-[4/3] w-full object-contain p-4"
+          />
+        </div>
         <p className="text-3xl font-black">
           {money(box.price)}
           <span className="text-base font-medium text-fg-muted"> a month</span>

@@ -124,6 +124,50 @@ The data model and the flow of an order through the workflows:
 | Emails with the brand colours | Email (sandbox "Test Me" by default) |
 | Product photos (optional) | Files (your S3 bucket, keyless) |
 
+### Design notes
+
+The look follows **the storefront Electron was rebuilt from** (a real shop
+that left a hosted platform), with Electron's colours and electronics wording;
+none of that shop's name, texts, photos or prices are here:
+
+- the announcement bar; a header with the menu left, the **word mark in the
+  middle** and search / account / cart right; a soft footer with a wave;
+- Outfit for headings, Inter for text, generous white space, products on
+  **tinted image wells** with small badges, an uppercase brand line above the
+  name, the price bold;
+- the home page order: hero, the aisles as round tiles, a "not sure?" band,
+  **bundles by goal with image and text taking turns** (the shop's routines), a
+  dark trust bar, "how it works" in three steps, popular products with tabs;
+- the product page: picture left; right the aisle, the name, the price, the
+  options as **pills** (the chosen one dark, each with its price), a stock dot
+  with the delivery time, an offer box, a quantity stepper and **one wide buy
+  button with the price in it**, a 2 × 2 trust block, tabs;
+- checkout: **numbered sections** (your details, delivery, confirm), delivery
+  as four option cards (DPD / Omniva, locker / courier) with their price, a
+  locker search, and the order summary in a box on the right;
+- the cart drawer with a free-delivery bar.
+
+From **electronics shops** (patterns only, looked at anodas.lt, lemona.lt and
+senukai.lt; no text, images, logos or layouts copied):
+
+- a **mega menu** by aisle, and search that also finds a product code;
+- **spec filters with counts**: availability, brand, connectivity (Wi-Fi,
+  Bluetooth, Thread, Zigbee), logic voltage, interface (I²C, SPI, UART,
+  Qwiic…), programming (Arduino IDE, MicroPython, Linux…), memory (RAM), level;
+  chips for the chosen filters, sort, "showing n of m", grid / list;
+- on every card: the **product code**, two **key specs**, the **stock and
+  delivery time**, a **Compare** tick (up to three, side by side on /compare);
+- discount and "last n" badges; a **specs table** tab; **"frequently bought
+  together"** with "add all"; a **trust bar** (lockers, shipping time, returns,
+  warranty) and payment methods in the footer.
+
+Product pictures are **our own drawings in one studio style**: each part seen
+straight from above, the same scale, light and soft shadow, on a transparent
+background that sits on the tinted card (`npm run images`,
+`scripts/draw-products.mjs`). They are clean and consistent, with no logos,
+but they are drawings, not photos: put real photos in through each product's
+`image` field when you have them.
+
 ## Change it
 
 Ask your AI to change the files in `setup/norbix` and run `npm run setup` again:
@@ -173,7 +217,10 @@ Not real, on purpose:
   saved-card charging, so each month's box is an order the customer pays.
 - **The catalogue is a demo**: real product names and public specs, our own
   short descriptions, made-up but plausible prices and stock. The pictures are
-  drawings (`npm run images`), no shop photos and no logos.
+  studio-style drawings (`npm run images`), no shop photos and no logos.
+- **Shop policies on the pages** (ships in 1 working day, 14-day returns,
+  2-year warranty, order by 14:00) are example wording for a template: change
+  them to your own.
 - **Shop data**: the demo customers are fictional (example.com addresses).
 
 ### Norbix gaps found while building it

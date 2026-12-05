@@ -82,9 +82,9 @@ function SignIn() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
+    <div className="mx-auto max-w-md px-5 py-14">
       <Card className="p-6">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-[28px] font-semibold text-ink">
           {mode === 'register'
             ? 'Create an account'
             : mode === 'reset'
@@ -212,10 +212,10 @@ export function Account() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6 px-5 py-10 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-[34px] font-semibold text-ink">
             Hello, {me.firstName || me.displayName}
           </h1>
           <p className="text-sm text-fg-muted">{me.email}</p>
@@ -231,7 +231,9 @@ export function Account() {
         </Button>
       </div>
       <Card className="p-5">
-        <h2 className="text-lg font-semibold">Monthly learning kit box</h2>
+        <h2 className="text-xl font-semibold text-ink">
+          Monthly learning kit box
+        </h2>
         {subs.filter((s) => s.status !== 'cancelled').length === 0 ? (
           <p className="mt-2 text-sm text-fg-muted">
             No box yet.{' '}
@@ -284,7 +286,7 @@ export function Account() {
         )}
       </Card>
       <Card className="p-5">
-        <h2 className="mb-3 text-lg font-semibold">Your orders</h2>
+        <h2 className="mb-3 text-xl font-semibold text-ink">Your orders</h2>
         {!orders ? <Spinner /> : null}
         {orders && !orders.length ? (
           <p className="text-sm text-fg-muted">No orders yet.</p>
@@ -325,7 +327,12 @@ export function AccountOrder() {
       setError(e.message),
     );
   }, [id]);
-  if (error) return <Notice tone="error">{error}</Notice>;
+  if (error)
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16">
+        <Notice tone="error">{error}</Notice>
+      </div>
+    );
   if (!order) return <Spinner />;
   return (
     <OrderView_

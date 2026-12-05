@@ -1,32 +1,97 @@
-// An aisle (/c/:category) or the whole shop (/shop?q=…), with filters.
+// An aisle (/c/:category) or the whole shop (/shop?q=…).
+// The page head and the grid follow the storefront this shop was rebuilt
+// from; the filters follow electronics shops: stock, brand and spec filters
+// (connectivity, voltage, interface, language, memory) with counts, a
+// sort, grid / list, and "showing n of m".
 
+import { Dialog, DialogPanel } from '@headlessui/react';
 import { useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/Cards.tsx';
-import { inputClass, Spinner } from '../components/ui.tsx';
+import { Icon } from '../components/Icon.tsx';
+import { Breadcrumbs, Spinner } from '../components/ui.tsx';
+import { facetCounts, FACETS } from '../domain/facets.ts';
 import { levelLabel } from '../domain/format.ts';
 import type { Product } from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 
 const SORTS = {
-  featured: 'Featured',
+  featured: 'Most popular',
   'price-asc': 'Price: low to high',
   'price-desc': 'Price: high to low',
-  name: 'Name',
+  name: 'Name A–Z',
 };
 const minPrice = (p: Product) => Math.min(...p.variants.map((v) => v.price));
+const inStock = (p: Product) => p.variants.some((v) => (v.available ?? 0) > 0);
+
+type Picks = Record<string, string[]>;
+
+function Group({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="border-b border-border-token py-4">
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between text-sm font-semibold text-ink"
+      >
+        {title}
+        <Icon
+          name="chevron"
+          className={`h-4 w-4 transition ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open ? <div className="mt-3 space-y-2">{children}</div> : null}
+    </div>
+  );
+}
+
+function Check({
+  checked,
+  onChange,
+  label,
+  count,
+}: {
+  checked: boolean;
+  onChange: () => void;
+  label: string;
+  count: number;
+}) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 text-sm text-fg-muted hover:text-ink">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="h-4 w-4 accent-[var(--admin-ink)]"
+      />
+      <span className="flex-1">{label}</span>
+      <span className="text-xs text-fg-subtle">{count}</span>
+    </label>
+  );
+}
 
 export function Shop() {
   const { catalog } = useStore();
   const { category } = useParams();
   const [params] = useSearchParams();
-  const q = (params.get('q') ?? '').toLowerCase();
-  const [brands, setBrands] = useState<string[]>([]);
-  const [levels, setLevels] = useState<string[]>([]);
-  const [tags, setTags] = useState<string[]>([]);
-  const [inStock, setInStock] = useState(false);
-  const [maxPrice, setMaxPrice] = useState('');
+  const q = (params.get('q') ?? '').toLowerCase().trim();
+  const [picks, setPicks] = useState<Picks>({});
+  const [stockOnly, setStockOnly] = useState(false);
   const [sort, setSort] = useState<keyof typeof SORTS>('featured');
+  const [layout, setLayout] = useState<'grid' | 'list'>('grid');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [key, setKey] = useState(`${category}|${q}`);
+  if (key !== `${category}|${q}`) {
+    // Another aisle or search: start without filters.
+    setKey(`${category}|${q}`);
+    setPicks({});
+  }
 
   const aisle = catalog?.categories.find((c) => c.slug === category);
   const base = useMemo(
@@ -35,20 +100,31 @@ export function Shop() {
         (p) =>
           (!category || p.category === category) &&
           (!q ||
-            `${p.title} ${p.brand} ${p.summary} ${p.tags.join(' ')}`
+            `${p.title} ${p.brand} ${p.summary} ${p.tags.join(' ')} ${p.variants.map((v) => v.sku).join(' ')}`
               .toLowerCase()
               .includes(q)),
       ),
     [catalog, category, q],
   );
-  const facet = (pick: (p: Product) => string[]) =>
-    [...new Set(base.flatMap(pick))].sort();
+  if (!catalog) return <Spinner />;
+
+  const brands = [...new Set(base.map((p) => p.brand))].sort();
+  const matches = (p: Product, skip?: string) =>
+    (!stockOnly || inStock(p)) &&
+    (skip === 'brand' ||
+      !picks.brand?.length ||
+      picks.brand.includes(p.brand)) &&
+    (skip === 'level' ||
+      !picks.level?.length ||
+      picks.level.includes(p.level)) &&
+    FACETS.every(
+      (f) =>
+        f.key === skip ||
+        !picks[f.key]?.length ||
+        f.values(p).some((v) => picks[f.key].includes(v)),
+    );
   const shown = base
-    .filter((p) => !brands.length || brands.includes(p.brand))
-    .filter((p) => !levels.length || levels.includes(p.level))
-    .filter((p) => !tags.length || tags.every((t) => p.tags.includes(t)))
-    .filter((p) => !inStock || p.variants.some((v) => (v.available ?? 0) > 0))
-    .filter((p) => !maxPrice || minPrice(p) <= Number(maxPrice) * 100)
+    .filter((p) => matches(p))
     .sort((a, b) =>
       sort === 'price-asc'
         ? minPrice(a) - minPrice(b)
@@ -58,137 +134,198 @@ export function Shop() {
             ? a.title.localeCompare(b.title)
             : Number(b.featured) - Number(a.featured),
     );
-  if (!catalog) return <Spinner />;
-
-  const toggle = (list: string[], set: (v: string[]) => void, value: string) =>
-    set(
-      list.includes(value) ? list.filter((x) => x !== value) : [...list, value],
-    );
-  const Check = ({
-    list,
-    set,
-    value,
-    label,
-  }: {
-    list: string[];
-    set: (v: string[]) => void;
-    value: string;
-    label: string;
-  }) => (
-    <label className="flex items-center gap-2 py-0.5 text-sm">
-      <input
-        type="checkbox"
-        checked={list.includes(value)}
-        onChange={() => toggle(list, set, value)}
-        className="accent-[var(--admin-primary)]"
-      />
-      {label}
-    </label>
+  const toggle = (group: string, value: string) =>
+    setPicks((p) => ({
+      ...p,
+      [group]: p[group]?.includes(value)
+        ? p[group].filter((v) => v !== value)
+        : [...(p[group] ?? []), value],
+    }));
+  const chosen = Object.entries(picks).flatMap(([g, values]) =>
+    values.map((v) => [g, v]),
   );
 
-  return (
+  const filters = (
     <div>
-      <nav className="mb-2 text-sm text-fg-subtle">
-        <Link to="/" className="hover:text-brand">
-          Home
-        </Link>{' '}
-        / {aisle?.title ?? (q ? `Search “${q}”` : 'All products')}
-      </nav>
-      <h1 className="text-3xl font-bold">
-        {aisle?.title ?? (q ? `Search results for “${q}”` : 'All products')}
+      <Group title="Availability">
+        <Check
+          checked={stockOnly}
+          onChange={() => setStockOnly(!stockOnly)}
+          label="In stock, ships in 1 working day"
+          count={base.filter(inStock).length}
+        />
+      </Group>
+      <Group title="Brand">
+        {brands.map((b) => (
+          <Check
+            key={b}
+            checked={!!picks.brand?.includes(b)}
+            onChange={() => toggle('brand', b)}
+            label={b}
+            count={
+              base.filter((p) => p.brand === b && matches(p, 'brand')).length
+            }
+          />
+        ))}
+      </Group>
+      {facetCounts(base).map((f) => (
+        <Group key={f.key} title={f.title}>
+          {f.options.map((o) => (
+            <Check
+              key={o.value}
+              checked={!!picks[f.key]?.includes(o.value)}
+              onChange={() => toggle(f.key, o.value)}
+              label={o.label}
+              count={
+                base.filter(
+                  (p) => f.values(p).includes(o.value) && matches(p, f.key),
+                ).length
+              }
+            />
+          ))}
+        </Group>
+      ))}
+      <Group title="Level">
+        {(['beginner', 'intermediate', 'advanced'] as const).map((l) => (
+          <Check
+            key={l}
+            checked={!!picks.level?.includes(l)}
+            onChange={() => toggle('level', l)}
+            label={levelLabel[l]}
+            count={
+              base.filter((p) => p.level === l && matches(p, 'level')).length
+            }
+          />
+        ))}
+      </Group>
+    </div>
+  );
+
+  const title = aisle?.title ?? (q ? `Results for “${q}”` : 'All products');
+  return (
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <Breadcrumbs items={[['Home', '/'], [title]]} />
+      <h1 className="text-[34px] font-semibold leading-tight text-ink sm:text-[40px]">
+        {title}
       </h1>
-      {aisle ? (
-        <p className="mt-1 max-w-3xl text-fg-muted">{aisle.blurb}</p>
-      ) : null}
-      <div className="mt-6 grid gap-6 lg:grid-cols-[230px_1fr]">
-        <aside className="space-y-5 rounded-token-lg border border-border-token bg-surface p-4 text-sm lg:self-start">
-          <div>
-            <p className="mb-1 font-semibold">Brand</p>
-            {facet((p) => [p.brand]).map((b) => (
-              <Check
-                key={b}
-                list={brands}
-                set={setBrands}
-                value={b}
-                label={b}
-              />
-            ))}
-          </div>
-          <div>
-            <p className="mb-1 font-semibold">Level</p>
-            {['beginner', 'intermediate', 'advanced'].map((l) => (
-              <Check
-                key={l}
-                list={levels}
-                set={setLevels}
-                value={l}
-                label={levelLabel[l]}
-              />
-            ))}
-          </div>
-          <div>
-            <p className="mb-1 font-semibold">Features</p>
-            <div className="flex flex-wrap gap-1.5">
-              {facet((p) => p.tags)
-                .slice(0, 18)
-                .map((t) => (
+      <p className="mt-2 max-w-2xl text-fg-muted">
+        {aisle?.blurb ?? `${base.length} products`}
+      </p>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[250px_1fr]">
+        <aside className="hidden lg:block">{filters}</aside>
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-token pb-4">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setFiltersOpen(true)}
+                className="inline-flex h-10 items-center gap-2 rounded-token px-4 text-sm font-semibold text-ink ring-1 ring-inset ring-border-token lg:hidden"
+              >
+                <Icon name="filter" className="h-4 w-4" /> Filters
+              </button>
+              <span className="text-sm text-fg-muted">
+                Showing <strong className="text-ink">{shown.length}</strong> of{' '}
+                {base.length}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="Sort"
+                className="h-10 rounded-token border border-border-token bg-white px-3 text-sm text-ink"
+                value={sort}
+                onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
+              >
+                {Object.entries(SORTS).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+              <div className="hidden overflow-hidden rounded-token ring-1 ring-inset ring-border-token sm:flex">
+                {(['grid', 'list'] as const).map((l) => (
                   <button
-                    key={t}
-                    onClick={() => toggle(tags, setTags, t)}
-                    className={`rounded-full px-2.5 py-1 text-xs ring-1 ring-inset ${tags.includes(t) ? 'bg-brand text-white ring-brand' : 'ring-border-token hover:bg-slate-50'}`}
+                    key={l}
+                    onClick={() => setLayout(l)}
+                    aria-label={`${l} view`}
+                    aria-pressed={layout === l}
+                    className={`grid h-10 w-10 place-items-center ${layout === l ? 'bg-ink text-white' : 'text-fg-muted hover:text-ink'}`}
                   >
-                    {t}
+                    <Icon name={l} className="h-4 w-4" />
                   </button>
                 ))}
+              </div>
             </div>
           </div>
-          <div>
-            <p className="mb-1 font-semibold">Price up to (€)</p>
-            <input
-              className={inputClass}
-              inputMode="numeric"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value.replace(/\D/g, ''))}
-              placeholder="any"
-            />
-          </div>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={inStock}
-              onChange={(e) => setInStock(e.target.checked)}
-            />{' '}
-            In stock only
-          </label>
-        </aside>
-        <div>
-          <div className="mb-4 flex items-center justify-between gap-2 text-sm">
-            <span className="text-fg-muted">{shown.length} products</span>
-            <select
-              aria-label="Sort"
-              className={`${inputClass} w-auto`}
-              value={sort}
-              onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
-            >
-              {Object.entries(SORTS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
+          {chosen.length ? (
+            <div className="flex flex-wrap gap-2 pt-4">
+              {chosen.map(([g, v]) => (
+                <button
+                  key={g + v}
+                  onClick={() => toggle(g, v)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-xs font-medium text-ink"
+                >
+                  {FACETS.find((f) => f.key === g)?.options.find(
+                    (o) => o.value === v,
+                  )?.label ??
+                    levelLabel[v] ??
+                    v}{' '}
+                  <Icon name="close" className="h-3 w-3" />
+                </button>
               ))}
-            </select>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <button
+                onClick={() => setPicks({})}
+                className="text-xs font-medium text-fg-muted underline"
+              >
+                Clear all
+              </button>
+            </div>
+          ) : null}
+          <div
+            className={
+              layout === 'grid'
+                ? 'mt-8 grid grid-cols-2 gap-x-5 gap-y-10 xl:grid-cols-3'
+                : 'mt-2'
+            }
+          >
             {shown.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={p.slug} product={p} layout={layout} />
             ))}
           </div>
           {!shown.length ? (
-            <p className="py-16 text-center text-fg-subtle">
+            <p className="py-20 text-center text-fg-muted">
               Nothing matches these filters.
             </p>
           ) : null}
         </div>
       </div>
+
+      <Dialog
+        open={filtersOpen}
+        onClose={setFiltersOpen}
+        className="relative z-50 lg:hidden"
+      >
+        <div className="fixed inset-0 bg-ink/40" aria-hidden="true" />
+        <DialogPanel className="fixed inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-white px-6 pb-24 pt-6">
+          <div className="flex items-center justify-between">
+            <p className="font-display text-xl font-semibold text-ink">
+              Filters
+            </p>
+            <button
+              onClick={() => setFiltersOpen(false)}
+              aria-label="Close filters"
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          {filters}
+          <button
+            onClick={() => setFiltersOpen(false)}
+            className="fixed bottom-4 left-6 right-[calc(14%+1.5rem)] h-12 max-w-[calc(24rem-3rem)] rounded-token bg-ink font-semibold text-white"
+          >
+            Show {shown.length} products
+          </button>
+        </DialogPanel>
+      </Dialog>
     </div>
   );
 }

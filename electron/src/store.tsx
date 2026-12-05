@@ -47,6 +47,9 @@ interface Store {
   clearCart: () => void;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
+  /** Products to compare side by side (up to 3, by slug). */
+  compare: string[];
+  toggleCompare: (slug: string) => void;
 }
 
 const KEY = 'electron-cart-v1';
@@ -76,6 +79,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me>({ signedIn: false });
   const [cart, setCartState] = useState<Cart>(readCart);
   const [cartOpen, setCartOpen] = useState(false);
+  const [compare, setCompare] = useState<string[]>(() => {
+    try {
+      const list = JSON.parse(
+        localStorage.getItem('electron-compare-v1') ?? '[]',
+      );
+      return Array.isArray(list)
+        ? list.filter((x) => typeof x === 'string').slice(0, 3)
+        : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem('electron-compare-v1', JSON.stringify(compare));
+  }, [compare]);
 
   const reloadCatalog = useCallback(async () => {
     try {
@@ -175,6 +193,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCartState({ lines: [], coupon: '', giftDeclined: false }),
     cartOpen,
     setCartOpen,
+    compare,
+    toggleCompare: (slug) =>
+      setCompare((list) =>
+        list.includes(slug)
+          ? list.filter((s) => s !== slug)
+          : [...list, slug].slice(-3),
+      ),
   };
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

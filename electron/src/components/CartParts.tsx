@@ -27,14 +27,16 @@ export function CartLines({
   return (
     <ul className="divide-y divide-border-token">
       {quote.lines.map((line) => (
-        <li key={line.key} className="flex gap-3 py-3">
+        <li key={line.key} className="flex gap-4 py-4">
           <img
             src={image(line.sku, line.bundle)}
             alt=""
-            className={`${compact ? 'h-14 w-16' : 'h-20 w-24'} shrink-0 rounded-token object-cover`}
+            className={`${compact ? 'h-16 w-16' : 'h-24 w-24'} shrink-0 rounded-token bg-tint object-contain p-1`}
           />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold leading-snug">{line.title}</p>
+            <p className="text-[15px] font-medium leading-snug text-ink">
+              {line.title}
+            </p>
             <p className="text-xs text-fg-subtle">{line.variantTitle}</p>
             {line.type === 'gift' ? (
               !readOnly && (
@@ -50,6 +52,7 @@ export function CartLines({
             ) : (
               <div className="mt-2">
                 <QuantityInput
+                  small
                   value={line.quantity}
                   onChange={(n) =>
                     setQuantity(
@@ -128,7 +131,7 @@ export function Totals({
             : 'Free'}
         </dd>
       </div>
-      <div className="flex justify-between border-t border-border-token pt-2 text-base font-bold">
+      <div className="flex justify-between border-t border-border-token pt-3 font-display text-lg font-semibold text-ink">
         <dt>Total</dt>
         <dd>{money(quote.total)}</dd>
       </div>
