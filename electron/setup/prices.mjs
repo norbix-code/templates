@@ -2,7 +2,8 @@
 //
 //   npm run prices                       read the market, set prices (prints a table of changes)
 //   npm run prices -- --dry-run          show what would change, change nothing
-//   npm run prices -- --import a.json b.json …
+//   npm run prices -- --import a.json b.json …   add research (a SKU researched
+//                                              again replaces its old rows)
 //                                        load competitor / supplier research (JSON from a
 //                                        person or an AI tool) into setup/seed/market-prices.json
 //                                        and, when PRICE_TRACKER_PROJECT_ID is set, into the
@@ -20,7 +21,7 @@
 // minimum margin. A clone listing never sets the cost of an original board.
 // What changed is written on each variant (price, cost, competitor, note).
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   DEFINITION,
@@ -90,16 +91,23 @@ function importResearch(files) {
       else competitors.push({ ...o, checkedAt: data.checkedAt });
     }
   }
+  // The research adds to the market file: a SKU researched again loses its
+  // old rows, every other SKU keeps them. Only the new rows go to the tracker.
+  const researched = new Set([...competitors, ...suppliers].map((o) => o.sku));
+  const before = existsSync(MARKET_FILE)
+    ? JSON.parse(readFileSync(MARKET_FILE, 'utf8'))
+    : { competitors: [], suppliers: [] };
+  const keep = (rows) => rows.filter((o) => !researched.has(o.sku));
   const market = {
     checkedAt: new Date().toISOString().slice(0, 10),
-    competitors,
-    suppliers,
+    competitors: [...keep(before.competitors), ...competitors],
+    suppliers: [...keep(before.suppliers), ...suppliers],
   };
   if (!DRY) writeFileSync(MARKET_FILE, JSON.stringify(market, null, 1) + '\n');
   console.log(
-    `Market file: ${competitors.length} competitor offers, ${suppliers.length} supplier listings ${DRY ? '(dry run, not written)' : `→ ${MARKET_FILE}`}`,
+    `Market file: ${competitors.length} competitor offers and ${suppliers.length} supplier listings for ${researched.size} SKUs added; ${market.competitors.length} + ${market.suppliers.length} in all ${DRY ? '(dry run, not written)' : `→ ${MARKET_FILE}`}`,
   );
-  if (tracker) pushToTracker(market);
+  if (tracker) pushToTracker({ competitors, suppliers });
 }
 
 /** The term ids of the Price Tracker's pick lists, by taxonomy and term name. */

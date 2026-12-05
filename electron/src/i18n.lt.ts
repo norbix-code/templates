@@ -409,4 +409,69 @@ export const LT: Record<string, string> = {
   'This page does not exist.': 'Tokio puslapio nėra.',
   'Loading…': 'Įkeliama…',
   'Not found.': 'Nerasta.',
+  'Learn to solder': 'Išmokite lituoti',
+  Solder: 'Lituokite',
+  'An iron, solder and a first kit: a radio, a dice, a clock, a robot. Every kit is a lesson you finish in an evening.':
+    'Lituoklis, lydmetalis ir pirmasis rinkinys: radijas, kauliukas, laikrodis, robotas. Kiekvienas rinkinys – pamoka, kurią baigsite per vakarą.',
+  '3D print your parts': 'Spausdinkite detales 3D',
+  Print: 'Spausdinkite',
+  'Printers, filament and the small things that make a print a product: heat-set inserts, magnets, screws.':
+    'Spausdintuvai, filamentas ir smulkmenos, kurios spaudinį paverčia daiktu: įlydomos įvorės, magnetai, varžtai.',
+  'Build projects': 'Kurkite projektus',
+  Build: 'Kurkite',
+  'Boards, sensors, motors and modules for the garden, the garage, the sauna and your wrist, with a printed case.':
+    'Plokštės, jutikliai, varikliai ir moduliai sodui, garažui, pirčiai ir riešui – su atspausdintu korpusu.',
+  Basics: 'Pagrindai',
+  Robots: 'Robotai',
+  Garden: 'Sodas',
+  Garage: 'Garažas',
+  Wearables: 'Dėvimi',
+  Gifts: 'Dovanos',
+  'about {n} h': 'apie {n} val.',
+  'about {n} min': 'apie {n} min.',
+  'Projects and guides': 'Projektai ir gidai',
+  Projects: 'Projektai',
+  'Learn to solder, print the parts, build the thing. Every guide ends with its parts list, so you can start tonight.':
+    'Išmokite lituoti, atsispausdinkite detales, sukurkite daiktą. Kiekvieno gido gale – dalių sąrašas, tad pradėti galite jau šįvakar.',
+  'No guides here yet.': 'Čia gidų dar nėra.',
+  'What you need': 'Ko reikės',
+  'Add all to cart': 'Viską į krepšelį',
+  'Add the {n} in stock': 'Įdėti {n}, kurie yra sandėlyje',
+  'Already have some of it? Add only what you are missing.':
+    'Dalį jau turite? Įsidėkite tik tai, ko trūksta.',
+  'Or take the bundle': 'Arba imkite rinkinį',
+  'Your next project': 'Kitas jūsų projektas',
+  '{n} guides': 'Gidų: {n}',
+  'All {n} guides': 'Visi gidai ({n})',
+  'Solder · 3D print · Build': 'Litavimas · 3D spausdinimas · Kūryba',
+  'Make things with your hands.': 'Kurkite savo rankomis.',
+  'Learn to solder on a kit that becomes a radio. Print a case that fits. Put an ESP32 inside and make it useful in the garden, the garage or the sauna. Guides, parts and tools in one place.':
+    'Išmokite lituoti su rinkiniu, kuris tampa radiju. Atsispausdinkite tinkantį korpusą. Įdėkite į jį ESP32 ir pritaikykite sode, garaže ar pirtyje. Gidai, dalys ir įrankiai vienoje vietoje.',
+  'Pick a project': 'Išsirinkite projektą',
+  'Never soldered? Start here': 'Niekada nelitavote? Pradėkite čia',
+  'Project of the week': 'Savaitės projektas',
+  'Three skills, one workbench': 'Trys įgūdžiai, vienas darbastalis',
+  'Most projects need all three. Start with the one you are missing.':
+    'Daugumai projektų reikia visų trijų. Pradėkite nuo to, kurio trūksta.',
+  'First guide': 'Pirmasis gidas',
+  'Every guide ends with its parts list, so you can start tonight.':
+    'Kiekvieno gido gale – dalių sąrašas, tad pradėti galite jau šįvakar.',
+  'Everything for one project in one parcel, cheaper than the parts one by one.':
+    'Viskas vienam projektui viename siuntinyje – pigiau nei dalys po vieną.',
+  'Print the parts': 'Atsispausdinkite detales',
+  'Start with a practice board, then a kit that becomes a radio, a dice or a clock. One evening each.':
+    'Pradėkite nuo treniruočių plokštės, tada – rinkinys, kuris tampa radiju, kauliuku ar laikrodžiu. Po vieną vakarą.',
+  'A case, a bracket, a strap: a 3D printer turns a bare board into a thing you can use.':
+    'Korpusas, laikiklis, dirželis: 3D spausdintuvas pliką plokštę paverčia naudojamu daiktu.',
+  'Build the project': 'Sukurkite projektą',
+  'Follow a guide for the garden, the garage, the sauna or your wrist. Its parts list goes to the cart in one click.':
+    'Sekite gidą sodui, garažui, pirčiai ar riešui. Jo dalių sąrašas į krepšelį keliauja vienu paspaudimu.',
+  'At home': 'Namams',
+  'This post does not exist.': 'Tokio įrašo nėra.',
+  'Learn to solder, 3D print your parts, build the project: tools, kits, boards and guides for people who make things.':
+    'Išmokite lituoti, atsispausdinkite detales, sukurkite projektą: įrankiai, rinkiniai, plokštės ir gidai tiems, kas kuria savo rankomis.',
+  'Not sure where to start?': 'Nežinote, nuo ko pradėti?',
+  'Solder-it-yourself kits': 'Litavimo rinkiniai',
+  '3D printers': '3D spausdintuvai',
+  Filament: 'Filamentai',
 };

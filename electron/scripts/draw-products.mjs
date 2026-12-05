@@ -9,6 +9,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { MAKER_PARTS } from './draw-maker.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(
@@ -527,6 +528,7 @@ const SPECIAL = [
   [/ds18b20|probe/, 'sensor-probe'],
   [/line|tcrt/, 'sensor-line'],
   [/dht22/, 'sensor-dht'],
+  [/reed|mc38/, 'sensor-reed'],
 ];
 
 function draw(kindIn, seed) {
@@ -535,7 +537,9 @@ function draw(kindIn, seed) {
       ? (SPECIAL.find(([re]) => re.test(seed))?.[1] ?? kindIn)
       : kindIn;
   const r = seeded(seed);
-  const body = (BOARDS[kind] ?? PARTS[kind] ?? BOARDS['board-uno'])(r);
+  const body = MAKER_PARTS[kind]
+    ? MAKER_PARTS[kind](seed)
+    : (BOARDS[kind] ?? PARTS[kind] ?? BOARDS['board-uno'])(r);
   // Small parts are drawn a little larger, so every card reads at a glance.
   const zoom =
     {
@@ -559,7 +563,10 @@ mkdirSync(path.join(ROOT, 'public/bundles'), { recursive: true });
 for (const p of catalog.products)
   writeFileSync(
     path.join(ROOT, 'public/products', `${p.slug}.svg`),
-    draw(p.kind, p.slug),
+    draw(
+      p.kind,
+      p.kind === 'spool' ? `${p.slug}|${p.variants[0]?.title ?? ''}` : p.slug,
+    ),
   );
 
 // A bundle: its first three different parts, arranged like a flat-lay.

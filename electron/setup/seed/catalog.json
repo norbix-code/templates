@@ -85,6 +85,60 @@
         "title": "Priedai",
         "blurb": "Maitinimo šaltiniai, dėklai, atminties kortelės, laidai, komponentai ir įrankiai."
       }
+    },
+    {
+      "slug": "soldering",
+      "title": "Soldering",
+      "blurb": "Irons, solder, flux and the tools around them: everything for your first joint and your hundredth.",
+      "lt": {
+        "title": "Litavimas",
+        "blurb": "Lituokliai, lydmetalis, fliusas ir įrankiai aplink juos: viskas pirmajai ir šimtajai jungčiai."
+      }
+    },
+    {
+      "slug": "solder-kits",
+      "title": "Solder-it-yourself kits",
+      "blurb": "Kits you solder from loose parts: a radio, a dice, a clock, a robot, a watch. Each one teaches a new skill.",
+      "lt": {
+        "title": "Litavimo rinkiniai",
+        "blurb": "Rinkiniai, kuriuos sulituojate iš atskirų dalių: radijas, kauliukas, laikrodis, robotas, rankinis laikrodis. Kiekvienas išmoko naujo įgūdžio."
+      }
+    },
+    {
+      "slug": "3d-printers",
+      "title": "3D printers",
+      "blurb": "Printers that make cases, brackets and parts for your projects, from a first desk printer to an enclosed one for PETG.",
+      "lt": {
+        "title": "3D spausdintuvai",
+        "blurb": "Spausdintuvai korpusams, laikikliams ir detalėms jūsų projektams – nuo pirmojo stalinio iki uždaro, tinkamo PETG."
+      }
+    },
+    {
+      "slug": "filaments",
+      "title": "Filament",
+      "blurb": "PLA for indoor parts, PETG for heat and sun, TPU for straps and grips. 1.75 mm, 1 kg spools.",
+      "lt": {
+        "title": "Filamentai",
+        "blurb": "PLA detalėms viduje, PETG karščiui ir saulei, TPU dirželiams ir rankenoms. 1,75 mm, 1 kg ritės."
+      }
+    },
+    {
+      "slug": "3d-printing-accessories",
+      "title": "3D printing accessories",
+      "blurb": "Heat-set inserts, magnets, screws, build plates and a dryer: the small things that turn a print into a product.",
+      "lt": {
+        "title": "3D spausdinimo priedai",
+        "blurb": "Įlydomos įvorės, magnetai, varžtai, spausdinimo plokštės ir džiovyklė: smulkmenos, kurios spaudinį paverčia gaminiu."
+      }
+    },
+    {
+      "slug": "modules",
+      "title": "Modules and displays",
+      "blurb": "Displays, LED strips, relays, pumps and valves: the parts that show, light up and switch things in a project.",
+      "lt": {
+        "title": "Moduliai ir ekranai",
+        "blurb": "Ekranai, LED juostos, relės, pompos ir vožtuvai: dalys, kurios projekte rodo, šviečia ir perjungia."
+      }
     }
   ],
   "products": [
@@ -2866,7 +2920,7 @@
       "slug": "soldering-starter-kit",
       "title": "Adjustable Soldering Starter Kit 60 W",
       "brand": "Generic",
-      "category": "accessories",
+      "category": "soldering",
       "kind": "tool",
       "level": "beginner",
       "featured": false,
@@ -2998,9 +3052,2566 @@
           "Surinkta, litavimo nereikia"
         ]
       }
+    },
+    {
+      "slug": "bambu-lab-a1-mini",
+      "title": "Bambu Lab A1 mini",
+      "brand": "Bambu Lab",
+      "category": "3d-printers",
+      "kind": "printer-bed",
+      "level": "beginner",
+      "featured": true,
+      "tags": [
+        "3d-printer",
+        "multicolour",
+        "wifi",
+        "auto-calibration",
+        "beginner"
+      ],
+      "summary": "Small, quiet printer that sets itself up; add AMS lite for prints in up to four colours.",
+      "description": "The A1 mini levels its bed and tunes itself, so your first print can start within the hour. It is the right size for enclosures, knobs, brackets and cases for your electronics projects. Choose the combo with AMS lite to print up to four colours in one part.",
+      "specs": [
+        "Build volume 180 × 180 × 180 mm",
+        "Open bed-slinger frame, auto bed levelling",
+        "Hotend up to 300 °C, quick-swap 0.4 mm nozzle",
+        "Best with PLA, PETG and TPU",
+        "Wi-Fi, Bambu Handy app and Bambu Studio",
+        "AMS lite (combo): up to 4 colours"
+      ],
+      "image": "/products/bambu-lab-a1-mini.svg",
+      "sort": 60,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-A1MINI",
+          "price": 21290,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        },
+        {
+          "title": "Combo with AMS lite",
+          "sku": "EL-P3D-A1MINI-COMBO",
+          "price": 35090,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Rinkinys su AMS lite"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab A1 mini",
+        "summary": "Mažas, tylus spausdintuvas, kuris susiderina pats; su AMS lite spausdina iki keturių spalvų.",
+        "description": "A1 mini pats išlygina pagrindą ir susikalibruoja, tad pirmąjį modelį galite spausdinti jau per valandą. Jo dydžio pakanka korpusams, rankenėlėms, laikikliams ir dėžutėms jūsų elektronikos projektams. Rinkinys su AMS lite leidžia vienoje detalėje naudoti iki keturių spalvų.",
+        "specs": [
+          "Spausdinimo tūris 180 × 180 × 180 mm",
+          "Atviras rėmas su judančiu pagrindu, automatinis pagrindo lyginimas",
+          "Karštasis galas iki 300 °C, greitai keičiamas 0.4 mm antgalis",
+          "Geriausiai tinka PLA, PETG ir TPU",
+          "Wi-Fi, Bambu Handy programėlė ir Bambu Studio",
+          "AMS lite (rinkinyje): iki 4 spalvų"
+        ]
+      }
+    },
+    {
+      "slug": "bambu-lab-a1",
+      "title": "Bambu Lab A1",
+      "brand": "Bambu Lab",
+      "category": "3d-printers",
+      "kind": "printer-bed",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "3d-printer",
+        "multicolour",
+        "wifi",
+        "auto-calibration",
+        "256mm"
+      ],
+      "summary": "Full-size open printer with automatic calibration and optional four-colour AMS lite.",
+      "description": "The A1 has the same easy setup as the A1 mini but a much larger bed, so bigger enclosures, robot chassis and long parts fit in one piece. Calibration runs on its own before each print. Add AMS lite for up to four colours.",
+      "specs": [
+        "Build volume 256 × 256 × 256 mm",
+        "Open bed-slinger frame, auto bed levelling",
+        "Hotend up to 300 °C, quick-swap 0.4 mm nozzle",
+        "Best with PLA, PETG and TPU",
+        "Wi-Fi, Bambu Handy app and Bambu Studio",
+        "AMS lite (combo): up to 4 colours"
+      ],
+      "image": "/products/bambu-lab-a1.svg",
+      "sort": 61,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-A1",
+          "price": 28190,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        },
+        {
+          "title": "Combo with AMS lite",
+          "sku": "EL-P3D-A1-COMBO",
+          "price": 43590,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Rinkinys su AMS lite"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab A1",
+        "summary": "Didelis atviras spausdintuvas su automatine kalibracija ir pasirenkamu keturių spalvų AMS lite.",
+        "description": "A1 paruošiamas taip pat paprastai kaip A1 mini, tik jo pagrindas gerokai didesnis, todėl dideli korpusai, robotų važiuoklės ir ilgos detalės telpa vientisos. Prieš kiekvieną spausdinimą kalibracija atliekama savaime. Su AMS lite galima spausdinti iki keturių spalvų.",
+        "specs": [
+          "Spausdinimo tūris 256 × 256 × 256 mm",
+          "Atviras rėmas su judančiu pagrindu, automatinis pagrindo lyginimas",
+          "Karštasis galas iki 300 °C, greitai keičiamas 0.4 mm antgalis",
+          "Geriausiai tinka PLA, PETG ir TPU",
+          "Wi-Fi, Bambu Handy programėlė ir Bambu Studio",
+          "AMS lite (rinkinyje): iki 4 spalvų"
+        ]
+      }
+    },
+    {
+      "slug": "bambu-lab-p1s",
+      "title": "Bambu Lab P1S",
+      "brand": "Bambu Lab",
+      "category": "3d-printers",
+      "kind": "printer-box",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["3d-printer", "enclosed", "corexy", "abs", "multicolour"],
+      "summary": "Enclosed CoreXY printer for PLA, PETG and also ABS and ASA; AMS combo adds four colours.",
+      "description": "The closed chamber keeps heat in, so you can print ABS and ASA for parts that sit in the sun or near warm electronics. It is fast and needs little tuning, a good step up when an open printer starts to limit your projects. The combo adds an AMS for four colours or automatic spool switching.",
+      "specs": [
+        "Build volume 256 × 256 × 256 mm",
+        "Enclosed CoreXY frame with chamber fan",
+        "Hotend up to 300 °C, heated bed up to 100 °C",
+        "PLA, PETG, TPU, ABS, ASA",
+        "Wi-Fi, built-in camera",
+        "AMS (combo): 4 colours, up to 16 with more units"
+      ],
+      "image": "/products/bambu-lab-p1s.svg",
+      "sort": 62,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-P1S",
+          "price": 41190,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        },
+        {
+          "title": "Combo with AMS",
+          "sku": "EL-P3D-P1S-COMBO",
+          "price": 55790,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Rinkinys su AMS"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab P1S",
+        "summary": "Uždaras CoreXY spausdintuvas PLA, PETG, taip pat ABS ir ASA; su AMS – keturios spalvos.",
+        "description": "Uždara kamera išlaiko šilumą, todėl galite spausdinti ABS ir ASA detales, kurios bus saulėje ar šalia šylančios elektronikos. Jis greitas ir beveik nereikalauja derinimo – geras kitas žingsnis, kai atviro spausdintuvo nebeužtenka. Rinkinyje esantis AMS leidžia naudoti keturias spalvas arba automatiškai keisti ritę.",
+        "specs": [
+          "Spausdinimo tūris 256 × 256 × 256 mm",
+          "Uždaras CoreXY rėmas su kameros ventiliatoriumi",
+          "Karštasis galas iki 300 °C, šildomas pagrindas iki 100 °C",
+          "PLA, PETG, TPU, ABS, ASA",
+          "Wi-Fi, integruota kamera",
+          "AMS (rinkinyje): 4 spalvos, su daugiau blokų – iki 16"
+        ]
+      }
+    },
+    {
+      "slug": "creality-ender-3-v3-se",
+      "title": "Creality Ender-3 V3 SE",
+      "brand": "Creality",
+      "category": "3d-printers",
+      "kind": "printer-bed",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "3d-printer",
+        "budget",
+        "auto-levelling",
+        "open-frame",
+        "sd-card"
+      ],
+      "summary": "Low-cost printer with auto levelling and a direct-drive extruder, assembled in about 20 minutes.",
+      "description": "A sensible first printer if you want to learn how a 3D printer works: you bolt the frame together yourself and see every part. The CR Touch sensor levels the bed for you, and the direct-drive extruder handles flexible TPU as well as PLA and PETG. Files go in by SD card; there is no Wi-Fi.",
+      "specs": [
+        "Build volume 220 × 220 × 250 mm",
+        "CR Touch auto bed levelling",
+        "Sprite direct-drive extruder",
+        "Hotend up to 260 °C, heated bed up to 100 °C",
+        "SD card file transfer, no Wi-Fi"
+      ],
+      "image": "/products/creality-ender-3-v3-se.svg",
+      "sort": 63,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-ENDER3V3SE",
+          "price": 16590,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        }
+      ],
+      "lt": {
+        "title": "Creality Ender-3 V3 SE",
+        "summary": "Nebrangus spausdintuvas su automatiniu lyginimu ir tiesioginiu ekstruderiu, surenkamas per ~20 min.",
+        "description": "Geras pirmasis spausdintuvas norintiems suprasti, kaip veikia 3D spausdintuvas: rėmą susisukate patys ir matote kiekvieną dalį. CR Touch jutiklis pagrindą išlygina už jus, o tiesioginis ekstruderis spausdina ne tik PLA ir PETG, bet ir lankstų TPU. Failai įkeliami per SD kortelę, Wi-Fi nėra.",
+        "specs": [
+          "Spausdinimo tūris 220 × 220 × 250 mm",
+          "CR Touch automatinis pagrindo lyginimas",
+          "Sprite tiesioginis ekstruderis",
+          "Karštasis galas iki 260 °C, šildomas pagrindas iki 100 °C",
+          "Failai per SD kortelę, be Wi-Fi"
+        ]
+      }
+    },
+    {
+      "slug": "creality-k1c",
+      "title": "Creality K1C",
+      "brand": "Creality",
+      "category": "3d-printers",
+      "kind": "printer-box",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["3d-printer", "enclosed", "corexy", "carbon-fibre", "wifi"],
+      "summary": "Enclosed, fast CoreXY printer with a hardened nozzle for carbon-fibre filaments.",
+      "description": "The K1C arrives assembled and prints quickly inside a closed case, which helps with ABS and keeps dust out. Its hardened steel nozzle copes with abrasive carbon-fibre filaments, good for stiff brackets and mounts. An AI camera lets you watch prints from your phone.",
+      "specs": [
+        "Build volume 220 × 220 × 250 mm",
+        "Enclosed CoreXY frame, auto levelling",
+        "Hardened steel nozzle, hotend up to 300 °C",
+        "PLA, PETG, TPU, ABS and carbon-fibre blends",
+        "Wi-Fi, AI camera, Creality Print"
+      ],
+      "image": "/products/creality-k1c.svg",
+      "sort": 64,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-K1C",
+          "price": 33090,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        }
+      ],
+      "lt": {
+        "title": "Creality K1C",
+        "summary": "Uždaras greitas CoreXY spausdintuvas su grūdintu antgaliu anglies pluošto filamentams.",
+        "description": "K1C atkeliauja surinktas ir greitai spausdina uždarame korpuse – tai padeda su ABS ir saugo nuo dulkių. Grūdinto plieno antgalis atlaiko abrazyvinius anglies pluošto filamentus, tinkamus standiems laikikliams ir tvirtinimams. Su DI kamera spausdinimą galite stebėti telefone.",
+        "specs": [
+          "Spausdinimo tūris 220 × 220 × 250 mm",
+          "Uždaras CoreXY rėmas, automatinis lyginimas",
+          "Grūdinto plieno antgalis, karštasis galas iki 300 °C",
+          "PLA, PETG, TPU, ABS ir anglies pluošto mišiniai",
+          "Wi-Fi, DI kamera, Creality Print"
+        ]
+      }
+    },
+    {
+      "slug": "elegoo-centauri-carbon",
+      "title": "ELEGOO Centauri Carbon",
+      "brand": "ELEGOO",
+      "category": "3d-printers",
+      "kind": "printer-box",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["3d-printer", "enclosed", "corexy", "carbon-fibre", "256mm"],
+      "summary": "Enclosed CoreXY printer with a large bed and a built-in camera.",
+      "description": "A closed, ready-to-print machine with room for bigger enclosures and multi-part assemblies. The hotend and hot bed handle PLA and PETG every day, and ABS, ASA or carbon-fibre filaments when a part must be tougher. It arrives assembled and calibrates itself.",
+      "specs": [
+        "Build volume 256 × 256 × 256 mm",
+        "Enclosed CoreXY frame, auto calibration",
+        "Hotend up to 320 °C, 0.4 mm nozzle",
+        "Heated bed up to 110 °C",
+        "Wi-Fi, built-in camera"
+      ],
+      "image": "/products/elegoo-centauri-carbon.svg",
+      "sort": 65,
+      "variants": [
+        {
+          "title": "Printer",
+          "sku": "EL-P3D-CENTAURI",
+          "price": 40990,
+          "compareAtPrice": null,
+          "stock": 4,
+          "threshold": 1,
+          "title_lt": "Spausdintuvas"
+        }
+      ],
+      "lt": {
+        "title": "ELEGOO Centauri Carbon",
+        "summary": "Uždaras CoreXY spausdintuvas su dideliu pagrindu ir integruota kamera.",
+        "description": "Uždaras, iškart spausdinti paruoštas įrenginys, kuriame telpa didesni korpusai ir kelių dalių konstrukcijos. Karštasis galas ir karštas pagrindas kasdien spausdina PLA ir PETG, o kai detalė turi būti tvirtesnė – ABS, ASA ar anglies pluošto filamentus. Atkeliauja surinktas ir susikalibruoja pats.",
+        "specs": [
+          "Spausdinimo tūris 256 × 256 × 256 mm",
+          "Uždaras CoreXY rėmas, automatinė kalibracija",
+          "Karštasis galas iki 320 °C, 0.4 mm antgalis",
+          "Šildomas pagrindas iki 110 °C",
+          "Wi-Fi, integruota kamera"
+        ]
+      }
+    },
+    {
+      "slug": "bambu-lab-pla-basic",
+      "title": "Bambu Lab PLA Basic 1.75 mm, 1 kg",
+      "brand": "Bambu Lab",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["pla", "1.75mm", "beginner", "ams", "1kg"],
+      "summary": "Everyday PLA that prints easily on almost any printer; RFID tag for Bambu AMS.",
+      "description": "PLA is the easiest material to start with: low warping, little smell and clean details. Use it for enclosures, test fits, cable clips and prototypes before you print the final part. The spool carries an RFID tag, so a Bambu AMS sets colour and temperature on its own.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Diameter tolerance ±0.03 mm",
+        "Nozzle about 190–230 °C",
+        "RFID tag for Bambu Lab AMS and AMS lite",
+        "Works on any 1.75 mm printer"
+      ],
+      "image": "/products/bambu-lab-pla-basic.svg",
+      "sort": 66,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-BBL-PLA-BLK",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        },
+        {
+          "title": "White",
+          "sku": "EL-FIL-BBL-PLA-WHT",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Balta"
+        },
+        {
+          "title": "Grey",
+          "sku": "EL-FIL-BBL-PLA-GRY",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Pilka"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab PLA Basic 1.75 mm, 1 kg",
+        "summary": "Kasdienis PLA, lengvai spausdinamas beveik bet kuriuo spausdintuvu; RFID žymė Bambu AMS.",
+        "description": "PLA – lengviausia medžiaga pradžiai: mažai deformuojasi, beveik nekvepia ir gražiai atkartoja detales. Tinka korpusams, bandomiesiems modeliams, kabelių spaustukams ir prototipams prieš spausdinant galutinę detalę. Ritėje yra RFID žymė, tad Bambu AMS pats nustato spalvą ir temperatūrą.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Skersmens tolerancija ±0.03 mm",
+          "Antgalio temperatūra apie 190–230 °C",
+          "RFID žymė Bambu Lab AMS ir AMS lite",
+          "Tinka bet kuriam 1.75 mm spausdintuvui"
+        ]
+      }
+    },
+    {
+      "slug": "bambu-lab-pla-matte",
+      "title": "Bambu Lab PLA Matte 1.75 mm, 1 kg",
+      "brand": "Bambu Lab",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["pla", "matte", "1.75mm", "ams", "1kg"],
+      "summary": "PLA with a soft matte surface that hides layer lines; good for visible cases and front panels.",
+      "description": "Prints just like regular PLA but comes out with a flat, non-shiny finish that makes layer lines much less visible. Use it for the parts people see: device fronts, knobs, lamp shades and gifts. RFID tag included for Bambu AMS.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Matte surface finish",
+        "Nozzle about 190–230 °C",
+        "RFID tag for Bambu Lab AMS and AMS lite"
+      ],
+      "image": "/products/bambu-lab-pla-matte.svg",
+      "sort": 67,
+      "variants": [
+        {
+          "title": "Charcoal",
+          "sku": "EL-FIL-BBL-MATTE-CHA",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Anglies pilka"
+        },
+        {
+          "title": "Ivory White",
+          "sku": "EL-FIL-BBL-MATTE-IVO",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Dramblio kaulo balta"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab PLA Matte 1.75 mm, 1 kg",
+        "summary": "PLA su švelniu matiniu paviršiumi, slepiančiu sluoksnius; tinka matomiems korpusams ir priekiniams skydeliams.",
+        "description": "Spausdinamas kaip įprastas PLA, bet paviršius išeina matinis, neblizgantis, todėl sluoksnių linijos daug mažiau matomos. Naudokite jį detalėms, kurias mato kiti: prietaisų priekiams, rankenėlėms, lempų gaubtams ir dovanoms. Su RFID žyme Bambu AMS.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Matinis paviršius",
+          "Antgalio temperatūra apie 190–230 °C",
+          "RFID žymė Bambu Lab AMS ir AMS lite"
+        ]
+      }
+    },
+    {
+      "slug": "bambu-lab-petg-hf",
+      "title": "Bambu Lab PETG HF 1.75 mm, 1 kg",
+      "brand": "Bambu Lab",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["petg", "1.75mm", "high-speed", "ams", "1kg"],
+      "summary": "PETG made for fast printing; tougher and more heat-resistant than PLA.",
+      "description": "PETG bends before it breaks and handles more heat than PLA, so it suits clips, hinges, outdoor mounts and enclosures that sit near warm boards. This version is tuned for high-speed printers and keeps its strength at fast settings. Keep it dry: PETG picks up moisture from the air.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Nozzle about 230–260 °C",
+        "Tuned for high-flow, high-speed printing",
+        "RFID tag for Bambu Lab AMS and AMS lite",
+        "Dry before use if it starts stringing"
+      ],
+      "image": "/products/bambu-lab-petg-hf.svg",
+      "sort": 68,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-BBL-PETG-BLK",
+          "price": 2390,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        },
+        {
+          "title": "White",
+          "sku": "EL-FIL-BBL-PETG-WHT",
+          "price": 2290,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Balta"
+        }
+      ],
+      "lt": {
+        "title": "Bambu Lab PETG HF 1.75 mm, 1 kg",
+        "summary": "Greitam spausdinimui skirtas PETG; tvirtesnis ir atsparesnis karščiui nei PLA.",
+        "description": "PETG prieš lūždamas išlinksta ir atlaiko daugiau šilumos nei PLA, todėl tinka spaustukams, vyriams, lauko laikikliams ir korpusams šalia šylančių plokščių. Ši versija pritaikyta greitiems spausdintuvams ir išlaiko tvirtumą net dideliu greičiu. Laikykite sausai – PETG sugeria drėgmę iš oro.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Antgalio temperatūra apie 230–260 °C",
+          "Pritaikytas dideliam srautui ir greičiui",
+          "RFID žymė Bambu Lab AMS ir AMS lite",
+          "Jei pradeda tįsti siūlai – išdžiovinkite"
+        ]
+      }
+    },
+    {
+      "slug": "esun-pla-plus",
+      "title": "eSUN PLA+ 1.75 mm, 1 kg",
+      "brand": "eSUN",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["pla", "pla+", "1.75mm", "tough", "1kg"],
+      "summary": "A tougher PLA that prints as easily as the regular kind; a reliable everyday spool.",
+      "description": "PLA+ is modified to be less brittle, so screw bosses and snap-fit lids crack less often. It prints with the same ease as standard PLA and suits enclosures, brackets and robot parts. A good value spool for learning and for most projects.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Nozzle about 205–225 °C",
+        "Less brittle than standard PLA",
+        "Works on any 1.75 mm printer"
+      ],
+      "image": "/products/esun-pla-plus.svg",
+      "sort": 69,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-ESUN-PLAP-BLK",
+          "price": 1590,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        },
+        {
+          "title": "White",
+          "sku": "EL-FIL-ESUN-PLAP-WHT",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Balta"
+        },
+        {
+          "title": "Fire Engine Red",
+          "sku": "EL-FIL-ESUN-PLAP-RED",
+          "price": 1890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Ugniagesių raudona"
+        }
+      ],
+      "lt": {
+        "title": "eSUN PLA+ 1.75 mm, 1 kg",
+        "summary": "Tvirtesnis PLA, spausdinamas taip pat lengvai kaip įprastas; patikima kasdienė ritė.",
+        "description": "PLA+ modifikuotas taip, kad būtų mažiau trapus, todėl varžtų įvorės ir užspaudžiami dangteliai rečiau trūkinėja. Spausdinamas taip pat lengvai kaip įprastas PLA ir tinka korpusams, laikikliams bei robotų dalims. Gera kainos ir kokybės ritė mokymuisi ir daugumai projektų.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Antgalio temperatūra apie 205–225 °C",
+          "Mažiau trapus nei įprastas PLA",
+          "Tinka bet kuriam 1.75 mm spausdintuvui"
+        ]
+      }
+    },
+    {
+      "slug": "esun-petg",
+      "title": "eSUN PETG 1.75 mm, 1 kg",
+      "brand": "eSUN",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["petg", "1.75mm", "transparent", "durable", "1kg"],
+      "summary": "Durable PETG for functional parts; the transparent colour makes nice LED diffusers.",
+      "description": "A dependable PETG for parts that take some stress, warmth or water. The transparent version lets light through, so you can print diffusers and covers for LED strips and status lights. Print a little slower than PLA and keep the spool dry.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Nozzle about 230–250 °C",
+        "Tougher and more heat-resistant than PLA",
+        "Transparent colour lets LED light through"
+      ],
+      "image": "/products/esun-petg.svg",
+      "sort": 70,
+      "variants": [
+        {
+          "title": "Solid Black",
+          "sku": "EL-FIL-ESUN-PETG-BLK",
+          "price": 2390,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        },
+        {
+          "title": "Transparent",
+          "sku": "EL-FIL-ESUN-PETG-CLR",
+          "price": 2290,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Skaidri"
+        }
+      ],
+      "lt": {
+        "title": "eSUN PETG 1.75 mm, 1 kg",
+        "summary": "Patvarus PETG funkcinėms detalėms; skaidri spalva tinka LED šviesos sklaidytuvams.",
+        "description": "Patikimas PETG detalėms, kurias veikia apkrova, šiluma ar vanduo. Skaidri versija praleidžia šviesą, tad galite spausdinti LED juostų ir indikatorių sklaidytuvus bei gaubtus. Spausdinkite šiek tiek lėčiau nei PLA ir laikykite ritę sausai.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Antgalio temperatūra apie 230–250 °C",
+          "Tvirtesnis ir atsparesnis karščiui nei PLA",
+          "Skaidri spalva praleidžia LED šviesą"
+        ]
+      }
+    },
+    {
+      "slug": "esun-etpu-95a",
+      "title": "eSUN eTPU-95A flexible 1.75 mm, 1 kg",
+      "brand": "eSUN",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["tpu", "flexible", "1.75mm", "95a", "direct-drive"],
+      "summary": "Rubber-like flexible filament for feet, bumpers, gaskets and watch straps.",
+      "description": "TPU bends and springs back, so you can print anti-slip feet, robot tyres, bumpers, cable sleeves and soft straps. At 95A hardness it is one of the easier flexibles to print. Use a direct-drive extruder and print slowly.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Shore hardness 95A",
+        "Best on direct-drive extruders, printed slowly",
+        "Dry before printing for clean results"
+      ],
+      "image": "/products/esun-etpu-95a.svg",
+      "sort": 71,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-ESUN-TPU-BLK",
+          "price": 3290,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        }
+      ],
+      "lt": {
+        "title": "eSUN eTPU-95A lankstus 1.75 mm, 1 kg",
+        "summary": "Gumą primenantis lankstus filamentas kojelėms, buferiams, tarpinėms ir laikrodžių dirželiams.",
+        "description": "TPU lankstosi ir grįžta į savo formą, todėl iš jo galima spausdinti neslystančias kojeles, robotų padangas, buferius, kabelių įvores ir minkštus dirželius. 95A kietumo TPU – vienas lengviau spausdinamų lanksčių filamentų. Naudokite tiesioginį ekstruderį ir spausdinkite lėtai.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Kietumas pagal Shore 95A",
+          "Geriausia su tiesioginiu ekstruderiu ir mažu greičiu",
+          "Prieš spausdinant išdžiovinkite"
+        ]
+      }
+    },
+    {
+      "slug": "polymaker-polyterra-pla",
+      "title": "Polymaker PolyTerra PLA 1.75 mm, 1 kg",
+      "brand": "Polymaker",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["pla", "matte", "1.75mm", "cardboard-spool", "1kg"],
+      "summary": "Matte PLA on a cardboard spool, easy to print and pleasant to look at.",
+      "description": "PolyTerra prints at ordinary PLA settings and gives a smooth matte surface that hides layer lines. The spool is made of recycled cardboard, so there is less plastic to throw away. Good for models, cases and decorative parts.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Matte surface finish",
+        "Nozzle about 190–230 °C",
+        "Recycled cardboard spool"
+      ],
+      "image": "/products/polymaker-polyterra-pla.svg",
+      "sort": 72,
+      "variants": [
+        {
+          "title": "Charcoal Black",
+          "sku": "EL-FIL-PTERRA-BLK",
+          "price": 1790,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Anglies juoda"
+        },
+        {
+          "title": "Forest Green",
+          "sku": "EL-FIL-PTERRA-GRN",
+          "price": 3190,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Miško žalia"
+        }
+      ],
+      "lt": {
+        "title": "Polymaker PolyTerra PLA 1.75 mm, 1 kg",
+        "summary": "Matinis PLA ant kartoninės ritės – lengvai spausdinamas ir malonus akiai.",
+        "description": "PolyTerra spausdinamas įprastais PLA nustatymais ir išeina lygaus matinio paviršiaus, slepiančio sluoksnius. Ritė pagaminta iš perdirbto kartono, tad lieka mažiau plastiko atliekų. Tinka modeliams, korpusams ir dekoratyvinėms detalėms.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Matinis paviršius",
+          "Antgalio temperatūra apie 190–230 °C",
+          "Ritė iš perdirbto kartono"
+        ]
+      }
+    },
+    {
+      "slug": "prusament-petg",
+      "title": "Prusament PETG 1.75 mm, 1 kg",
+      "brand": "Prusa Research",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["petg", "1.75mm", "precise", "durable", "1kg"],
+      "summary": "Precisely made PETG from Prusa Research for strong, reliable functional parts.",
+      "description": "Prusament is made with a tight diameter tolerance, so extrusion stays even from the first metre to the last. Use this PETG for brackets, mechanical parts and housings that must last. Prints well on any 1.75 mm printer that reaches PETG temperatures.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Diameter tolerance ±0.02 mm",
+        "Nozzle about 240–260 °C",
+        "Made by Prusa Research in the Czech Republic"
+      ],
+      "image": "/products/prusament-petg.svg",
+      "sort": 73,
+      "variants": [
+        {
+          "title": "Jet Black",
+          "sku": "EL-FIL-PRUSA-PETG-BLK",
+          "price": 3790,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Gili juoda"
+        },
+        {
+          "title": "Prusa Orange",
+          "sku": "EL-FIL-PRUSA-PETG-ORG",
+          "price": 2990,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Prusa oranžinė"
+        }
+      ],
+      "lt": {
+        "title": "Prusament PETG 1.75 mm, 1 kg",
+        "summary": "Tiksliai pagamintas Prusa Research PETG tvirtoms ir patikimoms funkcinėms detalėms.",
+        "description": "Prusament gaminamas su maža skersmens tolerancija, todėl ekstruzija išlieka tolygi nuo pirmo iki paskutinio metro. Šį PETG naudokite laikikliams, mechaninėms detalėms ir ilgai tarnausiantiems korpusams. Gerai spausdinamas bet kuriuo 1.75 mm spausdintuvu, pasiekiančiu PETG temperatūrą.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Skersmens tolerancija ±0.02 mm",
+          "Antgalio temperatūra apie 240–260 °C",
+          "Gamina Prusa Research Čekijoje"
+        ]
+      }
+    },
+    {
+      "slug": "sunlu-pla",
+      "title": "SUNLU PLA 1.75 mm, 1 kg",
+      "brand": "SUNLU",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["pla", "1.75mm", "budget", "beginner", "1kg"],
+      "summary": "Budget-friendly PLA for practice prints, prototypes and everyday parts.",
+      "description": "A low-cost spool for when you print a lot: test pieces, first drafts of enclosures and calibration models. It prints at normal PLA settings with little warping. Check the label on the spool for the recommended temperature.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Standard PLA, low warping",
+        "Recommended temperature printed on the spool label",
+        "Works on any 1.75 mm printer"
+      ],
+      "image": "/products/sunlu-pla.svg",
+      "sort": 74,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-SUNLU-PLA-BLK",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        },
+        {
+          "title": "White",
+          "sku": "EL-FIL-SUNLU-PLA-WHT",
+          "price": 1290,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Balta"
+        }
+      ],
+      "lt": {
+        "title": "SUNLU PLA 1.75 mm, 1 kg",
+        "summary": "Nebrangus PLA bandomiesiems modeliams, prototipams ir kasdienėms detalėms.",
+        "description": "Pigi ritė tiems, kurie spausdina daug: bandomąsias detales, pirmuosius korpusų variantus ir kalibravimo modelius. Spausdinamas įprastais PLA nustatymais ir mažai deformuojasi. Rekomenduojamą temperatūrą rasite ant ritės etiketės.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Įprastas PLA, mažai deformuojasi",
+          "Rekomenduojama temperatūra – ant ritės etiketės",
+          "Tinka bet kuriam 1.75 mm spausdintuvui"
+        ]
+      }
+    },
+    {
+      "slug": "sunlu-petg",
+      "title": "SUNLU PETG 1.75 mm, 1 kg",
+      "brand": "SUNLU",
+      "category": "filaments",
+      "kind": "spool",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["petg", "1.75mm", "budget", "durable", "1kg"],
+      "summary": "Affordable PETG for tough, slightly flexible functional parts.",
+      "description": "An economical PETG for clips, mounts and boxes that need to survive knocks and some heat. It is less brittle than PLA and handles damp places better. Dry it if prints start to string, and follow the temperature on the spool label.",
+      "specs": [
+        "1.75 mm, 1 kg spool",
+        "Tougher and more heat-resistant than PLA",
+        "Recommended temperature printed on the spool label",
+        "Dry before use if it strings"
+      ],
+      "image": "/products/sunlu-petg.svg",
+      "sort": 75,
+      "variants": [
+        {
+          "title": "Black",
+          "sku": "EL-FIL-SUNLU-PETG-BLK",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 30,
+          "threshold": 5,
+          "title_lt": "Juoda"
+        }
+      ],
+      "lt": {
+        "title": "SUNLU PETG 1.75 mm, 1 kg",
+        "summary": "Nebrangus PETG tvirtoms, šiek tiek lanksčioms funkcinėms detalėms.",
+        "description": "Ekonomiškas PETG spaustukams, laikikliams ir dėžutėms, kurios turi atlaikyti smūgius ir šiek tiek šilumos. Jis mažiau trapus nei PLA ir geriau tinka drėgnoms vietoms. Jei pradeda tįsti siūlai – išdžiovinkite, o temperatūrą rinkitės pagal ritės etiketę.",
+        "specs": [
+          "1.75 mm, 1 kg ritė",
+          "Tvirtesnis ir atsparesnis karščiui nei PLA",
+          "Rekomenduojama temperatūra – ant ritės etiketės",
+          "Jei tįsta siūlai – išdžiovinkite"
+        ]
+      }
+    },
+    {
+      "slug": "sunlu-filadryer-s2",
+      "title": "SUNLU FilaDryer S2 filament dryer",
+      "brand": "SUNLU",
+      "category": "3d-printing-accessories",
+      "kind": "dryer",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["filament-dryer", "petg", "tpu", "humidity", "accessory"],
+      "summary": "Dries one spool of filament and lets you print straight from the box.",
+      "description": "Filament soaks up moisture from the air, which causes stringing, bubbles and weak parts, especially with PETG and TPU. Put the spool in the S2, set temperature and time, and it warms and circulates air around it. You can feed filament to the printer while it keeps drying.",
+      "specs": [
+        "Holds one 1 kg spool",
+        "Adjustable temperature up to 70 °C, with timer",
+        "Fan circulates warm air around the spool",
+        "Filament outlet for printing while drying"
+      ],
+      "image": "/products/sunlu-filadryer-s2.svg",
+      "sort": 76,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-3DA-DRYER-S2",
+          "price": 3990,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "SUNLU FilaDryer S2 filamento džiovyklė",
+        "summary": "Išdžiovina vieną filamento ritę ir leidžia spausdinti tiesiai iš dėžės.",
+        "description": "Filamentas sugeria drėgmę iš oro, todėl atsiranda siūlai, burbuliukai ir silpnos detalės – ypač su PETG ir TPU. Įdėkite ritę į S2, nustatykite temperatūrą bei laiką, ir džiovyklė ją šildys ir pūs aplink šiltą orą. Filamentą į spausdintuvą galite tiekti džiovinimo metu.",
+        "specs": [
+          "Telpa viena 1 kg ritė",
+          "Reguliuojama temperatūra iki 70 °C, su laikmačiu",
+          "Ventiliatorius paskirsto šiltą orą aplink ritę",
+          "Filamento išėjimas spausdinti džiovinant"
+        ]
+      }
+    },
+    {
+      "slug": "brass-heat-set-inserts-m3",
+      "title": "Brass heat-set inserts",
+      "brand": "Generic",
+      "category": "3d-printing-accessories",
+      "kind": "inserts",
+      "level": "beginner",
+      "featured": true,
+      "tags": [
+        "heat-set-inserts",
+        "m3",
+        "brass",
+        "soldering-iron",
+        "enclosure"
+      ],
+      "summary": "Brass threads you melt into printed parts with a soldering iron, for screws that hold for years.",
+      "description": "Screws driven straight into plastic wear out after a few openings. Press a heat-set insert into a printed hole with a hot soldering iron, and you get a metal thread you can screw in and out again and again. This is the trick that joins 3D printing and electronics: lids, PCB mounts and battery doors that stay tight.",
+      "specs": [
+        "Knurled brass inserts",
+        "M3, 100 pcs, or M2–M5 assortment",
+        "Installed with a soldering iron, ideally with an insert tip",
+        "Design the hole slightly smaller than the insert"
+      ],
+      "image": "/products/brass-heat-set-inserts-m3.svg",
+      "sort": 77,
+      "variants": [
+        {
+          "title": "M3, 100 pcs",
+          "sku": "EL-3DA-INSERT-M3-100",
+          "price": 1190,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "M3, 100 vnt."
+        },
+        {
+          "title": "M2–M5 assortment",
+          "sku": "EL-3DA-INSERT-KIT",
+          "price": 190,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "M2–M5 rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Žalvarinės įlydomosios įvorės",
+        "summary": "Žalvariniai sriegiai, lituokliu įlydomi į spausdintas detales – varžtai laikys metų metus.",
+        "description": "Tiesiai į plastiką įsukti varžtai po kelių atsukimų išklibina skylę. Įspauskite įlydomąją įvorę į spausdintą skylę karštu lituokliu – gausite metalinį sriegį, į kurį varžtą galima sukti vėl ir vėl. Tai būdas sujungti 3D spausdinimą ir elektroniką: dangteliai, plokščių tvirtinimai ir baterijų dangteliai laikys tvirtai.",
+        "specs": [
+          "Rantytos žalvarinės įvorės",
+          "M3, 100 vnt., arba M2–M5 rinkinys",
+          "Įlydomos lituokliu, geriausia su specialiu antgaliu",
+          "Skylę projektuokite šiek tiek mažesnę už įvorę"
+        ]
+      }
+    },
+    {
+      "slug": "m3-screw-nut-assortment",
+      "title": "M3 stainless screw and nut assortment",
+      "brand": "Generic",
+      "category": "3d-printing-accessories",
+      "kind": "screws",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["m3", "screws", "nuts", "stainless", "hardware"],
+      "summary": "M3 screws and nuts in several lengths, sorted in a box, for printed cases and PCB mounts.",
+      "description": "M3 is the most common screw size in maker projects: it fits most development board mounting holes and printed enclosures. This assortment gives you several lengths with matching nuts, so you rarely need to stop a build to go shopping. Pair them with heat-set inserts for lids you can open often.",
+      "specs": [
+        "M3 thread, several lengths",
+        "Stainless steel screws with matching nuts",
+        "Sorted in a compartment box",
+        "Exact contents may vary by batch"
+      ],
+      "image": "/products/m3-screw-nut-assortment.svg",
+      "sort": 78,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-3DA-M3-KIT",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "M3 nerūdijančio plieno varžtų ir veržlių rinkinys",
+        "summary": "Įvairaus ilgio M3 varžtai ir veržlės dėžutėje – spausdintiems korpusams ir plokščių tvirtinimui.",
+        "description": "M3 – dažniausias varžtų dydis kūrėjų projektuose: jis tinka daugumos kūrimo plokščių tvirtinimo skylėms ir spausdintiems korpusams. Rinkinyje yra kelių ilgių varžtai su veržlėmis, tad retai teks nutraukti darbą ir eiti į parduotuvę. Derinkite juos su įlydomosiomis įvorėmis dangteliams, kuriuos atidarysite dažnai.",
+        "specs": [
+          "M3 sriegis, keli ilgiai",
+          "Nerūdijančio plieno varžtai su veržlėmis",
+          "Sudėti į dėžutę su skyreliais",
+          "Tiksli sudėtis gali skirtis"
+        ]
+      }
+    },
+    {
+      "slug": "neodymium-magnets-6x3",
+      "title": "Neodymium disc magnets 6 × 3 mm",
+      "brand": "Generic",
+      "category": "3d-printing-accessories",
+      "kind": "magnets",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["magnets", "neodymium", "6x3mm", "print-in-place", "enclosure"],
+      "summary": "Small strong magnets for snap-on lids, magnetic mounts and press-in parts.",
+      "description": "Glue or press these magnets into printed pockets to make lids that click shut, tool holders and modular parts that snap together. You can also pause a print, drop magnets in and let the printer close them inside. Keep them away from small children: swallowed magnets are dangerous.",
+      "specs": [
+        "Disc 6 mm diameter, 3 mm thick",
+        "Neodymium (NdFeB), nickel coated",
+        "50 pcs",
+        "Not a toy: keep away from small children"
+      ],
+      "image": "/products/neodymium-magnets-6x3.svg",
+      "sort": 79,
+      "variants": [
+        {
+          "title": "50 pcs",
+          "sku": "EL-3DA-MAG-6X3-50",
+          "price": 190,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "50 vnt."
+        }
+      ],
+      "lt": {
+        "title": "Neodimio diskiniai magnetai 6 × 3 mm",
+        "summary": "Maži stiprūs magnetai užsispaudžiantiems dangteliams, magnetiniams laikikliams ir įspaudžiamoms detalėms.",
+        "description": "Įklijuokite arba įspauskite magnetus į spausdintas kišenėles – gausite spragtelėjimu užsidarančius dangtelius, įrankių laikiklius ir susikabinančias modulines detales. Taip pat galite sustabdyti spausdinimą, įdėti magnetus ir leisti spausdintuvui juos uždengti. Laikykite atokiau nuo mažų vaikų: praryti magnetai pavojingi.",
+        "specs": [
+          "Diskas: 6 mm skersmens, 3 mm storio",
+          "Neodimis (NdFeB), nikelio danga",
+          "50 vnt.",
+          "Ne žaislas – laikykite atokiau nuo mažų vaikų"
+        ]
+      }
+    },
+    {
+      "slug": "pei-spring-steel-plate",
+      "title": "Textured PEI spring-steel build plate",
+      "brand": "Generic",
+      "category": "3d-printing-accessories",
+      "kind": "plate",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["build-plate", "pei", "textured", "spare-part", "bambu-lab"],
+      "summary": "Textured PEI plate that holds prints while hot and releases them when you flex it.",
+      "description": "A spare or second build plate with a textured PEI surface: PLA and PETG stick well during printing and pop off once the plate cools and you bend it. The textured finish leaves a nice pattern on the bottom of your parts. Pick the size that matches your printer's magnetic bed.",
+      "specs": [
+        "Spring steel with textured PEI coating",
+        "180 × 180 mm: for 180 mm beds such as Bambu Lab A1 mini",
+        "257 × 257 mm: for Bambu Lab A1, P1S and similar",
+        "Needs a magnetic bed; clean with warm water and dish soap"
+      ],
+      "image": "/products/pei-spring-steel-plate.svg",
+      "sort": 80,
+      "variants": [
+        {
+          "title": "180 × 180 mm",
+          "sku": "EL-3DA-PEI-180",
+          "price": 1990,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "180 × 180 mm"
+        },
+        {
+          "title": "257 × 257 mm",
+          "sku": "EL-3DA-PEI-257",
+          "price": 2390,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "257 × 257 mm"
+        }
+      ],
+      "lt": {
+        "title": "Tekstūruota PEI spyruoklinio plieno spausdinimo plokštė",
+        "summary": "Tekstūruota PEI plokštė karštą modelį laiko tvirtai, o atvėsusią sulenkus – atiduoda.",
+        "description": "Atsarginė arba antra spausdinimo plokštė su tekstūruotu PEI paviršiumi: PLA ir PETG gerai laikosi spausdinant ir lengvai atšoka, kai plokštė atvėsta ir ją sulenkiate. Tekstūra palieka gražų raštą detalių apačioje. Rinkitės dydį pagal savo spausdintuvo magnetinį pagrindą.",
+        "specs": [
+          "Spyruoklinis plienas su tekstūruota PEI danga",
+          "180 × 180 mm: 180 mm pagrindams, pvz., Bambu Lab A1 mini",
+          "257 × 257 mm: Bambu Lab A1, P1S ir panašiems",
+          "Reikia magnetinio pagrindo; plaukite šiltu vandeniu su indų plovikliu"
+        ]
+      }
+    },
+    {
+      "slug": "3d-print-finishing-tool-kit",
+      "title": "3D print finishing tool kit (deburring, scraper, files)",
+      "brand": "Generic",
+      "category": "3d-printing-accessories",
+      "kind": "tool",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "post-processing",
+        "deburring",
+        "tools",
+        "finishing",
+        "beginner"
+      ],
+      "summary": "Deburring tool, scraper and files for cleaning up prints and removing supports.",
+      "description": "Most prints need a minute of clean-up before they look finished. Use the deburring blade on sharp edges and holes, the scraper to lift parts and brims, and the files to smooth spots where supports touched. Handy for fitting lids, buttons and inserts too.",
+      "specs": [
+        "Deburring tool with spare blades",
+        "Thin scraper for lifting prints",
+        "Set of needle files",
+        "Exact contents may vary by batch"
+      ],
+      "image": "/products/3d-print-finishing-tool-kit.svg",
+      "sort": 81,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-3DA-TOOLS",
+          "price": 3790,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "3D spaudinių apdirbimo įrankių rinkinys (šerpetų šalinimo įrankis, mentelė, dildės)",
+        "summary": "Šerpetų šalinimo įrankis, mentelė ir dildės spaudiniams apvalyti ir atramoms pašalinti.",
+        "description": "Daugumai spaudinių reikia minutės apdirbimo, kad atrodytų baigti. Šerpetų šalinimo įrankiu nuimkite aštrias briaunas ir skylių kraštus, mentele pakelkite detales ir kraštelius, o dildėmis nulyginkite atramų paliktas vietas. Taip pat praverčia derinant dangtelius, mygtukus ir įvores.",
+        "specs": [
+          "Šerpetų šalinimo įrankis su atsarginiais peiliukais",
+          "Plona mentelė spaudiniams pakelti",
+          "Adatinių dildžių rinkinys",
+          "Tiksli sudėtis gali skirtis"
+        ]
+      }
+    },
+    {
+      "slug": "pine64-pinecil-v2",
+      "title": "PINE64 Pinecil V2 smart soldering iron",
+      "brand": "PINE64",
+      "category": "soldering",
+      "kind": "iron",
+      "level": "beginner",
+      "featured": true,
+      "tags": [
+        "soldering-iron",
+        "usb-c",
+        "portable",
+        "open-source",
+        "beginner"
+      ],
+      "summary": "Pocket soldering iron powered by USB-C that heats up in seconds; great for a first iron.",
+      "description": "The Pinecil is a small, smart iron that runs from a USB-C laptop charger and reaches working temperature in seconds. It is easy to carry to a class or workshop and is just as good for setting heat-set inserts in 3D prints. It runs the open-source IronOS firmware, which you can update over USB.",
+      "specs": [
+        "Power: USB-C PD (20 V) or 12–24 V DC barrel jack",
+        "Up to 88 W on 24 V DC",
+        "Adjustable temperature, 100–400 °C",
+        "Open-source IronOS firmware, Bluetooth LE",
+        "Power supply not included"
+      ],
+      "image": "/products/pine64-pinecil-v2.svg",
+      "sort": 82,
+      "variants": [
+        {
+          "title": "Iron",
+          "sku": "EL-SOL-PINECIL",
+          "price": 5890,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Lituoklis"
+        }
+      ],
+      "lt": {
+        "title": "PINE64 Pinecil V2 išmanusis lituoklis",
+        "summary": "Kišeninis USB-C maitinamas lituoklis, įkaistantis per kelias sekundes; puikus pirmasis lituoklis.",
+        "description": "Pinecil – mažas išmanus lituoklis, maitinamas nešiojamo kompiuterio USB-C įkrovikliu ir pasiekiantis darbinę temperatūrą per kelias sekundes. Jį patogu nešiotis į pamokas ar dirbtuves, jis taip pat puikiai tinka įvorėms įlydyti į 3D spaudinius. Veikia su atvirojo kodo IronOS programine įranga, kurią galima atnaujinti per USB.",
+        "specs": [
+          "Maitinimas: USB-C PD (20 V) arba 12–24 V DC lizdas",
+          "Iki 88 W su 24 V DC",
+          "Reguliuojama temperatūra 100–400 °C",
+          "Atvirojo kodo IronOS, Bluetooth LE",
+          "Maitinimo šaltinis nepridedamas"
+        ]
+      }
+    },
+    {
+      "slug": "t12-soldering-station",
+      "title": "T12 soldering station with handle and tips",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "station",
+      "level": "intermediate",
+      "featured": false,
+      "tags": [
+        "soldering-station",
+        "t12",
+        "temperature-control",
+        "workbench",
+        "tips"
+      ],
+      "summary": "Bench soldering station with fast-heating T12 cartridge tips and a temperature display.",
+      "description": "T12 tips hold the heater and sensor inside the tip itself, so they heat quickly and hold temperature well on large joints. A good choice for a permanent workbench where you solder often. Changing tips takes seconds, and replacement tips are easy to find.",
+      "specs": [
+        "Hakko T12-compatible cartridge tips",
+        "Heater and sensor built into each tip",
+        "Adjustable temperature with display",
+        "Handle and several tips included",
+        "Mains-powered bench unit"
+      ],
+      "image": "/products/t12-soldering-station.svg",
+      "sort": 83,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOL-T12",
+          "price": 6890,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "T12 litavimo stotelė su rankena ir antgaliais",
+        "summary": "Stalinė litavimo stotelė su greitai įkaistančiais T12 antgaliais ir temperatūros ekranu.",
+        "description": "T12 antgaliuose yra ir kaitinimo elementas, ir jutiklis, todėl jie greitai įkaista ir gerai išlaiko temperatūrą net ant didelių jungčių. Geras pasirinkimas nuolatinei darbo vietai, kur lituojate dažnai. Antgalį pakeisite per kelias sekundes, o naujų nesunku rasti.",
+        "specs": [
+          "Su Hakko T12 suderinami antgaliai",
+          "Kaitinimo elementas ir jutiklis kiekviename antgalyje",
+          "Reguliuojama temperatūra su ekranu",
+          "Rankena ir keli antgaliai komplekte",
+          "Stalinis įrenginys, maitinamas iš tinklo"
+        ]
+      }
+    },
+    {
+      "slug": "lead-free-solder-wire",
+      "title": "Lead-free solder wire Sn99.3Cu0.7, 0.8 mm, 100 g",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "solder",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["solder", "lead-free", "classroom", "0.8mm", "kids"],
+      "summary": "Lead-free tin-copper solder: the right choice for kids, schools and shared workshops.",
+      "description": "Sn99.3Cu0.7 contains no lead, which makes it the safe choice for children, classrooms and anyone soldering at the kitchen table. It melts at a higher temperature than leaded solder, so set your iron a little hotter and use some extra flux for shiny joints. The 0.8 mm wire suits through-hole kits and most modules.",
+      "specs": [
+        "Alloy Sn99.3 / Cu0.7, lead-free",
+        "Melting point about 227 °C",
+        "Diameter 0.8 mm, 100 g",
+        "Iron usually set around 330–370 °C"
+      ],
+      "image": "/products/lead-free-solder-wire.svg",
+      "sort": 84,
+      "variants": [
+        {
+          "title": "100 g",
+          "sku": "EL-SOL-WIRE-LF",
+          "price": 1490,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "100 g"
+        }
+      ],
+      "lt": {
+        "title": "Bešvinis lydmetalis Sn99.3Cu0.7, 0.8 mm, 100 g",
+        "summary": "Bešvinis alavo ir vario lydmetalis – tinkamas vaikams, mokykloms ir bendroms dirbtuvėms.",
+        "description": "Sn99.3Cu0.7 neturi švino, todėl tai saugus pasirinkimas vaikams, klasėms ir visiems, kas lituoja prie virtuvės stalo. Jis lydosi aukštesnėje temperatūroje nei švininis lydmetalis, tad lituoklį nustatykite šiek tiek karščiau ir naudokite daugiau fliuso – jungtys bus blizgios. 0.8 mm viela tinka išvadiniams rinkiniams ir daugumai modulių.",
+        "specs": [
+          "Lydinys Sn99.3 / Cu0.7, bešvinis",
+          "Lydymosi temperatūra apie 227 °C",
+          "Skersmuo 0.8 mm, 100 g",
+          "Lituoklis paprastai nustatomas apie 330–370 °C"
+        ]
+      }
+    },
+    {
+      "slug": "sn63-solder-wire",
+      "title": "Sn63/Pb37 rosin-core solder wire, 0.8 mm, 100 g",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "solder",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["solder", "leaded", "rosin-core", "0.8mm", "adults"],
+      "summary": "Classic 63/37 leaded solder that flows easily; for adults, with ventilation and hand washing.",
+      "description": "Sn63/Pb37 melts at a low, sharp point and flows very easily, which many people find forgiving for fine work and repairs. It contains lead: solder in a ventilated room or with a fume extractor, do not eat or drink at the bench, and wash your hands afterwards. For children and classrooms choose lead-free solder.",
+      "specs": [
+        "Alloy Sn63 / Pb37 with rosin flux core",
+        "Melting point 183 °C",
+        "Diameter 0.8 mm, 100 g",
+        "Contains lead: ventilate and wash hands after use",
+        "Not for children or classrooms"
+      ],
+      "image": "/products/sn63-solder-wire.svg",
+      "sort": 85,
+      "variants": [
+        {
+          "title": "100 g",
+          "sku": "EL-SOL-WIRE-63",
+          "price": 90,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "100 g"
+        }
+      ],
+      "lt": {
+        "title": "Sn63/Pb37 lydmetalis su kanifolijos šerdimi, 0.8 mm, 100 g",
+        "summary": "Klasikinis 63/37 švininis lydmetalis, lengvai tekantis; suaugusiems, vėdinant ir plaunant rankas.",
+        "description": "Sn63/Pb37 lydosi žemoje ir tikslioje temperatūroje ir labai lengvai teka, todėl daugeliui jis atlaidesnis smulkiems darbams ir remontui. Jame yra švino: lituokite vėdinamoje patalpoje arba su dūmų ištraukėju, prie darbo stalo nevalgykite ir negerkite, o baigę nusiplaukite rankas. Vaikams ir klasėms rinkitės bešvinį lydmetalį.",
+        "specs": [
+          "Lydinys Sn63 / Pb37 su kanifolijos fliuso šerdimi",
+          "Lydymosi temperatūra 183 °C",
+          "Skersmuo 0.8 mm, 100 g",
+          "Sudėtyje yra švino: vėdinkite ir plaukite rankas",
+          "Ne vaikams ir ne klasėms"
+        ]
+      }
+    },
+    {
+      "slug": "no-clean-flux-paste",
+      "title": "No-clean flux paste, 10 ml syringe",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "flux",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["flux", "no-clean", "smd", "rework", "soldering"],
+      "summary": "Flux paste in a syringe for clean joints, SMD work and desoldering.",
+      "description": "Flux removes oxide so solder flows and wets the joint properly. A small dab makes SMD parts, header pins and rework far easier, and it helps a lot with lead-free solder. The residue is no-clean, but you can wipe it off with isopropyl alcohol for a neat board.",
+      "specs": [
+        "No-clean flux paste",
+        "10 ml syringe for precise dosing",
+        "For through-hole, SMD and desoldering",
+        "Residue removable with isopropyl alcohol"
+      ],
+      "image": "/products/no-clean-flux-paste.svg",
+      "sort": 86,
+      "variants": [
+        {
+          "title": "10 ml",
+          "sku": "EL-SOL-FLUX",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "10 ml"
+        }
+      ],
+      "lt": {
+        "title": "Neplaunamas fliusas (pasta), 10 ml švirkštas",
+        "summary": "Fliuso pasta švirkšte švarioms jungtims, SMD darbams ir išlitavimui.",
+        "description": "Fliusas pašalina oksidus, todėl lydmetalis gerai teka ir sudrėkina jungtį. Mažas lašelis gerokai palengvina SMD detalių, kontaktų ir pataisymų litavimą, o su bešviniu lydmetaliu jis ypač padeda. Likučių plauti nebūtina, bet norėdami tvarkingos plokštės galite juos nuvalyti izopropilo alkoholiu.",
+        "specs": [
+          "Neplaunamo fliuso pasta",
+          "10 ml švirkštas tiksliam dozavimui",
+          "Išvadiniams, SMD darbams ir išlitavimui",
+          "Likučius galima nuvalyti izopropilo alkoholiu"
+        ]
+      }
+    },
+    {
+      "slug": "desoldering-pump-and-wick",
+      "title": "Desoldering pump and copper wick set",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "tool",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["desoldering", "rework", "solder-wick", "repair", "beginner"],
+      "summary": "Solder sucker and copper braid to fix mistakes and remove parts.",
+      "description": "Everyone puts a part in the wrong way round sometimes. The spring pump sucks up melted solder from through-hole joints, and the copper wick soaks up what is left or clears solder bridges between pins. A must-have beside your first kit.",
+      "specs": [
+        "Spring-loaded desoldering pump",
+        "Copper desoldering wick (braid)",
+        "For through-hole parts and solder bridges",
+        "Works with any soldering iron"
+      ],
+      "image": "/products/desoldering-pump-and-wick.svg",
+      "sort": 87,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOL-DESOLDER",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "Išlitavimo pompa ir varinės pynės rinkinys",
+        "summary": "Lydmetalio siurbtukas ir varinė pynė klaidoms taisyti ir detalėms išimti.",
+        "description": "Kiekvienas kartais įlituoja detalę ne ta puse. Spyruoklinė pompa nusiurbia išsilydžiusį lydmetalį iš išvadinių jungčių, o varinė pynė sugeria likučius arba panaikina lydmetalio tiltelius tarp kontaktų. Būtinas daiktas šalia pirmojo rinkinio.",
+        "specs": [
+          "Spyruoklinė išlitavimo pompa",
+          "Varinė išlitavimo pynė",
+          "Išvadinėms detalėms ir lydmetalio tilteliams",
+          "Tinka su bet kuriuo lituokliu"
+        ]
+      }
+    },
+    {
+      "slug": "helping-hands-magnifier",
+      "title": "Helping hands with magnifier and LED light",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "tool",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "helping-hands",
+        "magnifier",
+        "led-light",
+        "workbench",
+        "beginner"
+      ],
+      "summary": "Adjustable clips with a magnifier and LED light that hold the board while you solder.",
+      "description": "Soldering needs three hands: one for the iron, one for the solder and one to hold the work. The clips hold your board or wires steady, and the magnifier and light help you check every joint. Useful for kits, wire splices and small modules.",
+      "specs": [
+        "Adjustable arms with alligator clips",
+        "Magnifying glass",
+        "LED work light",
+        "Weighted base"
+      ],
+      "image": "/products/helping-hands-magnifier.svg",
+      "sort": 88,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOL-HANDS",
+          "price": 2190,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "Laikiklis „trečioji ranka“ su didinamuoju stiklu ir LED apšvietimu",
+        "summary": "Reguliuojami spaustukai su didinamuoju stiklu ir LED šviesa, laikantys plokštę litavimo metu.",
+        "description": "Litavimui reikia trijų rankų: vienos lituokliui, kitos lydmetaliui ir trečios darbui laikyti. Spaustukai tvirtai laiko plokštę ar laidus, o didinamasis stiklas ir šviesa padeda patikrinti kiekvieną jungtį. Praverčia rinkiniams, laidų sujungimams ir mažiems moduliams.",
+        "specs": [
+          "Reguliuojamos rankos su krokodilo spaustukais",
+          "Didinamasis stiklas",
+          "LED darbo šviesa",
+          "Sunkus pagrindas"
+        ]
+      }
+    },
+    {
+      "slug": "silicone-soldering-mat",
+      "title": "Heat-resistant silicone soldering mat",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "mat",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "soldering-mat",
+        "silicone",
+        "heat-resistant",
+        "workbench",
+        "beginner"
+      ],
+      "summary": "Heat-resistant silicone mat that protects your table and keeps small parts in place.",
+      "description": "Lay this mat on any table and you have a safe soldering spot: a dropped iron or hot solder will not burn through it. Built-in trays keep resistors, screws and nuts from rolling away. It also works as a base for gluing and finishing 3D prints.",
+      "specs": [
+        "Heat-resistant silicone",
+        "Compartments for screws and small parts",
+        "Non-slip, easy to wipe clean",
+        "Also handy for 3D print finishing"
+      ],
+      "image": "/products/silicone-soldering-mat.svg",
+      "sort": 89,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOL-MAT",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "Karščiui atsparus silikoninis litavimo kilimėlis",
+        "summary": "Karščiui atsparus silikoninis kilimėlis, saugantis stalą ir laikantis smulkias detales vietoje.",
+        "description": "Patieskite šį kilimėlį ant bet kurio stalo ir turėsite saugią litavimo vietą: numestas lituoklis ar karštas lydmetalis jo nepradegins. Įrengti skyreliai neleidžia rezistoriams, varžtams ir veržlėms nuriedėti. Jis tinka ir 3D spaudinių klijavimui bei apdirbimui.",
+        "specs": [
+          "Karščiui atsparus silikonas",
+          "Skyreliai varžtams ir smulkioms detalėms",
+          "Neslystantis, lengvai nuvalomas",
+          "Praverčia ir 3D spaudiniams apdirbti"
+        ]
+      }
+    },
+    {
+      "slug": "desktop-fume-extractor",
+      "title": "Desktop solder fume extractor with carbon filter",
+      "brand": "Generic",
+      "category": "soldering",
+      "kind": "fan",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "fume-extractor",
+        "carbon-filter",
+        "safety",
+        "workbench",
+        "soldering"
+      ],
+      "summary": "Small fan with a carbon filter that draws flux smoke away from your face.",
+      "description": "Flux smoke irritates eyes and lungs. Place the extractor beside your work and it pulls the smoke away from your face through an activated carbon filter. Still keep the room ventilated, especially with leaded solder, and replace the filter when it stops smelling clean.",
+      "specs": [
+        "Desktop fan with activated carbon filter",
+        "Pulls flux smoke away from the work area",
+        "Replaceable filter",
+        "Use together with room ventilation"
+      ],
+      "image": "/products/desktop-fume-extractor.svg",
+      "sort": 90,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-SOL-FUME",
+          "price": 5590,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "Stalinis litavimo dūmų ištraukėjas su anglies filtru",
+        "summary": "Mažas ventiliatorius su anglies filtru, nukreipiantis fliuso dūmus nuo jūsų veido.",
+        "description": "Fliuso dūmai dirgina akis ir plaučius. Pastatykite ištraukėją šalia darbo vietos – jis ištrauks dūmus per aktyvintosios anglies filtrą nuo jūsų veido. Patalpą vis tiek vėdinkite, ypač lituodami švininiu lydmetaliu, o filtrą pakeiskite, kai jis nebesulaiko kvapo.",
+        "specs": [
+          "Stalinis ventiliatorius su aktyvintosios anglies filtru",
+          "Ištraukia fliuso dūmus iš darbo zonos",
+          "Keičiamas filtras",
+          "Naudokite kartu su patalpos vėdinimu"
+        ]
+      }
+    },
+    {
+      "slug": "diy-fm-radio-kit",
+      "title": "Solder-it-yourself FM radio kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "intermediate",
+      "featured": true,
+      "tags": [
+        "solder-kit",
+        "fm-radio",
+        "through-hole",
+        "battery",
+        "second-kit"
+      ],
+      "summary": "Build a working FM radio from about 40 parts; a satisfying second soldering project.",
+      "description": "Solder resistors, capacitors, a radio chip and a speaker onto the board, and in an afternoon you have a radio that picks up local stations. Along the way you learn to read resistor colour codes, place polarised capacitors and ICs the right way round, and check your work step by step. Print your own case for it when you are done.",
+      "specs": [
+        "About 40 parts, mostly through-hole",
+        "About 2–3 hours to build",
+        "Needs batteries or USB power, depending on the kit (batteries not included)",
+        "Teaches component polarity, IC orientation and tidy joints"
+      ],
+      "image": "/products/diy-fm-radio-kit.svg",
+      "sort": 91,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-FMRADIO",
+          "price": 2390,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: FM radijas",
+        "summary": "Surinkite veikiantį FM radiją iš maždaug 40 detalių – malonus antrasis litavimo projektas.",
+        "description": "Įlituokite rezistorius, kondensatorius, radijo lustą ir garsiakalbį – per popietę turėsite radiją, gaudantį vietines stotis. Kartu išmoksite skaityti rezistorių spalvinius kodus, teisingai įstatyti poliarinius kondensatorius ir mikroschemas bei tikrinti darbą žingsnis po žingsnio. Baigę atsispausdinkite jam korpusą.",
+        "specs": [
+          "Apie 40 detalių, daugiausia išvadinės",
+          "Surinkimas užtrunka apie 2–3 valandas",
+          "Maitinamas baterijomis arba per USB, priklausomai nuo rinkinio (baterijos nepridedamos)",
+          "Išmoksite poliarumo, mikroschemų orientacijos ir tvarkingų jungčių"
+        ]
+      }
+    },
+    {
+      "slug": "diy-led-dice-kit",
+      "title": "Solder-it-yourself electronic LED dice kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["solder-kit", "led", "through-hole", "first-kit", "battery"],
+      "summary": "A first kit: solder an electronic dice that rolls a number when you press the button.",
+      "description": "A small, quick kit with about 20 parts: seven LEDs, a few resistors, a chip and a button. In about an hour you learn the basics of good joints and LED polarity, and you end up with something you can actually play with. Ideal for a first lesson or a parent-and-child afternoon (use lead-free solder).",
+      "specs": [
+        "About 20 parts, through-hole",
+        "About 1 hour to build",
+        "Needs a battery (type depends on the kit, not included)",
+        "Teaches basic joints and LED polarity"
+      ],
+      "image": "/products/diy-led-dice-kit.svg",
+      "sort": 92,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-DICE",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: elektroninis LED kauliukas",
+        "summary": "Pirmasis rinkinys: sulituokite elektroninį kauliuką, kuris paspaudus mygtuką „meta“ skaičių.",
+        "description": "Mažas, greitas rinkinys iš maždaug 20 detalių: septynių šviesos diodų, kelių rezistorių, lusto ir mygtuko. Per valandą išmoksite gerų jungčių pagrindų ir šviesos diodų poliarumo, o liks daiktas, su kuriuo iš tiesų galima žaisti. Puikiai tinka pirmajai pamokai ar popietei su vaiku (naudokite bešvinį lydmetalį).",
+        "specs": [
+          "Apie 20 detalių, išvadinės",
+          "Surinkimas užtrunka apie 1 valandą",
+          "Reikia baterijos (tipas priklauso nuo rinkinio, nepridedama)",
+          "Išmoksite pagrindinių jungčių ir LED poliarumo"
+        ]
+      }
+    },
+    {
+      "slug": "diy-digital-clock-kit",
+      "title": "Solder-it-yourself 4-digit LED clock kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "intermediate",
+      "featured": false,
+      "tags": [
+        "solder-kit",
+        "clock",
+        "7-segment",
+        "microcontroller",
+        "through-hole"
+      ],
+      "summary": "Solder a 4-digit LED desk clock driven by a small microcontroller.",
+      "description": "This kit puts four seven-segment displays, a pre-programmed microcontroller, a crystal and buttons on one board. It takes a couple of hours and teaches you to solder rows of close pins and multi-pin displays neatly. Design and print a stand or case to finish it off.",
+      "specs": [
+        "About 30–40 parts, through-hole",
+        "About 2–3 hours to build",
+        "Usually USB or DC powered; some kits add a backup coin cell",
+        "Teaches soldering IC sockets, displays and close-pitch pins"
+      ],
+      "image": "/products/diy-digital-clock-kit.svg",
+      "sort": 93,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-CLOCK",
+          "price": 1090,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: 4 skaitmenų LED laikrodis",
+        "summary": "Sulituokite 4 skaitmenų LED stalo laikrodį, valdomą mažo mikrovaldiklio.",
+        "description": "Šiame rinkinyje ant vienos plokštės yra keturi septynių segmentų indikatoriai, užprogramuotas mikrovaldiklis, kvarcas ir mygtukai. Darbas užtrunka porą valandų ir išmoko tvarkingai lituoti eiles artimų kontaktų bei daugiakontakčius indikatorius. Užbaigimui susiprojektuokite ir atsispausdinkite stovelį ar korpusą.",
+        "specs": [
+          "Apie 30–40 detalių, išvadinės",
+          "Surinkimas užtrunka apie 2–3 valandas",
+          "Dažniausiai maitinamas per USB arba DC; kai kuriuose rinkiniuose yra atsarginė tabletės tipo baterija",
+          "Išmoksite lituoti mikroschemų lizdus, indikatorius ir artimus kontaktus"
+        ]
+      }
+    },
+    {
+      "slug": "diy-led-christmas-tree-kit",
+      "title": "Solder-it-yourself LED Christmas tree kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["solder-kit", "led", "christmas", "through-hole", "gift"],
+      "summary": "Solder a blinking LED Christmas tree: lots of practice joints and a nice gift at the end.",
+      "description": "Dozens of LEDs and a few small parts turn into a tree that blinks or fades on your desk. Because there are many similar joints, it is a great way to build a steady hand and a routine. Use lead-free solder if children are taking part.",
+      "specs": [
+        "About 40 parts, mostly LEDs, through-hole",
+        "About 1–2 hours to build",
+        "Battery or USB powered, depending on the kit (batteries not included)",
+        "Teaches LED polarity and repeatable, even joints"
+      ],
+      "image": "/products/diy-led-christmas-tree-kit.svg",
+      "sort": 94,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-XMASTREE",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: LED Kalėdų eglutė",
+        "summary": "Sulituokite mirksinčią LED eglutę: daug jungčių praktikai ir graži dovana pabaigoje.",
+        "description": "Dešimtys šviesos diodų ir kelios smulkios detalės virsta eglute, kuri mirksi ar švelniai šviečia ant jūsų stalo. Kadangi panašių jungčių daug, tai puikus būdas įgyti tvirtą ranką ir įprotį. Jei lituoja vaikai, naudokite bešvinį lydmetalį.",
+        "specs": [
+          "Apie 40 detalių, daugiausia šviesos diodai, išvadinės",
+          "Surinkimas užtrunka apie 1–2 valandas",
+          "Maitinama baterijomis arba per USB, priklausomai nuo rinkinio (baterijos nepridedamos)",
+          "Išmoksite LED poliarumo ir vienodų, pasikartojančių jungčių"
+        ]
+      }
+    },
+    {
+      "slug": "diy-line-follower-robot-kit",
+      "title": "Solder-it-yourself line-follower robot kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["solder-kit", "robot", "line-follower", "sensors", "battery"],
+      "summary": "Solder a small robot that follows a black line using light sensors, no programming needed.",
+      "description": "Two light sensors, a comparator and two small motors make a robot that steers itself along a line drawn on paper. Building it shows you how sensors, transistors and motors work together, all in hardware without code. Draw your own track and print a body or bumper for it.",
+      "specs": [
+        "About 30 parts plus two motors, through-hole",
+        "About 2–3 hours to build",
+        "Needs batteries (usually AA, not included)",
+        "Teaches sensors, motor drivers and simple analog control"
+      ],
+      "image": "/products/diy-line-follower-robot-kit.svg",
+      "sort": 95,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-SOLDERBOT",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: liniją sekantis robotas",
+        "summary": "Sulituokite mažą robotą, kuris šviesos jutikliais seka juodą liniją – programuoti nereikia.",
+        "description": "Du šviesos jutikliai, komparatorius ir du maži varikliai sudaro robotą, kuris pats vairuoja palei ant popieriaus nubrėžtą liniją. Surinkę suprasite, kaip jutikliai, tranzistoriai ir varikliai veikia kartu – visa tai be jokio kodo. Nusipieškite savo trasą ir atsispausdinkite robotui korpusą ar buferį.",
+        "specs": [
+          "Apie 30 detalių ir du varikliai, išvadinės",
+          "Surinkimas užtrunka apie 2–3 valandas",
+          "Reikia baterijų (dažniausiai AA, nepridedamos)",
+          "Išmoksite jutiklių, variklių valdymo ir paprasto analoginio valdymo"
+        ]
+      }
+    },
+    {
+      "slug": "soldering-practice-board-kit",
+      "title": "Soldering practice board kit (through-hole and SMD)",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "beginner",
+      "featured": true,
+      "tags": ["solder-kit", "practice", "through-hole", "smd", "no-battery"],
+      "summary": "Practice board with through-hole and SMD parts: learn to solder before your first real kit.",
+      "description": "A board made purely for practice, with rows of through-hole pads and SMD pads in several sizes plus parts to fill them. Work from easy to hard, then desolder and try again until your joints look shiny and even. It is the calmest way to learn, and helpful for classes.",
+      "specs": [
+        "About 50 parts: through-hole and SMD sections in several sizes",
+        "Parts included to fill all pads",
+        "About 1–2 hours, or spread over several sessions",
+        "No battery needed",
+        "Teaches through-hole joints, SMD placement and desoldering"
+      ],
+      "image": "/products/soldering-practice-board-kit.svg",
+      "sort": 96,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-PRACTICE",
+          "price": 2890,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo praktikos plokštės rinkinys (išvadinės ir SMD detalės)",
+        "summary": "Praktikos plokštė su išvadinėmis ir SMD detalėmis – išmokite lituoti prieš pirmąjį tikrą rinkinį.",
+        "description": "Plokštė, skirta tik praktikai: eilės išvadinių kontaktų ir įvairaus dydžio SMD aikštelių bei detalės joms užpildyti. Dirbkite nuo lengviausių iki sunkiausių, tada išlituokite ir bandykite vėl, kol jungtys taps blizgios ir vienodos. Tai ramiausias būdas išmokti, puikiai tinka ir pamokoms.",
+        "specs": [
+          "Apie 50 detalių: išvadinių ir kelių dydžių SMD sritys",
+          "Detalės visoms aikštelėms užpildyti komplekte",
+          "Apie 1–2 valandos arba keli užsiėmimai",
+          "Baterijos nereikia",
+          "Išmoksite išvadinių jungčių, SMD montavimo ir išlitavimo"
+        ]
+      }
+    },
+    {
+      "slug": "diy-led-watch-kit",
+      "title": "Solder-it-yourself LED wrist watch kit",
+      "brand": "Generic",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["solder-kit", "watch", "led", "coin-cell", "wearable"],
+      "summary": "Solder a wrist watch that shows the time with a ring of LEDs; a wearable you built yourself.",
+      "description": "A round board with dozens of small LEDs around a microcontroller that lights them up to show hours and minutes. The parts are small and close together, so it is a good next step once simple kits feel easy. Print your own case and strap to make it truly yours.",
+      "specs": [
+        "About 60–70 parts: dozens of LEDs plus a microcontroller and crystal",
+        "About 2–4 hours to build",
+        "Runs on a coin cell battery (not included)",
+        "Teaches fine-pitch soldering and careful part placement"
+      ],
+      "image": "/products/diy-led-watch-kit.svg",
+      "sort": 97,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-LEDWATCH",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Litavimo rinkinys: LED rankinis laikrodis",
+        "summary": "Sulituokite rankinį laikrodį, rodantį laiką LED žiedu – dėvimą daiktą, kurį sukūrėte patys.",
+        "description": "Apvali plokštė su dešimtimis mažų šviesos diodų aplink mikrovaldiklį, kuris juos uždegdamas rodo valandas ir minutes. Detalės smulkios ir arti viena kitos, tad tai geras kitas žingsnis, kai paprasti rinkiniai jau atrodo lengvi. Atsispausdinkite savo korpusą ir dirželį – laikrodis bus išties jūsų.",
+        "specs": [
+          "Apie 60–70 detalių: dešimtys šviesos diodų, mikrovaldiklis ir kvarcas",
+          "Surinkimas užtrunka apie 2–4 valandas",
+          "Maitinamas tabletės tipo baterija (nepridedama)",
+          "Išmoksite smulkaus litavimo ir kruopštaus detalių išdėstymo"
+        ]
+      }
+    },
+    {
+      "slug": "sqfmi-watchy",
+      "title": "Watchy open-source e-paper watch kit (ESP32)",
+      "brand": "SQFMI",
+      "category": "solder-kits",
+      "kind": "kit-pcb",
+      "level": "advanced",
+      "featured": true,
+      "tags": [
+        "esp32",
+        "e-paper",
+        "wearable",
+        "no-soldering",
+        "open-source",
+        "wifi"
+      ],
+      "summary": "Open-source ESP32 watch with an e-paper screen that you assemble, program and give a printed case.",
+      "description": "Watchy comes as a ready-made ESP32 board, a 1.54\" e-paper display and a battery that you put together into a working watch. From there it is yours to program in Arduino: watch faces, weather over Wi-Fi, step counting. No soldering needed: you plug the parts together, and the open case designs let you print your own or design a new one.",
+      "specs": [
+        "ESP32 with Wi-Fi and Bluetooth LE",
+        "1.54\" e-paper display, 200 × 200 px",
+        "Accelerometer, real-time clock, vibration motor, 4 buttons",
+        "Rechargeable LiPo battery, USB charging",
+        "Open-source hardware and software, Arduino support"
+      ],
+      "image": "/products/sqfmi-watchy.svg",
+      "sort": 98,
+      "variants": [
+        {
+          "title": "Kit",
+          "sku": "EL-KIT-WATCHY",
+          "price": 9290,
+          "compareAtPrice": null,
+          "stock": 25,
+          "threshold": 4,
+          "title_lt": "Rinkinys"
+        }
+      ],
+      "lt": {
+        "title": "Watchy atvirojo kodo laikrodžio su e-popieriumi rinkinys (ESP32)",
+        "summary": "Atvirojo kodo ESP32 laikrodis su e-popieriaus ekranu: surinkite, užprogramuokite, atsispausdinkite korpusą.",
+        "description": "Watchy rinkinyje – paruošta ESP32 plokštė, 1.54\" e-popieriaus ekranas ir akumuliatorius, kuriuos sujungiate į veikiantį laikrodį. Toliau jį programuojate Arduino aplinkoje: ciferblatai, orai per Wi-Fi, žingsnių skaičiavimas. Lituoti nereikia: dalis tiesiog sujungiate, o atviri korpusų brėžiniai leidžia atsispausdinti esamą arba susiprojektuoti naują.",
+        "specs": [
+          "ESP32 su Wi-Fi ir Bluetooth LE",
+          "1.54\" e-popieriaus ekranas, 200 × 200 px",
+          "Akselerometras, realaus laiko laikrodis, vibracijos variklis, 4 mygtukai",
+          "Įkraunamas LiPo akumuliatorius, įkrovimas per USB",
+          "Atvirojo kodo aparatinė ir programinė įranga, Arduino palaikymas"
+        ]
+      }
+    },
+    {
+      "slug": "lilygo-t-watch-s3",
+      "title": "LILYGO T-Watch S3 programmable watch (ESP32-S3)",
+      "brand": "LILYGO",
+      "category": "microcontrollers",
+      "kind": "board-esp32",
+      "level": "advanced",
+      "featured": false,
+      "tags": ["esp32-s3", "wearable", "touchscreen", "lora", "wifi"],
+      "summary": "Programmable ESP32-S3 smartwatch with touchscreen, LoRa radio, speaker and microphone.",
+      "description": "A complete watch you program yourself in Arduino, ESP-IDF or MicroPython. The colour touchscreen, motion sensor, audio and LoRa radio make it a compact platform for wearable experiments, from custom notifications to off-grid messaging. A good next step after Watchy if you want colour and more power.",
+      "specs": [
+        "ESP32-S3, Wi-Fi and Bluetooth LE",
+        "1.54\" capacitive touch colour display, 240 × 240 px",
+        "LoRa radio (SX1262), accelerometer, real-time clock",
+        "Speaker, microphone, vibration motor",
+        "Built-in rechargeable battery, micro-USB"
+      ],
+      "image": "/products/lilygo-t-watch-s3.svg",
+      "sort": 99,
+      "variants": [
+        {
+          "title": "Standard",
+          "sku": "EL-LILYGO-TWATCH-S3",
+          "price": 9090,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "Standartinis"
+        }
+      ],
+      "lt": {
+        "title": "LILYGO T-Watch S3 programuojamas laikrodis (ESP32-S3)",
+        "summary": "Programuojamas ESP32-S3 išmanusis laikrodis su jutikliniu ekranu, LoRa radiju, garsiakalbiu ir mikrofonu.",
+        "description": "Pilnas laikrodis, kurį programuojate patys Arduino, ESP-IDF arba MicroPython aplinkoje. Spalvotas jutiklinis ekranas, judesio jutiklis, garsas ir LoRa radijas paverčia jį kompaktiška platforma dėvimų įrenginių eksperimentams – nuo savų pranešimų iki žinučių be mobiliojo ryšio. Geras kitas žingsnis po Watchy, jei norite spalvų ir daugiau galios.",
+        "specs": [
+          "ESP32-S3, Wi-Fi ir Bluetooth LE",
+          "1.54\" talpinis jutiklinis spalvotas ekranas, 240 × 240 px",
+          "LoRa radijas (SX1262), akselerometras, realaus laiko laikrodis",
+          "Garsiakalbis, mikrofonas, vibracijos variklis",
+          "Integruotas įkraunamas akumuliatorius, micro-USB"
+        ]
+      }
+    },
+    {
+      "slug": "max6675-thermocouple-module",
+      "title": "MAX6675 K-type thermocouple module with probe",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["thermocouple", "k-type", "spi", "high-temperature", "sensor"],
+      "summary": "Reads high temperatures with a K-type thermocouple over SPI; for ovens, smokers and dryers.",
+      "description": "Ordinary temperature sensors stop around 125 °C; a thermocouple goes much higher. This module converts the probe signal into a digital reading your Arduino or ESP32 can use, ready for a reflow oven, smoker monitor or a homemade filament dryer. Note that the included probe is often rated lower than the chip's range.",
+      "specs": [
+        "MAX6675 converter, K-type thermocouple probe included",
+        "Chip range 0–1024 °C, 0.25 °C resolution",
+        "SPI interface, 3.3–5 V",
+        "Probe temperature limit may be lower than the chip range"
+      ],
+      "image": "/products/max6675-thermocouple-module.svg",
+      "sort": 100,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-MAX6675",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "MAX6675 K tipo termoporos modulis su zondu",
+        "summary": "Matuoja aukštą temperatūrą K tipo termopora per SPI – krosnelėms, rūkykloms ir džiovyklėms.",
+        "description": "Įprasti temperatūros jutikliai baigiasi ties maždaug 125 °C, o termopora matuoja kur kas aukščiau. Šis modulis paverčia zondo signalą skaitmeniniu rodmeniu, kurį supranta Arduino ar ESP32 – tinka litavimo krosnelei, rūkyklos stebėjimui ar naminei filamento džiovyklei. Atminkite, kad pridedamo zondo riba dažnai žemesnė nei lusto diapazonas.",
+        "specs": [
+          "MAX6675 keitiklis, K tipo termoporos zondas komplekte",
+          "Lusto diapazonas 0–1024 °C, skiriamoji geba 0.25 °C",
+          "SPI sąsaja, 3.3–5 V",
+          "Zondo temperatūros riba gali būti žemesnė nei lusto"
+        ]
+      }
+    },
+    {
+      "slug": "ssd1306-oled-096",
+      "title": "0.96\" OLED display, I2C (SSD1306)",
+      "brand": "Generic",
+      "category": "modules",
+      "kind": "display",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["oled", "display", "i2c", "128x64", "beginner"],
+      "summary": "Tiny sharp OLED screen on two wires; shows readings, menus and icons.",
+      "description": "This little screen connects with just two data wires and is supported by popular Arduino, ESP32 and MicroPython libraries. Use it to show sensor values, a clock, a menu or simple graphics. It is small enough to fit in almost any printed case with a window cut out.",
+      "specs": [
+        "0.96\", 128 × 64 px monochrome OLED",
+        "SSD1306 driver, I2C interface",
+        "3.3–5 V on most modules",
+        "No backlight needed: high contrast, low power"
+      ],
+      "image": "/products/ssd1306-oled-096.svg",
+      "sort": 101,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-OLED-096",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "0.96\" OLED ekranas, I2C (SSD1306)",
+        "summary": "Mažas ryškus OLED ekranas dviem laidais – rodo rodmenis, meniu ir piktogramas.",
+        "description": "Šis mažas ekranas jungiamas vos dviem duomenų laidais, jį palaiko populiarios Arduino, ESP32 ir MicroPython bibliotekos. Rodykite jame jutiklių reikšmes, laikrodį, meniu ar paprastą grafiką. Jis toks mažas, kad tilps beveik į bet kurį spausdintą korpusą su išpjautu langeliu.",
+        "specs": [
+          "0.96\", 128 × 64 px vienspalvis OLED",
+          "SSD1306 valdiklis, I2C sąsaja",
+          "Daugumos modulių maitinimas 3.3–5 V",
+          "Nereikia foninio apšvietimo: didelis kontrastas, maža energija"
+        ]
+      }
+    },
+    {
+      "slug": "waveshare-154-e-paper",
+      "title": "Waveshare 1.54\" e-paper display module",
+      "brand": "Waveshare",
+      "category": "modules",
+      "kind": "display",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["e-paper", "display", "spi", "low-power", "200x200"],
+      "summary": "Small e-paper screen that keeps its image with no power; ideal for battery projects.",
+      "description": "E-paper only uses power when the image changes and stays readable in sunlight, like a printed label. It suits weather stations, door signs, plant monitors and anything that runs for months on a battery. It refreshes slowly, so it is meant for information that changes every few minutes, not animation.",
+      "specs": [
+        "1.54\", 200 × 200 px, black and white",
+        "SPI interface, 3.3 V / 5 V module",
+        "Keeps the image without power",
+        "Partial refresh supported"
+      ],
+      "image": "/products/waveshare-154-e-paper.svg",
+      "sort": 102,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-EPD-154",
+          "price": 1590,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "Waveshare 1.54\" e-popieriaus ekrano modulis",
+        "summary": "Mažas e-popieriaus ekranas, išlaikantis vaizdą be maitinimo – idealus baterijiniams projektams.",
+        "description": "E-popierius energiją naudoja tik keičiant vaizdą ir saulėje lieka įskaitomas kaip spausdinta etiketė. Tinka orų stotelėms, durų lentelėms, augalų stebėjimui ir visam, kas mėnesius veikia nuo baterijos. Vaizdas atsinaujina lėtai, todėl jis skirtas kas kelias minutes kintančiai informacijai, ne animacijai.",
+        "specs": [
+          "1.54\", 200 × 200 px, juodai baltas",
+          "SPI sąsaja, 3.3 V / 5 V modulis",
+          "Išlaiko vaizdą be maitinimo",
+          "Palaikomas dalinis atnaujinimas"
+        ]
+      }
+    },
+    {
+      "slug": "ws2812b-led-strip",
+      "title": "WS2812B addressable LED strip, 60 LED/m, 5 V",
+      "brand": "Generic",
+      "category": "modules",
+      "kind": "strip",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["ws2812b", "addressable-led", "5v", "rgb", "neopixel"],
+      "summary": "Addressable RGB LED strip: set each LED's colour from one data pin.",
+      "description": "Every LED on this strip can show its own colour, controlled from a single pin of an Arduino, ESP32 or Raspberry Pi Pico. Cut it to length, solder on wires and hide it behind a printed diffuser for lamps, shelves or status bars. Plan the power supply: a full metre at bright white draws a few amps.",
+      "specs": [
+        "WS2812B, 60 LEDs per metre, 1 m",
+        "5 V supply, single data line",
+        "Can be cut between every LED",
+        "Up to about 60 mA per LED at full white"
+      ],
+      "image": "/products/ws2812b-led-strip.svg",
+      "sort": 103,
+      "variants": [
+        {
+          "title": "1 m",
+          "sku": "EL-WS2812-1M",
+          "price": 890,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 m"
+        }
+      ],
+      "lt": {
+        "title": "WS2812B adresuojama LED juosta, 60 LED/m, 5 V",
+        "summary": "Adresuojama RGB LED juosta: kiekvieno šviesos diodo spalvą valdote vienu duomenų kontaktu.",
+        "description": "Kiekvienas šios juostos šviesos diodas gali šviesti savo spalva, valdomas vienu Arduino, ESP32 ar Raspberry Pi Pico kontaktu. Nukirpkite reikiamo ilgio, prilituokite laidus ir paslėpkite už spausdinto sklaidytuvo – lempoms, lentynoms ar būsenos juostoms. Pagalvokite apie maitinimą: visas metras ryškiai baltai šviesdamas naudoja kelis amperus.",
+        "specs": [
+          "WS2812B, 60 šviesos diodų metre, 1 m",
+          "5 V maitinimas, viena duomenų linija",
+          "Galima kirpti tarp kiekvieno šviesos diodo",
+          "Iki maždaug 60 mA vienam diodui šviečiant baltai"
+        ]
+      }
+    },
+    {
+      "slug": "relay-module-1ch",
+      "title": "1-channel 5 V relay module with optocoupler",
+      "brand": "Generic",
+      "category": "modules",
+      "kind": "module",
+      "level": "beginner",
+      "featured": false,
+      "tags": ["relay", "5v", "optocoupler", "switching", "module"],
+      "summary": "Lets a microcontroller switch a pump, valve, lamp or fan on and off.",
+      "description": "A microcontroller pin cannot power a motor or a 12 V valve, but it can switch this relay, which then switches the bigger load. The optocoupler keeps the control side separated from the load side. For your first projects, switch low-voltage loads; leave mains wiring to someone qualified.",
+      "specs": [
+        "1 channel, 5 V relay coil",
+        "Optocoupler on the input",
+        "Normally open and normally closed contacts",
+        "Status LED; check the contact rating printed on the relay"
+      ],
+      "image": "/products/relay-module-1ch.svg",
+      "sort": 104,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-RELAY-1CH",
+          "price": 490,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "1 kanalo 5 V relės modulis su optronu",
+        "summary": "Leidžia mikrovaldikliui įjungti ir išjungti siurblį, vožtuvą, lempą ar ventiliatorių.",
+        "description": "Mikrovaldiklio kontaktas negali maitinti variklio ar 12 V vožtuvo, bet gali perjungti šią relę, o ji – didesnę apkrovą. Optronas atskiria valdymo pusę nuo apkrovos pusės. Pirmuosiuose projektuose junkite žemos įtampos apkrovas, o darbus su tinklo įtampa palikite kvalifikuotam specialistui.",
+        "specs": [
+          "1 kanalas, 5 V relės ritė",
+          "Optronas įėjime",
+          "Normaliai atviri ir normaliai uždari kontaktai",
+          "Būsenos LED; kontaktų ribas rasite ant relės"
+        ]
+      }
+    },
+    {
+      "slug": "mini-water-pump-kit",
+      "title": "Mini submersible water pump 3–5 V with 1 m tube",
+      "brand": "Generic",
+      "category": "modules",
+      "kind": "pump",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "water-pump",
+        "3v-5v",
+        "plant-watering",
+        "submersible",
+        "module"
+      ],
+      "summary": "Small submersible pump with tubing for automatic plant watering projects.",
+      "description": "Drop the pump into a water container, run the tube to a plant pot and switch it with a relay or MOSFET from your microcontroller. Pair it with a soil moisture sensor and a printed holder and you have an automatic watering system. Only run it underwater: running dry wears it out.",
+      "specs": [
+        "Submersible DC pump, 3–5 V",
+        "1 m silicone tube included",
+        "Switch with a relay or MOSFET, not straight from a GPIO pin",
+        "Must be underwater when running"
+      ],
+      "image": "/products/mini-water-pump-kit.svg",
+      "sort": 105,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-PUMP-5V",
+          "price": 290,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "Mini panardinamas vandens siurblys 3–5 V su 1 m žarnele",
+        "summary": "Mažas panardinamas siurblys su žarnele automatinio augalų laistymo projektams.",
+        "description": "Įmerkite siurblį į vandens indą, nutieskite žarnelę iki vazono ir junkite jį per relę ar MOSFET tranzistorių iš mikrovaldiklio. Pridėkite dirvožemio drėgmės jutiklį ir spausdintą laikiklį – turėsite automatinę laistymo sistemą. Įjunkite tik panardintą į vandenį: veikdamas sausai jis greitai susidėvi.",
+        "specs": [
+          "Panardinamas DC siurblys, 3–5 V",
+          "1 m silikoninė žarnelė komplekte",
+          "Junkite per relę arba MOSFET, ne tiesiai iš GPIO kontakto",
+          "Veikdamas turi būti panardintas į vandenį"
+        ]
+      }
+    },
+    {
+      "slug": "solenoid-valve-12v",
+      "title": "12 V solenoid water valve 1/2\"",
+      "brand": "Generic",
+      "category": "modules",
+      "kind": "valve",
+      "level": "intermediate",
+      "featured": false,
+      "tags": ["solenoid-valve", "12v", "irrigation", "water", "module"],
+      "summary": "12 V electric water valve for garden irrigation and water-line automation.",
+      "description": "Connect this valve to a water line and open or close it from a microcontroller through a relay or MOSFET. It suits garden watering, filling tanks and other water automation. Most valves of this type need some water pressure to close and open properly, so for gravity-fed tanks check that the valve is rated for zero pressure.",
+      "specs": [
+        "12 V DC coil, normally closed",
+        "1/2\" threaded connections",
+        "Switch with a relay or MOSFET; add a flyback diode",
+        "Usually needs some water pressure to work"
+      ],
+      "image": "/products/solenoid-valve-12v.svg",
+      "sort": 106,
+      "variants": [
+        {
+          "title": "1 pc",
+          "sku": "EL-VALVE-12V",
+          "price": 790,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "1 vnt."
+        }
+      ],
+      "lt": {
+        "title": "12 V elektromagnetinis vandens vožtuvas 1/2\"",
+        "summary": "12 V elektrinis vandens vožtuvas sodo laistymui ir vandentiekio automatizavimui.",
+        "description": "Prijunkite vožtuvą prie vandens linijos ir atidarykite ar uždarykite jį mikrovaldikliu per relę arba MOSFET tranzistorių. Tinka sodo laistymui, talpų pildymui ir kitai vandens automatikai. Dauguma tokių vožtuvų veikia tik esant tam tikram vandens slėgiui, tad savitakėms talpoms rinkitės vožtuvą, skirtą nuliniam slėgiui.",
+        "specs": [
+          "12 V DC ritė, normaliai uždaras",
+          "1/2\" sriegiai",
+          "Junkite per relę arba MOSFET; pridėkite apsauginį diodą",
+          "Dažniausiai reikia tam tikro vandens slėgio"
+        ]
+      }
+    },
+    {
+      "slug": "mc38-reed-door-sensor",
+      "title": "MC-38 magnetic reed door sensor",
+      "brand": "Generic",
+      "category": "sensors",
+      "kind": "sensor",
+      "level": "beginner",
+      "featured": false,
+      "tags": [
+        "reed-switch",
+        "door-sensor",
+        "magnetic",
+        "home-automation",
+        "sensor"
+      ],
+      "summary": "Magnetic switch that tells your project whether a door or window is open.",
+      "description": "Fix the switch to the frame and the magnet to the door; when the door opens, the contact changes state. Connect it to a GPIO pin with a pull-up and you have the start of an alarm, a door counter or a light that turns on when a cupboard opens. Pack of two.",
+      "specs": [
+        "Reed switch plus matching magnet",
+        "Contact closed when the magnet is close",
+        "Two wires, no power needed for the sensor itself",
+        "Adhesive pads and screw holes for mounting",
+        "2 sets per pack"
+      ],
+      "image": "/products/mc38-reed-door-sensor.svg",
+      "sort": 107,
+      "variants": [
+        {
+          "title": "2-pack",
+          "sku": "EL-REED-MC38-2",
+          "price": 390,
+          "compareAtPrice": null,
+          "stock": 20,
+          "threshold": 3,
+          "title_lt": "2 vnt."
+        }
+      ],
+      "lt": {
+        "title": "MC-38 magnetinis durų jutiklis (herkonas)",
+        "summary": "Magnetinis jungiklis, kuris praneša jūsų projektui, ar durys ar langas atidaryti.",
+        "description": "Jungiklį pritvirtinkite prie staktos, o magnetą – prie durų; atidarius duris kontaktas pakeičia būseną. Prijunkite jį prie GPIO kontakto su pull-up rezistoriumi – turėsite signalizacijos, durų skaitiklio ar spintelės apšvietimo pradžią. Pakuotėje du komplektai.",
+        "specs": [
+          "Herkonas ir magnetas",
+          "Kontaktas uždaras, kai magnetas arti",
+          "Du laidai, pačiam jutikliui maitinimo nereikia",
+          "Lipnios juostelės ir skylės varžtams tvirtinti",
+          "2 komplektai pakuotėje"
+        ]
+      }
     }
   ],
   "bundles": [
+    {
+      "slug": "soldering-starter-bundle",
+      "level": "beginner",
+      "items": [
+        {
+          "sku": "EL-SOL-PINECIL",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-FLUX",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-DESOLDER",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-HANDS",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-MAT",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-KIT-PRACTICE",
+          "quantity": 1
+        }
+      ],
+      "title": "Soldering Starter Bundle",
+      "promise": "Everything for your first hundred joints, and a board to make them on.",
+      "description": "A smart USB-C iron, lead-free solder, flux, a desoldering pump and wick, helping hands, a heat-proof mat and a practice board kit. The Pinecil needs a USB-C PD charger of 45 W or more; a laptop charger usually works.",
+      "image": "/bundles/soldering-starter-bundle.svg",
+      "lt": {
+        "title": "Litavimo pradžios rinkinys",
+        "promise": "Viskas pirmosioms šimtui jungčių ir plokštė, ant kurios jas išmoksite.",
+        "description": "Išmanus USB-C lituoklis, bešvinis lydmetalis, fliusas, atlitavimo pompa ir pynė, „trečioji ranka“, karščiui atsparus kilimėlis ir treniruočių plokštės rinkinys. Pinecil reikia USB-C PD įkroviklio nuo 45 W; dažniausiai tinka nešiojamojo kompiuterio įkroviklis."
+      },
+      "price": 13790,
+      "sort": 1
+    },
+    {
+      "slug": "3d-printing-starter-bundle",
+      "level": "beginner",
+      "items": [
+        {
+          "sku": "EL-P3D-A1MINI",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PLA-BLK",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PLA-WHT",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PETG-BLK",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-3DA-TOOLS",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "quantity": 1
+        }
+      ],
+      "title": "3D Printing Starter Bundle",
+      "promise": "A printer that works out of the box and filament for your first cases and brackets.",
+      "description": "The Bambu Lab A1 mini with two spools of PLA for indoor parts, one of PETG for parts near heat and sun, a finishing tool kit and M3 heat-set inserts, so your printed cases take real screws.",
+      "image": "/bundles/3d-printing-starter-bundle.svg",
+      "lt": {
+        "title": "3D spausdinimo pradžios rinkinys",
+        "promise": "Iš karto veikiantis spausdintuvas ir filamentas pirmiesiems korpusams bei laikikliams.",
+        "description": "Bambu Lab A1 mini su dviem PLA ritėmis detalėms viduje, viena PETG rite detalėms prie karščio ir saulės, apdailos įrankiais ir M3 įlydomomis įvorėmis, kad atspausdinti korpusai laikytų tikrus varžtus."
+      },
+      "price": 29090,
+      "sort": 2
+    },
+    {
+      "slug": "sauna-monitor-bundle",
+      "level": "intermediate",
+      "items": [
+        {
+          "sku": "EL-ESP32S3-N8R8",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-MAX6675",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-OLED-096",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PETG-WHT",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-3DA-INSERT-M3-100",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "quantity": 1
+        }
+      ],
+      "title": "Sauna Monitor Bundle",
+      "promise": "Know when the sauna is ready, on a small screen and on your phone.",
+      "description": "An ESP32-S3 board, a K-type thermocouple with its MAX6675 reader, a small OLED, white PETG, M3 inserts and screws for a case that lives outside the hot room. It only measures and tells you: the heater keeps its own certified controller.",
+      "image": "/bundles/sauna-monitor-bundle.svg",
+      "lt": {
+        "title": "Pirties termometro rinkinys",
+        "promise": "Sužinokite, kada pirtis įkaitusi – mažame ekrane ir telefone.",
+        "description": "ESP32-S3 plokštė, K tipo termopora su MAX6675 skaitytuvu, mažas OLED ekranas, balto PETG ritė, M3 įvorės ir varžtai korpusui, kuris kabo už karštos patalpos ribų. Jis tik matuoja ir praneša: krosnelę ir toliau valdo jos sertifikuotas valdiklis."
+      },
+      "price": 8090,
+      "sort": 3
+    },
+    {
+      "slug": "garden-watering-bundle",
+      "level": "beginner",
+      "items": [
+        {
+          "sku": "EL-PICO2-WH",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOIL-5",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-RELAY-1CH",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-PUMP-5V",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-VALVE-12V",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PETG-BLK",
+          "quantity": 1
+        }
+      ],
+      "title": "Garden Watering Bundle",
+      "promise": "Pots that water themselves when the soil gets dry.",
+      "description": "A Pico 2 W, five capacitive soil sensors, a relay, a small 5 V pump for pots, a 12 V valve for a garden bed, wires and PETG for the box and a stake. Your herbs survive the holiday.",
+      "image": "/bundles/garden-watering-bundle.svg",
+      "lt": {
+        "title": "Sodo laistymo rinkinys",
+        "promise": "Vazonai, kurie patys pasilaisto, kai žemė išdžiūsta.",
+        "description": "Pico 2 W, penki talpiniai dirvos drėgmės jutikliai, relė, nedidelė 5 V pompa vazonams, 12 V vožtuvas lysvei, laidai ir PETG dėžutei bei smaigui. Prieskoniai išgyvens ir jūsų atostogas."
+      },
+      "price": 6390,
+      "sort": 4
+    },
+    {
+      "slug": "build-your-watch-bundle",
+      "level": "intermediate",
+      "items": [
+        {
+          "sku": "EL-KIT-LEDWATCH",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-ESUN-TPU-BLK",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-SOL-WIRE-LF",
+          "quantity": 1
+        }
+      ],
+      "title": "Build Your Watch Bundle",
+      "promise": "Solder a watch you can wear, and print its strap.",
+      "description": "The solder-it-yourself LED watch kit, flexible TPU for a printed strap and lead-free solder. Bring an iron, or add the Pinecil.",
+      "image": "/bundles/build-your-watch-bundle.svg",
+      "lt": {
+        "title": "Laikrodžio kūrimo rinkinys",
+        "promise": "Sulituokite laikrodį, kurį galėsite nešioti, ir atsispausdinkite jo dirželį.",
+        "description": "Pačių lituojamas LED laikrodžio rinkinys, lankstus TPU atspausdintam dirželiui ir bešvinis lydmetalis. Reikės lituoklio – arba pridėkite Pinecil."
+      },
+      "price": 5090,
+      "sort": 5
+    },
+    {
+      "slug": "garage-parking-bundle",
+      "level": "beginner",
+      "items": [
+        {
+          "sku": "EL-ESP32C6-N8",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-HCSR04-1",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-WS2812-1M",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-RES-600",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-JUMPER-20",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-FIL-BBL-PETG-BLK",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-3DA-M3-KIT",
+          "quantity": 1
+        }
+      ],
+      "title": "Garage Parking Bundle",
+      "promise": "A light on the wall that turns red when the bumper is close enough.",
+      "description": "An ESP32-C6, an ultrasonic distance sensor, a metre of addressable LEDs, resistors, wires, M3 screws and PETG for a wall bracket. Green, yellow, red: stop.",
+      "image": "/bundles/garage-parking-bundle.svg",
+      "lt": {
+        "title": "Garažo parkavimo rinkinys",
+        "promise": "Šviesa ant sienos, kuri tampa raudona, kai buferis pakankamai arti.",
+        "description": "ESP32-C6, ultragarsinis atstumo jutiklis, metras adresuojamų LED, rezistoriai, laidai, M3 varžtai ir PETG laikikliui ant sienos. Žalia, geltona, raudona – stop."
+      },
+      "price": 6990,
+      "sort": 6
+    },
+    {
+      "slug": "solder-three-kits-bundle",
+      "level": "beginner",
+      "items": [
+        {
+          "sku": "EL-KIT-DICE",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-KIT-XMASTREE",
+          "quantity": 1
+        },
+        {
+          "sku": "EL-KIT-CLOCK",
+          "quantity": 1
+        }
+      ],
+      "title": "Three Weekend Solder Kits",
+      "promise": "A dice, a Christmas tree and a clock: three evenings, three new skills.",
+      "description": "Three solder-it-yourself kits that get a little harder each time. Good for a first winter of soldering, or as gifts once you have built your own.",
+      "image": "/bundles/solder-three-kits-bundle.svg",
+      "lt": {
+        "title": "Trys savaitgalio litavimo rinkiniai",
+        "promise": "Kauliukas, eglutė ir laikrodis: trys vakarai, trys nauji įgūdžiai.",
+        "description": "Trys pačių lituojami rinkiniai, kurių kiekvienas šiek tiek sunkesnis. Puikiai tinka pirmajai litavimo žiemai arba dovanoms, kai savuosius jau būsite sulitavę."
+      },
+      "price": 2390,
+      "sort": 7
+    },
     {
       "slug": "robot-starter-bundle",
       "title": "Robot Starter Bundle",
@@ -3039,7 +5650,7 @@
           "quantity": 1
         }
       ],
-      "sort": 1,
+      "sort": 8,
       "lt": {
         "title": "Roboto pradžios rinkinys",
         "promise": "Per savaitgalį sukurkite robotą, kuris seka liniją ir apvažiuoja kliūtis.",
@@ -3076,7 +5687,7 @@
           "quantity": 1
         }
       ],
-      "sort": 2,
+      "sort": 9,
       "lt": {
         "title": "Raspberry Pi 5 stalinio kompiuterio rinkinys",
         "promise": "Pilnas ir tylus Pi 5 kompiuteris: tereikia ekrano, klaviatūros ir pelės.",
@@ -3113,7 +5724,7 @@
           "quantity": 1
         }
       ],
-      "sort": 3,
+      "sort": 10,
       "lt": {
         "title": "Orų stotelės rinkinys",
         "promise": "Temperatūra, drėgmė ir slėgis jūsų telefone per Wi-Fi.",
@@ -3158,7 +5769,7 @@
           "quantity": 1
         }
       ],
-      "sort": 4,
+      "sort": 11,
       "lt": {
         "title": "Pirmųjų grandinių rinkinys (micro:bit)",
         "promise": "Vaikai uždega LED, suka servovariklį ir programuoja pirmąjį įrenginį – be litavimo.",
@@ -3203,7 +5814,7 @@
           "quantity": 1
         }
       ],
-      "sort": 5,
+      "sort": 12,
       "lt": {
         "title": "Pico 2 W išmaniųjų namų rinkinys",
         "promise": "Stebėkite judesį, klimatą ir ištroškusius augalus, o pranešimus gaukite per Wi-Fi.",
@@ -3240,7 +5851,7 @@
           "quantity": 2
         }
       ],
-      "sort": 6,
+      "sort": 13,
       "lt": {
         "title": "Klasės rinkinys (10 × micro:bit)",
         "promise": "Aprūpinkite 10–20 mokinių klasę visam praktinio programavimo pusmečiui.",

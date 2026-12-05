@@ -27,6 +27,9 @@ const DRY = argv.includes('--dry-run');
 const catalog = JSON.parse(
   readFileSync(path.join(ROOT, 'setup/seed/catalog.json'), 'utf8'),
 );
+const posts = JSON.parse(
+  readFileSync(path.join(ROOT, 'setup/seed/posts.json'), 'utf8'),
+);
 const ids = loadIds();
 const money = (cents) => ({ value: cents / 100, currency: 'EUR' });
 
@@ -37,6 +40,7 @@ export const CATALOG_COLLECTIONS = [
   'promotions',
   'monthly_box',
   'stock',
+  'posts',
 ];
 
 const count = (c) => norbix('db', 'count', c).count ?? 0;
@@ -170,6 +174,26 @@ export function loadCatalog({ force = false } = {}) {
       ...p,
       title: { en: p.title, lt: title_lt },
       ...(p.threshold ? { threshold: money(p.threshold) } : {}),
+    })),
+  );
+  // The blog: one post a day back from today, newest first by `sort`.
+  const day = 24 * 3600 * 1000;
+  insertAll(
+    'posts',
+    posts.map((p, i) => ({
+      slug: p.slug,
+      pillar: p.pillar,
+      themes: p.themes,
+      level: p.level,
+      minutes: p.minutes,
+      products: p.products,
+      ...(p.bundle ? { bundle: p.bundle } : {}),
+      sort: p.sort,
+      published: true,
+      published_at: Date.now() - (posts.length - i) * day,
+      title: { en: p.en.title, lt: p.lt.title },
+      summary: { en: p.en.summary, lt: p.lt.summary },
+      body: { en: p.en.body, lt: p.lt.body },
     })),
   );
   const box = catalog.monthlyBox;

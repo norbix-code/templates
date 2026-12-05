@@ -417,6 +417,7 @@ const COLLECTIONS = [
   'bundles',
   'promotions',
   'monthly_box',
+  'posts',
   'stock',
   'stock_alerts',
   'subscriptions',

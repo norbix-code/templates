@@ -14,7 +14,7 @@ import {
   signIn,
   signOut,
 } from './accounts.ts';
-import { getCatalog } from './catalog.ts';
+import { getCatalog, getPost } from './catalog.ts';
 import { norbixReady, settings } from './config.ts';
 import { HttpError, readBody, sendJson } from './http.ts';
 import { localize } from './messages.ts';
@@ -77,6 +77,11 @@ route('GET', '/api/config', async (): Promise<ShopConfig> => ({
 }));
 
 route('GET', '/api/catalog', (req) => getCatalog(false, langOf(req)));
+route('GET', '/api/posts/:slug', async (req, _res, [slug]) => {
+  const post = await getPost(slug, langOf(req));
+  if (!post) throw new HttpError(404, 'This post does not exist.');
+  return post;
+});
 
 route('POST', '/api/quote', async (req) => {
   const body = await readBody(req);

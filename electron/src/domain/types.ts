@@ -3,12 +3,39 @@
 // Money is always whole cents (EUR): 2490 means €24.90.
 
 export type CategorySlug =
+  | 'soldering'
+  | 'solder-kits'
+  | '3d-printers'
+  | 'filaments'
+  | '3d-printing-accessories'
   | 'microcontrollers'
   | 'single-board-computers'
   | 'sensors'
+  | 'modules'
   | 'motors-robotics'
   | 'learning-kits'
   | 'accessories';
+
+/** The shop's three paths: learn to solder, 3D print, build projects. */
+export type Pillar = 'solder' | 'print' | 'build';
+
+/** A blog post as listed (the body comes from /api/posts/:slug). */
+export interface PostSummary {
+  slug: string;
+  title: string;
+  summary: string;
+  pillar: Pillar;
+  themes: string[];
+  level: Level;
+  minutes: number;
+  products: string[];
+  bundle?: string;
+  publishedAt: number;
+}
+
+export interface Post extends PostSummary {
+  body: string;
+}
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 
@@ -86,6 +113,7 @@ export interface MonthlyBox {
 }
 
 export interface Catalog {
+  posts: PostSummary[];
   /** The language the texts are in (the server answers in the asked one). */
   lang?: 'lt' | 'en';
   categories: Category[];

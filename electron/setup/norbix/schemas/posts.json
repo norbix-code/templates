@@ -1,0 +1,84 @@
+{
+  "name": "posts",
+  "note": "The blog (/blog): how-to posts in three pillars (solder, print, build). Each post ends in a parts list (SKUs from \"variants\") and may point to a bundle. The body is a small Markdown (## headings, lists, **bold**, `code`, code blocks, > Tip/Safety lines, links inside the shop).",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Blog posts",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string",
+        "maxLength": 160,
+        "meta": { "translateOptions": { "translatable": true } }
+      },
+      "slug": {
+        "title": "Address name",
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "summary": {
+        "title": "Summary",
+        "type": "string",
+        "maxLength": 400,
+        "meta": { "translateOptions": { "translatable": true } }
+      },
+      "body": {
+        "title": "Body (Markdown)",
+        "type": "string",
+        "maxLength": 20000,
+        "meta": { "translateOptions": { "translatable": true } }
+      },
+      "pillar": {
+        "title": "Pillar",
+        "source": "enum",
+        "values": ["solder", "print", "build"],
+        "multiple": false
+      },
+      "themes": {
+        "title": "Themes",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "level": {
+        "title": "Level",
+        "source": "enum",
+        "values": ["beginner", "intermediate", "advanced"],
+        "multiple": false
+      },
+      "minutes": {
+        "title": "Build time (minutes)",
+        "type": "integer",
+        "minimum": 0
+      },
+      "products": {
+        "title": "Parts list (SKUs)",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "bundle": {
+        "title": "Bundle (address name)",
+        "type": "string",
+        "maxLength": 80
+      },
+      "published": {
+        "title": "Published",
+        "type": "boolean"
+      },
+      "published_at": {
+        "title": "Published at (epoch ms)",
+        "type": "integer"
+      },
+      "sort": {
+        "title": "Order",
+        "type": "integer"
+      }
+    },
+    "required": ["title", "slug", "body", "pillar"]
+  }
+}

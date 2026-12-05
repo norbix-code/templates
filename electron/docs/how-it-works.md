@@ -33,6 +33,8 @@ orders: items (priced at checkout), stock_lines [{sku, quantity}], status,
         stock_state (held | sold | released | none), hold_until, delivery…
 cart_recoveries ──1 orders                  subscriptions ──< orders (source monthly-box)
 stock_alerts (one per SKU per day)
+posts: title, summary, body (Markdown; all three translatable), pillar
+       (solder | print | build), themes, level, minutes, products [SKU…], bundle
 ```
 
 Times are Unix milliseconds (UTC). Money in Norbix is `{ value, currency: "EUR" }`;
@@ -82,6 +84,21 @@ src/pages/     the pages; src/components/ the shared parts
 setup/         the Norbix project as files and the scripts that apply them
 scripts/       draw the product pictures, refresh the parcel lockers, screenshots
 ```
+
+## The blog and the three paths
+
+Every category belongs to one of three paths (`src/domain/pillars.ts`): learn
+to solder, 3D print your parts, build projects. The mega menu, the home page
+and the blog are grouped by them. A blog post (collection `posts`) names its
+path, its themes (garden, garage, at home…) and its parts list as SKUs; the
+post page shows that list with live prices and stock, an "Add all to cart"
+button and the post's bundle. The body is a small Markdown that
+`src/components/Markdown.tsx` turns into React elements (no HTML from the
+database reaches the page); links stay inside the shop. The list of posts comes
+with the catalogue (`/api/catalog`, without bodies); one post with its body is
+`/api/posts/:slug`. Edit or add posts in Cloud → Database → posts, or in
+`setup/seed/posts.json` for a fresh seed; `tests/blog.test.ts` checks that every
+SKU, bundle and link in the posts exists.
 
 ## Two languages
 

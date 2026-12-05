@@ -2,10 +2,15 @@
 
 ## What it is
 
-Electron is a web shop for electronics: Arduino, Raspberry Pi, ESP32 and
-micro:bit boards, sensors, motors and robot parts, and learning kits. Its idea
-is **"buy a bundle and start"**: a first project in one box, cheaper than its
-parts. Around it, everything a real shop needs: product pages with variants,
+Electron is a web shop for people who make things. It is built around three
+skills: **learn to solder** (irons, solder, and solder-it-yourself kits: a
+radio, a dice, a clock, a robot, a watch), **3D print your parts** (printers,
+filament, heat-set inserts, magnets) and **build projects** that put the two
+together with ESP32, Arduino and Raspberry Pi boards, sensors and modules: for
+the garden, the garage, the sauna and your wrist. Its heart is the **blog of
+projects and guides** (15 posts in both languages), each ending in a parts list
+that goes to the cart in one click, and **bundles**: one project in one box,
+cheaper than its parts. Around it, everything a real shop needs: product pages with variants,
 aisles with filters, a cart with promotions, customer accounts and order
 history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
 **warehouse stock** with low-stock alerts, **cart reminders** for unpaid
@@ -120,7 +125,7 @@ The data model and the flow of an order through the workflows:
 | Need | Norbix module |
 | --- | --- |
 | Customer accounts, sign-in, password reset | Membership |
-| Catalogue, variants, bundles, promotions, stock, orders | Database (10 collections, a category taxonomy) |
+| Catalogue, variants, bundles, promotions, stock, orders, blog posts | Database (11 collections, a category taxonomy) |
 | Who may do what (the shop server, the workflows, warehouse staff) | Roles and policies, service users |
 | Order paid → email; payment received → order paid | Workflows, a payments trigger |
 | Cart reminders at 24 h / 48 h, stock back at 72 h | Scheduler + workflows |
@@ -244,6 +249,10 @@ Not real, on purpose:
   studio-style drawings (`npm run images`), no shop photos and no logos.
 - **Temu** could not be read (it shows a CAPTCHA to automated readers), so
   there are no Temu supplier prices.
+- **The blog posts** were written for this template (by an AI tool, from
+  public product facts). The code sketches were not run on hardware: check
+  pins and libraries before you publish them as your own. The sauna project
+  only measures and alerts; it never switches the heater.
 - **Shop policies on the pages** (ships in 1 working day, 14-day returns,
   2-year warranty, order by 14:00) are example wording for a template: change
   them to your own.

@@ -6,6 +6,9 @@ import type {
   Bundle,
   Catalog,
   Level,
+  Pillar,
+  Post,
+  PostSummary,
   Product,
   Promotion,
   Variant,
@@ -34,7 +37,7 @@ const num = (v: unknown) =>
 
 async function load(lang: string): Promise<Catalog> {
   const client = serviceClient(lang);
-  const [terms, products, variants, bundles, promotions, boxes, stock] =
+  const [terms, products, variants, bundles, promotions, boxes, stock, posts] =
     await Promise.all([
       findTerms(client),
       findAll(client, 'products'),
@@ -43,6 +46,7 @@ async function load(lang: string): Promise<Catalog> {
       findAll(client, 'promotions', { active: true }),
       findAll(client, 'monthly_box'),
       findAll(client, 'stock'),
+      findAll(client, 'posts', { published: true }),
     ]);
 
   const termSlug = new Map(terms.map((t) => [str(t.id), str(t.slug)]));
@@ -88,6 +92,7 @@ async function load(lang: string): Promise<Catalog> {
   const box = boxes[0];
   return {
     lang: lang === 'en' ? 'en' : 'lt',
+    posts: posts.sort((a, b) => num(a.sort) - num(b.sort)).map(postSummary),
     categories: terms.map((t) => ({
       slug: str(t.slug),
       title: str(t.name),
@@ -135,6 +140,32 @@ async function load(lang: string): Promise<Catalog> {
         }
       : null,
   };
+}
+
+function postSummary(p: Row): PostSummary {
+  return {
+    slug: str(p.slug),
+    title: str(p.title),
+    summary: str(p.summary),
+    pillar: (str(p.pillar) || 'build') as Pillar,
+    themes: strings(p.themes),
+    level: (str(p.level) || 'beginner') as Level,
+    minutes: num(p.minutes),
+    products: strings(p.products),
+    bundle: str(p.bundle) || undefined,
+    publishedAt: num(p.published_at),
+  };
+}
+
+/** One blog post with its body, in `lang` (null when there is none). */
+export async function getPost(slug: string, lang = 'lt'): Promise<Post | null> {
+  if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
+  const rows = await findAll(serviceClient(lang), 'posts', {
+    slug,
+    published: true,
+  });
+  const p = rows[0];
+  return p ? { ...postSummary(p), body: str(p.body) } : null;
 }
 
 async function findTerms(

@@ -68,6 +68,72 @@
         "lt": "Maitinimo šaltiniai, dėklai, atminties kortelės, laidai, komponentai ir įrankiai.",
         "en": "Power supplies, cases, cooling, memory cards, breadboards, wires and tools."
       }
+    },
+    {
+      "slug": "soldering",
+      "name": {
+        "lt": "Litavimas",
+        "en": "Soldering"
+      },
+      "description": {
+        "lt": "Lituokliai, lydmetalis, fliusas ir įrankiai aplink juos: viskas pirmajai ir šimtajai jungčiai.",
+        "en": "Irons, solder, flux and the tools around them: everything for your first joint and your hundredth."
+      }
+    },
+    {
+      "slug": "solder-kits",
+      "name": {
+        "lt": "Litavimo rinkiniai",
+        "en": "Solder-it-yourself kits"
+      },
+      "description": {
+        "lt": "Rinkiniai, kuriuos sulituojate iš atskirų dalių: radijas, kauliukas, laikrodis, robotas, rankinis laikrodis. Kiekvienas išmoko naujo įgūdžio.",
+        "en": "Kits you solder from loose parts: a radio, a dice, a clock, a robot, a watch. Each one teaches a new skill."
+      }
+    },
+    {
+      "slug": "3d-printers",
+      "name": {
+        "lt": "3D spausdintuvai",
+        "en": "3D printers"
+      },
+      "description": {
+        "lt": "Spausdintuvai korpusams, laikikliams ir detalėms jūsų projektams – nuo pirmojo stalinio iki uždaro, tinkamo PETG.",
+        "en": "Printers that make cases, brackets and parts for your projects, from a first desk printer to an enclosed one for PETG."
+      }
+    },
+    {
+      "slug": "filaments",
+      "name": {
+        "lt": "Filamentai",
+        "en": "Filament"
+      },
+      "description": {
+        "lt": "PLA detalėms viduje, PETG karščiui ir saulei, TPU dirželiams ir rankenoms. 1,75 mm, 1 kg ritės.",
+        "en": "PLA for indoor parts, PETG for heat and sun, TPU for straps and grips. 1.75 mm, 1 kg spools."
+      }
+    },
+    {
+      "slug": "3d-printing-accessories",
+      "name": {
+        "lt": "3D spausdinimo priedai",
+        "en": "3D printing accessories"
+      },
+      "description": {
+        "lt": "Įlydomos įvorės, magnetai, varžtai, spausdinimo plokštės ir džiovyklė: smulkmenos, kurios spaudinį paverčia gaminiu.",
+        "en": "Heat-set inserts, magnets, screws, build plates and a dryer: the small things that turn a print into a product."
+      }
+    },
+    {
+      "slug": "modules",
+      "name": {
+        "lt": "Moduliai ir ekranai",
+        "en": "Modules and displays"
+      },
+      "description": {
+        "lt": "Ekranai, LED juostos, relės, pompos ir vožtuvai: dalys, kurios projekte rodo, šviečia ir perjungia.",
+        "en": "Displays, LED strips, relays, pumps and valves: the parts that show, light up and switch things in a project."
+      }
     }
   ]
 }

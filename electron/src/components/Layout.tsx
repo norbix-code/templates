@@ -8,6 +8,7 @@ import { Dialog, DialogPanel } from '@headlessui/react';
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { money } from '../domain/format.ts';
+import { PILLARS } from '../domain/pillars.ts';
 import { useStore } from '../store.tsx';
 import { CartDrawer } from './CartDrawer.tsx';
 import { CompareBar } from './CompareBar.tsx';
@@ -25,44 +26,50 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
       className="absolute inset-x-0 top-full z-40 border-y border-border-token bg-white shadow-[0_24px_48px_-24px_rgba(11,27,58,.25)]"
       onMouseLeave={onClose}
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-6 gap-6 px-8 py-8">
-        {catalog.categories.map((c) => {
-          const products = catalog.products.filter(
-            (p) => p.category === c.slug,
-          );
+      <div className="mx-auto grid max-w-7xl grid-cols-3 gap-10 px-8 py-8">
+        {PILLARS.map((pillar) => {
+          const guides = catalog.posts.filter((p) => p.pillar === pillar.id);
           return (
-            <div key={c.slug}>
-              <Link
-                to={`/c/${c.slug}`}
-                onClick={onClose}
-                className="font-display text-[15px] font-semibold text-ink hover:text-brand"
+            <div key={pillar.id}>
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${pillar.chip}`}
               >
-                {c.title}
-              </Link>
-              <ul className="mt-3 space-y-2 text-sm text-fg-muted">
-                {products.slice(0, 6).map((p) => (
-                  <li key={p.slug}>
-                    <Link
-                      to={`/p/${p.slug}`}
-                      onClick={onClose}
-                      className="hover:text-ink"
-                    >
-                      {p.title.replace(
-                        /^(Raspberry Pi|Arduino|Adafruit|SparkFun)\s/,
-                        '',
-                      )}
-                    </Link>
-                  </li>
-                ))}
+                {t(pillar.verb)}
+              </span>
+              <p className="mt-3 font-display text-lg font-semibold text-ink">
+                {t(pillar.title)}
+              </p>
+              <ul className="mt-3 space-y-1">
+                {pillar.categories.map((slug) => {
+                  const c = catalog.categories.find((x) => x.slug === slug);
+                  const n = catalog.products.filter(
+                    (p) => p.category === slug,
+                  ).length;
+                  if (!c || !n) return null;
+                  return (
+                    <li key={slug}>
+                      <Link
+                        to={`/c/${slug}`}
+                        onClick={onClose}
+                        className="flex items-baseline justify-between gap-3 rounded-token-sm py-1.5 text-[15px] text-fg hover:text-brand"
+                      >
+                        {c.title}
+                        <span className="text-xs text-fg-subtle">{n}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
-              <Link
-                to={`/c/${c.slug}`}
-                onClick={onClose}
-                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand"
-              >
-                {t('All')} {products.length}{' '}
-                <Icon name="arrow" className="h-4 w-4" />
-              </Link>
+              {guides.length ? (
+                <Link
+                  to={`/blog?path=${pillar.id}`}
+                  onClick={onClose}
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand"
+                >
+                  {t('{n} guides', { n: guides.length })}{' '}
+                  <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              ) : null}
             </div>
           );
         })}
@@ -176,19 +183,34 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
         <nav className="space-y-1 text-[15px]" onClick={onClose}>
           <Link
+            to="/blog"
+            className="flex justify-between rounded-token px-3 py-3 font-semibold text-brand"
+          >
+            {t('Projects and guides')} <Icon name="right" />
+          </Link>
+          <Link
             to="/bundles"
             className="flex justify-between rounded-token px-3 py-3 font-semibold text-accent"
           >
             {t('Bundles')} <Icon name="right" />
           </Link>
-          {catalog?.categories.map((c) => (
-            <Link
-              key={c.slug}
-              to={`/c/${c.slug}`}
-              className="flex justify-between rounded-token px-3 py-3 font-medium text-ink hover:bg-soft"
-            >
-              {c.title} <Icon name="right" className="h-5 w-5 text-fg-subtle" />
-            </Link>
+          {PILLARS.map((pillar) => (
+            <div key={pillar.id} className="pt-3">
+              <p className="eyebrow px-3 pb-1">{t(pillar.title)}</p>
+              {pillar.categories.map((slug) => {
+                const c = catalog?.categories.find((x) => x.slug === slug);
+                return c ? (
+                  <Link
+                    key={slug}
+                    to={`/c/${slug}`}
+                    className="flex justify-between rounded-token px-3 py-2.5 font-medium text-ink hover:bg-soft"
+                  >
+                    {c.title}{' '}
+                    <Icon name="right" className="h-5 w-5 text-fg-subtle" />
+                  </Link>
+                ) : null;
+              })}
+            </div>
           ))}
           <Link
             to="/monthly-box"
@@ -310,14 +332,11 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 {t('Shop')} <Icon name="chevron" className="h-4 w-4" />
               </button>
+              <NavLink to="/blog" className={`${navLink} hidden lg:flex`}>
+                {t('Projects')}
+              </NavLink>
               <NavLink to="/bundles" className={`${navLink} hidden lg:flex`}>
                 {t('Bundles')}
-              </NavLink>
-              <NavLink
-                to="/monthly-box"
-                className={`${navLink} hidden lg:flex`}
-              >
-                {t('Monthly kit box')}
               </NavLink>
             </nav>
             <Link
@@ -378,19 +397,19 @@ export function Layout({ children }: { children: ReactNode }) {
               <div className="wordmark text-[44px]">Electron</div>
               <p className="mt-3 max-w-sm text-sm text-fg-muted">
                 {t(
-                  'Boards, sensors, robot parts and learning kits for makers, students and schools.',
+                  'Learn to solder, 3D print your parts, build the project: tools, kits, boards and guides for people who make things.',
                 )}
               </p>
             </div>
             <div className="text-right">
               <p className="text-sm text-fg-muted">
-                {t('Not sure which board fits your project?')}
+                {t('Not sure where to start?')}
               </p>
               <Link
-                to="/bundles"
+                to="/blog"
                 className="mt-2 inline-flex h-11 items-center rounded-token bg-accent px-5 text-sm font-semibold text-white hover:bg-accent-hover"
               >
-                {t('Start with a bundle')}
+                {t('Pick a project')}
               </Link>
             </div>
           </div>
@@ -401,26 +420,28 @@ export function Layout({ children }: { children: ReactNode }) {
               </p>
               <ul className="mt-3 space-y-2 text-fg-muted">
                 <li>
+                  <Link to="/c/solder-kits" className="hover:text-ink">
+                    {t('Solder-it-yourself kits')}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/c/3d-printers" className="hover:text-ink">
+                    {t('3D printers')}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/c/filaments" className="hover:text-ink">
+                    {t('Filament')}
+                  </Link>
+                </li>
+                <li>
                   <Link to="/c/microcontrollers" className="hover:text-ink">
                     {t('Microcontrollers')}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/c/single-board-computers"
-                    className="hover:text-ink"
-                  >
-                    {t('Raspberry Pi')}
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/c/sensors" className="hover:text-ink">
-                    {t('Sensors')}
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/c/learning-kits" className="hover:text-ink">
-                    {t('Learning kits')}
+                  <Link to="/blog" className="hover:text-ink">
+                    {t('Projects and guides')}
                   </Link>
                 </li>
               </ul>
