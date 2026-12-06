@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a plain .mjs setup script without types
-import { decide } from '../setup/prices.mjs';
+import { decide, supplierRows } from '../setup/prices.mjs';
 
 const rules = {
   minMargin: 0.3,
@@ -165,5 +165,60 @@ describe('market pricing', () => {
     expect(d.competitor.site).toBe('five.lt');
     expect(d.cost).toBe(540); // 1 € × 5 + 0.40
     expect(d.price).toBe(1290); // 13.50 − 2% = 13.23 → 12.90
+  });
+});
+
+describe('the suppliers table', () => {
+  const listing = (o: Record<string, unknown>) => ({
+    marketplace: 'aliexpress',
+    url: 'https://example.com/x',
+    title: 't',
+    shipping_eur: null,
+    pack_qty: 1,
+    original: false,
+    checkedAt: '2026-12-05',
+    ...o,
+  });
+  const run = (o: Record<string, unknown>, priceCents: number) =>
+    supplierRows(
+      { checkedAt: '2026-12-06', suppliers: [listing(o)] },
+      () => priceCents,
+      {
+        ...rules,
+        supplierMinMargin: 0.2,
+      },
+    )[0];
+
+  it('counts a generic part at 20% margin or more, with its own date', () => {
+    // 1.61 + 0.40 handling = 2.01 landed; at 2.90 the margin is 30.7%.
+    const r = run({ sku: 'EL-HCSR04-1', price_eur: 1.61 }, 290);
+    expect(r.landed_cost.value).toBe(2.01);
+    expect(r.margin).toBe(30.7);
+    expect(r.qualifies).toBe(true);
+    expect(r.shipping_known).toBe(false);
+    expect(r.checked_at).toBe('2026-12-05');
+  });
+
+  it('does not count a margin under 20%', () => {
+    const r = run({ sku: 'EL-HCSR04-1', price_eur: 2.2 }, 290);
+    expect(r.qualifies).toBe(false);
+    expect(r.why_not).toMatch(/margin under 20/);
+  });
+
+  it('never counts a clone as the supplier of a branded board', () => {
+    const r = run({ sku: 'EL-UNO-R4-WIFI', price_eur: 5 }, 2990);
+    expect(r.margin).toBeGreaterThan(20);
+    expect(r.qualifies).toBe(false);
+    expect(r.why_not).toMatch(/original/);
+    expect(
+      run({ sku: 'EL-UNO-R4-WIFI', price_eur: 5, original: true }, 2990)
+        .qualifies,
+    ).toBe(true);
+  });
+
+  it('prices a 5-pack variant from single pieces', () => {
+    const r = run({ sku: 'EL-PIR-5', price_eur: 2.48 }, 1190);
+    expect(r.landed_cost.value).toBe(12.8);
+    expect(r.qualifies).toBe(false);
   });
 });

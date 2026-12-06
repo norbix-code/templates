@@ -2,6 +2,8 @@
   "note": "How npm run prices sets each variant's price from the market (setup/prices.mjs). All prices include VAT.",
   "minMargin": 0.3,
   "minMarginNote": "Never below cost / (1 - minMargin): with 0.30 a part that costs us €7.00 landed sells for at least €10.00.",
+  "supplierMinMargin": 0.2,
+  "supplierMinMarginNote": "A supplier listing counts in the Norbix \"suppliers\" table (qualifies = true) only for the same product and when it leaves at least 20% of the shop price: (price − landed cost) / price, both with VAT. A filter for buying, not a price floor (minMargin is the floor).",
   "undercut": 0.02,
   "undercutNote": "Aim 2% below the cheapest Lithuanian shop that sells the same original product, in stock or to order.",
   "maxRaise": 0.25,

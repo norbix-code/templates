@@ -91,13 +91,16 @@ function importResearch(files) {
       else competitors.push({ ...o, checkedAt: data.checkedAt });
     }
   }
-  // The research adds to the market file: a SKU researched again loses its
-  // old rows, every other SKU keeps them. Only the new rows go to the tracker.
-  const researched = new Set([...competitors, ...suppliers].map((o) => o.sku));
+  // The research adds to the market file: a SKU researched again at the same
+  // source (a shop, or a marketplace such as temu) loses its old rows there;
+  // its rows from other sources and every other SKU stay. Only the new rows
+  // go to the tracker.
+  const source = (o) => `${o.sku}|${o.marketplace ?? o.site}`;
+  const researched = new Set([...competitors, ...suppliers].map(source));
   const before = existsSync(MARKET_FILE)
     ? JSON.parse(readFileSync(MARKET_FILE, 'utf8'))
     : { competitors: [], suppliers: [] };
-  const keep = (rows) => rows.filter((o) => !researched.has(o.sku));
+  const keep = (rows) => rows.filter((o) => !researched.has(source(o)));
   const market = {
     checkedAt: new Date().toISOString().slice(0, 10),
     competitors: [...keep(before.competitors), ...competitors],
@@ -105,7 +108,7 @@ function importResearch(files) {
   };
   if (!DRY) writeFileSync(MARKET_FILE, JSON.stringify(market, null, 2) + '\n');
   console.log(
-    `Market file: ${competitors.length} competitor offers and ${suppliers.length} supplier listings for ${researched.size} SKUs added; ${market.competitors.length} + ${market.suppliers.length} in all ${DRY ? '(dry run, not written)' : `→ ${MARKET_FILE}`}`,
+    `Market file: ${competitors.length} competitor offers and ${suppliers.length} supplier listings for ${researched.size} SKU-and-source pairs added; ${market.competitors.length} + ${market.suppliers.length} in all ${DRY ? '(dry run, not written)' : `→ ${MARKET_FILE}`}`,
   );
   if (tracker) pushToTracker({ competitors, suppliers });
 }
@@ -292,6 +295,12 @@ function readMarket() {
   );
   const competitors = [];
   const suppliers = [];
+  // The tracker keeps the latest price; the market file keeps what a listing
+  // is (marketplace, title, pack, shipping, original, the date it was read).
+  const file = existsSync(MARKET_FILE)
+    ? JSON.parse(readFileSync(MARKET_FILE, 'utf8'))
+    : { suppliers: [] };
+  const known = Object.fromEntries(file.suppliers.map((o) => [o.url, o]));
   for (const s of findAll(pt, 'sources', {})) {
     const item = typeof s.item === 'string' ? s.item : s.item?.id;
     const sku = skuOf[item];
@@ -316,10 +325,12 @@ function readMarket() {
       });
     else
       suppliers.push({
-        ...row,
-        shipping_eur: 0,
+        marketplace: s.site || 'aliexpress',
+        shipping_eur: null,
         original: /^original/.test(reason),
         pack_qty: Number(reason.match(/pack (\d+)/)?.[1] ?? 1),
+        ...known[s.url],
+        ...row,
       });
   }
   return {
@@ -338,6 +349,28 @@ export const packOf = (title = '') => {
 };
 const NOT_SAME =
   /approximate|closest|substitute|not the same|different pack|no .{0,60} found/i;
+
+/** A supplier listing counts for this variant: any listing for a generic part, an original for a brand. */
+export const sameProduct = (o, x, rules = RULES) =>
+  !rules.originalsOnly ||
+  rules.genericBrands.includes(x.product.brand) ||
+  !!o.original;
+
+/**
+ * What one unit of the variant costs us from this listing, in euro, landed:
+ * a listing of n pieces gives a cost per piece (a "pack" of more than 20 is a
+ * set, e.g. 600 resistors), times the variant's pack, plus duty and handling.
+ */
+export function landedCost(o, x, rules = RULES) {
+  const pieces =
+    Number(o.pack_qty ?? 1) > 20 ? 1 : Math.max(1, Number(o.pack_qty ?? 1));
+  return (
+    ((Number(o.price_eur) + Number(o.shipping_eur ?? 0)) / pieces) *
+      packOf(x.variant?.title) *
+      (1 + rules.importDuty) +
+    rules.handlingPerUnit
+  );
+}
 
 export function decide(x, market, rules = RULES) {
   const generic = isGeneric(x.product);
@@ -359,15 +392,9 @@ export function decide(x, market, rules = RULES) {
   // A supplier listing of n pieces gives a cost per piece; a "pack" of more
   // than 20 is a set (e.g. 600 resistors), not 600 separate items.
   const supply = market.suppliers.filter(
-    (o) => o.sku === x.sku && (!rules.originalsOnly || generic || o.original),
+    (o) => o.sku === x.sku && sameProduct(o, x, rules),
   );
-  const piecesIn = (o) =>
-    Number(o.pack_qty ?? 1) > 20 ? 1 : Math.max(1, Number(o.pack_qty ?? 1));
-  const unitCost = (o) =>
-    ((Number(o.price_eur) + Number(o.shipping_eur ?? 0)) / piecesIn(o)) *
-      pack *
-      (1 + rules.importDuty) +
-    rules.handlingPerUnit;
+  const unitCost = (o) => landedCost(o, x, rules);
   const cheapest = rivals.sort((a, b) => a.price_eur - b.price_eur)[0];
   const best = supply.sort((a, b) => unitCost(a) - unitCost(b))[0];
   const cost = best ? cents(unitCost(best)) : null;
@@ -399,6 +426,81 @@ export function decide(x, market, rules = RULES) {
     note = 'no market data: catalogue price';
   }
   return { price, cost, competitor: cheapest, supplier: best, note };
+}
+
+/**
+ * The suppliers table: every supplier listing for a SKU the shop sells, with
+ * its landed cost and the margin it leaves at the shop's price. `qualifies`:
+ * the same product (originals for brands) and at least `supplierMinMargin`.
+ * Margin = (shop price − landed cost) / shop price; both include VAT
+ * (AliExpress charges Lithuanian VAT at checkout).
+ */
+export function supplierRows(market, priceOf, rules = RULES) {
+  return market.suppliers.flatMap((o) => {
+    const x = bySku[o.sku];
+    if (!x) return [];
+    const cost = cents(landedCost(o, x, rules));
+    const price = priceOf(x);
+    const margin = price ? (price - cost) / price : null;
+    const same = sameProduct(o, x, rules);
+    const known = o.shipping_eur !== null && o.shipping_eur !== undefined;
+    const why = !same
+      ? 'not the original of a branded product'
+      : margin === null || margin < rules.supplierMinMargin
+        ? `margin under ${rules.supplierMinMargin * 100}%`
+        : '';
+    return [
+      {
+        sku: o.sku,
+        product: String(
+          o.product ?? x.product.title?.en ?? x.product.title,
+        ).slice(0, 160),
+        supplier: o.marketplace,
+        url: String(o.url).slice(0, 300),
+        listing_title: String(o.title ?? '').slice(0, 300),
+        price: money(cents(Number(o.price_eur))),
+        ...(known ? { shipping: money(cents(Number(o.shipping_eur))) } : {}),
+        shipping_known: known,
+        pack_qty: Number(o.pack_qty ?? 1),
+        original: !!o.original,
+        landed_cost: money(cost),
+        shop_price: money(price),
+        margin: margin === null ? 0 : Math.round(margin * 1000) / 10,
+        qualifies: !why,
+        why_not: why,
+        checked_at: String(o.checkedAt ?? market.checkedAt),
+        note: String(o.note ?? '').slice(0, 500),
+      },
+    ];
+  });
+}
+
+function writeSuppliers(market, priceOf) {
+  const rows = supplierRows(market, priceOf);
+  const ok = rows.filter((r) => r.qualifies);
+  const skus = new Set(ok.map((r) => r.sku));
+  const without = VARIANTS.filter((x) => !skus.has(x.sku));
+  console.log(
+    `\nSuppliers: ${rows.length} listings, ${ok.length} qualify (same product, margin ≥ ${RULES.supplierMinMargin * 100}%); ${skus.size} of ${VARIANTS.length} SKUs have a qualifying supplier, ${without.length} have none.`,
+  );
+  const reasons = {};
+  for (const r of rows.filter((r) => !r.qualifies))
+    reasons[r.why_not] = (reasons[r.why_not] ?? 0) + 1;
+  for (const [why, n] of Object.entries(reasons))
+    console.log(`  not qualifying: ${n} × ${why}`);
+  if (DRY) return;
+  norbix('db', 'delete', 'suppliers', '--all', '--yes');
+  for (let i = 0; i < rows.length; i += 50)
+    norbix(
+      'db',
+      'insert-many',
+      'suppliers',
+      '-d',
+      JSON.stringify(rows.slice(i, i + 50)),
+    );
+  console.log(
+    `  wrote ${rows.length} rows to the Norbix collection "suppliers"`,
+  );
 }
 
 function applyPrices() {
@@ -468,6 +570,8 @@ function applyPrices() {
       '',
       n,
     );
+  const priceOf = Object.fromEntries(rows.map(([sku, , now]) => [sku, now]));
+  writeSuppliers(market, (x) => priceOf[x.sku] ?? x.base);
   const changed = rows.filter(([, a, b]) => a !== b).length;
   console.log(
     `\n${changed} of ${rows.length} prices ${DRY ? 'would change' : 'changed'} (market of ${market.checkedAt}).`,

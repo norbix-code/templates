@@ -1,0 +1,18 @@
+{
+  "note": "Example only: fill in what you read on Temu yourself, then run `npm run prices -- --import setup/seed/supplier-research/temu.json` (copy this file to temu.json first). One offer per listing. price_eur is the price you see for Lithuania (with VAT); shipping_eur null when you do not know it. original: true only when the listing is the branded original, not a clone. This example row is not real data.",
+  "checkedAt": "YYYY-MM-DD",
+  "offers": [
+    {
+      "sku": "EL-HCSR04-1",
+      "product": "HC-SR04 Ultrasonic Distance Sensor",
+      "marketplace": "temu",
+      "url": "https://www.temu.com/…",
+      "title": "the listing's title as Temu shows it",
+      "price_eur": 0,
+      "shipping_eur": null,
+      "pack_qty": 1,
+      "original": false,
+      "note": "seller, rating, anything worth knowing"
+    }
+  ]
+}

@@ -434,6 +434,7 @@ const COLLECTIONS = [
   'posts',
   'creators',
   'builds',
+  'suppliers',
   'stock',
   'stock_alerts',
   'subscriptions',
