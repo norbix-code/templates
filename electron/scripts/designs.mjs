@@ -197,7 +197,7 @@ export const PARTS = {
 /** The same licence as the template, in every build folder. */
 export const LICENCE = `MIT License
 
-Copyright (c) 2026 the Electron template authors
+Copyright (c) 2026 UAB Isidos
 
 These print files, the code and the pin tables come with the Electron demo
 shop. The maker who "shared" them is fictional. The code was not tested on
