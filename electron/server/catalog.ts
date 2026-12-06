@@ -101,6 +101,17 @@ async function load(lang: string): Promise<Catalog> {
         .map((l) => l.trim())
         .filter(Boolean),
       image: str(p.image) || `/products/${str(p.slug)}.svg`,
+      ...(str(p.photo_url).startsWith('https://')
+        ? {
+            photo: {
+              url: str(p.photo_url),
+              author: str(p.photo_author),
+              licence: str(p.photo_licence),
+              licenceUrl: str(p.photo_licence_url),
+              source: str(p.photo_source),
+            },
+          }
+        : {}),
       featured: p.featured === true,
       variants: variantsOf.get(recordId(p)) ?? [],
     }))

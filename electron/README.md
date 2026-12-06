@@ -183,12 +183,22 @@ senukai.lt; no text, images, logos or layouts copied):
   together"** with "add all"; a **trust bar** (lockers, shipping time, returns,
   warranty) and payment methods in the footer.
 
-Product pictures are **our own drawings in one studio style**: each part seen
-straight from above, the same scale, light and soft shadow, on a transparent
-background that sits on the tinted card (`npm run images`,
-`scripts/draw-products.mjs`). They are clean and consistent, with no logos,
-but they are drawings, not photos: put real photos in through each product's
-`image` field when you have them.
+Product pictures: **29 products have a real, licensed picture**, the rest our
+own drawings. The pictures are Wikimedia Commons photos under licences that let
+a shop use them (CC0, CC BY, CC BY-SA), and official images from the three
+brands whose own sites allow it (Arduino and Seeed Studio under CC BY-SA 4.0,
+micro:bit for genuine products). Each one is listed with its author, licence
+and source in `setup/seed/photos.json`; the product page shows that credit
+under the picture. `npm run photos` fetches them into `setup/seed/photos/`
+(800 px JPEG); setup puts them in the files storage, published, and writes the
+link and credit onto the product. No picture comes from a competitor or a
+marketplace. The other brands either forbid it, say nothing, or tie it to a
+reseller agreement (Bambu Lab, Creality, ELEGOO, Espressif, Prusa, Polymaker,
+SUNLU, eSUN, Adafruit, Raspberry Pi, …): with that agreement, or your own
+photos, add them to `photos.json` the same way. Products without one show the
+drawing (`npm run images`, `scripts/draw-products.mjs`): one studio style,
+seen from above, no logos. The drawings also stay in collages, the cart and
+compare, which are made for transparent pictures.
 
 ## Change it
 
@@ -253,10 +263,20 @@ Not real, on purpose:
   clones, so the cost is known only for generic parts; original branded boards
   have no trustworthy supplier price there (Raspberry Pi resellers even ask
   more than the Lithuanian retail). Stock counts are made up. Prices go stale:
-  re-read them and run `npm run prices`. The pictures are
-  studio-style drawings (`npm run images`), no shop photos and no logos.
-- **Temu** could not be read (it shows a CAPTCHA to automated readers), so
-  there are no Temu supplier prices.
+  re-read them and run `npm run prices`.
+- **Suppliers** are in the Norbix collection `suppliers` (written by
+  `npm run prices`): one row per supplier listing with its link, price,
+  shipping (often unknown), the date it was read, the landed cost, the shop
+  price and the margin. A row qualifies when it is the same product (an
+  original for a branded board) and leaves at least 20% of the shop price
+  (`supplierMinMargin` in `setup/norbix/pricing.json`, both prices with VAT).
+- **Temu** could not be read automatically (it shows a CAPTCHA to automated
+  readers). Add what you read there yourself:
+  `setup/seed/supplier-research/temu.example.json` shows the shape, then
+  `npm run prices -- --import <file>`; the Temu rows sit next to the
+  AliExpress ones.
+- **Photos**: 29 of 107 products, see the product pictures section; the
+  rest are drawings.
 - **The blog posts** were written for this template (by an AI tool, from
   public product facts). The code sketches were not run on hardware: check
   pins and libraries before you publish them as your own. The sauna project

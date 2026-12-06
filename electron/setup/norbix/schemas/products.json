@@ -102,6 +102,32 @@
         "title": "Order on the shelf",
         "type": "integer",
         "minimum": 0
+      },
+      "photo_url": {
+        "title": "Photo (public link in Files)",
+        "type": "string",
+        "maxLength": 400,
+        "description": "A licensed photo in the files storage (products/<slug>.jpg), set by setup. Empty: the shop shows the drawing."
+      },
+      "photo_author": {
+        "title": "Photo author",
+        "type": "string",
+        "maxLength": 200
+      },
+      "photo_licence": {
+        "title": "Photo licence",
+        "type": "string",
+        "maxLength": 60
+      },
+      "photo_licence_url": {
+        "title": "Photo licence link",
+        "type": "string",
+        "maxLength": 300
+      },
+      "photo_source": {
+        "title": "Photo source page",
+        "type": "string",
+        "maxLength": 400
       }
     },
     "required": ["title", "slug", "category", "level"]
@@ -243,6 +269,56 @@
                   "meta": {
                     "widget": "number",
                     "label": "Order on the shelf"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "photo_url",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Photo link"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "photo_author",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Photo author"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "photo_licence",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Photo licence"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "photo_licence_url",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Licence link"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "photo_source",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Photo source page"
                   }
                 }
               }

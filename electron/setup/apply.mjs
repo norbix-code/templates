@@ -245,7 +245,7 @@ function files() {
   const bucket = flag('bucket') || settings.FILES_BUCKET;
   if (!bucket) {
     waiting.push(
-      'No storage for product photos yet (optional: the shop draws its own pictures). Run `npm run setup -- --only files,designs --bucket <your S3 bucket> --aws-profile <profile>` (setup/README.md, step 5).',
+      'No storage for product photos yet (optional: the shop draws its own pictures). Run `npm run setup -- --only files,designs,photos --bucket <your S3 bucket> --aws-profile <profile>` (setup/README.md, step 5).',
     );
     return;
   }
@@ -934,34 +934,59 @@ function payments() {
 // go to the files storage under designs/<build>/. A file whose size already
 // matches is left alone; nothing else in the storage is touched.
 const DESIGNS = path.join(ROOT, 'setup/seed/designs');
+const PHOTOS = path.join(ROOT, 'setup/seed/photos');
 
+/**
+ * The files of a local folder that differ from `folder` in the storage. Same
+ * size is not proof (an STL's size is only its triangle count): a file of the
+ * same size is downloaded and compared byte for byte.
+ */
+function staleFiles(integration, localDir, folder, names) {
+  const live = new Map(
+    itemsOf(norbix('files', 'list', folder, '-i', integration, '--all')).map(
+      (f) => [String(f.path).split('/').pop(), f.resource?.sizeBytes],
+    ),
+  );
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'files-'));
+  return names.filter((f) => {
+    const file = path.join(localDir, f);
+    if (live.get(f) !== statSync(file).size) return true;
+    const copy = path.join(tmp, f);
+    norbix('files', 'download', `${folder}/${f}`, copy, '-i', integration);
+    return !readFileSync(copy).equals(readFileSync(file));
+  });
+}
+
+const contentType = (f) =>
+  f.endsWith('.stl')
+    ? 'model/stl'
+    : f.endsWith('.md')
+      ? 'text/markdown'
+      : f.endsWith('.jpg')
+        ? 'image/jpeg'
+        : 'text/plain';
+
+// The makers' print files, code and pin tables (setup/seed/designs/<build>/)
+// go to the files storage under designs/<build>/ (private: the shop server
+// hands them out). Nothing else in the storage is touched.
 function designs() {
   const integration = ids.filesIntegrationId;
   if (!integration) {
     waiting.push(
-      'No files storage: the build pages show no downloads until one is connected (`npm run setup -- --only files,designs`, setup/README.md, step 5).',
+      'No files storage: the build pages show no downloads until one is connected (`npm run setup -- --only files,designs,photos`, setup/README.md, step 5).',
     );
     return;
   }
   if (!existsSync(DESIGNS)) return;
   for (const build of readdirSync(DESIGNS).sort()) {
     const folder = `designs/${build}`;
-    const live = new Map(
-      itemsOf(norbix('files', 'list', folder, '-i', integration, '--all')).map(
-        (f) => [String(f.path).split('/').pop(), f.resource?.sizeBytes],
-      ),
-    );
     const local = readdirSync(path.join(DESIGNS, build)).sort();
-    // Same size is not proof (an STL's size is only its triangle count):
-    // a file of the same size is downloaded and compared byte for byte.
-    const tmp = mkdtempSync(path.join(os.tmpdir(), 'designs-'));
-    const stale = local.filter((f) => {
-      const file = path.join(DESIGNS, build, f);
-      if (live.get(f) !== statSync(file).size) return true;
-      const copy = path.join(tmp, f);
-      norbix('files', 'download', `${folder}/${f}`, copy, '-i', integration);
-      return !readFileSync(copy).equals(readFileSync(file));
-    });
+    const stale = staleFiles(
+      integration,
+      path.join(DESIGNS, build),
+      folder,
+      local,
+    );
     if (!stale.length) {
       same(`print files and code: ${folder} (${local.length} files)`);
       continue;
@@ -976,13 +1001,102 @@ function designs() {
           '-i',
           integration,
           '--content-type',
-          f.endsWith('.stl')
-            ? 'model/stl'
-            : f.endsWith('.md')
-              ? 'text/markdown'
-              : 'text/plain',
+          contentType(f),
         );
     });
+  }
+}
+
+// Licensed product photos (setup/seed/photos/<slug>.jpg, see photos.json) go
+// to products/ in the files storage, published (anyone with the link may read
+// them, as on any shop). Their links are kept in ids.local.json; the seed and
+// this step write them onto the products with the credit.
+function photos() {
+  const integration = ids.filesIntegrationId;
+  if (!integration) {
+    waiting.push(
+      'No files storage: products show their drawings, not photos (`npm run setup -- --only files,designs,photos`).',
+    );
+    return;
+  }
+  if (!existsSync(PHOTOS)) return;
+  const local = readdirSync(PHOTOS)
+    .filter((f) => f.endsWith('.jpg'))
+    .sort();
+  const stale = staleFiles(integration, PHOTOS, 'products', local);
+  if (stale.length)
+    change(`product photos: upload ${stale.length} to products/`, () => {
+      for (const f of stale)
+        norbix(
+          'files',
+          'upload',
+          path.join(PHOTOS, f),
+          `products/${f}`,
+          '-i',
+          integration,
+          '--content-type',
+          'image/jpeg',
+        );
+    });
+  else same(`product photos: ${local.length} in products/`);
+  const missing = local.filter((f) => !ids.photos?.[f.replace(/\.jpg$/, '')]);
+  if (missing.length || stale.length)
+    change(`product photos: public links for ${local.length}`, () => {
+      for (const f of local) {
+        const answer = norbix(
+          'files',
+          'publish',
+          `products/${f}`,
+          '-i',
+          integration,
+        );
+        keep(`photos.${f.replace(/\.jpg$/, '')}`, answer.publicUrl);
+      }
+    });
+  // The products themselves: photo link and credit, where they differ.
+  const credit = JSON.parse(
+    readFileSync(path.join(ROOT, 'setup/seed/photos.json'), 'utf8'),
+  ).products;
+  const products = [];
+  for (let after; ;) {
+    const page = norbix(
+      'db',
+      'find',
+      'products',
+      '--filter',
+      '{}',
+      '--page-size',
+      '100',
+      ...(after ? ['--after', after] : []),
+    );
+    products.push(...itemsOf(page));
+    if (!page.list?.hasMore) break;
+    after = page.list.startingAfter;
+  }
+  for (const row of products) {
+    const url = ids.photos?.[row.slug] ?? '';
+    const c = url ? credit[row.slug] : undefined;
+    const want = {
+      photo_url: url && c ? url : '',
+      photo_author: c?.author ?? '',
+      photo_licence: c?.licence ?? '',
+      photo_licence_url: c?.licence_url ?? '',
+      photo_source: c?.source ?? '',
+    };
+    if (Object.entries(want).every(([k, v]) => (row[k] ?? '') === v)) continue;
+    change(
+      `product ${row.slug}: ${want.photo_url ? 'photo and credit' : 'no photo'}`,
+      () =>
+        norbix(
+          'db',
+          'update',
+          'products',
+          '--id',
+          row._id?.$oid ?? row._id ?? row.id,
+          '-u',
+          JSON.stringify(want),
+        ),
+    );
   }
 }
 
@@ -1001,6 +1115,7 @@ const STEPS = {
   scheduler,
   payments,
   designs,
+  photos,
 };
 
 // ── run ──────────────────────────────────────────────────────────────────────

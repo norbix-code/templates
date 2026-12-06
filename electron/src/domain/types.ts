@@ -125,8 +125,18 @@ export interface Product {
   description: string;
   specs: string[];
   image: string;
+  /** A licensed photo, with the credit its licence asks for (else only the drawing). */
+  photo?: ProductPhoto;
   featured: boolean;
   variants: Variant[];
+}
+
+export interface ProductPhoto {
+  url: string;
+  author: string;
+  licence: string;
+  licenceUrl: string;
+  source: string;
 }
 
 export interface BundleItem {

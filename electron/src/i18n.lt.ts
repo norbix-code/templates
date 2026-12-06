@@ -525,4 +525,9 @@ export const LT: Record<string, string> = {
   Bergen: 'Bergenas',
   Accra: 'Akra',
   Valencia: 'Valensija',
+  // Product photos
+  Photo: 'Nuotrauka',
+  'unknown author': 'autorius nežinomas',
+  source: 'šaltinis',
+  'Show picture {n}': 'Rodyti {n} paveikslėlį',
 };

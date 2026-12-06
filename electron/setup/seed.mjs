@@ -40,6 +40,23 @@ const makers = JSON.parse(
   readFileSync(path.join(ROOT, 'setup/seed/makers.json'), 'utf8'),
 );
 const ids = loadIds();
+// Licensed photos: the credit from photos.json, the link setup made (ids.photos).
+const photoCredits = JSON.parse(
+  readFileSync(path.join(ROOT, 'setup/seed/photos.json'), 'utf8'),
+).products;
+const photoOf = (slug) => {
+  const url = ids.photos?.[slug];
+  const c = photoCredits[slug];
+  return url && c
+    ? {
+        photo_url: url,
+        photo_author: c.author,
+        photo_licence: c.licence,
+        photo_licence_url: c.licence_url,
+        photo_source: c.source,
+      }
+    : {};
+};
 const money = (cents) => ({ value: cents / 100, currency: 'EUR' });
 
 export const CATALOG_COLLECTIONS = [
@@ -122,6 +139,7 @@ export function loadCatalog({ force = false } = {}) {
       description: { en: p.description, lt: p.lt.description },
       specs: { en: p.specs.join('\n'), lt: p.lt.specs.join('\n') },
       image: p.image,
+      ...photoOf(p.slug),
       featured: p.featured,
       sort: p.sort,
     })),

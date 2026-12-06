@@ -39,9 +39,9 @@ export function ProductCard({
         className={`relative block shrink-0 overflow-hidden rounded-token-lg bg-tint ${list ? 'h-40 w-40' : 'aspect-square'}`}
       >
         <img
-          src={product.image}
+          src={product.photo?.url ?? product.image}
           alt={product.title}
-          className="h-full w-full object-contain p-[6%] transition duration-300 group-hover:scale-[1.04]"
+          className={`h-full w-full transition duration-300 group-hover:scale-[1.04] ${product.photo ? 'object-cover' : 'object-contain p-[6%]'}`}
           loading="lazy"
         />
         <span className="absolute left-3 top-3 flex flex-col items-start gap-1.5">

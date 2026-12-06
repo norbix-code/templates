@@ -51,6 +51,10 @@ export function ProductPage() {
   const [sku, setSku] = useState<string>();
   const [quantity, setQuantity] = useState(1);
   const [tab, setTab] = useState<'about' | 'specs' | 'delivery'>('about');
+  // The picture shown, per product: another product starts at its first one.
+  const [pick, setPick] = useState({ slug, index: 0 });
+  const shown = pick.slug === slug ? pick.index : 0;
+  const setShown = (index: number) => setPick({ slug, index });
   if (!catalog) return <Spinner />;
   const product = catalog.products.find((p) => p.slug === slug);
   if (!product)
@@ -68,6 +72,12 @@ export function ProductPage() {
   const inBundles = catalog.bundles.filter((b) =>
     b.items.some((i) => skus.has(i.sku)),
   );
+  // The photo first (when the product has a licensed one), then the drawing.
+  const gallery = [
+    ...(product.photo ? [product.photo.url] : []),
+    product.image,
+    ...inBundles.map((b) => b.image),
+  ];
   const multiBuy = catalog.promotions.find(
     (p) => p.kind === 'multi-buy' && p.categories?.includes(product.category),
   );
@@ -94,9 +104,9 @@ export function ProductPage() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="relative overflow-hidden rounded-[24px] bg-tint">
             <img
-              src={product.image}
+              src={gallery[shown] ?? product.image}
               alt={product.title}
-              className="aspect-square w-full object-contain p-[8%]"
+              className={`aspect-square w-full ${product.photo && shown === 0 ? 'object-cover' : 'object-contain p-[8%]'}`}
             />
             {product.featured ? (
               <span className="absolute left-5 top-5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
@@ -104,21 +114,44 @@ export function ProductPage() {
               </span>
             ) : null}
           </div>
+          {product.photo && shown === 0 ? (
+            <p className="mt-2 text-xs text-fg-subtle">
+              {t('Photo')}: {product.photo.author || t('unknown author')},{' '}
+              <a
+                href={product.photo.licenceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                {product.photo.licence}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={product.photo.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                {t('source')}
+              </a>
+            </p>
+          ) : null}
           <div className="mt-3 grid grid-cols-4 gap-3">
-            {[product.image, ...inBundles.map((b) => b.image)]
-              .slice(0, 4)
-              .map((src, i) => (
-                <div
-                  key={src + i}
-                  className={`overflow-hidden rounded-token bg-tint ${i === 0 ? 'ring-2 ring-ink' : ''}`}
-                >
-                  <img
-                    src={src}
-                    alt=""
-                    className="aspect-square w-full object-contain p-2"
-                  />
-                </div>
-              ))}
+            {gallery.slice(0, 4).map((src, i) => (
+              <button
+                key={src + i}
+                type="button"
+                aria-label={t('Show picture {n}', { n: i + 1 })}
+                onClick={() => setShown(i)}
+                className={`overflow-hidden rounded-token bg-tint ${i === shown ? 'ring-2 ring-ink' : ''}`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  className={`aspect-square w-full ${product.photo && i === 0 ? 'object-cover' : 'object-contain p-2'}`}
+                />
+              </button>
+            ))}
           </div>
         </div>
 

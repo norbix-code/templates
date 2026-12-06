@@ -86,6 +86,16 @@ async function shoot(
     }
     window.scrollTo(0, 0);
   });
+  // Photos come from the files storage and can take a few seconds each.
+  await page
+    .waitForFunction(
+      () => [...document.images].every((i) => i.complete && i.naturalWidth > 0),
+      undefined,
+      { timeout: 30_000 },
+    )
+    .catch(() =>
+      console.log(`  (${name}: some pictures did not load in 30 s)`),
+    );
   await page.waitForTimeout(600);
   if (before) await before(page);
   await page.screenshot({

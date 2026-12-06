@@ -90,7 +90,7 @@ The shop draws its own neutral product pictures (`npm run images`), so a
 storage is optional. For real photos, ask which bucket to use, then:
 
 ```bash
-npm run setup -- --only files,designs --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
+npm run setup -- --only files,designs,photos --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
 ```
 
 It deploys a CloudFormation role only this Norbix integration may use (no key

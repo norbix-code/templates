@@ -157,6 +157,21 @@ applied as the project's languages).
   template has a Lithuanian and an English translation, and the workflow sends
   the one that matches.
 
+## Product photos
+
+`setup/seed/photos.json` lists the licensed pictures: where each one comes
+from (Wikimedia Commons, or a brand whose own site allows shops to use it),
+author, licence and source page. `npm run photos` keeps an 800 px JPEG of each
+in `setup/seed/photos/`. The setup step `photos` uploads them to the files
+storage under `products/`, publishes them (a public link, like any shop
+image), keeps the links in `ids.local.json`, and writes `photo_url` and the
+credit (`photo_author`, `photo_licence`, `photo_licence_url`,
+`photo_source`) onto each product; the seed does the same after a reset. The
+catalogue gives a product a `photo` only when it has a link; the product card
+and page then show the photo, the page with its credit. Everywhere else, and
+without a files storage, the drawing stays. `tests/photos.test.ts` checks every
+entry's source, licence and file.
+
 ## Market prices
 
 ```
@@ -185,3 +200,16 @@ AliExpress, Temu ──┘   watch items · sources   └─> Warehouse page: pr
   price side by side and estimates a month at 50, 150 and 400 orders
   ([profit-estimate.md](profit-estimate.md)); the assumptions are at the top
   of `setup/profit.mjs`.
+
+
+**The suppliers table.** `npm run prices` also writes the Norbix collection
+`suppliers`: one row per supplier listing in the market data, with its link,
+listing price, shipping (or "unknown"), pieces, whether it is an original, the
+date it was read, the landed cost (the same formula the prices use), the shop
+price and the margin, (price − landed cost) / price, both with VAT.
+`qualifies` is true for the same product (an original for a branded board)
+with at least `supplierMinMargin` (20%). Rows are rebuilt from the market file
+on every run, so a reset keeps them. Temu rows come in by hand:
+`npm run prices -- --import <file>` (shape:
+`setup/seed/supplier-research/temu.example.json`); an import replaces rows only
+for the same SKU and the same source.
