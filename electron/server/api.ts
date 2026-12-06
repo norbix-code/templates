@@ -98,7 +98,8 @@ const FILE_TYPES: Record<string, string> = {
 route(
   'GET',
   '/api/builds/:slug/files/:name',
-  async (_req, res, [slug, name]) => {
+  async (req, res, [slug, name]) => {
+    rateLimit(req, 'write'); // each download reads the database and the storage
     const found = await getBuildFile(slug, name);
     if (!found) throw new HttpError(404, 'This file does not exist.');
     res.writeHead(200, {

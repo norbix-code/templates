@@ -66,9 +66,6 @@ describe('print files', () => {
     expect(size('led-dice-game-night', 'dice-tray-hexagon.stl')).toEqual([
       150, 129.9, 25,
     ]);
-    expect(
-      size('e-paper-weather-desk-clock', 'front-shell-with-window.stl'),
-    ).toEqual([60, 46, 10]);
     expect(size('balcony-tomato-station', 'electronics-tray.stl')).toEqual([
       110, 75, 30,
     ]);

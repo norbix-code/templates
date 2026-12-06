@@ -37,6 +37,6 @@ pilot-operated solenoid valve, a float switch and a reset button.
 
 1. Set the buck converter to 5 V with a multimeter **before** connecting the Pico.
 2. Check the diode direction: the band goes to valve +.
-3. Check the relay uses NO, not NC, and set `RELAY_ACTIVE_HIGH` to match your module.
+3. Check the relay uses NO, not NC, and set `RELAY_ACTIVE_HIGH` to match your module. **Test with the valve unplugged first:** after power-on the relay must stay silent and click only when a pot is dry. If it clicks on at boot, the setting is wrong.
 4. Seal the cut edges of the sensor boards (nail varnish) and test the drip manifold in the sink first.
 5. Tune `DRY_LIMIT` per pot with the sensors in damp soil, and test the float switch by lifting it by hand.

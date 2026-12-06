@@ -90,7 +90,7 @@ The shop draws its own neutral product pictures (`npm run images`), so a
 storage is optional. For real photos, ask which bucket to use, then:
 
 ```bash
-npm run setup -- --only files --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
+npm run setup -- --only files,designs --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
 ```
 
 It deploys a CloudFormation role only this Norbix integration may use (no key
@@ -101,6 +101,8 @@ With a storage, setup also uploads the makers' print files, code and pin
 tables (`setup/seed/designs/<build>/`) to `designs/<build>/` (the `designs`
 step; a file of the same size is left alone) and gives the shop server
 read access to Files. Without one, the build pages simply show no downloads.
+After connecting a storage later, restart the shop server so it reads the new
+`FILES_INTEGRATION_ID`.
 
 ### 6. The catalogue, and test users (ask before the users)
 

@@ -37,7 +37,7 @@ const int PIN_RUDDER = D3;  // SG90 signal
 
 // ---- Tuning ----
 const int MOTOR_PWM_FREQ = 20000;            // 20 kHz: quiet N20s
-const int MAX_DUTY = 255;                    // lower this if your N20s are 3-6 V types
+const int MAX_DUTY = 180;                    // ~6 V on a full 2S pack (8.4 V): the N20s are 6 V motors
 const int RAMP_STEP = 5;                     // per 10 ms loop, as in the log
 const unsigned long FAILSAFE_MS = 1000;      // no command for 1 s -> stop
 const unsigned long MAX_RUN_MS = 10UL * 60UL * 1000UL;  // 10 min untouched -> stop

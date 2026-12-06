@@ -22,6 +22,7 @@ import {
   existsSync,
   mkdtempSync,
   readdirSync,
+  readFileSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
@@ -244,7 +245,7 @@ function files() {
   const bucket = flag('bucket') || settings.FILES_BUCKET;
   if (!bucket) {
     waiting.push(
-      'No storage for product photos yet (optional: the shop draws its own pictures). Run `npm run setup -- --only files --bucket <your S3 bucket> --aws-profile <profile>` (setup/README.md, step 5).',
+      'No storage for product photos yet (optional: the shop draws its own pictures). Run `npm run setup -- --only files,designs --bucket <your S3 bucket> --aws-profile <profile>` (setup/README.md, step 5).',
     );
     return;
   }
@@ -950,9 +951,16 @@ function designs() {
       ),
     );
     const local = readdirSync(path.join(DESIGNS, build)).sort();
-    const stale = local.filter(
-      (f) => live.get(f) !== statSync(path.join(DESIGNS, build, f)).size,
-    );
+    // Same size is not proof (an STL's size is only its triangle count):
+    // a file of the same size is downloaded and compared byte for byte.
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'designs-'));
+    const stale = local.filter((f) => {
+      const file = path.join(DESIGNS, build, f);
+      if (live.get(f) !== statSync(file).size) return true;
+      const copy = path.join(tmp, f);
+      norbix('files', 'download', `${folder}/${f}`, copy, '-i', integration);
+      return !readFileSync(copy).equals(readFileSync(file));
+    });
     if (!stale.length) {
       same(`print files and code: ${folder} (${local.length} files)`);
       continue;

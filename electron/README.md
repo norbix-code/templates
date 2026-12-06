@@ -101,7 +101,8 @@ docker run -p 3215:3215 --env-file .env.local -e APP_URL=https://shop.example.co
 The image runs on any container platform (it is the Node server with the built
 app; no other service). Set these variables there: `PROJECT_ID`, `API_KEY`,
 `APP_URL`, `STAFF_ROLE_ID`, `ORDER_PAID_WORKFLOW_ID`,
-`RELEASE_ORDER_WORKFLOW_ID`, `BOX_ORDER_WORKFLOW_ID`, and for real payments
+`RELEASE_ORDER_WORKFLOW_ID`, `BOX_ORDER_WORKFLOW_ID`, `FILES_INTEGRATION_ID`
+(for the makers' downloads, when a storage is connected), and for real payments
 `PAYMENTS=norbix`, `PAYMENT_INTEGRATION_ID`, `PAYMENT_PROVIDER` (and
 `PAYMENT_TEST_MODE=false` only with live keys: until then the shop says "test
 mode"). `GET /api/config` answers which mode runs (`payments`: `simulated` or

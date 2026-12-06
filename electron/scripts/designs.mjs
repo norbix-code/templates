@@ -185,18 +185,6 @@ export const PARTS = {
       2,
     ),
   },
-  'e-paper-weather-desk-clock': {
-    // Two halves that meet rim to rim: inside 56 × 42 mm, 14 mm deep in all.
-    // The window is 28 × 28 mm, in the middle: measure your module first.
-    'front-shell-with-window.stl': windowShell(
-      rect(60, 46),
-      rect(56, 42),
-      rect(28, 28),
-      10,
-      2,
-    ),
-    'back-cover.stl': cup(rect(60, 46), rect(56, 42), 8, 2),
-  },
   'balcony-tomato-station': {
     // A cap over the top 30 mm of a capacitive soil sensor (23 mm wide):
     // inside 25 × 10 mm. Print three. Seal the cable exit with silicone.
