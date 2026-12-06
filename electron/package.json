@@ -20,6 +20,7 @@
     "seed": "node setup/seed.mjs",
     "reset": "node setup/reset.mjs",
     "images": "node scripts/draw-products.mjs",
+    "designs": "node scripts/designs.mjs",
     "lockers": "node scripts/import-parcel-lockers.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "prices": "node setup/prices.mjs",

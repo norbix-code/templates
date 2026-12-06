@@ -97,6 +97,11 @@ It deploys a CloudFormation role only this Norbix integration may use (no key
 is stored), sets the bucket's CORS to `APP_URL` and makes it the default
 storage. Or connect any storage in Norbix Cloud → Files.
 
+With a storage, setup also uploads the makers' print files, code and pin
+tables (`setup/seed/designs/<build>/`) to `designs/<build>/` (the `designs`
+step; a file of the same size is left alone) and gives the shop server
+read access to Files. Without one, the build pages simply show no downloads.
+
 ### 6. The catalogue, and test users (ask before the users)
 
 ```bash

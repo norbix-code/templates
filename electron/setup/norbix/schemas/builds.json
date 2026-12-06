@@ -175,6 +175,40 @@
         "title": "Order",
         "type": "integer",
         "minimum": 0
+      },
+      "files_note": {
+        "title": "About the files (Markdown)",
+        "type": "string",
+        "maxLength": 3000,
+        "meta": {
+          "translateOptions": {
+            "translatable": true
+          }
+        }
+      },
+      "files": {
+        "title": "Files to download",
+        "type": "array",
+        "description": "Print files, code, pin table and licence in the files storage under designs/<slug>/. Only files listed here can be downloaded.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*$"
+            },
+            "kind": {
+              "type": "string",
+              "maxLength": 10,
+              "description": "print | code | pins | licence"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
       }
     },
     "required": ["title", "slug", "creator", "story"]
@@ -276,6 +310,16 @@
                   "meta": {
                     "widget": "textarea",
                     "label": "Also needed, not sold here"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "files_note",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "About the files"
                   }
                 }
               },

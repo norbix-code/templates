@@ -30,6 +30,7 @@ const PATHS: Record<string, string> = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   tag: 'M3 12V3h9l9 9-9 9-9-9zM8 8h.01',
   filter: 'M4 5h16l-6 8v6l-4-2v-4L4 5z',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
 };
 
 export function Icon({

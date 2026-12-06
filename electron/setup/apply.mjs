@@ -18,13 +18,20 @@
 // Nothing here sends a real email or takes a payment.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
   DEFINITION,
   ENV_FILE,
   NorbixError,
+  ROOT,
   covers,
   fillPlaceholders,
   findNamed,
@@ -921,6 +928,55 @@ function payments() {
     );
 }
 
+// The makers' print files, code and pin tables (setup/seed/designs/<build>/)
+// go to the files storage under designs/<build>/. A file whose size already
+// matches is left alone; nothing else in the storage is touched.
+const DESIGNS = path.join(ROOT, 'setup/seed/designs');
+
+function designs() {
+  const integration = ids.filesIntegrationId;
+  if (!integration) {
+    waiting.push(
+      'No files storage: the build pages show no downloads until one is connected (`npm run setup -- --only files,designs`, setup/README.md, step 5).',
+    );
+    return;
+  }
+  if (!existsSync(DESIGNS)) return;
+  for (const build of readdirSync(DESIGNS).sort()) {
+    const folder = `designs/${build}`;
+    const live = new Map(
+      itemsOf(norbix('files', 'list', folder, '-i', integration, '--all')).map(
+        (f) => [String(f.path).split('/').pop(), f.resource?.sizeBytes],
+      ),
+    );
+    const local = readdirSync(path.join(DESIGNS, build)).sort();
+    const stale = local.filter(
+      (f) => live.get(f) !== statSync(path.join(DESIGNS, build, f)).size,
+    );
+    if (!stale.length) {
+      same(`print files and code: ${folder} (${local.length} files)`);
+      continue;
+    }
+    change(`print files and code: ${folder}: ${stale.join(', ')}`, () => {
+      for (const f of stale)
+        norbix(
+          'files',
+          'upload',
+          path.join(DESIGNS, build, f),
+          `${folder}/${f}`,
+          '-i',
+          integration,
+          '--content-type',
+          f.endsWith('.stl')
+            ? 'model/stl'
+            : f.endsWith('.md')
+              ? 'text/markdown'
+              : 'text/plain',
+        );
+    });
+  }
+}
+
 const STEPS = {
   modules,
   brand,
@@ -935,6 +991,7 @@ const STEPS = {
   workflows,
   scheduler,
   payments,
+  designs,
 };
 
 // ── run ──────────────────────────────────────────────────────────────────────

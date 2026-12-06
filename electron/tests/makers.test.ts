@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseBlocks } from '../src/components/Markdown.tsx';
 
@@ -84,5 +84,25 @@ describe('makers and their builds', () => {
               pages[kind].has(slug),
               `${b.slug} (${lang}) → /${kind}/${slug}`,
             ).toBe(true);
+  });
+
+  it('come with their files: licence, pin table, and code where there is a board', () => {
+    const dir = (slug: string) =>
+      new URL(`../setup/seed/designs/${slug}/`, import.meta.url);
+    for (const b of makers.builds) {
+      expect(existsSync(dir(b.slug)), b.slug).toBe(true);
+      const files = readdirSync(dir(b.slug));
+      expect(files, b.slug).toContain('LICENSE.txt');
+      expect(files, b.slug).toContain('pins.md');
+      for (const f of files)
+        expect(f, b.slug).toMatch(/^[A-Za-z0-9][A-Za-z0-9.-]*$/);
+      for (const lang of ['en', 'lt'] as const)
+        expect(b[lang].files_note, `${b.slug} (${lang})`).toBeTruthy();
+      for (const f of files.filter((x) => /\.(ino|py)$/.test(x))) {
+        const code = readFileSync(new URL(f, dir(b.slug)), 'utf8');
+        expect(code, `${b.slug}/${f}`).toContain('Not tested on hardware');
+        expect(code, `${b.slug}/${f}`).not.toMatch(/https:\/\//);
+      }
+    }
   });
 });

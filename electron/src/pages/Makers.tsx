@@ -8,13 +8,20 @@ import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api.ts';
 import { BundleCard } from '../components/Cards.tsx';
+import { Icon } from '../components/Icon.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { PartsPanel } from '../components/PartsPanel.tsx';
 import { buildParts, linesOf, linesTotal } from '../domain/parts.ts';
 import { Breadcrumbs, Spinner } from '../components/ui.tsx';
 import { levelLabel, money } from '../domain/format.ts';
 import { PILLARS, pillarOf } from '../domain/pillars.ts';
-import type { Build, BuildSummary, Catalog, Creator } from '../domain/types.ts';
+import type {
+  Build,
+  BuildFile,
+  BuildSummary,
+  Catalog,
+  Creator,
+} from '../domain/types.ts';
 import { useStore } from '../store.tsx';
 import { PartsCollage, PostCard } from './Blog.tsx';
 
@@ -265,6 +272,53 @@ export function CreatorPage() {
   );
 }
 
+const FILE_KIND: Record<BuildFile['kind'], string> = {
+  print: 'Print file (STL)',
+  code: 'Code',
+  pins: 'Pin table',
+  licence: 'Licence (MIT)',
+};
+
+const size = (bytes: number) =>
+  bytes < 1024 ? `${bytes} B` : `${Math.round(bytes / 102.4) / 10} KB`;
+
+/** The build's print files, code and pin table: free to download and copy. */
+function BuildFiles({ build }: { build: Build }) {
+  return (
+    <section className="mt-12 max-w-[720px]">
+      <h2 className="mb-2 text-xl font-bold text-ink">
+        {t('Files to make your own')}
+      </h2>
+      <p className="mb-5 text-fg-muted">
+        {t(
+          'Free to download and copy (MIT licence). The code was not tested on hardware: check pins, values and sizes first.',
+        )}
+      </p>
+      {build.filesNote ? <Markdown source={build.filesNote} /> : null}
+      <ul className="mt-6 divide-y divide-border-token rounded-token-lg border border-border-token bg-surface">
+        {build.files.map((f) => (
+          <li key={f.name} className="flex items-center gap-3 px-4 py-3">
+            <Icon name="download" className="h-5 w-5 shrink-0 text-brand" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-mono text-sm text-ink">{f.name}</p>
+              <p className="text-xs text-fg-subtle">
+                {t(FILE_KIND[f.kind])} · {size(f.bytes)}
+              </p>
+            </div>
+            <a
+              href={`/api/builds/${build.slug}/files/${f.name}`}
+              download={f.name}
+              className="shrink-0 rounded-full border border-border-token px-4 py-1.5 text-sm font-semibold text-ink hover:border-ink"
+            >
+              {t('Download')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
@@ -391,13 +445,9 @@ export function BuildPage() {
                 {t('What I printed')}
               </h2>
               <Markdown source={build.printed} />
-              <p className="mt-4 rounded-token-lg border border-border-token p-4 text-sm text-fg-muted">
-                {t(
-                  'The design is free to copy. The print files and the code are not in this demo yet: in a real shop they would download from here.',
-                )}
-              </p>
             </section>
           ) : null}
+          {build.files.length ? <BuildFiles build={build} /> : null}
         </article>
         <aside className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:self-start">
           <PartsPanel

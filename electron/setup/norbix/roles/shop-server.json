@@ -4,10 +4,10 @@
   "identity": "Electron web shop",
   "apiKey": true,
   "description": "The shop's own server (server/): the only caller that holds an API key",
-  "note": "The Node server of the shop signs in as the service user \"Electron web shop\" with this role. Customers never get this key: the server checks who they are (their Norbix session cookie) and reads or writes only their own orders. It reads the catalogue, writes orders, holds and returns stock, starts payments and the workflow \"Order paid\". It also makes a password-less guest login when a guest pays (Norbix Payments needs a buyer), and saves a customer's chosen shop language on their login.",
+  "note": "The Node server of the shop signs in as the service user \"Electron web shop\" with this role. Customers never get this key: the server checks who they are (their Norbix session cookie) and reads or writes only their own orders. It reads the catalogue, writes orders, holds and returns stock, starts payments and the workflow \"Order paid\". It also makes a password-less guest login when a guest pays (Norbix Payments needs a buyer), and saves a customer's chosen shop language on their login. It reads the makers' print files and code from Files and hands them to the browser; which files may be read is decided by the build record, not the address.",
   "policy": {
     "name": "Shop server",
-    "description": "The shop's server: catalogue read, orders and stock write, payments, start the paid workflow",
+    "description": "The shop's server: catalogue read, orders and stock write, payments, start the paid workflow, read the makers' design files",
     "document": {
       "version": "2026-09-17",
       "permissions": [
@@ -50,6 +50,12 @@
           "effect": "Allow",
           "actions": ["code:read", "code:execute"],
           "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "DesignFiles",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
         }
       ]
     }

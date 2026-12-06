@@ -19,7 +19,7 @@ are always checked on the server.
 | Low-stock email | Trigger on a new `stock_alerts` record → workflow "Low stock alert" | `low-stock-alert.yaml`, `server/stock.ts` |
 | Monthly kit box | Scheduler "Monthly kit box" (daily) → workflow "Box order" | `monthly-box.yaml`, `box-order.yaml`, `server/subscriptions.ts` |
 | Emails | Email module, 5 MJML templates with the brand colours; sandbox "Test Me" by default | `setup/norbix/templates` |
-| Product photos (optional) | Files, your S3 bucket connected keyless | `setup/apply.mjs` (files step) |
+| Product photos, the makers' files (optional) | Files, your S3 bucket connected keyless | `setup/apply.mjs` (files and designs steps) |
 | Logs and audit | Logs module (workflow runs, emails) | Cloud |
 
 ## The data
@@ -123,6 +123,17 @@ and hours), `not_sold` (what else you need that the shop does not sell) and
 out, the first alternative in stock takes its place. The filament the build
 used is added as one spool each. Seed data: `setup/seed/makers.json`;
 `tests/makers.test.ts` checks every SKU, alternative, link and log date.
+
+**Files to make your own.** A build's print files, code, pin table and licence
+live in `setup/seed/designs/<build>/` (STLs from `npm run designs`, the rest
+written by hand). Setup uploads them to Files under `designs/<build>/`; the
+seed writes their names, kinds and sizes into the build's `files`. The browser
+downloads them from `GET /api/builds/:slug/files/:name`: the shop server reads
+the file with its own key (role "Shop server", `files:read`) only when the
+build's record lists that name, and sends it as an attachment. The storage
+path is never taken from the address. Without `FILES_INTEGRATION_ID` the build
+has no files and the page shows none. `tests/designs.test.ts` checks that every
+STL is a closed mesh of the stated size.
 
 ## Two languages
 

@@ -11,7 +11,13 @@
 // An admin job with the Norbix CLI (setup/lib/norbix.mjs), not the app.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import {
   ROOT,
@@ -218,6 +224,26 @@ export function loadCatalog({ force = false } = {}) {
     })),
   );
   const both = (b, key) => ({ en: b.en[key] ?? '', lt: b.lt[key] ?? '' });
+  // Files a build offers: what setup uploads from setup/seed/designs/<slug>/.
+  const designs = path.join(ROOT, 'setup/seed/designs');
+  const kindOf = (name) =>
+    name.endsWith('.stl')
+      ? 'print'
+      : name === 'pins.md'
+        ? 'pins'
+        : name === 'LICENSE.txt'
+          ? 'licence'
+          : 'code';
+  const filesOf = (slug) =>
+    existsSync(path.join(designs, slug))
+      ? readdirSync(path.join(designs, slug))
+          .sort()
+          .map((name) => ({
+            name,
+            kind: kindOf(name),
+            bytes: statSync(path.join(designs, slug, name)).size,
+          }))
+      : [];
   insertAll(
     'builds',
     makers.builds.map((b, i) => ({
@@ -247,6 +273,8 @@ export function loadCatalog({ force = false } = {}) {
       lessons: both(b, 'lessons'),
       printed: both(b, 'printed'),
       not_sold: both(b, 'not_sold'),
+      files_note: both(b, 'files_note'),
+      files: filesOf(b.slug),
     })),
   );
   const box = catalog.monthlyBox;

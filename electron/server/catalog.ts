@@ -4,6 +4,7 @@
 
 import type {
   Build,
+  BuildFile,
   BuildSummary,
   Bundle,
   Catalog,
@@ -16,6 +17,7 @@ import type {
   Promotion,
   Variant,
 } from '../src/domain/types.ts';
+import { settings } from './config.ts';
 import { fromMoney, recordId, refId, serviceClient } from './norbix.ts';
 import { findAll, type Row } from './records.ts';
 
@@ -216,6 +218,18 @@ function buildSummary(b: Row): BuildSummary {
   };
 }
 
+const KINDS = ['print', 'code', 'pins', 'licence'] as const;
+
+function filesOf(v: unknown): BuildFile[] {
+  return (Array.isArray(v) ? (v as Row[]) : []).flatMap((f) => {
+    const name = str(f.name);
+    const kind = KINDS.find((k) => k === f.kind);
+    return /^[a-z0-9][a-z0-9.-]{0,79}$/i.test(name) && kind
+      ? [{ name, kind, bytes: num(f.bytes) }]
+      : [];
+  });
+}
+
 /** One build with its log, in `lang` (null when there is none). */
 export async function getBuild(
   slug: string,
@@ -234,6 +248,8 @@ export async function getBuild(
         lessons: str(b.lessons),
         printed: str(b.printed),
         notSold: str(b.not_sold),
+        filesNote: str(b.files_note),
+        files: settings.filesIntegrationId ? filesOf(b.files) : [],
       }
     : null;
 }
@@ -276,4 +292,22 @@ export async function getCatalog(fresh = false, lang = 'lt'): Promise<Catalog> {
 /** After a stock change: the next page view reads the shelf again. */
 export function forgetCatalog() {
   cached.clear();
+}
+
+/**
+ * One of a build's files, read from Norbix Files. Only a name the build's own
+ * record lists can be read: the storage path is never taken from the address.
+ */
+export async function getBuildFile(
+  slug: string,
+  name: string,
+): Promise<{ file: BuildFile; bytes: Uint8Array } | null> {
+  const build = await getBuild(slug, 'en');
+  const file = build?.files.find((f) => f.name === name);
+  if (!build || !file) return null;
+  const bytes = await serviceClient('en').api.files.downloadFileApi({
+    filesIntegrationId: settings.filesIntegrationId,
+    path: `designs/${build.slug}/${file.name}`,
+  });
+  return { file, bytes };
 }

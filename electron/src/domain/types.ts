@@ -79,11 +79,21 @@ export interface BuildSummary {
   publishedAt: number;
 }
 
+/** A file a build offers to download (from Norbix Files, via the shop server). */
+export interface BuildFile {
+  name: string;
+  kind: 'print' | 'code' | 'pins' | 'licence';
+  bytes: number;
+}
+
 export interface Build extends BuildSummary {
   story: string;
   lessons: string;
   printed: string;
   notSold: string;
+  filesNote: string;
+  /** Empty when the shop has no files storage. */
+  files: BuildFile[];
 }
 
 export interface Category {

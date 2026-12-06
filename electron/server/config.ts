@@ -23,6 +23,8 @@ export const settings = {
   /** The connected provider runs on its sandbox keys (the default): the shop says "test mode". */
   paymentTestMode: env.PAYMENT_TEST_MODE !== 'false',
   staffRoleId: env.STAFF_ROLE_ID ?? '',
+  /** The files storage the makers' print files and code are in (setup writes it). */
+  filesIntegrationId: env.FILES_INTEGRATION_ID ?? '',
   orderPaidWorkflowId: env.ORDER_PAID_WORKFLOW_ID ?? '',
   releaseOrderWorkflowId: env.RELEASE_ORDER_WORKFLOW_ID ?? '',
   boxOrderWorkflowId: env.BOX_ORDER_WORKFLOW_ID ?? '',

@@ -500,8 +500,14 @@ export const LT: Record<string, string> = {
   'Build log': 'Darbų dienoraštis',
   'What I learned': 'Ko išmokau',
   'What I printed': 'Ką atsispausdinau',
-  'The design is free to copy. The print files and the code are not in this demo yet: in a real shop they would download from here.':
-    'Dizainą galima laisvai kopijuoti. Spausdinimo failų ir kodo šiame demo dar nėra: tikroje parduotuvėje juos atsisiųstumėte čia.',
+  'Files to make your own': 'Failai, kad pasidarytumėte savo',
+  'Free to download and copy (MIT licence). The code was not tested on hardware: check pins, values and sizes first.':
+    'Laisvai atsisiunčiami ir kopijuojami (MIT licencija). Kodas neišbandytas su tikra įranga: pirmiausia patikrinkite kontaktus, reikšmes ir matmenis.',
+  'Print file (STL)': 'Spausdinimo failas (STL)',
+  'Pin table': 'Kontaktų lentelė',
+  'Licence (MIT)': 'Licencija (MIT)',
+  Download: 'Atsisiųsti',
+  'This file does not exist.': 'Tokio failo nėra.',
   'Also needed, not sold here': 'Dar reikės (pas mus neparduodama)',
   'Learn the skills first': 'Pirmiausia išmokite įgūdžių',
   'More builds': 'Daugiau projektų',

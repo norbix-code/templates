@@ -42,7 +42,9 @@ filament, dates), the dated **build log**, **What I learned**, **What I
 printed**, and **Make your own: the parts** with quantities. Under a part,
 **Also works** lists substitutes; when a part is sold out, **Add all** takes
 the first substitute in stock instead. Things the shop does not sell are listed
-apart. A creator's page shows their skills and all their builds.
+apart. **Files to make your own** lists the print files (STL), the code, the
+pin table and the licence, each with a **Download** button, and says what the
+files leave out. A creator's page shows their skills and all their builds.
 
 ![Makers and their builds](../screenshots/15-makers-desktop.png)
 

@@ -14,7 +14,7 @@ import {
   signIn,
   signOut,
 } from './accounts.ts';
-import { getBuild, getCatalog, getPost } from './catalog.ts';
+import { getBuild, getBuildFile, getCatalog, getPost } from './catalog.ts';
 import { norbixReady, settings } from './config.ts';
 import { HttpError, readBody, sendJson } from './http.ts';
 import { localize } from './messages.ts';
@@ -88,6 +88,29 @@ route('GET', '/api/builds/:slug', async (req, _res, [slug]) => {
   if (!build) throw new HttpError(404, 'This build does not exist.');
   return build;
 });
+
+const FILE_TYPES: Record<string, string> = {
+  print: 'model/stl',
+  pins: 'text/markdown; charset=utf-8',
+  code: 'text/plain; charset=utf-8',
+  licence: 'text/plain; charset=utf-8',
+};
+route(
+  'GET',
+  '/api/builds/:slug/files/:name',
+  async (_req, res, [slug, name]) => {
+    const found = await getBuildFile(slug, name);
+    if (!found) throw new HttpError(404, 'This file does not exist.');
+    res.writeHead(200, {
+      'Content-Type': FILE_TYPES[found.file.kind],
+      'Content-Disposition': `attachment; filename="${found.file.name}"`,
+      'Content-Length': String(found.bytes.byteLength),
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, max-age=300',
+    });
+    res.end(Buffer.from(found.bytes));
+  },
+);
 
 route('POST', '/api/quote', async (req) => {
   const body = await readBody(req);
@@ -223,11 +246,13 @@ export async function handleApi(
     for (const [m, pattern, handler] of routes) {
       const match = m === method && url.pathname.match(pattern);
       if (match) {
-        sendJson(
+        const value = await handler(
+          req,
           res,
-          200,
-          await handler(req, res, match.slice(1).map(decodeURIComponent)),
+          match.slice(1).map(decodeURIComponent),
         );
+        // A handler that sent its own answer (a file) is done.
+        if (!res.writableEnded) sendJson(res, 200, value);
         return true;
       }
     }

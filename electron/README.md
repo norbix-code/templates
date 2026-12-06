@@ -140,7 +140,7 @@ The data model and the flow of an order through the workflows:
 | Monthly learning kit box | Scheduler + workflow |
 | Payments (Montonio / Neopay, test mode) | Payments |
 | Emails with the brand colours | Email (sandbox "Test Me" by default) |
-| Product photos (optional) | Files (your S3 bucket, keyless) |
+| Product photos and the makers' files (optional) | Files (your S3 bucket, keyless) |
 | Lithuanian and English: products, categories, bundles, emails | Project languages, translatable fields `{"lt": …, "en": …}`, email templates with two translations |
 | The shopper's language on their account | Membership (`userGeneralInfo.language`) |
 | Competitor and supplier prices, history | A second Norbix project, Price Tracker (watch items, sources, price snapshots); `npm run prices` |
@@ -263,10 +263,17 @@ Not real, on purpose:
 - **The makers and their builds** are fictional people and stories, written
   for this template by an AI tool; the code in the build logs was not run on
   hardware. A creator is a profile record, not an account (city and country
-  are translated by the shop's word list, `src/i18n.lt.ts`). The designs are shown as "free to copy", but there are no print
-  files or code to download yet (they would live in Norbix Files), and there
-  are no paid designs: a design you pay for is a digital item without a parcel,
-  which the cart and orders do not handle yet.
+  are translated by the shop's word list, `src/i18n.lt.ts`).
+- **The makers' files** (MIT licence, free to download) are real but simple.
+  The print files are plain shapes made by `npm run designs` (trays, cups,
+  tubes, a cone, a case with a window), checked as closed meshes by the tests
+  and by Bambu Studio. They are not the exact parts in the stories, and the
+  tug hull, the robot arm, the dice cases and the drip manifold have no file;
+  each build page says what is and is not there. The firmware (Arduino C++ and
+  MicroPython) was written for this template: the Python passes a syntax
+  check, the Arduino sketches were not compiled, and nothing was run on
+  hardware. There are no paid designs: a design you pay for is a digital item
+  without a parcel, which the cart and orders do not handle yet.
 - **Shop policies on the pages** (ships in 1 working day, 14-day returns,
   2-year warranty, order by 14:00) are example wording for a template: change
   them to your own.
