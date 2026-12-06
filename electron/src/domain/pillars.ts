@@ -73,3 +73,14 @@ export const THEMES: Record<string, string> = {
   wearables: 'Wearables',
   gifts: 'Gifts',
 };
+
+/**
+ * The paths the shop sells now: a path whose categories are all switched off
+ * in Norbix (Product categories → a term's "On sale") is not shown.
+ */
+export const pillarsOnSale = (categories: { slug: string }[]) =>
+  PILLARS.filter((p) =>
+    (p.categories as string[]).some((slug) =>
+      categories.some((c) => c.slug === slug),
+    ),
+  );

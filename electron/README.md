@@ -200,6 +200,28 @@ drawing (`npm run images`, `scripts/draw-products.mjs`): one studio style,
 seen from above, no logos. The drawings also stay in collages, the cart and
 compare, which are made for transparent pictures.
 
+**Preview pictures, on your own computer only.** To see the shop with real
+pictures before you have the rights to them (from your suppliers, or a
+reseller agreement), list them in a git-ignored `photos.preview.local.json`
+and start with `PREVIEW_PHOTOS=true npm run dev`:
+
+```json
+{ "products": { "adafruit-bme280": { "image_url": "https://…jpg", "page": "https://…" } } }
+```
+
+They are only linked (the browser loads them from where they are): never
+downloaded, stored in Norbix or committed, never shown by a production server
+(`NODE_ENV=production`), and the product page marks them "preview picture, not
+licensed". A licensed photo always wins. `server/preview.ts`.
+
+**Switch a category off.** In Norbix → Database → Taxonomies → Product
+categories, each category has **On sale**. Off hides it from the menus, its
+products, and the bundles that use them; a path (Solder, Print, Build) whose
+categories are all off disappears from the home page. Checkout prices from the
+same list, so a hidden product cannot be bought. Setup writes the switch once
+(`active` in `setup/norbix/taxonomies/categories.json`); after that it is
+yours, and setup leaves it alone.
+
 ## Change it
 
 Ask your AI to change the files in `setup/norbix` and run `npm run setup` again:

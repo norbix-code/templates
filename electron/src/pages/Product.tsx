@@ -106,7 +106,8 @@ export function ProductPage() {
             <img
               src={gallery[shown] ?? product.image}
               alt={product.title}
-              className={`aspect-square w-full ${product.photo && shown === 0 ? 'object-cover' : 'object-contain p-[8%]'}`}
+              className={`aspect-square w-full ${product.photo && shown === 0 ? (product.photo.preview ? 'bg-white object-contain p-[4%]' : 'object-cover') : 'object-contain p-[8%]'}`}
+              referrerPolicy="no-referrer"
             />
             {product.featured ? (
               <span className="absolute left-5 top-5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
@@ -114,7 +115,19 @@ export function ProductPage() {
               </span>
             ) : null}
           </div>
-          {product.photo && shown === 0 ? (
+          {product.photo?.preview && shown === 0 ? (
+            <p className="mt-2 text-xs text-accent">
+              {t('Preview picture, not licensed: only on this computer')} ·{' '}
+              <a
+                href={product.photo.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                {t('source')}
+              </a>
+            </p>
+          ) : product.photo && shown === 0 ? (
             <p className="mt-2 text-xs text-fg-subtle">
               {t('Photo')}: {product.photo.author || t('unknown author')},{' '}
               <a
@@ -148,7 +161,8 @@ export function ProductPage() {
                 <img
                   src={src}
                   alt=""
-                  className={`aspect-square w-full ${product.photo && i === 0 ? 'object-cover' : 'object-contain p-2'}`}
+                  className={`aspect-square w-full ${product.photo && i === 0 ? (product.photo.preview ? 'bg-white object-contain p-1' : 'object-cover') : 'object-contain p-2'}`}
+                  referrerPolicy="no-referrer"
                 />
               </button>
             ))}

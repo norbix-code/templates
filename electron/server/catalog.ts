@@ -18,6 +18,7 @@ import type {
   Variant,
 } from '../src/domain/types.ts';
 import { settings } from './config.ts';
+import { previewPhotos } from './preview.ts';
 import { fromMoney, recordId, refId, serviceClient } from './norbix.ts';
 import { findAll, type Row } from './records.ts';
 
@@ -66,6 +67,12 @@ async function load(lang: string): Promise<Catalog> {
     findAll(client, 'builds', { published: true }),
   ]);
 
+  // A category switched off in Norbix (its term's "On sale") hides its products.
+  const onSale = terms.filter(
+    (t) => (t.meta as Row | undefined)?.active !== false,
+  );
+  const saleSlugs = new Set(onSale.map((t) => str(t.slug)));
+  const preview = previewPhotos();
   const termSlug = new Map(terms.map((t) => [str(t.id), str(t.slug)]));
   const available = new Map(stock.map((s) => [str(s.sku), num(s.available)]));
 
@@ -111,11 +118,14 @@ async function load(lang: string): Promise<Catalog> {
               source: str(p.photo_source),
             },
           }
-        : {}),
+        : preview.has(str(p.slug))
+          ? { photo: preview.get(str(p.slug)) }
+          : {}),
       featured: p.featured === true,
       variants: variantsOf.get(recordId(p)) ?? [],
     }))
-    .filter((p) => p.variants.length);
+    .filter((p) => p.variants.length && saleSlugs.has(p.category));
+  const onShelf = new Set(shelf.flatMap((p) => p.variants.map((v) => v.sku)));
 
   const box = boxes[0];
   return {
@@ -123,7 +133,7 @@ async function load(lang: string): Promise<Catalog> {
     posts: posts.sort((a, b) => num(a.sort) - num(b.sort)).map(postSummary),
     creators: creators.sort((a, b) => num(a.sort) - num(b.sort)).map(creatorOf),
     builds: builds.sort((a, b) => num(a.sort) - num(b.sort)).map(buildSummary),
-    categories: terms.map((t) => ({
+    categories: onSale.map((t) => ({
       slug: str(t.slug),
       title: str(t.name),
       blurb: str(t.description),
@@ -144,7 +154,9 @@ async function load(lang: string): Promise<Catalog> {
           sku: str(i.sku),
           quantity: num(i.quantity) || 1,
         })),
-      })),
+      }))
+      // A bundle with a part from a category that is off is not sold either.
+      .filter((b) => b.items.every((i) => onShelf.has(i.sku))),
     promotions: promotions.map((p): Promotion => ({
       title: str(p.title),
       kind: str(p.kind) as Promotion['kind'],

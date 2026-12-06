@@ -11,7 +11,7 @@ import { Icon } from '../components/Icon.tsx';
 import { TrustBar } from '../components/Layout.tsx';
 import { Spinner } from '../components/ui.tsx';
 import { levelLabel, money } from '../domain/format.ts';
-import { PILLARS } from '../domain/pillars.ts';
+import { PILLARS, pillarsOnSale } from '../domain/pillars.ts';
 import { findVariant } from '../domain/pricing.ts';
 import type { Pillar } from '../domain/types.ts';
 import { PostCard, PostCover } from './Blog.tsx';
@@ -46,6 +46,7 @@ export function Home() {
   const { catalog, add } = useStore();
   const [tab, setTab] = useState('');
   if (!catalog) return <Spinner />;
+  const pillars = pillarsOnSale(catalog.categories);
   const pillarCats = (id: string) =>
     (PILLARS.find((p) => p.id === id)?.categories ?? []) as string[];
   const popular = catalog.products
@@ -150,8 +151,10 @@ export function Home() {
             )}
           </p>
         </div>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {PILLARS.map((pillar) => {
+        <div
+          className={`grid gap-6 ${pillars.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}
+        >
+          {pillars.map((pillar) => {
             const image = catalog.products.find(
               (p) => p.slug === PILLAR_PRODUCT[pillar.id],
             )?.image;
@@ -402,7 +405,7 @@ export function Home() {
           {t('Popular with makers')}
         </h2>
         <div className="mt-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none sm:justify-center">
-          {[['', 'Bestsellers'], ...PILLARS.map((p) => [p.id, p.title])].map(
+          {[['', 'Bestsellers'], ...pillars.map((p) => [p.id, p.title])].map(
             ([slug, title]) => (
               <button
                 key={slug}

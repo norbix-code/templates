@@ -137,6 +137,8 @@ export interface ProductPhoto {
   licence: string;
   licenceUrl: string;
   source: string;
+  /** A preview picture: linked for a local look, not licensed (server/preview.ts). */
+  preview?: boolean;
 }
 
 export interface BundleItem {

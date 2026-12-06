@@ -25,6 +25,8 @@ export const settings = {
   staffRoleId: env.STAFF_ROLE_ID ?? '',
   /** The files storage the makers' print files and code are in (setup writes it). */
   filesIntegrationId: env.FILES_INTEGRATION_ID ?? '',
+  /** Dev only: link the pictures in photos.preview.local.json (server/preview.ts). */
+  previewPhotos: env.PREVIEW_PHOTOS === 'true',
   orderPaidWorkflowId: env.ORDER_PAID_WORKFLOW_ID ?? '',
   releaseOrderWorkflowId: env.RELEASE_ORDER_WORKFLOW_ID ?? '',
   boxOrderWorkflowId: env.BOX_ORDER_WORKFLOW_ID ?? '',

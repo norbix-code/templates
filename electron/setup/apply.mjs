@@ -382,6 +382,27 @@ function taxonomies() {
     );
   keep('taxonomies.categories', id);
   if (!id) return;
+  // The extra term field "On sale" (meta.active): the shop hides a category
+  // that is off, with its products and the bundles that use them.
+  const fields = JSON.stringify(def.termFields);
+  const saved = norbix('db', 'taxonomy', id)?.item?.termsMetaDataSchema?.json;
+  if (saved === fields) same(`taxonomy ${def.name}: field On sale`);
+  else
+    change(`taxonomy ${def.name}: field On sale`, () =>
+      norbix(
+        'db',
+        'taxonomy',
+        'save',
+        '--id',
+        id,
+        '--name',
+        def.name,
+        '--term-fields',
+        fields,
+        '--term-form',
+        JSON.stringify(def.termForm),
+      ),
+    );
   const terms = itemsOf(norbix('db', 'terms', id, '--page-size', '100'));
   for (const term of def.terms) {
     // Match by slug or English name: Norbix may rewrite a slug from a new name.
@@ -392,6 +413,7 @@ function taxonomies() {
       name: term.name,
       description: term.description,
       slug: term.slug,
+      meta: { active: term.active !== false },
     };
     if (!live)
       change(`category ${term.name.en}`, () =>
@@ -420,6 +442,20 @@ function taxonomies() {
               slug: term.slug,
             }),
           ),
+      );
+    // "On sale" is written once (a new category, or one from before the
+    // switch existed); after that it is the shop owner's switch in Norbix.
+    if (live && typeof live.meta?.active !== 'boolean')
+      change(`category ${term.name.en}: on sale ${term.active !== false}`, () =>
+        norbix(
+          'db',
+          'term',
+          'update',
+          id,
+          live.id,
+          '-s',
+          JSON.stringify({ meta: { active: term.active !== false } }),
+        ),
       );
   }
 }

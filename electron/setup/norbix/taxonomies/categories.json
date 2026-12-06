@@ -2,6 +2,43 @@
   "key": "categories",
   "name": "Product categories",
   "description": "The shop's aisles. A product has one. The term's slug is used in the shop address: /c/<slug>. Names and descriptions in Lithuanian and English.",
+  "termFields": {
+    "type": "object",
+    "properties": {
+      "active": {
+        "type": "boolean",
+        "title": "On sale",
+        "description": "Off: the category, its products and the bundles that use them are hidden in the shop. Setup writes this once; after that the admin switch is yours.",
+        "default": true
+      }
+    }
+  },
+  "termForm": {
+    "metadata": {
+      "title": "Category"
+    },
+    "tabs": [
+      {
+        "tabName": "Category",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "active",
+                  "meta": {
+                    "widget": "boolean",
+                    "label": "On sale (off hides the category and its products)"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "terms": [
     {
       "slug": "microcontrollers",
@@ -12,7 +49,8 @@
       "description": {
         "lt": "Arduino, Raspberry Pi Pico, ESP32 ir micro:bit plokštės realiems įrenginiams programuoti.",
         "en": "Arduino, ESP32, Raspberry Pi Pico and micro:bit boards: small chips that run one program."
-      }
+      },
+      "active": true
     },
     {
       "slug": "single-board-computers",
@@ -23,7 +61,8 @@
       "description": {
         "lt": "Raspberry Pi ir Linux plokštės, kuriose veikia pilnavertė operacinė sistema.",
         "en": "Raspberry Pi computers that run Linux, from the Zero 2 W to the Pi 5."
-      }
+      },
+      "active": true
     },
     {
       "slug": "sensors",
@@ -34,7 +73,8 @@
       "description": {
         "lt": "Atstumo, judesio, klimato, linijos ir dirvožemio drėgmės matavimui.",
         "en": "Distance, motion, temperature, humidity, light and line sensors that plug into any board."
-      }
+      },
+      "active": true
     },
     {
       "slug": "motors-robotics",
@@ -45,7 +85,8 @@
       "description": {
         "lt": "Servovarikliai, varikliai su reduktoriais, žingsniniai varikliai, valdikliai ir važiuoklės – kad viskas judėtų.",
         "en": "Servos, gear motors, steppers, motor drivers and robot chassis."
-      }
+      },
+      "active": true
     },
     {
       "slug": "learning-kits",
@@ -56,7 +97,8 @@
       "description": {
         "lt": "Rinkiniai su projektų instrukcijomis pradedantiesiems, šeimoms ir klasėms.",
         "en": "Boxes with a board, parts and a project book: the easiest way to start."
-      }
+      },
+      "active": true
     },
     {
       "slug": "accessories",
@@ -67,7 +109,8 @@
       "description": {
         "lt": "Maitinimo šaltiniai, dėklai, atminties kortelės, laidai, komponentai ir įrankiai.",
         "en": "Power supplies, cases, cooling, memory cards, breadboards, wires and tools."
-      }
+      },
+      "active": true
     },
     {
       "slug": "soldering",
@@ -78,7 +121,8 @@
       "description": {
         "lt": "Lituokliai, lydmetalis, fliusas ir įrankiai aplink juos: viskas pirmajai ir šimtajai jungčiai.",
         "en": "Irons, solder, flux and the tools around them: everything for your first joint and your hundredth."
-      }
+      },
+      "active": true
     },
     {
       "slug": "solder-kits",
@@ -89,7 +133,8 @@
       "description": {
         "lt": "Rinkiniai, kuriuos sulituojate iš atskirų dalių: radijas, kauliukas, laikrodis, robotas, rankinis laikrodis. Kiekvienas išmoko naujo įgūdžio.",
         "en": "Kits you solder from loose parts: a radio, a dice, a clock, a robot, a watch. Each one teaches a new skill."
-      }
+      },
+      "active": true
     },
     {
       "slug": "3d-printers",
@@ -100,7 +145,8 @@
       "description": {
         "lt": "Spausdintuvai korpusams, laikikliams ir detalėms jūsų projektams – nuo pirmojo stalinio iki uždaro, tinkamo PETG.",
         "en": "Printers that make cases, brackets and parts for your projects, from a first desk printer to an enclosed one for PETG."
-      }
+      },
+      "active": true
     },
     {
       "slug": "filaments",
@@ -111,7 +157,8 @@
       "description": {
         "lt": "PLA detalėms viduje, PETG karščiui ir saulei, TPU dirželiams ir rankenoms. 1,75 mm, 1 kg ritės.",
         "en": "PLA for indoor parts, PETG for heat and sun, TPU for straps and grips. 1.75 mm, 1 kg spools."
-      }
+      },
+      "active": true
     },
     {
       "slug": "3d-printing-accessories",
@@ -122,7 +169,8 @@
       "description": {
         "lt": "Įlydomos įvorės, magnetai, varžtai, spausdinimo plokštės ir džiovyklė: smulkmenos, kurios spaudinį paverčia gaminiu.",
         "en": "Heat-set inserts, magnets, screws, build plates and a dryer: the small things that turn a print into a product."
-      }
+      },
+      "active": true
     },
     {
       "slug": "modules",
@@ -133,7 +181,8 @@
       "description": {
         "lt": "Ekranai, LED juostos, relės, pompos ir vožtuvai: dalys, kurios projekte rodo, šviečia ir perjungia.",
         "en": "Displays, LED strips, relays, pumps and valves: the parts that show, light up and switch things in a project."
-      }
+      },
+      "active": true
     }
   ]
 }

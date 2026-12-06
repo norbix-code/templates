@@ -530,4 +530,6 @@ export const LT: Record<string, string> = {
   'unknown author': 'autorius nežinomas',
   source: 'šaltinis',
   'Show picture {n}': 'Rodyti {n} paveikslėlį',
+  'Preview picture, not licensed: only on this computer':
+    'Peržiūros nuotrauka be licencijos: rodoma tik šiame kompiuteryje',
 };

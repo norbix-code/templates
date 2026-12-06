@@ -8,7 +8,7 @@ import { Dialog, DialogPanel } from '@headlessui/react';
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { money } from '../domain/format.ts';
-import { PILLARS } from '../domain/pillars.ts';
+import { pillarsOnSale } from '../domain/pillars.ts';
 import { useStore } from '../store.tsx';
 import { CartDrawer } from './CartDrawer.tsx';
 import { CompareBar } from './CompareBar.tsx';
@@ -27,7 +27,7 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
       onMouseLeave={onClose}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-3 gap-10 px-8 py-8">
-        {PILLARS.map((pillar) => {
+        {pillarsOnSale(catalog.categories).map((pillar) => {
           const guides = catalog.posts.filter((p) => p.pillar === pillar.id);
           return (
             <div key={pillar.id}>
@@ -200,7 +200,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           >
             {t('Bundles')} <Icon name="right" />
           </Link>
-          {PILLARS.map((pillar) => (
+          {pillarsOnSale(catalog?.categories ?? []).map((pillar) => (
             <div key={pillar.id} className="pt-3">
               <p className="eyebrow px-3 pb-1">{t(pillar.title)}</p>
               {pillar.categories.map((slug) => {
