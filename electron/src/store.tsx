@@ -209,7 +209,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: Store = {
     lang,
-    setLang: (next) => applyLang(next, me.signedIn),
+    setLang: (next) => applyLang(next, me.signedIn && !me.demoLogin),
     t: (text, vars) => translate(lang, text, vars),
     catalog,
     catalogError,

@@ -7,7 +7,7 @@
 // Everything it needs comes from the environment:
 //
 //   PROJECT_ID          the Norbix project
-//   NORBIX_API_KEY      the "Demo reset" key (DEMO_RESET_API_KEY is read too)
+//   DEMO_RESET_API_KEY  the "Demo reset" key (else NORBIX_API_KEY is used)
 //   NORBIX_ENV          optional
 //   DEMO_STOCK          units of every SKU after the reset (default 500)
 //
@@ -24,10 +24,11 @@ import { Norbix } from '@norbix.ai/ts';
 
 const env = process.env;
 const dry = process.argv.includes('--dry-run');
-const apiKey = env.NORBIX_API_KEY || env.DEMO_RESET_API_KEY;
+// The reset's own key wins: the shop server's key may not delete.
+const apiKey = env.DEMO_RESET_API_KEY || env.NORBIX_API_KEY;
 if (!env.PROJECT_ID || !apiKey) {
   console.error(
-    'PROJECT_ID and NORBIX_API_KEY (the "Demo reset" key) are needed.',
+    'PROJECT_ID and DEMO_RESET_API_KEY (the "Demo reset" key) are needed.',
   );
   process.exit(2);
 }

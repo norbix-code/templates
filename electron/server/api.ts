@@ -196,7 +196,9 @@ route('GET', '/api/auth/me', async (req) => {
     signedIn: true,
     ...c,
     sessionId: undefined,
-    ...(c.demoLogin ? { email: '', displayName: 'Demo' } : {}),
+    ...(c.demoLogin
+      ? { email: '', displayName: 'Demo', language: undefined }
+      : {}),
   };
 });
 route('POST', '/api/auth/sign-in', async (req, res) => {

@@ -207,6 +207,8 @@ code with `DEMO_MODE=true`; your own shop leaves that setting out).
 - **Creating an account is switched off** for now.
 - **Emails stay in the Norbix sandbox**; no parcel is booked.
 - **Search engines stay out** (`robots.txt`, `X-Robots-Tag: noindex`).
+  `public/robots.txt` keeps them out of a cloned shop too: delete it before
+  your own shop goes live.
 - **Every night** guest orders are cleared and the stock is put back.
 
 How it is built: [docs/demo-mode.md](docs/demo-mode.md) and

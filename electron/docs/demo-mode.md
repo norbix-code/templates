@@ -54,7 +54,8 @@ All of them are small functions in `server/demo.ts`, tested in
 
 `npm run reset -- --demo` (`setup/reset-demo.mjs`) runs in a container with no
 CLI sign-in and no local files, so it uses the SDK and reads only
-`PROJECT_ID`, `NORBIX_API_KEY` (the "Demo reset" key) and `DEMO_STOCK`.
+`PROJECT_ID`, `DEMO_RESET_API_KEY` (the "Demo reset" key; `NORBIX_API_KEY` is
+read when that is not set) and `DEMO_STOCK`.
 
 - It deletes guest orders with their saved carts, and every stock alert.
 - It puts every SKU back to `DEMO_STOCK` units (500), so one visitor cannot
