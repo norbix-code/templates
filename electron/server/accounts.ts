@@ -5,6 +5,13 @@
 
 import type { IncomingMessage } from 'node:http';
 import { settings } from './config.ts';
+import {
+  type StaffLevel,
+  demoSettings,
+  isDemoLogin,
+  staffLevel,
+  waysIn,
+} from './demo.ts';
 import { HttpError, email, text } from './http.ts';
 import { anonymousClient, serviceClient, sessionClient } from './norbix.ts';
 
@@ -19,6 +26,10 @@ export interface Customer {
   lastName: string;
   displayName: string;
   isStaff: boolean;
+  /** What they may do on the Warehouse page (server/demo.ts). */
+  staff: StaffLevel;
+  /** One of the live demo's shared logins: staff pages only. */
+  demoLogin: boolean;
   /** The language saved on the account (lt / en), if any. */
   language?: string;
 }
@@ -78,6 +89,9 @@ export async function currentCustomer(
     const full = (
       await serviceClient().api.membership.getUser({ id: cookie.userId })
     ).user as unknown as Record<string, unknown>;
+    const roles = roleIds(full ?? {});
+    const demo = demoSettings(process.env);
+    const staff = staffLevel(roles, settings.staffRoleId, demo);
     const firstName = info.firstName ?? '';
     const lastName = info.lastName ?? '';
     return {
@@ -94,9 +108,9 @@ export async function currentCustomer(
         info.language === 'lt' || info.language === 'en'
           ? info.language
           : undefined,
-      isStaff:
-        !!settings.staffRoleId &&
-        roleIds(full ?? {}).includes(settings.staffRoleId),
+      isStaff: staff !== 'none',
+      staff,
+      demoLogin: isDemoLogin(roles, demo),
     };
   } catch (error) {
     if ([401, 403, 404].includes((error as { status?: number }).status ?? 0))
@@ -108,6 +122,12 @@ export async function currentCustomer(
 export async function requireCustomer(req: IncomingMessage): Promise<Customer> {
   const customer = await currentCustomer(req);
   if (!customer) throw new HttpError(401, 'Please sign in first.');
+  // A shared demo login is many visitors at once: it has no account of its own.
+  if (customer.demoLogin)
+    throw new HttpError(
+      403,
+      'The demo warehouse login has no customer account.',
+    );
   return customer;
 }
 
@@ -143,7 +163,22 @@ export async function signOut(req: IncomingMessage) {
   }
 }
 
+/** One of the live demo's shared logins; the password never leaves the server. */
+export async function demoSignIn(who: unknown) {
+  const demo = demoSettings(process.env);
+  const login =
+    who === 'viewer' || who === 'manager' ? demo.logins[who] : undefined;
+  if (!demo.on || !login?.email || !login.password)
+    throw new HttpError(404, 'This way in is not set up.');
+  return signIn(login);
+}
+
 export async function register(body: Record<string, unknown>, lang = 'lt') {
+  if (!waysIn(demoSettings(process.env)).signUp)
+    throw new HttpError(
+      403,
+      'Creating an account is switched off in this demo.',
+    );
   const address = email(body.email);
   const password = typeof body.password === 'string' ? body.password : '';
   if (password.length < 12 || password.length > 200)

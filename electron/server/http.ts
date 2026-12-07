@@ -6,7 +6,11 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
  * Headers on every answer. HSTS only when the shop is served over https in
  * production (a browser ignores it on http, and localhost must stay http).
  */
-export function securityHeaders(appUrl: string, production: boolean) {
+export function securityHeaders(
+  appUrl: string,
+  production: boolean,
+  demo = false,
+) {
   const headers: Record<string, string> = {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'same-origin',
@@ -15,6 +19,8 @@ export function securityHeaders(appUrl: string, production: boolean) {
   if (production && appUrl.startsWith('https://'))
     headers['Strict-Transport-Security'] =
       'max-age=31536000; includeSubDomains';
+  // The live demo is an example, not a shop: search engines stay out.
+  if (demo) headers['X-Robots-Tag'] = 'noindex, nofollow';
   return headers;
 }
 

@@ -292,6 +292,8 @@ export interface ShopConfig {
   payments: 'simulated' | 'norbix';
   /** The hosted live demo: placing an order marks it paid, no money moves. */
   demo: boolean;
+  /** Which ways in the sign-in page offers (the demo's shared logins, sign-up). */
+  waysIn: { viewer: boolean; manager: boolean; signUp: boolean };
   paymentProvider: string | null;
   emailMode: 'sandbox';
   norbixReady: boolean;

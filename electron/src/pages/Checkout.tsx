@@ -21,6 +21,7 @@ import { courierCountries, deliveryOptions } from '../domain/delivery.ts';
 import { money } from '../domain/format.ts';
 import { calculateQuote, SHIPPING } from '../domain/pricing.ts';
 import type { Carrier, DeliveryMethod } from '../domain/types.ts';
+import { DEMO_CUSTOMER } from '../domain/demo.ts';
 import { useStore } from '../store.tsx';
 
 function Step({
@@ -68,12 +69,15 @@ export function Checkout() {
   const [idempotencyKey] = useState(() => crypto.randomUUID());
 
   // A signed-in customer's name and email fill in until they type something else.
-  const form = {
-    ...typed,
-    firstName: typed.firstName || me.firstName || '',
-    lastName: typed.lastName || me.lastName || '',
-    email: typed.email || me.email || '',
-  };
+  // The live demo asks for no real details: it shows and stores example ones.
+  const form = config?.demo
+    ? { ...DEMO_CUSTOMER }
+    : {
+        ...typed,
+        firstName: typed.firstName || me.firstName || '',
+        lastName: typed.lastName || me.lastName || '',
+        email: typed.email || me.email || '',
+      };
   const chosen = deliveryOptions.find((o) => o.id === option)!;
   const quote = useMemo(() => {
     if (!catalog) return null;
@@ -115,7 +119,7 @@ export function Checkout() {
   const set =
     (k: keyof typeof typed) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-      setForm({ ...typed, [k]: e.target.value });
+      config?.demo ? undefined : setForm({ ...typed, [k]: e.target.value });
   const ready = chosen.method !== 'locker' || !!lockerId;
 
   async function placeOrder(e: React.FormEvent) {
@@ -156,7 +160,15 @@ export function Checkout() {
       >
         <div className="space-y-10">
           <Step n={1} title={t('Your details')}>
-            {!me.signedIn ? (
+            {config?.demo ? (
+              <div className="mb-5">
+                <Notice>
+                  {t(
+                    'Demo: example details are filled in for you. Nothing you type here is kept.',
+                  )}
+                </Notice>
+              </div>
+            ) : !me.signedIn ? (
               <p className="mb-5 text-sm text-fg-muted">
                 {t('Have an account?')}{' '}
                 <Link

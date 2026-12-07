@@ -525,5 +525,27 @@ export const LT: Record<string, string> = {
   Valencia: 'Valensija',
   'Demo: no money moves. Placing the order marks it paid right away.':
     'Demonstracija: pinigai nejuda. Pateiktas užsakymas iškart pažymimas apmokėtu.',
+  // Live demo
+  'Demo: example details are filled in for you. Nothing you type here is kept.':
+    'Demonstracija: duomenys užpildyti pavyzdiniais. Tai, ką įvesite, nesaugoma.',
+  'Live demo. Shared data goes back to its starting state every night.':
+    'Demonstracija. Bendri duomenys kiekvieną naktį grąžinami į pradinę būseną.',
+  'The shop needs no sign-in: browse, fill a cart and check out as a guest. To see the warehouse side, pick one:':
+    'Parduotuvei prisijungti nereikia: naršykite, dėkite į krepšelį ir užsakykite kaip svečias. Norėdami pamatyti sandėlio pusę, pasirinkite:',
+  'Look around': 'Apsižvalgyti',
+  'Try as manager': 'Išbandyti kaip vadovui',
+  'Creating an account is switched off in this demo.':
+    'Paskyros kūrimas šioje demonstracijoje išjungtas.',
+  'You are in with a shared demo login. It opens the Warehouse page and has no customer account.':
+    'Esate prisijungę bendru demonstraciniu prisijungimu. Jis atveria sandėlio puslapį ir neturi pirkėjo paskyros.',
+  'Demo, as manager: restock and book shipments. Orders and stock go back to their starting state every night.':
+    'Demonstracija, vadovo teisėmis: papildykite likučius ir registruokite siuntas. Užsakymai ir likučiai kiekvieną naktį grąžinami į pradinę būseną.',
+  'Demo, looking around: you see what the warehouse sees and change nothing.':
+    'Demonstracija, apžvalga: matote tai, ką mato sandėlis, ir nieko nekeičiate.',
+  'This demo login can only look around.':
+    'Šis demonstracinis prisijungimas skirtas tik apžvalgai.',
+  'The demo warehouse login has no customer account.':
+    'Demonstracinis sandėlio prisijungimas neturi pirkėjo paskyros.',
+  'This way in is not set up.': 'Šis prisijungimo būdas neparuoštas.',
   'Show picture {n}': 'Rodyti {n} paveikslėlį',
 };

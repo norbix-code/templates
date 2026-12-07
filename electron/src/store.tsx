@@ -31,6 +31,10 @@ export interface Me {
   lastName?: string;
   displayName?: string;
   isStaff?: boolean;
+  /** Warehouse page: look only, or also restock and book shipments. */
+  staff?: 'none' | 'view' | 'manage';
+  /** One of the live demo's shared logins. */
+  demoLogin?: boolean;
   language?: string;
 }
 

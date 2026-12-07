@@ -6,6 +6,7 @@ import { calculateQuote, InputError } from '../src/domain/pricing.ts';
 import type { ShopConfig } from '../src/domain/types.ts';
 import {
   currentCustomer,
+  demoSignIn,
   saveLanguage,
   register,
   requestPasswordReset,
@@ -16,6 +17,7 @@ import {
 } from './accounts.ts';
 import { getBuild, getBuildFile, getCatalog, getPost } from './catalog.ts';
 import { norbixReady, settings } from './config.ts';
+import { demoSettings, waysIn, withoutPersonalDetails } from './demo.ts';
 import { HttpError, readBody, sendJson } from './http.ts';
 import { localize } from './messages.ts';
 import {
@@ -44,10 +46,24 @@ import { paymentLabel } from './payments.ts';
 export const langOf = (req: IncomingMessage) =>
   req.headers['x-shop-language'] === 'en' ? 'en' : 'lt';
 
+/**
+ * The visitor's address. Behind the hosting's proxy (TRUST_PROXY=true) that is
+ * the last address in X-Forwarded-For, the one the proxy itself saw.
+ */
+function clientAddress(req: IncomingMessage) {
+  const forwarded = String(req.headers['x-forwarded-for'] ?? '')
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean);
+  return process.env.TRUST_PROXY === 'true' && forwarded.length
+    ? forwarded[forwarded.length - 1]
+    : req.socket.remoteAddress;
+}
+
 // A few tries per minute per address for sign-in, more for the rest.
 const buckets = new Map<string, { count: number; until: number }>();
 function rateLimit(req: IncomingMessage, kind: 'auth' | 'write') {
-  const key = `${req.socket.remoteAddress}:${kind}`;
+  const key = `${clientAddress(req)}:${kind}`;
   const now = Date.now();
   let bucket = buckets.get(key);
   if (!bucket || bucket.until < now)
@@ -69,9 +85,13 @@ const route = (method: string, path: string, handler: Handler) =>
     handler,
   ]);
 
+// For the hosting's checks: answers at once, never calls Norbix.
+route('GET', '/api/health', async () => ({ ok: true }));
+
 route('GET', '/api/config', async (): Promise<ShopConfig> => ({
   payments: settings.payments,
   demo: settings.demo,
+  waysIn: waysIn(demoSettings(process.env)),
   paymentProvider: paymentLabel(),
   emailMode: 'sandbox',
   norbixReady: norbixReady(),
@@ -130,8 +150,15 @@ route('POST', '/api/quote', async (req) => {
 });
 
 route('POST', '/api/checkout', async (req) => {
-  const customer = await currentCustomer(req);
-  const order = await placeOrder(await readBody(req), customer, langOf(req));
+  const signedIn = await currentCustomer(req);
+  // A shared demo login orders as a guest: its orders belong to nobody.
+  const customer = signedIn?.demoLogin ? undefined : signedIn;
+  const body = await readBody(req);
+  const order = await placeOrder(
+    settings.demo ? withoutPersonalDetails(body) : body,
+    customer,
+    langOf(req),
+  );
   // The live demo imitates the payment: the order goes straight to "paid"
   // through the same workflow, with no bank or card page (docs/demo-checkout.md).
   // If that fails the order stays unpaid and its page shows the Pay button.
@@ -169,6 +196,12 @@ route('GET', '/api/auth/me', async (req) => {
 route('POST', '/api/auth/sign-in', async (req, res) => {
   rateLimit(req, 'auth');
   const session = await signIn(await readBody(req));
+  res.setHeader('Set-Cookie', sessionCookie(session));
+  return { ok: true };
+});
+route('POST', '/api/auth/demo', async (req, res) => {
+  rateLimit(req, 'auth');
+  const session = await demoSignIn((await readBody(req)).who);
   res.setHeader('Set-Cookie', sessionCookie(session));
   return { ok: true };
 });
@@ -224,11 +257,11 @@ route('GET', '/api/staff/warehouse', async (req) => {
   return warehouse();
 });
 route('POST', '/api/staff/restock', async (req) => {
-  requireStaff(await currentCustomer(req));
+  requireStaff(await currentCustomer(req), 'manage');
   return restockSku(await readBody(req));
 });
 route('POST', '/api/staff/orders/:id/ship', async (req, _res, [id]) => {
-  requireStaff(await currentCustomer(req));
+  requireStaff(await currentCustomer(req), 'manage');
   return bookShipment(id);
 });
 

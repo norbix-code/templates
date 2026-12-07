@@ -13,10 +13,16 @@ import { fromMoney, recordId, serviceClient } from './norbix.ts';
 import { findAll, findFirst, findSome, update } from './records.ts';
 import { restock } from './stock.ts';
 
-export function requireStaff(customer: Customer | undefined): Customer {
+/** `manage` for anything that changes the shop (restock, book a shipment). */
+export function requireStaff(
+  customer: Customer | undefined,
+  need: 'view' | 'manage' = 'view',
+): Customer {
   if (!customer) throw new HttpError(401, 'Please sign in first.');
-  if (!customer.isStaff)
+  if (customer.staff === 'none')
     throw new HttpError(403, 'The Warehouse page is for shop staff.');
+  if (need === 'manage' && customer.staff !== 'manage')
+    throw new HttpError(403, 'This demo login can only look around.');
   return customer;
 }
 

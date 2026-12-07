@@ -26,6 +26,7 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
@@ -43,7 +44,11 @@ const vite = settings.production
       appType: 'spa',
     });
 
-const headers = securityHeaders(settings.appUrl, settings.production);
+const headers = securityHeaders(
+  settings.appUrl,
+  settings.production,
+  settings.demo,
+);
 const server = createServer(async (req, res) => {
   for (const [name, value] of Object.entries(headers))
     res.setHeader(name, value);

@@ -74,6 +74,7 @@ export function Staff() {
       </div>
     );
   if (!data) return <Spinner />;
+  const canManage = me.staff === 'manage';
   const low = data.stock.filter((s) => s.available <= s.threshold);
   const rows = data.stock.filter(
     (s) =>
@@ -84,6 +85,19 @@ export function Staff() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8">
       <div>
+        {me.demoLogin ? (
+          <div className="mb-4">
+            <Notice>
+              {canManage
+                ? t(
+                    'Demo, as manager: restock and book shipments. Orders and stock go back to their starting state every night.',
+                  )
+                : t(
+                    'Demo, looking around: you see what the warehouse sees and change nothing.',
+                  )}
+            </Notice>
+          </div>
+        ) : null}
         <h1 className="text-[34px] font-semibold text-ink">{t('Warehouse')}</h1>
         <p className="text-sm text-fg-muted">
           {data.toShip.length} {t('paid orders to ship ·')} {low.length}{' '}
@@ -121,14 +135,16 @@ export function Staff() {
                   )}
                 </p>
               </div>
-              <Button
-                onClick={async () => (
-                  await api(`/api/staff/orders/${o.id}/ship`, {}),
-                  await load()
-                )}
-              >
-                {t('Book')} {o.carrier} {t('shipment (simulated)')}
-              </Button>
+              {canManage ? (
+                <Button
+                  onClick={async () => (
+                    await api(`/api/staff/orders/${o.id}/ship`, {}),
+                    await load()
+                  )}
+                >
+                  {t('Book')} {o.carrier} {t('shipment (simulated)')}
+                </Button>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -195,6 +211,7 @@ export function Staff() {
                         aria-label={t('Restock {sku}', { sku: s.sku })}
                         className="w-16 rounded-token border border-border-token px-2 py-1 text-right"
                         placeholder="10"
+                        disabled={!canManage}
                         value={amounts[s.sku] ?? ''}
                         onChange={(e) =>
                           setAmounts({
@@ -203,7 +220,10 @@ export function Staff() {
                           })
                         }
                       />
-                      <button className="rounded-token px-2 py-1 text-brand ring-1 ring-inset ring-border-token hover:bg-slate-50">
+                      <button
+                        disabled={!canManage}
+                        className="rounded-token px-2 py-1 text-brand ring-1 ring-inset ring-border-token hover:bg-slate-50 disabled:opacity-40"
+                      >
                         +
                       </button>
                     </form>

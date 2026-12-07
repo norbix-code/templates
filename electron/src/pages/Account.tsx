@@ -37,7 +37,7 @@ interface Subscription {
 }
 
 function SignIn() {
-  const { refreshMe } = useStore();
+  const { refreshMe, config } = useStore();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'sign-in' | 'register' | 'reset'>('sign-in');
@@ -56,6 +56,21 @@ function SignIn() {
   const set =
     (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
       setForm({ ...form, [k]: e.target.value });
+
+  const ways = config?.waysIn;
+  async function demoWayIn(who: 'viewer' | 'manager') {
+    setBusy(true);
+    setMessage(null);
+    try {
+      await api('/api/auth/demo', { who });
+      await refreshMe();
+      navigate('/staff');
+    } catch (err) {
+      setMessage({ tone: 'error', text: (err as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,7 +100,41 @@ function SignIn() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-5 py-14">
+    <div className="mx-auto max-w-md space-y-5 px-5 py-14">
+      {config?.demo ? (
+        <Card className="space-y-3 border-amber-200 bg-amber-50 p-6">
+          <p className="font-semibold text-ink">
+            {t(
+              'Live demo. Shared data goes back to its starting state every night.',
+            )}
+          </p>
+          <p className="text-sm text-fg-muted">
+            {t(
+              'The shop needs no sign-in: browse, fill a cart and check out as a guest. To see the warehouse side, pick one:',
+            )}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              kind="secondary"
+              disabled={busy || !ways?.viewer}
+              onClick={() => demoWayIn('viewer')}
+            >
+              {t('Look around')}
+            </Button>
+            <Button
+              disabled={busy || !ways?.manager}
+              onClick={() => demoWayIn('manager')}
+            >
+              {t('Try as manager')}
+            </Button>
+          </div>
+          {!ways?.signUp ? (
+            <p className="text-xs text-fg-subtle">
+              {t('Creating an account is switched off in this demo.')}
+            </p>
+          ) : null}
+        </Card>
+      ) : null}
       <Card className="p-6">
         <h1 className="text-[28px] font-semibold text-ink">
           {mode === 'register'
@@ -169,16 +218,20 @@ function SignIn() {
           </Button>
         </form>
         <div className="mt-4 flex justify-between text-sm">
-          <button
-            className="text-brand"
-            onClick={() =>
-              setMode(mode === 'register' ? 'sign-in' : 'register')
-            }
-          >
-            {mode === 'register'
-              ? t('I have an account')
-              : t('Create an account')}
-          </button>
+          {ways?.signUp === false ? (
+            <span />
+          ) : (
+            <button
+              className="text-brand"
+              onClick={() =>
+                setMode(mode === 'register' ? 'sign-in' : 'register')
+              }
+            >
+              {mode === 'register'
+                ? t('I have an account')
+                : t('Create an account')}
+            </button>
+          )}
           {mode === 'sign-in' ? (
             <button className="text-fg-muted" onClick={() => setMode('reset')}>
               {t('Forgot password?')}
@@ -203,15 +256,40 @@ export function Account() {
     [],
   );
   useEffect(() => {
-    if (!me.signedIn) return;
+    if (!me.signedIn || me.demoLogin) return;
     api<OrderView[]>('/api/account/orders').then(setOrders, () =>
       setOrders([]),
     );
     api<Subscription[]>('/api/account/subscriptions').then(setSubs, () =>
       setSubs([]),
     );
-  }, [me.signedIn]);
+  }, [me.signedIn, me.demoLogin]);
   if (!me.signedIn) return <SignIn />;
+  // A shared demo login is for the Warehouse page: it has no orders of its own.
+  if (me.demoLogin)
+    return (
+      <div className="mx-auto max-w-md space-y-4 px-5 py-14">
+        <Notice>
+          {t(
+            'You are in with a shared demo login. It opens the Warehouse page and has no customer account.',
+          )}
+        </Notice>
+        <div className="flex gap-3">
+          <Link to="/staff">
+            <Button>{t('Warehouse')}</Button>
+          </Link>
+          <Button
+            kind="secondary"
+            onClick={async () => (
+              await api('/api/auth/sign-out', {}),
+              await refreshMe()
+            )}
+          >
+            {t('Sign out')}
+          </Button>
+        </div>
+      </div>
+    );
 
   async function change(id: string, status: string) {
     await api(`/api/account/subscriptions/${id}`, { status });
