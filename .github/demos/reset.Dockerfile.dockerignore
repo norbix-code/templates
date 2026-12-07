@@ -1,0 +1,42 @@
+# Build context of reset.Dockerfile: the app's source WITH setup/, without
+# anything secret, local or heavy. (Replaces the app's own .dockerignore.)
+node_modules
+.next
+.next-*
+dist
+out
+build
+*.tsbuildinfo
+.git
+.github
+.vscode
+.idea
+.DS_Store
+
+# Settings and local state: never in an image
+.env
+.env.*
+*.local
+.local
+.claude
+.cursor
+setup/.state.json
+
+# Keys and certificates
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+*.keystore
+
+# Not needed to reset the data
+tests
+test-results
+playwright-report
+coverage
+screenshots
+docs

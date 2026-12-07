@@ -1,0 +1,139 @@
+# Redeploys the live demos (https://<name>.norbix.io) from a push to main.
+#
+# A commit message picks the apps with tags; a commit with no tag deploys nothing:
+#   "Fix the booking form #pawbook"    → pawbook.norbix.io
+#   "New banner #pawbook #electron"    → two apps
+#   "New banner everywhere #all"       → every app
+# Or start it by hand: Actions → Demo deploy → Run workflow → the app names, or "all".
+#
+# What a run does for each picked app: builds the app's image (and the image of
+# its nightly data reset), pushes both to the app's package on GHCR, and moves
+# the tags `:live` and `:live-reset` to them. The demo server watches those
+# tags and swaps the running image within a minute or two. A new image that
+# does not answer its health check is put back by the server.
+#
+# This workflow holds no key to the server and no setting of any app: it can
+# only push images of this public repository. How it works and how to add an
+# app: .github/demos/README.md
+name: Demo deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: 'Apps to redeploy: names separated by spaces (pawbook electron), or all'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    name: Which demos
+    if: github.repository == 'norbix-code/templates'
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read the tags of the pushed commits
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          ASKED: ${{ inputs.apps }}
+        run: |
+          if [ -z "$ASKED" ]; then
+            # Every commit of this push, not only the last one.
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$GITHUB_SHA"; else range="-1 $GITHUB_SHA"; fi
+            # shellcheck disable=SC2086
+            MESSAGES="$(git log --format=%B $range)"
+            export MESSAGES
+          fi
+          apps="$(.github/demos/pick-apps.sh)"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          echo "Demos to redeploy: $apps" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: ${{ matrix.app }}
+    needs: pick
+    if: needs.pick.outputs.apps != '[]' && needs.pick.outputs.apps != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
+    # Two pushes for the same app go one after the other, never together.
+    concurrency:
+      group: demo-deploy-${{ matrix.app }}
+      cancel-in-progress: false
+    env:
+      APP: ${{ matrix.app }}
+      IMAGE: ghcr.io/norbix-code/demo-${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sign in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build and push the app image
+        run: |
+          tag="$IMAGE:${GITHUB_SHA::12}"
+          docker buildx build --platform linux/amd64 --provenance=false --load \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$tag" "$APP"
+          docker push -q "$tag"
+
+      - name: Build and push the image of the nightly reset
+        run: |
+          if [ ! -f "$APP/setup/reset.mjs" ]; then echo "$APP has no setup/reset.mjs: no reset image"; exit 0; fi
+          tag="$IMAGE:${GITHUB_SHA::12}-reset"
+          docker buildx build --platform linux/amd64 --provenance=false --load \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -f .github/demos/reset.Dockerfile -t "$tag" "$APP"
+          docker push -q "$tag"
+
+      # The server follows these two tags. The reset image first, so the app
+      # never runs ahead of the job that puts its data back.
+      - name: 'Move :live to this build'
+        run: |
+          sha="${GITHUB_SHA::12}"
+          digest() { docker buildx imagetools inspect "$1" --format '{{.Manifest.Digest}}'; }
+          move() { # <tag that moves> <tag it moves to>
+            docker tag "$IMAGE:$2" "$IMAGE:$1"
+            docker push -q "$IMAGE:$1"
+            [ "$(digest "$IMAGE:$1")" = "$(digest "$IMAGE:$2")" ] || { echo "::error::$IMAGE:$1 does not point at $2"; exit 1; }
+          }
+          if [ -f "$APP/setup/reset.mjs" ]; then move live-reset "$sha-reset"; fi
+          move live "$sha"
+          {
+            echo "### $APP"
+            echo "- image: \`$IMAGE@$(digest "$IMAGE:live")\` (commit \`$sha\`)"
+            echo "- the demo server picks it up within a minute or two: https://$APP.norbix.io"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Only a sign of life. The server keeps the earlier image when the new
+      # one is not healthy, so "answers" does not prove the new one runs.
+      - name: Does the demo answer
+        run: |
+          sleep 180
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$APP.norbix.io/api/health" || true)"
+          if [ "$code" = 200 ]; then
+            echo "https://$APP.norbix.io answers." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::https://$APP.norbix.io/api/health answered $code. Is $APP deployed on the demo server yet?"
+          fi
