@@ -17,8 +17,8 @@ alternatives, ready for the cart. Around it, everything a real shop needs: produ
 aisles with filters, a cart with promotions, customer accounts and order
 history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
 **warehouse stock** with low-stock alerts, **cart reminders** for unpaid
-orders, and a **Monthly learning kit box**. It speaks **Lithuanian (default)
-and English**.
+orders, and a **Monthly learning kit box**. It speaks **English and
+Lithuanian**; a first visit opens in English.
 
 It is the story of a small shop that leaves a hosted shop platform (Shopify,
 Magento) and runs **its own shop**: the shop owner's AI tool builds the shop
@@ -27,7 +27,7 @@ data, stock, emails, workflows, the scheduler and payments. No monthly app
 fees, no plugin for every feature, and the code and data are theirs. It is a
 working example, not a finished product.
 
-![The home page](screenshots/01-home-desktop.png)
+![The home page](screenshots/01-home-en-desktop.png)
 
 ## Run it with your AI tool
 

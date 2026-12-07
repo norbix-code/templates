@@ -137,8 +137,10 @@ STL is a closed mesh of the stated size.
 
 ## Two languages
 
-Lithuanian is the default, English the second (`setup/norbix/project.json`,
-applied as the project's languages).
+The shop opens in English; Lithuanian is the second language
+(`DEFAULT_LANG` in `src/i18n.ts`). In Norbix the project's default language
+is Lithuanian (`setup/norbix/project.json`, applied as the project's
+languages); the server always asks for the shopper's language by name.
 
 - **Catalogue**: product names, summaries, descriptions, specs, variant names,
   bundles and promotions are Norbix *translatable fields*: one field holds

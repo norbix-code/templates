@@ -99,9 +99,9 @@ hours the order is cancelled and its parts go back on the shelf. The link has a
 
 **Sign in** (top right) to see your orders and pay a monthly box. Create an
 account with your email and a password of 12+ characters; "Forgot password?"
-emails a reset link. The language you pick (**LT | EN** in the header or on
+emails a reset link. The language you pick (**EN | LT** in the header or on
 the account page) is kept in this browser and on your account, so it follows
-you to any device you sign in on. Lithuanian is the default.
+you to any device you sign in on. A first visit opens in English.
 
 **Test logins:** `npm run seed -- --users` makes a customer and a warehouse
 login from `demo-logins.local` (git-ignored; copy `demo-logins.example`). The

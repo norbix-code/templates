@@ -7,7 +7,7 @@
   "brandNote": "Circuit-board blue / copper orange, the same as the app (src/styles.css). Emails use them through @Model.Nbf.BrandMainColorOrDefault / BrandAccentColorOrDefault.",
   "languages": ["lt", "en"],
   "defaultLanguage": "lt",
-  "languagesNote": "The shop speaks Lithuanian (default) and English. Translatable fields (product names, descriptions, bundles, categories) hold both: {\"lt\": \"…\", \"en\": \"…\"}; the server asks Norbix for the shopper's language.",
+  "languagesNote": "The shop speaks English and Lithuanian; a first visit opens in English (DEFAULT_LANG in src/i18n.ts). Translatable fields (product names, descriptions, bundles, categories) hold both: {\"lt\": \"…\", \"en\": \"…\"}; the server asks Norbix for the shopper's language.",
   "modules": ["email", "files", "code", "scheduler", "payments", "logs"],
   "modulesNote": "Database and Membership are always on. Turning email on makes its sandbox ('Test Me') integration: nothing leaves Norbix. Payments is on so a payment provider (test mode) can be connected; until then the shop's payment step is simulated and says so.",
   "portalUrl": "http://localhost:3215",

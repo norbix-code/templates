@@ -90,7 +90,7 @@ function readCart(): Cart {
   return { lines: [], coupon: '', giftDeclined: false };
 }
 
-// The first language: this browser's last choice, else Lithuanian.
+// The first language: this browser's last choice, else English.
 const firstLang = storedLang();
 setApiLanguage(firstLang);
 setFormatLanguage(firstLang);

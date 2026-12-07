@@ -1,4 +1,4 @@
-// Two languages: Lithuanian (default) and English. The English text is the
+// Two languages: English (the first a visitor sees) and Lithuanian. The English text is the
 // key; src/i18n.lt.ts holds the Lithuanian for each. `{name}` in a text is
 // filled from the values passed in.
 //
@@ -9,8 +9,8 @@
 import { LT } from './i18n.lt.ts';
 
 export type Lang = 'lt' | 'en';
-export const LANGS: Lang[] = ['lt', 'en'];
-export const DEFAULT_LANG: Lang = 'lt';
+export const LANGS: Lang[] = ['en', 'lt'];
+export const DEFAULT_LANG: Lang = 'en';
 export const LANG_KEY = 'electron-lang';
 
 export const isLang = (v: unknown): v is Lang => v === 'lt' || v === 'en';

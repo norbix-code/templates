@@ -42,9 +42,9 @@ import {
 } from './subscriptions.ts';
 import { paymentLabel } from './payments.ts';
 
-/** The shopper's language: the X-Shop-Language header, else Lithuanian. */
+/** The shopper's language: the X-Shop-Language header, else English. */
 export const langOf = (req: IncomingMessage) =>
-  req.headers['x-shop-language'] === 'en' ? 'en' : 'lt';
+  req.headers['x-shop-language'] === 'lt' ? 'lt' : 'en';
 
 /**
  * The visitor's address. Behind the hosting's proxy (TRUST_PROXY=true) that is

@@ -1,4 +1,4 @@
-// LT | EN. The choice stays in this browser, and on the account when signed in.
+// EN | LT. The choice stays in this browser, and on the account when signed in.
 
 import { LANGS } from '../i18n.ts';
 import { useStore } from '../store.tsx';
