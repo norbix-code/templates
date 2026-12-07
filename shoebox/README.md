@@ -142,7 +142,7 @@ Three ways in on the sign-in page:
 - **Create your own account**: not open yet.
 
 What is limited and why: the limits are Norbix roles and policies, not hidden
-buttons (`npm run test:demo-access` proves Norbix refuses the rest). No visitor
+buttons (`npm run test:demo-access` checks that Norbix refuses the rest). No visitor
 can send a file in, because a file starts an AI reading that costs money and a
 public upload is open to abuse. Emails go to the sandbox integration only:
 they are made and listed in Norbix, never delivered. The social sign-in

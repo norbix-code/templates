@@ -38,7 +38,10 @@ demo: `public/robots.txt` disallows everything, and every page carries
 | Change its own profile or settings | no | no |
 
 The buttons a login may not use are hidden, but that is a courtesy: Norbix
-refuses the action itself, and `npm run test:demo-access` proves it.
+refuses the action itself, and `npm run test:demo-access` checks it against
+the live project. **Not run yet (2026-12-07):** the demo roles and logins are
+not in the project yet; until the test's output is kept here, the table above
+is the design, not a proven result.
 
 Emails: the manager's messages and answers start the workflows' emails (to the
 client, to Mia). The workflows send through the sandbox integration ("Test
@@ -72,7 +75,7 @@ are kept as settings for an own-account way in later.
 | `instrumentation.ts`, `instrumentation-node.ts` | the start check |
 | `app/api/demo-login/route.ts` | `POST {who}`: signs in on the server with the env login, answers with the session token only |
 | `app/api/health/route.ts` | `GET` → `200 {"ok":true}`, never calls Norbix |
-| `app/api/client-logins/route.ts` | whether each of Mia's clients has joined, read with the server key, so no login lists users |
+| `app/api/client-logins/route.ts` | for the demo logins: whether each of Mia's clients has joined, read with the server key, so no demo login lists users (Mia reads them herself) |
 | `app/api/inbox-config/route.ts` | the demo role ids and limits (no secrets) |
 | `app/layout.tsx` | in demo mode: `<meta name="shoebox-demo" content="on">` and robots `noindex, nofollow` |
 | `src/features/auth/demoWaysIn.tsx` | the banner and the three ways in |
@@ -98,12 +101,12 @@ are kept as settings for an own-account way in later.
 3. Issue a key for "Demo reset" (Norbix Cloud, or
    `norbix users api-keys issue <usr_…> --name "Demo reset"`) and put it in
    `demo-deploy.env.local` as `DEMO_RESET_API_KEY`.
-4. On the clean demo: `NORBIX_API_KEY=<that key> npm run reset -- --demo --save-baseline`.
+4. On the clean demo: `DEMO_RESET_API_KEY=<that key> npm run reset -- --demo --save-baseline`.
 5. `npm run test:demo-access`; keep its output.
 
 ## The nightly reset
 
-`npm run reset -- --demo` runs with `NORBIX_API_KEY` = the "Demo reset" key
+`npm run reset -- --demo` runs with `DEMO_RESET_API_KEY` (or `NORBIX_API_KEY`) = the "Demo reset" key; it refuses the app's `API_KEY`
 and no other local file. For every shared invoice and statement it writes the
 row back as the baseline says (only rows that changed). The invoice that waited
 for Mia is checked against its workflow run: when a visitor answered it, the

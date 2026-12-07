@@ -2,7 +2,7 @@
   "role": "Shoebox app server",
   "description": "The app's server: reads the users of Mia's clients for /api/client-logins.",
   "for": "service user",
-  "note": "The app's own server (the Admin Portal service user, next to Norbix's Admin Portal Manager role): reads the project's users, for /api/client-logins, which tells a signed-in office login whether each client has joined. No browser login gets this right, so the demo logins never see a visitor's email.",
+  "note": "The app's own server (the Admin Portal service user, next to Norbix's Admin Portal Manager role): reads the project's users, for /api/client-logins, which tells the live demo's logins whether each of Mia's clients has joined (Mia reads that herself). No demo login gets this right, so they never see a visitor's email.",
   "policy": {
     "name": "shoebox-app-server",
     "description": "App server: read users for the client list.",

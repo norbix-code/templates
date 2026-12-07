@@ -344,53 +344,60 @@ function bucketCors() {
     );
     return;
   }
-  const aws = (...a) => {
-    const r = spawnSync(
+  const profile = flag('aws-profile') || settings.AWS_PROFILE || 'default';
+  const aws = (...a) =>
+    spawnSync(
       'aws',
       [
         '--profile',
-        flag('aws-profile') || settings.AWS_PROFILE || 'default',
+        profile,
         '--region',
         flag('aws-region') || settings.AWS_REGION || 'us-east-1',
         ...a,
       ],
       { encoding: 'utf8' },
     );
-    if (r.status !== 0)
-      throw new Error(`aws ${a.slice(0, 2).join(' ')}: ${r.stderr.trim()}`);
-    return r.stdout.trim();
-  };
-  const live = JSON.parse(
-    aws('s3api', 'get-bucket-cors', '--bucket', bucket, '--output', 'json') ||
-      '{}',
-  ).CORSRules?.[0]?.AllowedOrigins;
-  const want = origins();
-  if (
-    JSON.stringify([...(live ?? [])].sort()) ===
-    JSON.stringify([...want].sort())
-  )
-    same(`bucket CORS ${want.join(', ')}`);
-  else
-    change(`bucket CORS: ${want.join(', ')}`, () =>
-      aws(
-        's3api',
-        'put-bucket-cors',
-        '--bucket',
-        bucket,
-        '--cors-configuration',
-        JSON.stringify({
-          CORSRules: [
-            {
-              AllowedOrigins: want,
-              AllowedMethods: ['GET', 'PUT', 'POST', 'HEAD'],
-              AllowedHeaders: ['*'],
-              ExposeHeaders: ['ETag'],
-              MaxAgeSeconds: 3000,
-            },
-          ],
-        }),
-      ),
+  const read = aws(
+    's3api',
+    'get-bucket-cors',
+    '--bucket',
+    bucket,
+    '--output',
+    'json',
+  );
+  if (read.status !== 0 && !/NoSuchCORSConfiguration/.test(read.stderr)) {
+    waiting.push(
+      `Bucket CORS not checked (${read.stderr.trim().split('\n')[0]}). Sign the AWS CLI in (\`aws sso login --profile ${profile}\`), then \`npm run setup -- --only bucketCors\`.`,
     );
+    console.log('  waits: the AWS CLI could not read the bucket');
+    return;
+  }
+  // Keep the live rule's methods and headers; only the origins come from here.
+  const rule = (read.status === 0 ? JSON.parse(read.stdout) : {})
+    .CORSRules?.[0] ?? {
+    AllowedMethods: ['GET', 'PUT', 'POST', 'HEAD'],
+    AllowedHeaders: ['*'],
+    ExposeHeaders: ['ETag'],
+    MaxAgeSeconds: 3000,
+  };
+  const want = origins();
+  const live = [...(rule.AllowedOrigins ?? [])].sort();
+  if (JSON.stringify(live) === JSON.stringify([...want].sort())) {
+    same(`bucket CORS ${want.join(', ')}`);
+    return;
+  }
+  change(`bucket CORS: ${want.join(', ')}`, () => {
+    const put = aws(
+      's3api',
+      'put-bucket-cors',
+      '--bucket',
+      bucket,
+      '--cors-configuration',
+      JSON.stringify({ CORSRules: [{ ...rule, AllowedOrigins: want }] }),
+    );
+    if (put.status !== 0)
+      throw new Error(`aws put-bucket-cors: ${put.stderr.trim()}`);
+  });
 }
 
 function taxonomies() {

@@ -57,6 +57,24 @@ export async function GET(request: Request): Promise<Response> {
     // out; a caller this route cannot check just gets no answer.
     return NextResponse.json({ error: 'Sign in first.' }, { status: 403 });
   }
+  try {
+    return NextResponse.json({
+      logins: await clientLogins({
+        projectId: setup.projectId,
+        apiKey: setup.apiKey,
+      }),
+    });
+  } catch {
+    // The page then shows no joined state; it never breaks the Clients list.
+    return NextResponse.json({ logins: [] });
+  }
+}
+
+/** The state of each login Mia's clients list names, read with the server key. */
+async function clientLogins(setup: {
+  projectId: string;
+  apiKey: string;
+}): Promise<ClientLogin[]> {
   const norbix = serviceClient({
     projectId: setup.projectId,
     apiKey: setup.apiKey,
@@ -72,10 +90,9 @@ export async function GET(request: Request): Promise<Response> {
       .map((c) => (c as { login?: string | null }).login)
       .filter((id): id is string => !!id),
   );
-  if (wanted.size === 0) return NextResponse.json({ logins: [] });
+  if (wanted.size === 0) return [];
   const users = await norbix.api.membership.getUsers({ pageSize: 200 });
-  const logins: ClientLogin[] = (users.list?.items ?? [])
+  return (users.list?.items ?? [])
     .filter((u) => wanted.has(u.id))
     .map((u) => ({ id: u.id, status: u.status ? String(u.status) : null }));
-  return NextResponse.json({ logins });
 }

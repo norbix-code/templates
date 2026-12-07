@@ -5,10 +5,10 @@
 //   npm run reset -- --demo --save-baseline   save the office as it is now as the baseline
 //   add --dry-run to see what it would do
 //
-// It talks to Norbix through the SDK with NORBIX_API_KEY: the key of the
-// service user "Demo reset" (setup/norbix/roles/demo-reset.json). The server
+// It talks to Norbix through the SDK with DEMO_RESET_API_KEY (or
+// NORBIX_API_KEY): the key of the service user "Demo reset" (setup/norbix/roles/demo-reset.json). The server
 // runs it every night from a checkout, with no CLI sign-in and no local files:
-// every setting comes from the environment (PROJECT_ID, NORBIX_API_KEY, ENV,
+// every setting comes from the environment (PROJECT_ID, DEMO_RESET_API_KEY, ENV,
 // INBOX_WORKFLOW_ID).
 //
 // What a visitor can change (demo-manager) is the rows of inbox_invoices and
@@ -32,14 +32,22 @@ const SYSTEM = new Set(['_id', '_meta', 'id']);
 const env = { ...settings, ...process.env };
 
 function client() {
-  if (!env.PROJECT_ID || !env.NORBIX_API_KEY) {
+  // The "Demo reset" key: DEMO_RESET_API_KEY first, then NORBIX_API_KEY.
+  // Never the app's API_KEY, whose role may do more.
+  const apiKey = env.DEMO_RESET_API_KEY || env.NORBIX_API_KEY;
+  if (!env.PROJECT_ID || !apiKey) {
     throw new Error(
-      'PROJECT_ID and NORBIX_API_KEY (the "Demo reset" key) must be set.',
+      'PROJECT_ID and DEMO_RESET_API_KEY (the "Demo reset" key) must be set.',
+    );
+  }
+  if (apiKey === env.API_KEY) {
+    throw new Error(
+      'DEMO_RESET_API_KEY is the app\'s API_KEY: give the reset its own key (service user "Demo reset").',
     );
   }
   return new Norbix({
     projectId: env.PROJECT_ID,
-    apiKey: env.NORBIX_API_KEY,
+    apiKey,
     env: env.ENV || undefined,
   });
 }
@@ -63,9 +71,17 @@ async function findAll(db, collectionName, filter = '{}') {
 const fieldsOf = (row) =>
   Object.fromEntries(Object.entries(row).filter(([k]) => !SYSTEM.has(k)));
 
-const same = (a, b) =>
-  JSON.stringify(a, Object.keys(a).sort()) ===
-  JSON.stringify(b, Object.keys(b).sort());
+/** The same JSON text for equal values, whatever the order of their keys. */
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object')
+    return `{${Object.keys(value)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`)
+      .join(',')}}`;
+  return JSON.stringify(value ?? null);
+}
+const same = (a, b) => canonical(a) === canonical(b);
 
 /** Save the shared rows as they are now. */
 export async function saveBaseline({ dry }) {

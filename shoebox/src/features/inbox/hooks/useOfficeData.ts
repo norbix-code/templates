@@ -3,8 +3,14 @@
 // A client may not read these; they are used on Mia's pages only.
 
 import { useMemo } from 'react';
-import { useFindCollectionQuery, useFindTermsQuery } from '@/services/norbix';
+import { skipToken } from '@reduxjs/toolkit/query';
+import {
+  useFindCollectionQuery,
+  useFindTermsQuery,
+  useGetUsersQuery,
+} from '@/services/norbix';
 import { useGetClientLoginsQuery } from '@/services/portalApi';
+import { useWho } from './useWho';
 import {
   CATEGORY_TAXONOMY,
   COLLECTIONS,
@@ -121,13 +127,21 @@ export function useClientRows() {
     collectionName: COLLECTIONS.profiles,
     pageSize: PAGE,
   });
-  // Read by the app's server (app/api/client-logins), so no login needs the
-  // right to list every user.
-  const users = useGetClientLoginsQuery();
+  // Mia's role may read the users. The live demo's logins may not (that would
+  // show every visitor's email), so for them the app's server reads the
+  // states of the clients' logins only (app/api/client-logins).
+  const demo = !!useWho()?.demo;
+  const users = useGetUsersQuery(demo ? skipToken : { pageSize: PAGE });
+  const served = useGetClientLoginsQuery(demo ? undefined : skipToken);
 
   const rows = useMemo<ClientRow[]>(() => {
     const statusOf = new Map(
-      (users.data?.logins ?? []).map((u) => [u.id, u.status]),
+      demo
+        ? (served.data?.logins ?? []).map((u) => [u.id, u.status])
+        : itemsOf<{ id?: string; status?: string }>(users.data).map((u) => [
+            u.id ?? '',
+            u.status ?? null,
+          ]),
     );
     const profileOf = new Map(
       itemsOf<ClientProfile>(profiles.data).map((p) => [p.login ?? '', p]),
@@ -140,7 +154,7 @@ export function useClientRows() {
         profile: profileOf.get(client.login ?? '') ?? null,
       }))
       .sort((a, b) => a.client.name.localeCompare(b.client.name));
-  }, [clients.data, profiles.data, users.data]);
+  }, [clients.data, profiles.data, users.data, served.data, demo]);
 
   return {
     rows,
