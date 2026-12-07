@@ -562,9 +562,15 @@ function appServerRoles() {
     return;
   }
   const want = ['Admin Portal Manager', 'Shoebox app server'];
+  // A built-in role comes back by name, the project's own role by its id.
   const live = (norbix('users', 'get', user.id).user?.roles ?? []).map(String);
-  if (want.every((r) => live.includes(r)))
-    same(`"${name}" has the roles ${want.join(' and ')}`);
+  const appServerId = ids.roles?.['app-server'];
+  const has = (r) =>
+    live.includes(r) ||
+    (r === 'Shoebox app server' &&
+      !!appServerId &&
+      live.some((l) => l.endsWith(appServerId)));
+  if (want.every(has)) same(`"${name}" has the roles ${want.join(' and ')}`);
   else
     change(`"${name}" gets the roles ${want.join(' and ')}`, () =>
       norbix(

@@ -117,16 +117,22 @@ const someInvoice = first._id;
 const fileId = first.file?.[0] ?? 'none';
 
 // What a demo login must never be able to start.
+// A campaign Norbix can read (the sandbox integration, one of the project's
+// templates) but with no recipients: if Norbix let it through, it would still
+// send nothing. A refusal must come from the permission check.
+const kept = existsSync('setup/ids.local.json')
+  ? JSON.parse(readFileSync('setup/ids.local.json', 'utf8'))
+  : {};
 const campaign = (n) =>
   n.api.notifications.createEmailCampaign({
     campaign: {
-      name: 'demo check',
-      templateId: env.MESSAGE_TEMPLATE_ID ?? 'tmpl_none',
-      integrationId: env.EMAIL_INTEGRATION_ID ?? 'int_none',
-      deliverySettings: {
-        recipientsSourceType: 'Email',
-        recipients: ['someone@example.com'],
-      },
+      source: 'Email',
+      templateId:
+        env.MESSAGE_TEMPLATE_ID ??
+        kept.templates?.messageToClient ??
+        'tmpl_none',
+      integrationId:
+        env.EMAIL_INTEGRATION_ID ?? kept.emailIntegrationId ?? 'int_none',
     },
     sendNow: true,
   });
@@ -252,7 +258,10 @@ await check(
     }),
   true,
 );
-await mayTry("answers Mia's waiting invoice", () => answer(manager), true);
+// Answering a waiting run needs `code:execute`, which also starts a workflow by
+// hand; so the manager's Approve / Send back goes through app/api/decide and
+// its own login may do neither.
+await mayTry("answers Mia's waiting invoice", () => answer(manager), false);
 await check(
   'sends an invoice in (an AI reading)',
   () => newInvoice(manager),

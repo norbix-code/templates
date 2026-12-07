@@ -98,7 +98,12 @@ export async function saveBaseline({ dry }) {
   }
   console.warn(`baseline: ${docs.length} rows`);
   if (dry) return;
-  await db.deleteMany({ collectionName: BASELINE, filter: '{}' });
+  // The whole baseline goes: Norbix wants that said on purpose.
+  await db.deleteMany({
+    collectionName: BASELINE,
+    filter: '{}',
+    allRecords: true,
+  });
   for (let i = 0; i < docs.length; i += 50) {
     await db.insertMany({
       collectionName: BASELINE,

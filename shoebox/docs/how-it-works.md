@@ -136,14 +136,15 @@ with one feature folder added: `src/features/inbox/`.
 - A Norbix token lasts 12 hours. When it ends, or Norbix answers 401, the app
   signs out and says so (`src/features/auth/session.ts`). The SDK takes the
   token from the store (`src/app/store.ts`).
-- The server side is two small routes: `app/api/inbox-config` (the ids from the
-  env file) and the starter's proxy and bootstrap, which hold the API key; the
-  key never reaches the browser.
+- The server side is a few small routes: `app/api/inbox-config` (the ids from
+  the env file), the starter's proxy and bootstrap, which hold the API key, and
+  in the live demo `app/api/demo-login`, `app/api/client-logins` and
+  `app/api/decide`; the key never reaches the browser.
 
 ## The live demo
 
 The hosted demo at <https://shoebox.norbix.io> runs this app with
 `DEMO_MODE=true`: two shared demo logins (view only, and a manager who works as
-Mia but cannot delete, send files in, invite or read users), their limits as
-Norbix policies, a nightly reset from a saved baseline, and why visitors cannot
+Mia but cannot delete, send files in, invite or read users; its Approve / Send
+back goes through `app/api/decide`), their limits as Norbix policies, a nightly reset from a saved baseline, and why visitors cannot
 have their own scope yet: [`demo-mode.md`](demo-mode.md).

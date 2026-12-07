@@ -30,7 +30,7 @@ demo: `public/robots.txt` disallows everything, and every page carries
 | Read invoices, statements, clients, profiles, categories, open files | yes | yes |
 | Write a message on an invoice or a statement | no | yes |
 | Confirm or link a bank line, ask for an invoice | no | yes |
-| Approve / Send back the invoice that waits for Mia | no | yes (Norbix's "override a waiting approval": the run records who answered) |
+| Approve / Send back the invoice that waits for Mia | no | yes, through the app's server (`app/api/decide`): the run records it as an override with the reason "Live demo" |
 | Send a file in (starts an AI reading) | no | no |
 | Run a workflow by hand | no | no |
 | Delete anything | no | no |
@@ -38,10 +38,70 @@ demo: `public/robots.txt` disallows everything, and every page carries
 | Change its own profile or settings | no | no |
 
 The buttons a login may not use are hidden, but that is a courtesy: Norbix
-refuses the action itself, and `npm run test:demo-access` checks it against
-the live project. **Not run yet (2026-12-07):** the demo roles and logins are
-not in the project yet; until the test's output is kept here, the table above
-is the design, not a proven result.
+refuses the action itself. `npm run test:demo-access` signs in as both demo
+logins through the SDK and tries each row against the live project.
+
+**Why Approve goes through the server.** In Norbix, answering a waiting run
+from the browser (by its key) needs `code:execute` on the workflow, and the
+same right also starts the workflow by hand: the first test run showed the
+demo manager could start "Invoice inbox". So the demo-manager role has no
+`code:execute`. Its Approve / Send back calls `app/api/decide`, which checks
+that the caller's token is the demo-manager login, finds the waiting run with
+the server's key (role "Shoebox app server": `code:read` and Norbix's
+"override a waiting approval") and answers it by the run's id. Mia answers
+from her own browser as before.
+
+### Proven on 2026-12-07 (live project)
+
+`npm run test:demo-access` (ids shortened):
+
+```text
+— demo-viewer: reads, changes nothing
+PASS  reads invoices: allowed
+PASS  reads the clients list: allowed
+PASS  sends an invoice in (an AI reading): refused  (missing 'database:create on database:collection:inbox_invoices')
+PASS  writes on an invoice: refused  (missing 'database:update …')
+PASS  deletes an invoice: refused  (missing 'database:delete …')
+PASS  answers Mia's waiting invoice: refused  (missing 'code:execute on …:code:workflow:wf_…')
+PASS  runs the AI reading by hand: refused  (missing 'code:execute …')
+PASS  lists the users: refused  (missing 'membership:read …')
+PASS  sends an email: refused  (missing 'email:read …')
+PASS  uploads a file: refused  (missing 'files:create on files:file:all')
+PASS  stays signed in when another visitor signs out the way the app does: allowed
+PASS  changes its own profile: refused  (missing 'membership:update on membership:user:usr_…')
+
+— demo-manager: works as Mia; deletes, uploads, invites and lists nothing
+PASS  reads invoices: allowed
+PASS  writes on an invoice (a field set to the value it has): allowed
+PASS  answers Mia's waiting invoice: refused  (missing 'code:execute …'; it answers through app/api/decide)
+PASS  sends an invoice in (an AI reading): refused  (missing 'database:create …')
+PASS  runs the AI reading by hand: refused  (missing 'code:execute …')
+PASS  deletes an invoice: refused  (missing 'database:delete …')
+PASS  deletes many invoices by filter: refused  (missing 'database:delete …')
+PASS  adds a client: refused  (missing 'database:create on database:collection:office_clients')
+PASS  lists the users: refused  (missing 'membership:read …')
+PASS  invites a user: refused  (missing 'membership:create …')
+PASS  sends an email: refused  (missing 'email:read …')
+PASS  uploads a file: refused  (missing 'files:create …')
+PASS  changes its own profile: refused  (missing 'membership:update …')
+
+— a shared login's password
+GAP (Norbix)  demo-viewer changes its own password: allowed.
+
+All checks passed. 1 known Norbix gap(s) reported above.
+```
+
+Also walked in a browser against the Docker image run with the hosted
+settings file (`DEMO_MODE=true`):
+
+- Look around: Mia's office, no Approve / Send back, no invite form, the
+  Clients page shows "Joined" for each client (through `/api/client-logins`).
+- Try as manager: Approve on the invoice that waited for Mia answered `200`
+  through `/api/decide`; the run's wait step records `override: true`, the
+  app's key and the reason; the invoice moved to Processed.
+- `npm run reset -- --demo` then sent that invoice in again (one AI reading),
+  it waited for Mia again, the row kept Marcus as its owner, and a second
+  `--dry-run` found 0 rows to change.
 
 Emails: the manager's messages and answers start the workflows' emails (to the
 client, to Mia). The workflows send through the sandbox integration ("Test
@@ -63,8 +123,10 @@ add an invoice row. Why:
   with the number of visitors.
 
 So no visitor starts a reading. The only reading in the demo is the nightly
-reset's, and only when a visitor answered the invoice that waits for Mia (one
-reading a night at most). `DEMO_AI_STEPS_PER_DAY` (10) and the file limits
+reset's, when the invoice that waits for Mia no longer waits: a visitor
+answered it, or its wait ran out (the workflow sends it back to the client
+after seven days, so about once a week even with no visitor). One reading a
+night at most. `DEMO_AI_STEPS_PER_DAY` (10) and the file limits
 are kept as settings for an own-account way in later.
 
 ## Files
@@ -75,6 +137,7 @@ are kept as settings for an own-account way in later.
 | `instrumentation.ts`, `instrumentation-node.ts` | the start check |
 | `app/api/demo-login/route.ts` | `POST {who}`: signs in on the server with the env login, answers with the session token only |
 | `app/api/health/route.ts` | `GET` → `200 {"ok":true}`, never calls Norbix |
+| `app/api/decide/route.ts` | the demo manager's Approve / Send back: checks the caller is the demo-manager login, answers the waiting run by its id with the server key |
 | `app/api/client-logins/route.ts` | for the demo logins: whether each of Mia's clients has joined, read with the server key, so no demo login lists users (Mia reads them herself) |
 | `app/api/inbox-config/route.ts` | the demo role ids and limits (no secrets) |
 | `app/layout.tsx` | in demo mode: `<meta name="shoebox-demo" content="on">` and robots `noindex, nofollow` |
@@ -101,8 +164,12 @@ are kept as settings for an own-account way in later.
 3. Issue a key for "Demo reset" (Norbix Cloud, or
    `norbix users api-keys issue <usr_…> --name "Demo reset"`) and put it in
    `demo-deploy.env.local` as `DEMO_RESET_API_KEY`.
-4. On the clean demo: `DEMO_RESET_API_KEY=<that key> npm run reset -- --demo --save-baseline`.
-5. `npm run test:demo-access`; keep its output.
+4. On the clean demo: `node --env-file=demo-deploy.env.local setup/reset.mjs --demo --save-baseline`.
+5. `npm run test:demo-access` (it reads `demo-deploy.env.local` itself); keep its output.
+
+The seed's passwords have no `#`, `$`, quotes or spaces: env loaders (Node's
+`--env-file`, many hosts) read `#` as the start of a comment and would cut
+the password there.
 
 ## The nightly reset
 
@@ -131,3 +198,15 @@ or a Norbix policy that limits `read` to rows without an owner or the caller's.
 
 - A login can change its own password, whatever its role (found in Pawbook;
   `npm run test:demo-access` reports it as `GAP (Norbix)`).
+- One right, two powers: `code:execute` on a workflow both answers a waiting
+  run by its key and starts the workflow by hand. A login that should only
+  answer an approval cannot be given the first without the second.
+- Resume by key ignores the override right: `resumeCodeWorkflowRunByKey` from
+  a caller with `membership:overrideApproval` answers `403 Only an assignee of
+  step 'waitForMia' may resume run 'wfr_…'` (`CM-ERRORS-WORKFLOWS-018`); the
+  same caller with `resumeCodeWorkflowRun` (by run id) is let through. In the
+  gateway, `ResumeByKeyAsync` calls `ResumeAsync` without the `overridden`
+  flag.
+- A service user's key with only "Admin Portal Manager" cannot read the
+  collections (`database:read` refused), so the reset has its own key and
+  role.

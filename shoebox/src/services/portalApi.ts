@@ -73,6 +73,14 @@ export const portalApi = createApi({
     >({
       query: (body) => ({ url: '/demo-login', method: 'POST', body }),
     }),
+    // The demo manager's Approve / Send back (app/api/decide): the server
+    // answers the waiting run, so no demo login may run a workflow itself.
+    demoDecide: builder.mutation<
+      { ok: true },
+      { invoiceId: string; decision: 'approved' | 'rejected' }
+    >({
+      query: (body) => ({ url: '/decide', method: 'POST', body }),
+    }),
     // Whether each of Mia's clients has joined (app/api/client-logins), so no
     // login needs the right to list every user.
     getClientLogins: builder.query<
@@ -89,5 +97,6 @@ export const {
   useGetBootstrapQuery,
   useGetInboxConfigQuery,
   useDemoLoginMutation,
+  useDemoDecideMutation,
   useGetClientLoginsQuery,
 } = portalApi;

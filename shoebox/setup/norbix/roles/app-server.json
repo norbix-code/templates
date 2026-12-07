@@ -1,11 +1,11 @@
 {
   "role": "Shoebox app server",
-  "description": "The app's server: reads the users of Mia's clients for /api/client-logins.",
+  "description": "The app's server: reads the users of Mia's clients, answers the waiting invoice for the demo manager.",
   "for": "service user",
-  "note": "The app's own server (the Admin Portal service user, next to Norbix's Admin Portal Manager role): reads the project's users, for /api/client-logins, which tells the live demo's logins whether each of Mia's clients has joined (Mia reads that herself). No demo login gets this right, so they never see a visitor's email.",
+  "note": "The app's own server (the Admin Portal service user, next to Norbix's Admin Portal Manager role). Reads the project's users for /api/client-logins, which tells the live demo's logins whether each of Mia's clients has joined (Mia reads that herself), so no demo login sees a visitor's email. For the live demo's manager it answers the invoice that waits for Mia (/api/decide): finds the waiting run (code:read) and answers it by its id with Norbix's override right. No code:execute: that right would also start the AI reading. The key never leaves the server.",
   "policy": {
     "name": "shoebox-app-server",
-    "description": "App server: read users for the client list.",
+    "description": "App server: read users for the client list; answer Mia's waiting invoice for the demo manager.",
     "document": {
       "version": "2026-09-17",
       "permissions": [
@@ -22,6 +22,18 @@
           "resources": [
             "{account}:{project}:database:collection:office_clients"
           ]
+        },
+        {
+          "sid": "AnswerMiasApproval",
+          "effect": "Allow",
+          "actions": ["membership:overrideApproval"],
+          "resources": ["{account}:{project}:membership:workflowApproval:*"]
+        },
+        {
+          "sid": "FindTheWaitingRun",
+          "effect": "Allow",
+          "actions": ["code:read"],
+          "resources": ["{account}:{project}:code:workflow:*"]
         }
       ]
     }

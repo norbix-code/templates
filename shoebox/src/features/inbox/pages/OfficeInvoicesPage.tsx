@@ -4,7 +4,10 @@
 
 import { useState } from 'react';
 import { Alert, Button, Spinner } from '@/components/ui';
-import { useDecideInvoiceMutation } from '../api/inboxApi';
+import { useAppDispatch } from '@/app/hooks';
+import { norbixApi } from '@/services/norbix';
+import { useDemoDecideMutation } from '@/services/portalApi';
+import { collectionTag, useDecideInvoiceMutation } from '../api/inboxApi';
 import { InvoiceDetail } from '../components/InvoiceDetail';
 import { StatusChip } from '../components/StatusChip';
 import { useInboxConfig } from '../hooks/useInboxConfig';
@@ -27,16 +30,27 @@ import {
   reasonForClient,
 } from '../text';
 import type { Invoice, OfficeClient } from '../types';
-import { useCan } from '../hooks/useWho';
+import { COLLECTIONS } from '../types';
+import { useCan, useWho } from '../hooks/useWho';
+
+/** An SDK error's message, or the app server's `{ error }` answer. */
+function problemText(e: unknown): string | undefined {
+  const err = e as { message?: string; data?: { error?: string } };
+  return err?.message ?? err?.data?.error;
+}
 
 export function OfficeInvoicesPage({ firstName }: { firstName: string }) {
   const { workflowId } = useInboxConfig();
   const [decide, decision] = useDecideInvoiceMutation();
+  const [demoDecide, demoDecision] = useDemoDecideMutation();
+  const dispatch = useAppDispatch();
+  const demoManager = useWho()?.demo === 'manager';
+  const answering = demoManager ? demoDecision : decision;
   const {
     invoices: all,
     isLoading,
     error,
-  } = useAllInvoices(decision.isLoading);
+  } = useAllInvoices(decision.isLoading || demoDecision.isLoading);
   const clients = useClientsById();
   const categories = useCategoryNames();
   const [openId, setOpenId] = useState<string | null>(null);
@@ -49,6 +63,14 @@ export function OfficeInvoicesPage({ firstName }: { firstName: string }) {
     invoiceId: string,
     answer: 'approved' | 'rejected',
   ) => {
+    if (demoManager) {
+      // The live demo's manager answers through the app's server.
+      await demoDecide({ invoiceId, decision: answer });
+      dispatch(
+        norbixApi.util.invalidateTags([collectionTag(COLLECTIONS.invoices)]),
+      );
+      return;
+    }
     if (workflowId) await decide({ workflowId, invoiceId, decision: answer });
   };
   const clientName = (id?: string | null) =>
@@ -69,11 +91,9 @@ export function OfficeInvoicesPage({ firstName }: { firstName: string }) {
         <Counters invoices={invoices} />
       </div>
 
-      {(error || decision.error) && (
+      {(error || answering.error) && (
         <div className="mb-4">
-          <Alert kind="error">
-            {((decision.error ?? error) as { message?: string }).message}
-          </Alert>
+          <Alert kind="error">{problemText(answering.error ?? error)}</Alert>
         </div>
       )}
 
@@ -94,10 +114,10 @@ export function OfficeInvoicesPage({ firstName }: { firstName: string }) {
                     client={
                       invoice.client ? clients[invoice.client] : undefined
                     }
-                    busy={decision.isLoading}
+                    busy={answering.isLoading}
                     busyHere={
-                      decision.isLoading &&
-                      decision.originalArgs?.invoiceId === invoice._id
+                      answering.isLoading &&
+                      answering.originalArgs?.invoiceId === invoice._id
                     }
                     onDecide={onDecide}
                     onOpen={() => setOpenId(invoice._id)}

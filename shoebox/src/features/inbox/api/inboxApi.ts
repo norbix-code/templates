@@ -36,7 +36,7 @@ import {
 /** A page large enough for a small office; the lists are not paged yet. */
 const PAGE = 100;
 
-const collectionTag = (name: CollectionName) => ({
+export const collectionTag = (name: CollectionName) => ({
   type: 'DatabaseCollections' as const,
   id: name,
 });

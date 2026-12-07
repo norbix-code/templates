@@ -12,8 +12,9 @@
     "properties": {
       "collection": {
         "title": "Collection",
-        "type": "string",
-        "enum": ["inbox_invoices", "bank_statements"]
+        "source": "enum",
+        "values": ["inbox_invoices", "bank_statements"],
+        "multiple": false
       },
       "record_id": {
         "title": "Record id",

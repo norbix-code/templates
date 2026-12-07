@@ -186,8 +186,12 @@ function readDeploy() {
   );
 }
 
-/** A password nobody can guess (letters and digits, then a symbol). */
-const password = () => `${randomBytes(15).toString('base64url')}#7`;
+/**
+ * A password nobody can guess: hex, then a symbol, a capital and a digit.
+ * No `#`, `$`, quotes or spaces: env loaders (Node's --env-file, many hosts)
+ * read `#` as the start of a comment and cut the value there.
+ */
+const password = () => `${randomBytes(15).toString('hex')}!Q7`;
 
 /**
  * The two shared logins, made when missing. Their emails are random: Norbix
