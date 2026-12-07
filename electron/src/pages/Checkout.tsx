@@ -46,7 +46,7 @@ function Step({
 }
 
 export function Checkout() {
-  const { catalog, cart, me, clearCart, reloadCatalog } = useStore();
+  const { catalog, cart, config, me, clearCart, reloadCatalog } = useStore();
   const navigate = useNavigate();
   const [option, setOption] = useState('omniva-locker');
   const [lockerId, setLockerId] = useState('');
@@ -384,7 +384,11 @@ export function Checkout() {
             ) : null}
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-fg-subtle">
               <Icon name="shield" className="h-4 w-4" />{' '}
-              {t('You pay on the next page. Parts are held for 72 hours.')}
+              {config?.demo
+                ? t(
+                    'Demo: no money moves. Placing the order marks it paid right away.',
+                  )
+                : t('You pay on the next page. Parts are held for 72 hours.')}
             </p>
           </div>
         </aside>

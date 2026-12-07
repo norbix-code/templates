@@ -8,8 +8,14 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { handleApi } from './api.ts';
-import { norbixReady, settings } from './config.ts';
+import { norbixReady, settings, startupProblem } from './config.ts';
 import { securityHeaders } from './http.ts';
+
+const problem = startupProblem(process.env);
+if (problem) {
+  console.error(problem);
+  process.exit(1);
+}
 
 const root = path.resolve(
   import.meta.dirname,
@@ -66,7 +72,7 @@ const server = createServer(async (req, res) => {
 
 server.listen(settings.port, settings.host, () => {
   console.log(
-    `Electron shop on ${settings.appUrl} · Norbix ${norbixReady() ? settings.projectId : 'NOT connected (PROJECT_ID / API_KEY)'} · payments: ${settings.payments}`,
+    `Electron shop on ${settings.appUrl} · Norbix ${norbixReady() ? settings.projectId : 'NOT connected (PROJECT_ID / API_KEY)'} · payments: ${settings.payments}${settings.demo ? ' (demo mode)' : ''}`,
   );
 });
 const stop = async () => {

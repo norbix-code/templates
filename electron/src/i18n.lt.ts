@@ -523,5 +523,7 @@ export const LT: Record<string, string> = {
   Bergen: 'Bergenas',
   Accra: 'Akra',
   Valencia: 'Valensija',
+  'Demo: no money moves. Placing the order marks it paid right away.':
+    'Demonstracija: pinigai nejuda. Pateiktas užsakymas iškart pažymimas apmokėtu.',
   'Show picture {n}': 'Rodyti {n} paveikslėlį',
 };

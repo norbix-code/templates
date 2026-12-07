@@ -71,6 +71,7 @@ const route = (method: string, path: string, handler: Handler) =>
 
 route('GET', '/api/config', async (): Promise<ShopConfig> => ({
   payments: settings.payments,
+  demo: settings.demo,
   paymentProvider: paymentLabel(),
   emailMode: 'sandbox',
   norbixReady: norbixReady(),
@@ -130,7 +131,15 @@ route('POST', '/api/quote', async (req) => {
 
 route('POST', '/api/checkout', async (req) => {
   const customer = await currentCustomer(req);
-  return placeOrder(await readBody(req), customer, langOf(req));
+  const order = await placeOrder(await readBody(req), customer, langOf(req));
+  // The live demo imitates the payment: the order goes straight to "paid"
+  // through the same workflow, with no bank or card page (docs/demo-checkout.md).
+  // If that fails the order stays unpaid and its page shows the Pay button.
+  if (settings.demo)
+    await payByToken(order.token).catch((e: unknown) =>
+      console.error('Demo payment failed:', (e as Error).message),
+    );
+  return order;
 });
 
 route('GET', '/api/orders/:token', async (_req, _res, [token]) =>

@@ -125,6 +125,11 @@ them, shop as a guest: the whole buying flow works without an account.
 The data model and the flow of an order through the workflows:
 [docs/how-it-works.md](docs/how-it-works.md).
 
+The hosted live demo runs with `DEMO_MODE=true`: its checkout imitates the
+payment and goes straight to "paid", and no money moves
+([docs/demo-checkout.md](docs/demo-checkout.md)). Your own shop leaves that
+setting out.
+
 | Need | Norbix module |
 | --- | --- |
 | Customer accounts, sign-in, password reset | Membership |

@@ -3,6 +3,23 @@
 
 const env = process.env;
 
+type Env = Record<string, string | undefined>;
+
+/** DEMO_MODE=true: the hosted live demo (docs/demo-checkout.md). Off for a cloned template. */
+export const demoMode = (e: Env) => e.DEMO_MODE === 'true';
+
+/** How the shop takes payments. The demo never calls a payment provider. */
+export const paymentsMode = (e: Env) =>
+  !demoMode(e) && e.PAYMENTS === 'norbix'
+    ? ('norbix' as const)
+    : ('simulated' as const);
+
+/** Why the server must not start with these settings (undefined: it may). */
+export const startupProblem = (e: Env) =>
+  demoMode(e) && e.PAYMENT_TEST_MODE === 'false'
+    ? 'DEMO_MODE=true with PAYMENT_TEST_MODE=false: the demo never runs with live payment keys. Remove one of the two.'
+    : undefined;
+
 export const settings = {
   projectId: env.PROJECT_ID ?? '',
   apiKey: env.API_KEY ?? '',
@@ -14,9 +31,10 @@ export const settings = {
     '',
   ),
   production: env.NODE_ENV === 'production',
+  /** The hosted live demo: checkout imitates the payment and goes straight to "paid". */
+  demo: demoMode(env),
   /** simulated: the pay button marks the order paid (and says so). norbix: Norbix Payments. */
-  payments:
-    env.PAYMENTS === 'norbix' ? ('norbix' as const) : ('simulated' as const),
+  payments: paymentsMode(env),
   paymentIntegrationId: env.PAYMENT_INTEGRATION_ID ?? '',
   /** Neopay or Montonio: Norbix's own payment-order checkout works with these two. */
   paymentProvider: env.PAYMENT_PROVIDER || 'Montonio',

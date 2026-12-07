@@ -290,6 +290,8 @@ export interface OrderView {
 
 export interface ShopConfig {
   payments: 'simulated' | 'norbix';
+  /** The hosted live demo: placing an order marks it paid, no money moves. */
+  demo: boolean;
   paymentProvider: string | null;
   emailMode: 'sandbox';
   norbixReady: boolean;
