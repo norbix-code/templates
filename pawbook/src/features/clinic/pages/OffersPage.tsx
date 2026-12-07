@@ -18,7 +18,7 @@ import type { Product } from '../types';
 const offerText = (product: string, need: string) =>
   `Pawbook Vet Clinic: we now stock ${product}, made for pets with ${need}. Ask us about it at your next visit. Reply STOP to opt out.`;
 
-export function OffersPage() {
+export function OffersPage({ canSend }: { canSend: boolean }) {
   const { data, owners } = useClinic();
   const config = useGetClinicConfigQuery();
   const people = usePeople();
@@ -169,13 +169,21 @@ export function OffersPage() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button
               onClick={() => void sendOffer()}
-              disabled={sending.isLoading || audience.owners.length === 0}
+              disabled={
+                !canSend || sending.isLoading || audience.owners.length === 0
+              }
             >
               {sending.isLoading
                 ? 'Sending…'
                 : `Send to ${audience.yes.length} owners`}
             </Button>
             {sentId && <Chip tone="good">Sent to Norbix: {sentId}</Chip>}
+            {!canSend && (
+              <span className="text-sm text-fg-muted">
+                Sending is for the clinic&apos;s reception. In the live demo no
+                text goes out.
+              </span>
+            )}
           </div>
         </Card>
       )}

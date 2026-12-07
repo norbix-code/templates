@@ -1,0 +1,45 @@
+{
+  "role": "demo-viewer",
+  "policy": "pawbook-demo-viewer",
+  "demo": true,
+  "note": "Live demo, \"Look around\": reads the shared clinic (owners, pets, visits, treatments, products) and its pet records. Changes nothing, sends nothing, cannot read users, roles or settings. Gets no default role (no \"Authenticated\"): it may read its own profile, not change it, so no visitor can change the shared password.",
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "ReadTheClinic",
+        "effect": "Allow",
+        "actions": [
+          "database:read"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits",
+          "{account}:{project}:database:collection:treatments",
+          "{account}:{project}:database:collection:products"
+        ]
+      },
+      {
+        "sid": "ReadPetRecords",
+        "effect": "Allow",
+        "actions": [
+          "files:read"
+        ],
+        "resources": [
+          "{account}:{project}:files:*:*"
+        ]
+      },
+      {
+        "sid": "ReadOwnProfile",
+        "effect": "Allow",
+        "actions": [
+          "membership:readOwn"
+        ],
+        "resources": [
+          "{account}:{project}:membership:*:*"
+        ]
+      }
+    ]
+  }
+}

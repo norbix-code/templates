@@ -1,0 +1,47 @@
+{
+  "role": "demo-manager",
+  "policy": "pawbook-demo-manager",
+  "demo": true,
+  "note": "Live demo, \"Try as manager\": reads, adds and edits owners, pets, visits, treatments and products. Cannot delete anything, cannot upload files, cannot read or manage users, roles or settings, and cannot send SMS or email (a campaign to people needs reading every user, so it is left out on purpose). Gets no default role (no \"Authenticated\"): it may read its own profile, not change it, so no visitor can change the shared password.",
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "EditTheClinic",
+        "effect": "Allow",
+        "actions": [
+          "database:read",
+          "database:create",
+          "database:update"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits",
+          "{account}:{project}:database:collection:treatments",
+          "{account}:{project}:database:collection:products"
+        ]
+      },
+      {
+        "sid": "ReadPetRecords",
+        "effect": "Allow",
+        "actions": [
+          "files:read"
+        ],
+        "resources": [
+          "{account}:{project}:files:*:*"
+        ]
+      },
+      {
+        "sid": "ReadOwnProfile",
+        "effect": "Allow",
+        "actions": [
+          "membership:readOwn"
+        ],
+        "resources": [
+          "{account}:{project}:membership:*:*"
+        ]
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { Alert, Button, Card } from '@/components/ui';
 import { useGetClinicConfigQuery } from '@/services/portalApi';
 import {
+  useClinicQuery,
   useAddRecordMutation,
   useFileLinkMutation,
   useRecordNamesQuery,
@@ -12,9 +13,31 @@ import {
 import { recordFileProblem } from '../api/files';
 import type { Pet } from '../types';
 
-export function Records({ pet }: { pet: Pet }) {
+export function Records({
+  pet,
+  canUpload,
+}: {
+  pet: Pet;
+  /** Norbix refuses the upload for a role without files:create; hidden then. */
+  canUpload: boolean;
+}) {
   const config = useGetClinicConfigQuery();
   const filesIntegrationId = config.data?.filesIntegrationId ?? '';
+  // The live demo's limits (DEMO_MAX_FILE_MB, DEMO_MAX_FILES_PER_USER).
+  // Uploads go from the browser straight to the bucket, so these are checked
+  // here, in the app; Norbix decides who may upload at all.
+  const { data: clinic } = useClinicQuery();
+  const demo = config.data?.demo;
+  const limits = demo?.on
+    ? {
+        maxMb: demo.maxFileMb,
+        maxFiles: demo.maxFilesPerUser,
+        filesSoFar: (clinic?.pets ?? []).reduce(
+          (n, p) => n + (p.records?.length ?? 0),
+          0,
+        ),
+      }
+    : undefined;
   const [add, adding] = useAddRecordMutation();
   const [link] = useFileLinkMutation();
   const ids = pet.records ?? [];
@@ -28,7 +51,7 @@ export function Records({ pet }: { pet: Pet }) {
   const upload = async (file: File | undefined) => {
     if (!file) return;
     setError('');
-    const problem = recordFileProblem(file);
+    const problem = recordFileProblem(file, limits);
     if (problem) return setError(problem);
     try {
       await add({ pet, file, filesIntegrationId }).unwrap();
@@ -52,7 +75,7 @@ export function Records({ pet }: { pet: Pet }) {
     <section>
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-lg font-semibold text-fg">Records</h2>
-        {filesIntegrationId && (
+        {filesIntegrationId && canUpload && (
           <>
             <input
               ref={input}

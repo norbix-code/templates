@@ -17,6 +17,23 @@ preferences. It is a proof of concept, not a finished product.
 
 ![The week](screenshots/story-1-week.png)
 
+## Live demo
+
+<https://pawbook.norbix.io> runs this app with demo mode on (`DEMO_MODE=true`).
+The shared data goes back to its starting state every night.
+
+| Way in | What you may do |
+| --- | --- |
+| **Look around** | see the whole clinic; change nothing |
+| **Try as manager** | add and edit owners, pets and visits; nothing can be deleted, uploaded or sent |
+| **Create your own account** | not open yet (see [docs/demo-mode.md](docs/demo-mode.md), "Own scope") |
+
+The limits are Norbix roles and policies (`setup/norbix/roles/demo-viewer.json`,
+`demo-manager.json`), not hidden buttons: `npm run test:demo-access` signs in
+as each demo login and shows that Norbix refuses the rest. No SMS or email
+leaves the demo, and the demo logins' passwords stay on the server. How it is
+built, for another app to copy: [docs/demo-mode.md](docs/demo-mode.md).
+
 ## Run it with your AI tool
 
 1. **Create a project in Norbix** ([cloud.norbix.ai](https://cloud.norbix.ai))
@@ -79,17 +96,21 @@ With Docker (the settings come from `.env.local`):
 docker compose up --build
 ```
 
+(the container listens on 3000; compose maps it to <http://localhost:3212>)
+
 ## Deploy
 
 ```bash
 docker build -t pawbook .
 ```
 
-The image is a Next.js standalone server on port 3212, running as a non-root
+The image is a Next.js standalone server on `PORT` (default 3000; health check `GET /api/health`), running as a non-root
 user. It runs on any container platform. Give it the variables from
 `.env.local` the app reads: `PROJECT_ID`, `API_KEY` (secret), and the ids
 `FILES_INTEGRATION_ID`, `SMS_INTEGRATION_ID`, `EMAIL_INTEGRATION_ID`,
-`OFFER_SMS_TEMPLATE_ID`, `RECEPTION_ROLE_ID`, `VET_ROLE_ID`, `OWNER_ROLE_ID`.
+`OFFER_SMS_TEMPLATE_ID`, `RECEPTION_ROLE_ID`, `VET_ROLE_ID`, `OWNER_ROLE_ID`. For a
+public demo also the `DEMO_*` settings ([docs/demo-mode.md](docs/demo-mode.md));
+`.env.example` lists them all.
 Then, in Norbix: set the app's address (`APP_URL` in `.env.local` and
 `npm run setup -- --only project`, or Cloud → Project settings → Admin portal
 URL), and add that address to the file bucket's CORS (run the files step again

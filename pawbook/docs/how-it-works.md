@@ -38,6 +38,30 @@ products: for_conditions ↔ pets.conditions
   topic `offers` would be finer, but a campaign to such a person never
   completes today: see the README, gaps.)
 
+## Who sees what (and the live demo)
+
+Norbix decides, through the roles in `setup/norbix/roles/`:
+
+| Role | Reads | Changes |
+| --- | --- | --- |
+| Reception | the clinic, people's names and offers answers | owners, pets, visits, files, offers answers; sends offers |
+| Vet | the clinic | pets, visits, files |
+| demo-viewer (live demo) | the clinic | nothing |
+| demo-manager (live demo) | the clinic | adds and edits owners, pets, visits; no delete, no upload, no sending |
+
+Staff names and owners' offers answers come from the app's server route
+`/api/people` (read with the server key, for a signed-in caller), so no login
+needs the right to list every user, which would show every visitor's email.
+
+**Own scope for visitors who sign up.** Norbix's own-data actions
+(`database:readOwn`, `updateOwn`, `deleteOwn`, `createAsUser`, on a collection
+that keeps a record owner) give each login only its own records; a test with
+two logins showed one cannot read or change the other's. Shared demo rows have
+no record owner, so the nightly reset replaces only those. Reading the shared
+clinic and one's own records together is not something a Norbix policy can say
+today, so sign-up stays closed in the demo: the options are in
+[demo-mode.md](demo-mode.md).
+
 ## A visit, step by step
 
 1. Reception or a vet books a visit (`visits`, state `booked`).

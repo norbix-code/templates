@@ -10,7 +10,7 @@ import { useClinic } from '../hooks/useClinic';
 import { useOwnerRole, usePeople } from '../hooks/usePeople';
 import { ownerName } from '../text';
 
-export function OwnersPage({ canEdit }: { canEdit: boolean }) {
+export function OwnersPage({ canAdd }: { canAdd: boolean }) {
   const { data } = useClinic();
   const people = usePeople();
   const [query, setQuery] = useState('');
@@ -41,12 +41,19 @@ export function OwnersPage({ canEdit }: { canEdit: boolean }) {
             {data.owners.length} owners, {data.pets.length} pets
           </p>
         </div>
-        {canEdit && !adding && (
+        {canAdd && !adding && (
           <Button onClick={() => setAdding(true)}>New owner</Button>
         )}
       </div>
 
-      {adding && <NewOwnerForm onDone={() => setAdding(false)} />}
+      {adding && (
+        <NewOwnerForm
+          onDone={() => {
+            setAdding(false);
+            void people.refetch();
+          }}
+        />
+      )}
 
       <input
         type="search"

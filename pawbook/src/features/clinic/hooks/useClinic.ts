@@ -2,7 +2,7 @@
 // staff names, and "now" (Unix seconds).
 
 import { useEffect, useMemo, useState } from 'react';
-import { useGetUsersQuery } from '@/services/norbix';
+import { useGetPeopleQuery } from '@/services/portalApi';
 import { useClinicQuery } from '../api/clinicApi';
 import type { Owner, Pet, Treatment } from '../types';
 
@@ -19,9 +19,9 @@ function useNow(): number {
 export function useClinic() {
   const now = useNow();
   const clinic = useClinicQuery(undefined, { pollingInterval: 30_000 });
-  // Staff names for "Vet: Lucas van Dijk": every user of the project
-  // (owners too, a small clinic); only the names are used.
-  const users = useGetUsersQuery({ pageSize: 200 });
+  // Staff names for "Vet: Lucas van Dijk", from the app's server route
+  // (app/api/people): no login needs the right to list every user.
+  const people = useGetPeopleQuery();
 
   const lookups = useMemo(() => {
     const data = clinic.data;
@@ -30,16 +30,11 @@ export function useClinic() {
     const treatments = new Map<string, Treatment>(
       data?.treatments.map((t) => [t._id, t]),
     );
-    const names = new Map<string, string>();
-    for (const u of users.data?.list?.items ?? []) {
-      const info = u.generalInfo;
-      const name =
-        [info?.firstName, info?.lastName].filter(Boolean).join(' ') ||
-        info?.displayName;
-      if (name) names.set(u.id, name);
-    }
+    const names = new Map<string, string>(
+      people.data?.people.map((p) => [p.id, p.name]),
+    );
     return { owners, pets, treatments, names };
-  }, [clinic.data, users.data]);
+  }, [clinic.data, people.data]);
 
   return {
     data: clinic.data,

@@ -1,0 +1,20 @@
+{
+  "role": "Pawbook app server",
+  "policy": "pawbook-app-server",
+  "note": "The app's own server (the service user \"Pawbook app\", next to Norbix's Admin Portal Manager role): reads the project's users, for /api/people, which answers a signed-in caller with staff names and owners' offers answers only. No browser login gets this right.",
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "ReadPeople",
+        "effect": "Allow",
+        "actions": [
+          "membership:read"
+        ],
+        "resources": [
+          "{account}:{project}:membership:user:all"
+        ]
+      }
+    ]
+  }
+}

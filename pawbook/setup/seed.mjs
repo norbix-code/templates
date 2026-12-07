@@ -178,6 +178,16 @@ function people(withUsers) {
   return { staff, owners };
 }
 
+/** Shared demo rows have no record owner; a signed-up visitor's own rows do. */
+const SHARED = JSON.stringify({
+  '_meta.responsibleUserId': { $exists: false },
+});
+
+const findShared = (collection) =>
+  items(
+    nbx('db', 'find', collection, '--filter', SHARED, '--page-size', '500'),
+  );
+
 function insert(collection, docs) {
   write(
     `${docs.length} ${collection}`,
@@ -188,7 +198,7 @@ function insert(collection, docs) {
     JSON.stringify(docs),
   );
   if (DRY) return docs.map((d, i) => ({ ...d, _id: `dry_${collection}_${i}` }));
-  return items(nbx('db', 'find', collection, '--page-size', '500'));
+  return findShared(collection);
 }
 
 export function seedClinic({ withUsers = false, clear = true } = {}) {
@@ -196,26 +206,41 @@ export function seedClinic({ withUsers = false, clear = true } = {}) {
   const vets = [staff.LUCAS, staff.HANNAH];
 
   if (clear) {
-    step('Clear the five collections');
-    for (const c of ['visits', 'pets', 'products', 'treatments', 'owners'])
-      write(`empty ${c}`, 'db', 'delete', c, '--all', '--yes');
+    // Only the shared demo rows (no record owner). A visitor's own records
+    // (owned by them) are never touched, so the nightly reset is safe.
+    step('Clear the shared clinic: owners, pets, visits');
+    for (const c of ['visits', 'pets', 'owners'])
+      write(
+        `empty shared ${c}`,
+        'db',
+        'delete',
+        c,
+        '--filter',
+        SHARED,
+        '--many',
+        '--yes',
+      );
   }
 
-  step('Treatments and products');
-  const treatments = insert('treatments', TREATMENTS);
+  // The catalog stays once made: visits, also a visitor's own, point at its ids.
+  step('Treatments and products (made once, kept by a reset)');
+  let treatments = DRY ? [] : findShared('treatments');
+  if (treatments.length === 0) treatments = insert('treatments', TREATMENTS);
   const tid = Object.fromEntries(treatments.map((t) => [t.name, rid(t)]));
-  insert(
-    'products',
-    PRODUCTS.map((p) => ({
-      name: p.name,
-      kind: p.kind,
-      species: p.species,
-      for_conditions: p.for_conditions,
-      price: { value: p.price, currency: 'USD' },
-      in_stock_since: at(-p.days_in_stock),
-      description: p.description,
-    })),
-  );
+  if (DRY || findShared('products').length === 0) {
+    insert(
+      'products',
+      PRODUCTS.map((p) => ({
+        name: p.name,
+        kind: p.kind,
+        species: p.species,
+        for_conditions: p.for_conditions,
+        price: { value: p.price, currency: 'USD' },
+        in_stock_since: at(-p.days_in_stock),
+        description: p.description,
+      })),
+    );
+  }
 
   step('Owners');
   const owners = insert(
@@ -390,8 +415,85 @@ export function seedClinic({ withUsers = false, clear = true } = {}) {
   );
 }
 
+const DEPLOY = join(ROOT, 'demo-deploy.env.local');
+
+/**
+ * The live demo's two shared logins (roles demo-viewer and demo-manager).
+ * Made when missing; their passwords go only to demo-deploy.env.local
+ * (git-ignored), which the server reads. Never printed.
+ */
+export function demoUsers() {
+  step('Live demo logins: demo-viewer and demo-manager');
+  const saved = existsSync(DEPLOY)
+    ? Object.fromEntries(
+        readFileSync(DEPLOY, 'utf8')
+          .split('\n')
+          .filter((l) => l.includes('='))
+          .map((l) => [
+            l.slice(0, l.indexOf('=')),
+            l.slice(l.indexOf('=') + 1),
+          ]),
+      )
+    : {};
+  const users = {};
+  for (const u of items(nbx('users', 'list', '--page-size', '200')))
+    if (u.email) users[u.email.toLowerCase()] = u.id;
+  const add = {};
+  for (const [key, role, first] of [
+    ['DEMO_VIEWER', 'demo-viewer', 'Visitor'],
+    ['DEMO_MANAGER', 'demo-manager', 'Manager'],
+  ]) {
+    const email = `${role}@pawbook.example.com`;
+    if (users[email] && saved[`${key}_PASSWORD`]) {
+      console.log(`  kept ${email}`);
+      continue;
+    }
+    if (users[email]) {
+      // The CLI cannot set a new password; the old one is not kept anywhere else.
+      throw new Error(
+        `${email} exists but its password is not in demo-deploy.env.local: delete the user in Norbix Cloud and run again`,
+      );
+    }
+    const pass = password(18);
+    write(
+      `login ${email} (${role})`,
+      'users',
+      'register',
+      '--email',
+      email,
+      '--password',
+      pass,
+      '--first-name',
+      first,
+      '--last-name',
+      'Demo',
+      '--name',
+      `${first} (demo)`,
+      // Only the demo role: the default "Authenticated" role would add
+      // "own data" rights (own files, own profile changes) to a shared login.
+      '--with-permissions',
+      '--skip-default-role',
+      '--role',
+      role,
+    );
+    add[`${key}_EMAIL`] = email;
+    add[`${key}_PASSWORD`] = pass;
+  }
+  if (!DRY && Object.keys(add).length) {
+    const kept = Object.entries(saved).filter(([k]) => !(k in add));
+    writeFileSync(
+      DEPLOY,
+      [...kept, ...Object.entries(add)]
+        .map(([k, v]) => `${k}=${v}`)
+        .join('\n') + '\n',
+    );
+    console.log('  → passwords written to demo-deploy.env.local (not shown)');
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
+    if (flag('--demo-users')) demoUsers();
     seedClinic({ withUsers: flag('--with-users') });
     console.log(
       DRY

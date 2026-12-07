@@ -10,6 +10,7 @@ import { requiredValidator } from '@/components/forms/validators';
 import { useLoginMutation } from '@/services/norbix';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { signedIn, selectIsAuthenticated } from './slice';
+import { DemoWaysIn } from './demoWaysIn';
 import { PasskeySignInButton } from './passkeySignIn';
 import { isWebAuthnAvailable } from './webauthn';
 import { useGetLegalDocumentQuery } from '@/services/publicApi';
@@ -142,6 +143,9 @@ export function Login({ config }: { config: ProjectConfig }) {
       <h2 className="mb-6 text-center text-xl font-semibold text-fg">
         Sign in
       </h2>
+
+      {/* The live demo's banner and three ways in (only with DEMO_MODE). */}
+      <DemoWaysIn />
 
       {sessionEnded && !isError && (
         <Alert kind="info">Your session has ended. Please sign in again.</Alert>

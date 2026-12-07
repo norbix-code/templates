@@ -79,5 +79,6 @@ test('the signed-in shell shows the word mark in the sidebar', async ({
 
   await page.mouse.move(0, 0);
   await hideDevOverlay(page);
-  await expect(page).toHaveScreenshot('branding-shell.png');
+  // The sidebar only: the page itself shows today's date and the week.
+  await expect(page.locator('aside')).toHaveScreenshot('branding-shell.png');
 });

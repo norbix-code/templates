@@ -106,11 +106,10 @@ export interface Clinic {
   products: Product[];
 }
 
-/** An owner's Norbix person: name, phone and the offers choice Norbix keeps. */
+/** An owner's Norbix person: name and the offers choice Norbix keeps. */
 export interface Person {
   id: string;
   name: string;
-  phone?: string;
   /** Norbix marketing preferences: false = said yes to offers. */
   blocksOffers: boolean;
 }

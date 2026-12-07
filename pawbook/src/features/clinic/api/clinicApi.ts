@@ -1,8 +1,8 @@
 // The clinic pages' Norbix calls, added to the Norbix SDK slice (`norbixApi`,
 // from @norbix.ai/react-redux) so they share its cache.
 //
-//   reads    the whole clinic (five collections), the owners' Norbix people
-//            with their offers choice, the offer campaigns and their results
+//   reads    the whole clinic (five collections), the offer campaigns and
+//            their results (people's names and offers answers: app/api/people)
 //   writes   finish a visit (note, weight, treatments) and book the next one,
 //            add a pet record (file), a new owner, an owner's offers choice,
 //            send an offer
@@ -18,7 +18,6 @@ import {
   COLLECTIONS,
   type Clinic,
   type CollectionName,
-  type Person,
   type Pet,
   type Treatment,
   type Visit,
@@ -68,18 +67,6 @@ const offersPreferences = (yes: boolean) => ({
   blockAllMarketingMessages: !yes,
   blockedTags: {} as never,
 });
-
-/** True when the person blocks offers: all marketing, or the "offers" topic. */
-function blocksOffers(info?: {
-  blockAllMarketingMessages?: boolean;
-  blockedTags?: Record<string, Iterable<string>>;
-}): boolean {
-  if (!info) return true;
-  if (info.blockAllMarketingMessages) return true;
-  return Object.values(info.blockedTags ?? {}).some((tags) =>
-    Array.from(tags ?? []).includes(OFFERS_TAG),
-  );
-}
 
 export interface FinishVisitArgs {
   visit: Visit;
@@ -143,37 +130,6 @@ export const clinicApi = norbixApi.injectEndpoints({
         return { owners, pets, visits, treatments, products };
       },
       providesTags: ALL_TAGS,
-    }),
-
-    /**
-     * The owners as Norbix people: phone and the offers choice Norbix keeps.
-     * `roleNames` takes role ids (a name is refused: "Expected prefix: pr_").
-     */
-    people: build.query<Record<string, Person>, { ownerRole: string }>({
-      query:
-        ({ ownerRole }) =>
-        async (norbix) => {
-          const res = await norbix.api.membership.getUsers({
-            roleNames: [ownerRole],
-            pageSize: 200,
-          });
-          const people: Record<string, Person> = {};
-          for (const u of res.list?.items ?? []) {
-            const info = u.generalInfo;
-            people[u.id] = {
-              id: u.id,
-              name:
-                [info?.firstName, info?.lastName].filter(Boolean).join(' ') ||
-                info?.displayName ||
-                u.email ||
-                u.id,
-              phone: (info as { phone?: string } | undefined)?.phone,
-              blocksOffers: blocksOffers(info as never),
-            };
-          }
-          return people;
-        },
-      providesTags: [PEOPLE_TAG],
     }),
 
     /** The offer texts sent so far, newest first, with Norbix's counts. */
@@ -436,7 +392,6 @@ export const clinicApi = norbixApi.injectEndpoints({
 
 export const {
   useClinicQuery,
-  usePeopleQuery,
   useOfferCampaignsQuery,
   useRecordNamesQuery,
   useFileLinkMutation,

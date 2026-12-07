@@ -39,6 +39,12 @@ const files = (dir, ext) =>
     .sort();
 const PROJECT = json('project.json');
 
+/** Where the app runs: APP_URL, plus EXTRA_ORIGINS (comma list, e.g. a hosted demo). */
+const origins = () =>
+  [env.APP_URL || PROJECT.appUrl, ...(env.EXTRA_ORIGINS ?? '').split(',')]
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
 function project() {
   step('Project: brand colours, the app address, modules, sign-up off');
   change(
@@ -56,6 +62,13 @@ function project() {
     'admin-portal',
     'set-url',
     env.APP_URL || PROJECT.appUrl,
+  );
+  change(
+    `allowed browser origins: ${origins().join(', ')}`,
+    'project',
+    'cors',
+    'add',
+    ...origins(),
   );
   for (const m of PROJECT.modules)
     change(`module ${m} on`, 'module', 'enable', m, '-y');
@@ -129,17 +142,39 @@ function filesStorage() {
   step(
     'Files: pet records in your private S3 bucket, keyless (a role only this integration may use)',
   );
-  if (get('integrations.files')) return console.log('  kept');
   const bucket = env.FILES_BUCKET;
   if (!bucket)
     return console.log(
       '  skipped: no FILES_BUCKET in .env.local (the app works; "Add a file" stays hidden)',
     );
-  const appUrl = env.APP_URL || PROJECT.appUrl;
   if (DRY)
     return console.log(
-      `  would make bucket ${bucket} if missing (private, CORS ${appUrl}), the keyless role and the integration`,
+      `  would make bucket ${bucket} if missing (private), set its CORS to ${origins().join(', ')}, and the keyless role and integration if missing`,
     );
+  // The browser uploads straight to the bucket: every address the app runs at.
+  // put-bucket-cors replaces the rules, so all origins go in one call, every run.
+  const cors = () =>
+    aws(
+      's3api',
+      'put-bucket-cors',
+      '--bucket',
+      bucket,
+      '--cors-configuration',
+      JSON.stringify({
+        CORSRules: [
+          {
+            AllowedOrigins: origins(),
+            AllowedMethods: ['GET', 'PUT', 'HEAD'],
+            AllowedHeaders: ['*'],
+            MaxAgeSeconds: 3000,
+          },
+        ],
+      }),
+    );
+  if (get('integrations.files')) {
+    cors();
+    return console.log(`  kept; bucket CORS: ${origins().join(', ')}`);
+  }
   try {
     aws('s3api', 'head-bucket', '--bucket', bucket);
   } catch {
@@ -153,23 +188,7 @@ function filesStorage() {
       'BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true',
     );
   }
-  aws(
-    's3api',
-    'put-bucket-cors',
-    '--bucket',
-    bucket,
-    '--cors-configuration',
-    JSON.stringify({
-      CORSRules: [
-        {
-          AllowedOrigins: [appUrl],
-          AllowedMethods: ['GET', 'PUT', 'HEAD'],
-          AllowedHeaders: ['*'],
-          MaxAgeSeconds: 3000,
-        },
-      ],
-    }),
-  );
+  cors();
   const integration = firstId(
     nbx('integrations', 'keyless-setup', 'files', 'aws'),
     'int_',
@@ -534,6 +553,19 @@ function portal() {
       ),
       'usr_',
     );
+  // Admin Portal Manager (Norbix's) plus "Pawbook app server" (reads users for
+  // /api/people; setup/norbix/roles/app-server.json).
+  change(
+    '"Pawbook app" has the roles Admin Portal Manager and Pawbook app server',
+    'users',
+    'set-roles',
+    user,
+    '--role',
+    'Admin Portal Manager',
+    '--role',
+    'Pawbook app server',
+    '--yes',
+  );
   change(
     'the admin portal acts as "Pawbook app"',
     'project',
@@ -575,6 +607,8 @@ function writeIds() {
     RECEPTION_ROLE_ID: get('roles.reception'),
     VET_ROLE_ID: get('roles.vet'),
     OWNER_ROLE_ID: get('roles.pet-owner'),
+    DEMO_VIEWER_ROLE_ID: get('roles.demo-viewer'),
+    DEMO_MANAGER_ROLE_ID: get('roles.demo-manager'),
   };
   if (DRY) return console.log('  would write', Object.keys(values).join(', '));
   writeEnv(values);

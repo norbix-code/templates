@@ -15,7 +15,7 @@ import {
   relativeDays,
 } from '../text';
 
-export function OwnerPage({ canEdit }: { canEdit: boolean }) {
+export function OwnerPage({ canChangeOffers }: { canChangeOffers: boolean }) {
   const { id = '' } = useParams();
   const { data, owners, now } = useClinic();
   const people = usePeople();
@@ -67,8 +67,12 @@ export function OwnerPage({ canEdit }: { canEdit: boolean }) {
                     : 'Offers: yes, by text and email'
                 }
                 checked={!person.blocksOffers}
-                disabled={!canEdit || saving.isLoading}
-                onChange={(yes) => void setOffers({ userId: person.id, yes })}
+                disabled={!canChangeOffers || saving.isLoading}
+                onChange={(yes) =>
+                  void setOffers({ userId: person.id, yes })
+                    .unwrap()
+                    .then(() => people.refetch())
+                }
               />
             ) : (
               <Chip tone="grey">No Norbix person yet</Chip>

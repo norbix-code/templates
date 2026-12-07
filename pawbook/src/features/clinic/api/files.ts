@@ -19,11 +19,25 @@ export function contentTypeOf(file: File): string {
   return 'application/octet-stream';
 }
 
+/** The live demo's limits: largest file in MB, and files per visitor. */
+export interface FileLimits {
+  maxMb: number;
+  maxFiles: number;
+  filesSoFar: number;
+}
+
 /** Why a file cannot be added, in plain words; null when it can. */
-export function recordFileProblem(file: File): string | null {
+export function recordFileProblem(
+  file: File,
+  limits?: FileLimits,
+): string | null {
   if (file.size === 0) return 'This file is empty.';
-  if (file.size > MAX_BYTES) {
-    return `This file is ${(file.size / 1024 / 1024).toFixed(1)} MB. Files up to 10 MB can be added.`;
+  const maxBytes = limits ? limits.maxMb * 1024 * 1024 : MAX_BYTES;
+  if (file.size > maxBytes) {
+    return `This file is ${(file.size / 1024 / 1024).toFixed(1)} MB. Files up to ${maxBytes / 1024 / 1024} MB can be added.`;
+  }
+  if (limits && limits.filesSoFar >= limits.maxFiles) {
+    return `The live demo keeps up to ${limits.maxFiles} files. This one is not added.`;
   }
   return null;
 }

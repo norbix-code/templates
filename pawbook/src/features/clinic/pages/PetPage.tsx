@@ -16,6 +16,7 @@ import { FinishVisit } from '../components/FinishVisit';
 import { Records } from '../components/Records';
 import { WeightChart } from '../components/WeightChart';
 import { useClinic } from '../hooks/useClinic';
+import type { Can } from '../hooks/useWho';
 import { birthdayKey, historyOf, nextBooked, openVisit } from '../rules/clinic';
 import {
   SPECIES_LABEL,
@@ -26,7 +27,7 @@ import {
   relativeDays,
 } from '../text';
 
-export function PetPage({ userId }: { userId: string }) {
+export function PetPage({ userId, can }: { userId: string; can: Can }) {
   const { id = '' } = useParams();
   const { data, owners, pets, treatments, names, now } = useClinic();
   const [showAll, setShowAll] = useState(false);
@@ -110,7 +111,7 @@ export function PetPage({ userId }: { userId: string }) {
         <WeightChart visits={history} />
       </Card>
 
-      {open && (
+      {open && can.editVisits && (
         <FinishVisit
           key={open._id}
           visit={open}
@@ -168,7 +169,7 @@ export function PetPage({ userId }: { userId: string }) {
         </div>
       </section>
 
-      <Records pet={pet} />
+      <Records pet={pet} canUpload={can.upload} />
     </div>
   );
 }

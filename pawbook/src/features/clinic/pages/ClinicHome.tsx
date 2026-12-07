@@ -1,6 +1,7 @@
 // The clinic pages after sign-in. The sidebar links to these sections:
-//   reception (Emma): week, owners, offers
-//   a vet:            week, owners
+//   reception (Emma), demo-manager, demo-viewer: week, owners, offers
+//   a vet:                                        week, owners
+// What each may change follows `who.can` (hooks/useWho.ts).
 // This only picks the page. What a user may read and change is decided by
 // Norbix (roles and policies), not here.
 
@@ -31,16 +32,20 @@ export function ClinicHome({ section = 'week' }: { section?: Section }) {
   }
   if (clinic.isLoading) return <Spinner label="Loading the clinic…" />;
 
-  const reception = who.role === 'reception';
+  const { can } = who;
   switch (section) {
     case 'owners':
-      return <OwnersPage canEdit={reception} />;
+      return <OwnersPage canAdd={can.addOwner} />;
     case 'owner':
-      return <OwnerPage canEdit={reception} />;
+      return <OwnerPage canChangeOffers={can.changeOffers} />;
     case 'pet':
-      return <PetPage userId={who.userId} />;
+      return <PetPage userId={who.userId} can={can} />;
     case 'offers':
-      return reception ? <OffersPage /> : <Navigate to={ROUTES.HOME} replace />;
+      return who.role === 'vet' ? (
+        <Navigate to={ROUTES.HOME} replace />
+      ) : (
+        <OffersPage canSend={can.sendOffers} />
+      );
     default:
       return <WeekPage firstName={who.firstName} />;
   }

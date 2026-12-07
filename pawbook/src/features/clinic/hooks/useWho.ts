@@ -1,6 +1,8 @@
-// Who is signed in: reception (Emma) or a vet. It only picks pages and menu
-// entries; what a user may read and change is decided by Norbix (the roles
-// "Reception" and "Vet" and their policies).
+// Who is signed in: reception (Emma), a vet, or one of the live demo's two
+// logins (demo-viewer, demo-manager). It only picks pages, menu entries and
+// buttons; what a user may read and change is decided by Norbix (the roles and
+// their policies in setup/norbix/roles). A hidden button is a courtesy: the
+// same action is refused by Norbix (npm run test:demo-access proves it).
 
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useAppSelector } from '@/app/hooks';
@@ -8,8 +10,63 @@ import { selectUserId } from '@/features/auth/slice';
 import { useGetUserQuery } from '@/services/norbix';
 import { useGetClinicConfigQuery } from '@/services/portalApi';
 
+export type Role = 'reception' | 'vet' | 'viewer' | 'manager' | 'none';
+
+/** What the pages offer to each role: the same lines as the role's policy. */
+export interface Can {
+  /** Write the vet's note and book the next visit. */
+  editVisits: boolean;
+  /** Add an owner (a Norbix person with the role Pet owner). */
+  addOwner: boolean;
+  /** Change an owner's answer to offers (their Norbix preferences). */
+  changeOffers: boolean;
+  /** Send an offer text. */
+  sendOffers: boolean;
+  /** Add a file to a pet's records. */
+  upload: boolean;
+}
+
+export const CAN: Record<Role, Can> = {
+  reception: {
+    editVisits: true,
+    addOwner: true,
+    changeOffers: true,
+    sendOffers: true,
+    upload: true,
+  },
+  vet: {
+    editVisits: true,
+    addOwner: false,
+    changeOffers: false,
+    sendOffers: false,
+    upload: true,
+  },
+  manager: {
+    editVisits: true,
+    addOwner: false,
+    changeOffers: false,
+    sendOffers: false,
+    upload: false,
+  },
+  viewer: {
+    editVisits: false,
+    addOwner: false,
+    changeOffers: false,
+    sendOffers: false,
+    upload: false,
+  },
+  none: {
+    editVisits: false,
+    addOwner: false,
+    changeOffers: false,
+    sendOffers: false,
+    upload: false,
+  },
+};
+
 export interface Who {
-  role: 'reception' | 'vet' | 'none';
+  role: Role;
+  can: Can;
   userId: string;
   firstName: string;
   /** Set when this login cannot be read (a role without access). */
@@ -28,6 +85,7 @@ export function useWho(): Who | null {
   if (user.isError && status !== 401) {
     return {
       role: 'none',
+      can: CAN.none,
       userId,
       firstName: 'there',
       problem:
@@ -45,19 +103,25 @@ export function useWho(): Who | null {
   const roles = (user.data.user?.roles ?? []) as string[];
   const has = (name: string, id: string | null) =>
     roles.includes(name) || (!!id && roles.includes(id));
-  const role = has('Reception', config.data.receptionRoleId)
+  const c = config.data;
+  const role: Role = has('Reception', c.receptionRoleId)
     ? 'reception'
-    : has('Vet', config.data.vetRoleId)
+    : has('Vet', c.vetRoleId)
       ? 'vet'
-      : 'none';
+      : has('demo-manager', c.demoManagerRoleId)
+        ? 'manager'
+        : has('demo-viewer', c.demoViewerRoleId)
+          ? 'viewer'
+          : 'none';
   return {
     role,
+    can: CAN[role],
     userId,
     firstName,
     ...(role === 'none'
       ? {
           problem:
-            'Pawbook is for the clinic team. Your login has neither the role Reception nor Vet.',
+            'Pawbook is for the clinic team. Your login has none of the roles Reception, Vet, demo-viewer or demo-manager.',
         }
       : {}),
   };

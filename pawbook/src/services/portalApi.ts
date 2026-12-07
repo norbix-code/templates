@@ -32,12 +32,33 @@ export interface ClinicConfig {
   vetRoleId: string | null;
   /** The project role "Pet owner" (OWNER_ROLE_ID): every owner's Norbix person. */
   ownerRoleId: string | null;
+  /** The live demo's roles (DEMO_VIEWER_ROLE_ID, DEMO_MANAGER_ROLE_ID). */
+  demoViewerRoleId: string | null;
+  demoManagerRoleId: string | null;
+  /** The live demo (DEMO_MODE) and its limits; off in a cloned Pawbook. */
+  demo: {
+    on: boolean;
+    allowSignUp: boolean;
+    aiStepsPerDay: number;
+    maxFilesPerUser: number;
+    maxFileMb: number;
+  };
 }
 
 export const portalApi = createApi({
   reducerPath: 'portalApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
-  tagTypes: ['Bootstrap'],
+  baseQuery: fetchBaseQuery({
+    baseUrl: '/api',
+    // The signed-in user's token, for the routes that check who asks
+    // (/api/people). The state type is not imported: the store imports this.
+    prepareHeaders: (headers, { getState }) => {
+      const token = (getState() as { auth?: { token?: string | null } }).auth
+        ?.token;
+      if (token) headers.set('authorization', `Bearer ${token}`);
+      return headers;
+    },
+  }),
+  tagTypes: ['Bootstrap', 'People'],
   endpoints: (builder) => ({
     // The project id is only the cache key: the backend uses its own
     // PROJECT_ID.
@@ -50,7 +71,29 @@ export const portalApi = createApi({
     getClinicConfig: builder.query<ClinicConfig, void>({
       query: () => ({ url: '/clinic-config', method: 'GET' }),
     }),
+    // The live demo's "Look around" / "Try as manager": the server signs in
+    // with the demo login it holds and answers with the session token only.
+    demoLogin: builder.mutation<
+      { bearerToken: string; userId: string },
+      { who: 'viewer' | 'manager' }
+    >({
+      query: (body) => ({ url: '/demo-login', method: 'POST', body }),
+    }),
+    // Staff names and owners' offers answers (app/api/people), so no login
+    // needs the right to list every user.
+    getPeople: builder.query<
+      { people: { id: string; name: string; blocksOffers: boolean }[] },
+      void
+    >({
+      query: () => ({ url: '/people', method: 'GET' }),
+      providesTags: ['People'],
+    }),
   }),
 });
 
-export const { useGetBootstrapQuery, useGetClinicConfigQuery } = portalApi;
+export const {
+  useGetBootstrapQuery,
+  useGetClinicConfigQuery,
+  useDemoLoginMutation,
+  useGetPeopleQuery,
+} = portalApi;
