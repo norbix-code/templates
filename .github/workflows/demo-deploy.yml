@@ -13,7 +13,7 @@
 # does not answer its health check is put back by the server.
 #
 # This workflow holds no key to the server and no setting of any app: it can
-# only push images of this public repository. How it works and how to add an
+# only push images of this repository. How it works and how to add an
 # app: .github/demos/README.md
 name: Demo deploy
 

@@ -31,7 +31,7 @@ Without a commit: **Actions → Demo deploy → Run workflow**, and type the nam
 1. The workflow [`demo-deploy.yml`](../workflows/demo-deploy.yml) builds the
    app's image from its `Dockerfile`, and a second image that can run
    `npm run reset -- --demo` ([`reset.Dockerfile`](reset.Dockerfile)).
-2. It pushes both to the app's public package
+2. It pushes both to the app's package
    `ghcr.io/norbix-code/demo-<name>` and moves the tags `:live` and
    `:live-reset` to them.
 3. The demo server looks at those tags once a minute. When one has moved it
