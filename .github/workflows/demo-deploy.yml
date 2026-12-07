@@ -17,9 +17,13 @@
 # app: .github/demos/README.md
 name: Demo deploy
 
+# PARKED (2026-12-07): the demos are deployed from a laptop over ssh for now, so
+# the push trigger is off and a tagged commit deploys nothing. A run started by
+# hand still only builds and pushes images. To switch on: the server side must
+# follow the :live tags first, then restore the two lines below.
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       apps:

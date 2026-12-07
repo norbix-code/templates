@@ -1,5 +1,9 @@
 # Redeploying the live demos
 
+> **Not switched on yet.** For now the demos are deployed by hand by the people
+> who run the server. The tags below do nothing until the workflow's push
+> trigger is restored.
+
 Each template can run as a live demo at `https://<name>.norbix.io`
 (`pawbook.norbix.io`, `electron.norbix.io`, …). This page is for people who
 push to this repository: it says how a push redeploys a demo.
