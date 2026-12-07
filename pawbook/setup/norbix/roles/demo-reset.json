@@ -1,0 +1,46 @@
+{
+  "role": "demo-reset",
+  "policy": "pawbook-demo-reset",
+  "service": "Demo reset",
+  "note": "The live demo's nightly reset (npm run reset -- --demo), a service user of its own with its own key: reads and replaces the shared clinic (owners, pets, visits), reads the catalog and the users list (to link owners to their Norbix people). Cannot change users, roles, settings or send anything.",
+  "document": {
+    "version": "2026-09-17",
+    "permissions": [
+      {
+        "sid": "ReplaceSharedClinic",
+        "effect": "Allow",
+        "actions": [
+          "database:read",
+          "database:create",
+          "database:delete"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:owners",
+          "{account}:{project}:database:collection:pets",
+          "{account}:{project}:database:collection:visits"
+        ]
+      },
+      {
+        "sid": "ReadCatalog",
+        "effect": "Allow",
+        "actions": [
+          "database:read"
+        ],
+        "resources": [
+          "{account}:{project}:database:collection:treatments",
+          "{account}:{project}:database:collection:products"
+        ]
+      },
+      {
+        "sid": "FindPeople",
+        "effect": "Allow",
+        "actions": [
+          "membership:read"
+        ],
+        "resources": [
+          "{account}:{project}:membership:user:all"
+        ]
+      }
+    ]
+  }
+}

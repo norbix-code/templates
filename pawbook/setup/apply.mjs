@@ -406,6 +406,26 @@ function roles() {
         '_nr_',
       );
     keep(`roles.${f.replace('.json', '')}`, role);
+    if (r.service) {
+      // A service user with only this role, e.g. "Demo reset" (its key is
+      // issued by hand into demo-deploy.env.local; see docs/demo-mode.md).
+      const svc =
+        findNamed(['identities', 'list'], r.service, 'usr_') ??
+        firstId(
+          change(
+            `service user "${r.service}"`,
+            'users',
+            'register',
+            '--service',
+            '--name',
+            r.service,
+            '--role',
+            r.role,
+          ),
+          'usr_',
+        );
+      keep(`services.${f.replace('.json', '')}`, svc);
+    }
     if (r.identity) {
       const id =
         findNamed(['identities', 'list'], r.role, 'usr_') ??

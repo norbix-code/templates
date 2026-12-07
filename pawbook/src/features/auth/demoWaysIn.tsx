@@ -73,7 +73,7 @@ function DemoPanel() {
         {state.isLoading && who === 'manager' ? <Spinner /> : 'Try as manager'}
       </Button>
       <p className="-mt-1 text-center text-xs text-fg-muted">
-        Add and edit owners, pets and visits. Nothing can be deleted or sent.
+        Write visit notes and book visits. Nothing can be deleted or sent.
       </p>
       {demo.allowSignUp ? (
         <Link

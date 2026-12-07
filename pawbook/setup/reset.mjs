@@ -5,14 +5,18 @@
 // catalog (treatments, products) is kept, because visits point at it. The
 // test users are kept and none are made.
 //
+// With --demo it changes no user (the demo reset's own key may not), so the
+// server can run it with NORBIX_API_KEY set to the "Demo reset" service
+// user's key (DEMO_RESET_API_KEY in demo-deploy.env.local) and no CLI profile.
+//
 // Not cleared: messages already sent (SMS and email campaigns stay in Norbix
 // as history) and files already stored.
 
-import { DRY } from './lib.mjs';
+import { DRY, flag } from './lib.mjs';
 import { seedClinic } from './seed.mjs';
 
 try {
-  seedClinic({ withUsers: false });
+  await seedClinic({ withUsers: false, demo: flag('--demo') });
   console.log(
     DRY ? '\nDry run: nothing was written.' : '\nDone: a clean demo clinic.',
   );

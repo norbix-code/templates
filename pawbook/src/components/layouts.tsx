@@ -157,7 +157,7 @@ export function AppLayout({
 const DEMO_LABEL: Partial<Record<string, string>> = {
   viewer: 'You are looking around: view only.',
   manager:
-    'You are the demo manager: add and edit, nothing can be deleted or sent.',
+    'You are the demo manager: write visit notes and book visits; nothing can be deleted or sent.',
 };
 
 /** In the live demo: which demo login this is, and that data resets nightly. */

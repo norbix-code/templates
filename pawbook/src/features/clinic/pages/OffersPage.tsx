@@ -25,7 +25,7 @@ export function OffersPage({ canSend }: { canSend: boolean }) {
   const templateId = config.data?.offerTemplateId ?? '';
   const campaigns = useOfferCampaignsQuery(
     { templateId },
-    { skip: !templateId, pollingInterval: 4000 },
+    { skip: !templateId || !canSend, pollingInterval: 4000 },
   );
   const [send, sending] = useSendOfferMutation();
   const [chosenId, setChosenId] = useState<string | null>(null);
@@ -188,52 +188,57 @@ export function OffersPage({ canSend }: { canSend: boolean }) {
         </Card>
       )}
 
-      <section>
-        <h2 className="mb-3 text-lg font-semibold text-fg">Texts sent</h2>
-        <Card className="p-0! overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="bg-app text-left text-xs uppercase tracking-wide text-fg-subtle">
-              <tr>
-                <th className="px-4 py-2 font-medium">When</th>
-                <th className="px-4 py-2 font-medium">Product</th>
-                <th className="px-4 py-2 text-right font-medium">Sent</th>
-                <th className="px-4 py-2 text-right font-medium">Said no</th>
-                <th className="px-4 py-2 font-medium">Norbix campaign</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-token">
-              {(campaigns.data ?? []).map((c) => (
-                <tr key={c.id} className={c.id === sentId ? 'bg-brand/5' : ''}>
-                  <td className="px-4 py-2 whitespace-nowrap">
-                    {new Date(c.createdOn).toLocaleString('en-GB', {
-                      timeZone: 'UTC',
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}
-                  </td>
-                  <td className="px-4 py-2">{c.productName}</td>
-                  <td className="px-4 py-2 text-right font-semibold text-success-fg">
-                    {c.sent}
-                  </td>
-                  <td className="px-4 py-2 text-right text-fg-muted">
-                    {c.blocked}
-                  </td>
-                  <td className="px-4 py-2 font-mono text-xs text-fg-muted">
-                    {c.id}
-                  </td>
-                </tr>
-              ))}
-              {campaigns.data?.length === 0 && (
+      {canSend && (
+        <section>
+          <h2 className="mb-3 text-lg font-semibold text-fg">Texts sent</h2>
+          <Card className="p-0! overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-app text-left text-xs uppercase tracking-wide text-fg-subtle">
                 <tr>
-                  <td colSpan={5} className="px-4 py-3 text-fg-muted">
-                    No offer sent yet.
-                  </td>
+                  <th className="px-4 py-2 font-medium">When</th>
+                  <th className="px-4 py-2 font-medium">Product</th>
+                  <th className="px-4 py-2 text-right font-medium">Sent</th>
+                  <th className="px-4 py-2 text-right font-medium">Said no</th>
+                  <th className="px-4 py-2 font-medium">Norbix campaign</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </Card>
-      </section>
+              </thead>
+              <tbody className="divide-y divide-border-token">
+                {(campaigns.data ?? []).map((c) => (
+                  <tr
+                    key={c.id}
+                    className={c.id === sentId ? 'bg-brand/5' : ''}
+                  >
+                    <td className="px-4 py-2 whitespace-nowrap">
+                      {new Date(c.createdOn).toLocaleString('en-GB', {
+                        timeZone: 'UTC',
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
+                    </td>
+                    <td className="px-4 py-2">{c.productName}</td>
+                    <td className="px-4 py-2 text-right font-semibold text-success-fg">
+                      {c.sent}
+                    </td>
+                    <td className="px-4 py-2 text-right text-fg-muted">
+                      {c.blocked}
+                    </td>
+                    <td className="px-4 py-2 font-mono text-xs text-fg-muted">
+                      {c.id}
+                    </td>
+                  </tr>
+                ))}
+                {campaigns.data?.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-3 text-fg-muted">
+                      No offer sent yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </Card>
+        </section>
+      )}
       {owners.size === 0 && <Alert kind="info">No owners yet.</Alert>}
     </div>
   );

@@ -53,6 +53,21 @@ async function signIn(email, password) {
 }
 
 let failed = 0;
+let gaps = 0;
+/** A refusal Norbix should give but does not yet: reported, not failed. */
+async function gap(what, call) {
+  try {
+    await call();
+    gaps += 1;
+    console.warn(
+      `GAP (Norbix)  ${what}: allowed. See docs/demo-mode.md, "Open gaps".`,
+    );
+  } catch (e) {
+    console.warn(
+      `PASS  ${what}: refused  (${String(e?.message ?? e).slice(0, 90)})`,
+    );
+  }
+}
 async function check(what, call, shouldWork) {
   let worked = true;
   let note;
@@ -137,6 +152,17 @@ await check(
 await check('sends an SMS', () => campaign(viewer), false);
 await check('uploads a file', () => upload(viewer), false);
 
+// Many visitors share this login. The app's sign-out is the SDK's logout(),
+// which only forgets the token in that browser: it cannot end other sessions.
+await check(
+  'stays signed in when another visitor signs out the way the app does',
+  async () => {
+    const other = await signIn(env.DEMO_VIEWER_EMAIL, env.DEMO_VIEWER_PASSWORD);
+    other.logout();
+    return viewer.api.database.find({ collectionName: 'pets', pageSize: 1 });
+  },
+  true,
+);
 // A shared login's own profile (and so its password) must stay as it is.
 await check(
   'changes its own profile',
@@ -222,5 +248,18 @@ await check(
 );
 await check('uploads a file', () => upload(manager), false);
 
-console.warn(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed.');
+// Last, because if Norbix allows it, every session of this login ends
+// (the credential version changes). Same password as new: nothing else changes.
+console.warn("\n— a shared login's password");
+await gap('demo-viewer changes its own password', () =>
+  viewer.api.membership.changePassword({
+    currentPassword: env.DEMO_VIEWER_PASSWORD,
+    newPassword: env.DEMO_VIEWER_PASSWORD,
+  }),
+);
+
+console.warn(
+  (failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed.') +
+    (gaps ? ` ${gaps} known Norbix gap(s) reported above.` : ''),
+);
 process.exit(failed ? 1 : 0);

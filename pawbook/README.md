@@ -19,13 +19,14 @@ preferences. It is a proof of concept, not a finished product.
 
 ## Live demo
 
-<https://pawbook.norbix.io> runs this app with demo mode on (`DEMO_MODE=true`).
+<https://pawbook.norbix.io> will run this app with demo mode on (`DEMO_MODE=true`);
+it is not deployed yet.
 The shared data goes back to its starting state every night.
 
 | Way in | What you may do |
 | --- | --- |
 | **Look around** | see the whole clinic; change nothing |
-| **Try as manager** | add and edit owners, pets and visits; nothing can be deleted, uploaded or sent |
+| **Try as manager** | write visit notes and book visits (the role may also add and edit owners and pets through the API); nothing can be deleted, uploaded or sent |
 | **Create your own account** | not open yet (see [docs/demo-mode.md](docs/demo-mode.md), "Own scope") |
 
 The limits are Norbix roles and policies (`setup/norbix/roles/demo-viewer.json`,

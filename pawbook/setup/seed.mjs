@@ -14,6 +14,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { DRY, ROOT, flag, keep, nbx, state, step } from './lib.mjs';
+import { openStore } from './store.mjs';
 import {
   NOTES,
   OWNERS,
@@ -42,6 +43,9 @@ const items = (answer) =>
 const rid = (r) => (typeof r._id === 'object' ? r._id.$oid : r._id);
 const password = (n) => randomBytes(n).toString('base64url');
 
+/** Records and users: the CLI, or the SDK with NORBIX_API_KEY (store.mjs). */
+const store = openStore();
+
 function write(what, ...cmd) {
   console.log(`  ${DRY ? 'would' : '→'} ${what}`);
   return DRY ? {} : nbx(...cmd);
@@ -58,12 +62,12 @@ function readLogins() {
 }
 
 /** Staff and owners as Norbix users; makes them only with --with-users. */
-function people(withUsers) {
+async function people(withUsers, demo = false) {
   step(
     `People: ${withUsers ? 'making the test users that are missing' : 'the existing test users (no new ones)'}`,
   );
   const users = {};
-  for (const u of items(nbx('users', 'list', '--page-size', '200'))) {
+  for (const u of await store.users()) {
     const email = (u.email ?? u.generalInfo?.primaryEmail ?? '').toLowerCase();
     if (email) users[email] = u.id;
   }
@@ -130,7 +134,9 @@ function people(withUsers) {
       '--city',
       o.city,
     ]);
-    if (uid && (withUsers || !DRY)) {
+    // The live demo's nightly reset leaves people as they are (its key may not
+    // change users); a plain reset sets the demo phone and offers answer again.
+    if (uid && !demo && (withUsers || !DRY)) {
       write(
         `${o.first} ${o.last}: phone, offers ${o.offers ? 'yes' : 'no'}`,
         'users',
@@ -174,7 +180,7 @@ function people(withUsers) {
     );
     process.exit(3);
   }
-  keep('staff', staff);
+  if (!demo) keep('staff', staff);
   return { staff, owners };
 }
 
@@ -183,52 +189,42 @@ const SHARED = JSON.stringify({
   '_meta.responsibleUserId': { $exists: false },
 });
 
-const findShared = (collection) =>
-  items(
-    nbx('db', 'find', collection, '--filter', SHARED, '--page-size', '500'),
-  );
+const findShared = (collection) => store.find(collection, SHARED);
 
-function insert(collection, docs) {
-  write(
-    `${docs.length} ${collection}`,
-    'db',
-    'insert-many',
-    collection,
-    '--docs',
-    JSON.stringify(docs),
-  );
+async function insert(collection, docs) {
+  console.log(`  ${DRY ? 'would' : '→'} ${docs.length} ${collection}`);
+  await store.insertMany(collection, docs);
   if (DRY) return docs.map((d, i) => ({ ...d, _id: `dry_${collection}_${i}` }));
   return findShared(collection);
 }
 
-export function seedClinic({ withUsers = false, clear = true } = {}) {
-  const { staff, owners: people_ } = people(withUsers);
+export async function seedClinic({
+  withUsers = false,
+  clear = true,
+  demo = false,
+} = {}) {
+  console.log(`Records through: ${store.kind}`);
+  const { staff, owners: people_ } = await people(withUsers, demo);
   const vets = [staff.LUCAS, staff.HANNAH];
 
   if (clear) {
     // Only the shared demo rows (no record owner). A visitor's own records
     // (owned by them) are never touched, so the nightly reset is safe.
     step('Clear the shared clinic: owners, pets, visits');
-    for (const c of ['visits', 'pets', 'owners'])
-      write(
-        `empty shared ${c}`,
-        'db',
-        'delete',
-        c,
-        '--filter',
-        SHARED,
-        '--many',
-        '--yes',
-      );
+    for (const c of ['visits', 'pets', 'owners']) {
+      console.log(`  ${DRY ? 'would' : '→'} empty shared ${c}`);
+      await store.deleteMany(c, SHARED);
+    }
   }
 
   // The catalog stays once made: visits, also a visitor's own, point at its ids.
   step('Treatments and products (made once, kept by a reset)');
-  let treatments = DRY ? [] : findShared('treatments');
-  if (treatments.length === 0) treatments = insert('treatments', TREATMENTS);
+  let treatments = DRY ? [] : await findShared('treatments');
+  if (treatments.length === 0)
+    treatments = await insert('treatments', TREATMENTS);
   const tid = Object.fromEntries(treatments.map((t) => [t.name, rid(t)]));
-  if (DRY || findShared('products').length === 0) {
-    insert(
+  if (DRY || (await findShared('products')).length === 0) {
+    await insert(
       'products',
       PRODUCTS.map((p) => ({
         name: p.name,
@@ -243,7 +239,7 @@ export function seedClinic({ withUsers = false, clear = true } = {}) {
   }
 
   step('Owners');
-  const owners = insert(
+  const owners = await insert(
     'owners',
     OWNERS.map((o, i) => ({
       first_name: o.first,
@@ -344,7 +340,7 @@ export function seedClinic({ withUsers = false, clear = true } = {}) {
         : {}),
     };
   });
-  const pets = insert('pets', petDocs);
+  const pets = await insert('pets', petDocs);
   const petId = (n) =>
     rid(
       DRY
@@ -408,7 +404,7 @@ export function seedClinic({ withUsers = false, clear = true } = {}) {
       reason,
     });
   }
-  insert('visits', visits);
+  await insert('visits', visits);
   console.log(
     `\n  ${OWNERS.length} owners, ${PETS.length} pets, ${visits.length} visits (${Object.keys(booked).length} booked), ` +
       `${TREATMENTS.length} treatments, ${PRODUCTS.length} products`,
@@ -443,20 +439,18 @@ export function demoUsers() {
     ['DEMO_VIEWER', 'demo-viewer', 'Visitor'],
     ['DEMO_MANAGER', 'demo-manager', 'Manager'],
   ]) {
-    const email = `${role}@pawbook.example.com`;
-    if (users[email] && saved[`${key}_PASSWORD`]) {
-      console.log(`  kept ${email}`);
+    // Kept when it exists and its password is saved. A new one gets an email
+    // nobody can guess: Norbix locks a login after 5 wrong passwords, and a
+    // public demo email would let anyone lock the shared login.
+    const savedEmail = saved[`${key}_EMAIL`]?.toLowerCase();
+    if (savedEmail && users[savedEmail] && saved[`${key}_PASSWORD`]) {
+      console.log(`  kept the ${role} login`);
       continue;
     }
-    if (users[email]) {
-      // The CLI cannot set a new password; the old one is not kept anywhere else.
-      throw new Error(
-        `${email} exists but its password is not in demo-deploy.env.local: delete the user in Norbix Cloud and run again`,
-      );
-    }
+    const email = `${role}-${randomBytes(6).toString('hex')}@pawbook.example.com`;
     const pass = password(18);
     write(
-      `login ${email} (${role})`,
+      `login for ${role} (its email and password go to demo-deploy.env.local)`,
       'users',
       'register',
       '--email',
@@ -494,7 +488,7 @@ export function demoUsers() {
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     if (flag('--demo-users')) demoUsers();
-    seedClinic({ withUsers: flag('--with-users') });
+    await seedClinic({ withUsers: flag('--with-users') });
     console.log(
       DRY
         ? '\nDry run: nothing was written.'

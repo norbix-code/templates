@@ -56,7 +56,8 @@ needs the right to list every user, which would show every visitor's email.
 **Own scope for visitors who sign up.** Norbix's own-data actions
 (`database:readOwn`, `updateOwn`, `deleteOwn`, `createAsUser`, on a collection
 that keeps a record owner) give each login only its own records; a test with
-two logins showed one cannot read or change the other's. Shared demo rows have
+two logins (a one-off check, since deleted) showed one cannot read or change the
+other's. Shared demo rows have
 no record owner, so the nightly reset replaces only those. Reading the shared
 clinic and one's own records together is not something a Norbix policy can say
 today, so sign-up stays closed in the demo: the options are in

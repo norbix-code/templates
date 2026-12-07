@@ -58,6 +58,8 @@ export async function GET(request: Request): Promise<Response> {
   const roleNames = ROLE_IDS.map((k) => process.env[k]?.trim()).filter(
     Boolean,
   ) as string[];
+  // No role ids set: answer nobody (an empty filter would list every user).
+  if (roleNames.length === 0) return NextResponse.json({ people: [] });
   const res = await serviceClient({
     projectId: setup.projectId,
     apiKey: setup.apiKey,

@@ -39,7 +39,10 @@ nightly. Buttons a role may not use are hidden, but that is only a courtesy:
 | `src/features/clinic/hooks/useWho.ts` | maps roles to `can` (what each page offers) |
 | `setup/norbix/roles/demo-viewer.json`, `demo-manager.json` | the two roles and their policies, with a plain-words note each |
 | `setup/seed.mjs` | `--demo-users` makes the two demo logins (no default role) and writes their passwords to `demo-deploy.env.local` |
-| `setup/reset.mjs` | `npm run reset -- --demo`: replaces the shared rows only |
+| `setup/reset.mjs` | `npm run reset -- --demo`: replaces the shared rows only, changes no user |
+| `setup/store.mjs` | where seed and reset read and write: the CLI, or the SDK with a project key (`NORBIX_API_KEY`) |
+| `setup/norbix/roles/demo-reset.json` | the nightly reset's own service user and role |
+| `setup/norbix/roles/app-server.json` | the server key's extra right: read users, for `/api/people` |
 | `scripts/check-demo-access.mjs` | `npm run test:demo-access`: the live proof (below) |
 | `demo-deploy.env.local` | git-ignored: the hosted demo's values for the server secret |
 
@@ -56,6 +59,7 @@ nightly. Buttons a role may not use are hidden, but that is only a courtesy:
 | `DEMO_MAX_FILES_PER_USER` | `20` | files a visitor may add |
 | `DEMO_MAX_FILE_MB` | `5` | the largest file |
 | `EXTRA_ORIGINS` | – | more addresses (comma list): Norbix allowed origins and bucket CORS |
+| `DEMO_RESET_API_KEY` | – | the "Demo reset" service user's key (for the nightly job, not the app) |
 | `PORT` | `3000` in the image | the server's port |
 
 ## The roles
@@ -81,6 +85,16 @@ Three things that were hard, and how they were solved:
 3. **Sending.** A campaign to people needs `membership:read` on every user
    (Norbix checks it). So the demo manager sends nothing; "never to a real
    address" holds by policy.
+4. **Lockout.** Norbix locks a login after 5 wrong passwords. The demo
+   logins' emails are random (`demo-viewer-<random>@…`) and live only in the
+   server's env, so nobody can lock the shared login on purpose.
+5. **The nightly reset.** The Norbix CLI takes account keys only, so the reset
+   talks to Norbix through the SDK when `NORBIX_API_KEY` holds the "Demo reset"
+   service user's project key. That user's role (`demo-reset.json`) may only
+   read and replace owners, pets and visits, read the catalog and the users.
+   The server runs, every night, from a checkout with `npm ci`:
+   `PROJECT_ID=… NORBIX_API_KEY=$DEMO_RESET_API_KEY npm run reset -- --demo`
+   (the app image leaves `setup/` out).
 
 ## The proof
 
@@ -92,14 +106,24 @@ go to one throwaway record it adds itself.
 
 | Login | Allowed | Refused by Norbix |
 | --- | --- | --- |
-| viewer | read | add, change, delete, list users, send SMS, upload, change its own profile |
+| viewer | read; stays signed in when another visitor signs out | add, change, delete, list users, send SMS, upload, change its own profile (its password: see "Open gaps") |
 | manager | read, add, edit | delete one, delete many, list users, invite a user, send SMS, upload, change its own profile |
+
+## Open gaps (Norbix)
+
+- **A login can change its own password, whatever its role.** The demo
+  viewer, with no `membership:update`, changed its password (tried with the
+  same password as new). Every session of that login then ends. A visitor who
+  sets a different password takes the shared login over until someone makes a
+  new one. `npm run test:demo-access` reports it as `GAP (Norbix)`. Needs a
+  Norbix setting or policy that stops a login changing its password.
 
 ## Own scope for visitors who sign up (not open yet)
 
 Norbix's "own data" actions (`database:readOwn`, `updateOwn`, `deleteOwn`,
 `createAsUser`) give a login its own records on a collection that keeps a
-record owner. Tried with two throwaway logins: B could not find, count,
+record owner. Tried once (a one-off check, since deleted) with two throwaway
+logins: B could not find, count,
 aggregate, read, update, replace or delete A's record (bulk calls changed
 nothing). What Norbix cannot express is "read the shared demo data **and** my
 own, but not another visitor's":
@@ -137,7 +161,9 @@ records are never touched.
    `demoWaysIn.tsx`; change the meta tag name and the texts.
 2. Write `setup/norbix/roles/demo-viewer.json` and `demo-manager.json` for your
    collections; no delete, no users, no sending.
-3. Make the demo logins with `--skip-default-role` (`seed.mjs --demo-users`).
+3. Make the demo logins with `--skip-default-role` and random emails
+   (`seed.mjs --demo-users`).
 4. Replace any in-browser user listing with a server route.
-5. Make the reset delete shared rows only.
+5. Make the reset delete shared rows only, through the SDK with a reset
+   service user's key (`store.mjs`, `demo-reset.json`).
 6. Run `npm run test:demo-access` and keep its output.
