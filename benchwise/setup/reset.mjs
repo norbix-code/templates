@@ -5,15 +5,45 @@
 //                                    cancels the triage runs that still wait for a lead, and adds the
 //                                    four upcoming projects again
 //   npm run reset -- --cvs [--only 5]  then sends the demo CVs again (see seed.mjs; costs model calls)
+//   npm run reset -- --demo          the live demo's nightly reset: the shared demo data back to
+//                                    its starting state, with the triage's saved answers (no AI
+//                                    step), through the SDK with the "Demo reset" key
 //   add --dry-run to see what would go
 //
 // Kept: the logins, the emails already sent, the workflows, templates and settings.
 
+import { existsSync, readFileSync } from 'node:fs';
 import { itemsOf, nbx, settings } from './lib/norbix.mjs';
 import { seedProjects, sendCvs } from './seed.mjs';
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+
+// The live demo's nightly reset: through the SDK with the "Demo reset" key,
+// no CLI and no .env.local needed (setup/demo-reset.mjs).
+if (args.includes('--demo')) {
+  const { demoReset } = await import('./demo-reset.mjs');
+  const local = existsSync('demo-deploy.env.local')
+    ? Object.fromEntries(
+        readFileSync('demo-deploy.env.local', 'utf8')
+          .split('\n')
+          .filter((l) => l.includes('=') && !l.startsWith('#'))
+          .map((l) => [
+            l.slice(0, l.indexOf('=')),
+            l.slice(l.indexOf('=') + 1),
+          ]),
+      )
+    : {};
+  try {
+    // the process environment wins over the local files
+    await demoReset({ ...settings, ...local, ...process.env }, DRY);
+    console.log(DRY ? 'dry run: nothing changed' : 'demo reset done');
+    process.exit(0);
+  } catch (error) {
+    console.error(`demo reset failed: ${error.message}`);
+    process.exit(1);
+  }
+}
 const FILES = settings.FILES_INTEGRATION_ID;
 const WORKFLOW = settings.TRIAGE_WORKFLOW_ID;
 

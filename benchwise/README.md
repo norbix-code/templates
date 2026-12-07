@@ -23,6 +23,28 @@ every screen with an AI summary says so.
 
 ![The careers page](docs/images/02-careers-filled.png)
 
+## Live demo
+
+<https://benchwise.norbix.io> will run this app with demo mode on
+(`DEMO_MODE=true`); it is not deployed yet. The shared data goes back to its
+starting state every night.
+
+| Way in | What you may do |
+| --- | --- |
+| **Look around** | see Hannah's candidates with the AI summaries, the projects and the interviews, open the CVs; change nothing |
+| **Try as manager** | the same, and set Hannah's decision and note on a candidate; nothing can be deleted, uploaded or sent |
+| **Create your own account** | not open yet (see [docs/demo-mode.md](docs/demo-mode.md), "Own scope") |
+| **The careers page** | send one of four made-up sample CVs and watch the AI step read it (at most 10 per visitor and 100 in all per day: every CV is one AI model call) |
+
+The limits are Norbix roles and policies (`setup/norbix/roles/demo-viewer.json`,
+`demo-manager.json`), not hidden buttons: `npm run test:demo-access` signs in
+as each demo login and shows that Norbix refuses the rest. A visitor cannot
+upload a CV of their own, so no real person's CV reaches the shared demo.
+Emails go to the sandbox only, the demo logins' passwords stay on the server,
+social sign-in shows as an example and is switched off, and no search engine
+lists the site (`robots.txt`, `noindex`). How it is built:
+[docs/demo-mode.md](docs/demo-mode.md).
+
 ## Run it with your AI tool
 
 1. **Create a project in Norbix** ([cloud.norbix.ai](https://cloud.norbix.ai))

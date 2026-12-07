@@ -2,7 +2,7 @@
   "role": "Benchwise server",
   "policy": "Benchwise server",
   "description": "The careers form and the project lead's matched candidates (server side)",
-  "note": "The app server: adds candidates and applications from the public careers form, stores the CV, reads what a lead may see. Its API key lives only in the server environment.",
+  "note": "The app server: adds candidates and applications from the public careers form, stores the CV, reads what a lead may see. Its API key lives only in the server environment. Reads the users to answer app/api/people (the names of HR and the leads), so no demo login needs that right.",
   "permissions": [
     {
       "sid": "Apply",
@@ -31,6 +31,12 @@
         "*:*:database:collection:interviews",
         "*:*:database:collection:projects"
       ]
+    },
+    {
+      "sid": "NamesOfOurPeople",
+      "effect": "Allow",
+      "actions": ["membership:read"],
+      "resources": ["*:*:membership:user:all"]
     }
   ],
   "serviceUser": {

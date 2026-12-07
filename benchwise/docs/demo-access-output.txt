@@ -1,0 +1,30 @@
+# npm run test:demo-access, 2026-12-07T08:59Z, Benchwise project
+— demo-viewer: reads, changes nothing
+PASS  reads the applications: allowed  ({"list":{"items":[{"_id":"…","candidate":"…)
+PASS  adds a project: refused  (Caller is missing required permission 'database:create on database:collection:projects (or)
+PASS  sets Hannah's decision: refused  (Caller is missing required permission 'database:update on database:collection:applications)
+PASS  deletes an application: refused  (Caller is missing required permission 'database:delete on database:collection:applications)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  sends an email: refused  (Caller is missing required permission 'email:read on acc_…:pr_…)
+PASS  uploads a CV: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+PASS  starts the CV triage (an AI step): refused  (Caller is missing required permission 'code:execute on acc_…:pr_…)
+PASS  answers a lead's interview proposal: refused  (Caller is missing required permission 'code:execute on acc_…:pr_…)
+PASS  stays signed in when another visitor signs out the way the app does: allowed  ({"list":{"items":[{"_id":"…","candidate":"…)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+— demo-manager: reads, sets Hannah's decision; deletes nothing, sends nothing
+PASS  reads the applications: allowed  ({"list":{"items":[{"_id":"…","candidate":"…)
+PASS  sets Hannah's decision (the value it already had): allowed  ({"responseStatus":{"isSuccess":true,"errors":[]}})
+PASS  adds a project: refused  (Caller is missing required permission 'database:create on database:collection:projects (or)
+PASS  adds an application (it would start the AI step): refused  (Caller is missing required permission 'database:create on database:collection:applications)
+PASS  deletes an application: refused  (Caller is missing required permission 'database:delete on database:collection:applications)
+PASS  deletes many applications by filter: refused  (Caller is missing required permission 'database:delete on database:collection:applications)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  invites a user: refused  (Caller is missing required permission 'membership:create on acc_…:pr_)
+PASS  sends an email: refused  (Caller is missing required permission 'email:read on acc_…:pr_…)
+PASS  uploads a CV: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+PASS  starts the CV triage (an AI step): refused  (Caller is missing required permission 'code:execute on acc_…:pr_…)
+PASS  answers a lead's interview proposal: refused  (Caller is missing required permission 'code:execute on acc_…:pr_…)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+— a shared login's password
+GAP (Norbix)  demo-viewer changes its own password: allowed. See docs/demo-mode.md, "Open gaps".
+All checks passed. 1 known Norbix gap(s) reported above.

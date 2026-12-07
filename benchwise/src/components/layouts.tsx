@@ -140,12 +140,32 @@ export function AppLayout({
         </div>
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
+        {who?.demo && <DemoStrip demo={who.demo} />}
         <div className={`mx-auto ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
           {children}
         </div>
       </main>
       {/* End-user AI chat: renders only when the project turned it on. */}
       <AiChatLauncher />
+    </div>
+  );
+}
+
+const DEMO_LABEL: Record<'viewer' | 'manager', string> = {
+  viewer: 'You are looking around: view only.',
+  manager:
+    "You are the demo manager: set Hannah's decisions and notes; nothing can be deleted.",
+};
+
+/** In the live demo: which demo login this is, and that data resets nightly. */
+function DemoStrip({ demo }: { demo: 'viewer' | 'manager' }) {
+  return (
+    <div
+      className="mx-auto mb-6 max-w-5xl rounded-token bg-info-bg px-4 py-2 text-sm text-info-fg"
+      data-testid="demo-strip"
+    >
+      Live demo. {DEMO_LABEL[demo]} Shared data goes back to its starting state
+      every night.
     </div>
   );
 }

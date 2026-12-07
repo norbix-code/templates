@@ -6,5 +6,5 @@ services:
     image: benchwise:local
     env_file: .env.local
     ports:
-      - '3214:3214'
+      - '3214:3000'
     restart: unless-stopped

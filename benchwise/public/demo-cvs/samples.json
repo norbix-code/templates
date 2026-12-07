@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Yuki Tanaka",
+    "email": "yuki.tanaka@example.org",
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "headline": "Mobile developer, payments",
+    "file": "yuki-tanaka-cv.pdf"
+  },
+  {
+    "name": "Mateo Garcia",
+    "email": "mateo.garcia@example.net",
+    "city": "Utrecht",
+    "country": "Netherlands",
+    "headline": "Data engineer",
+    "file": "mateo-garcia-cv.pdf"
+  },
+  {
+    "name": "Amara Okafor",
+    "email": "amara.okafor@example.com",
+    "city": "London",
+    "country": "United Kingdom",
+    "headline": "Full-stack .NET developer",
+    "file": "amara-okafor-cv.pdf"
+  },
+  {
+    "name": "Lars Eriksen",
+    "email": "lars.eriksen@example.org",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "headline": "Graphic designer",
+    "file": "lars-eriksen-cv.pdf"
+  }
+]

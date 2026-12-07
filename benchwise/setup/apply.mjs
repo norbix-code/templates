@@ -70,6 +70,14 @@ if (
     ),
   );
 }
+// The browser origins the project accepts: APP_URL plus EXTRA_ORIGINS (comma
+// list, e.g. the hosted demo https://benchwise.norbix.io).
+const origins = [APP_URL, ...(settings.EXTRA_ORIGINS ?? '').split(',')]
+  .map((o) => o.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+act(`allow the browser origins ${origins.join(', ')}`, () =>
+  nbx('project', 'cors', 'add', ...origins),
+);
 if ((info.adminUrl ?? '').replace(/\/$/, '') !== APP_URL.replace(/\/$/, '')) {
   act(
     `set the portal address to ${APP_URL} (email links and invitations open it)`,
@@ -445,9 +453,14 @@ const values = {
   TRIAGE_WORKFLOW_ID: workflows['CV triage'],
   HR_ROLE_ID: roles.HR,
   LEAD_ROLE_ID: roles['Project lead'],
+  // The live demo's two roles (used only with DEMO_MODE=true)
+  DEMO_VIEWER_ROLE_ID: roles['demo-viewer'],
+  DEMO_MANAGER_ROLE_ID: roles['demo-manager'],
+  // npm run test:demo-access tries to send this template as a demo login
+  CHECK_EMAIL_TEMPLATE_ID: templates['Thank you for your CV'],
 };
 act(
-  'write FILES_INTEGRATION_ID, TRIAGE_WORKFLOW_ID, HR_ROLE_ID, LEAD_ROLE_ID into .env.local',
+  'write FILES_INTEGRATION_ID, TRIAGE_WORKFLOW_ID, HR_ROLE_ID, LEAD_ROLE_ID, DEMO_*_ROLE_ID into .env.local',
   () => saveEnv(values),
 );
 if (server)

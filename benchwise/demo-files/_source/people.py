@@ -234,3 +234,29 @@ cand("Sem Peters", "Arnhem", "Netherlands", "example.org", 5, "Node.js developer
      "HBO-ICT, made-up hogeschool", "shop:possible", "plain")
 
 assert len(C) == 30, len(C)
+
+# ── Sample candidates for the live demo's careers page ───────────────────
+# Not part of the 30: a visitor of the hosted demo sends one of these instead
+# of a file of their own (no real person's CV can reach the shared demo).
+SAMPLES = []
+_before = len(C)
+cand("Yuki Tanaka", "Amsterdam", "Netherlands", "example.org", 7, "Mobile developer, payments",
+     ["React Native", "TypeScript", "iOS", "Android", "Accessibility (WCAG)", "REST APIs"],
+     [("Mobile developer", "Grachten Pay (made up)", "2020", "now",
+       ["Card onboarding flow in React Native with document scanning", "Accessibility audits with VoiceOver and TalkBack"])],
+     "BSc Informatics, made-up university", "bank:strong", "modern", "Sample candidate for the live demo.")
+cand("Mateo Garcia", "Utrecht", "Netherlands", "example.net", 5, "Data engineer",
+     ["Python", "Apache Kafka", "AWS", "dbt", "SQL"],
+     [("Data engineer", "Vecht Logistics (made up)", "2021", "now",
+       ["Kafka streams for parcel scans", "dbt models for the planning team"])],
+     "MSc Data Science, made-up university", "freight:strong", "classic", "Sample candidate for the live demo.")
+cand("Amara Okafor", "London", "United Kingdom", "example.com", 4, "Full-stack .NET developer",
+     ["C#", ".NET", "Azure", "SQL Server", "React"],
+     [("Developer", "Greenwich Care Tech (made up)", "2022", "now", ["Booking system for community nurses on Azure"])],
+     "BSc Software Engineering, made-up university", "rota:possible", "sidebar", "Sample candidate for the live demo.")
+cand("Lars Eriksen", "Rotterdam", "Netherlands", "example.org", 6, "Graphic designer",
+     ["Illustrator", "Photoshop", "Brand identity", "Print"],
+     [("Graphic designer", "Maas Studio (made up)", "2019", "now", ["Packaging and brand identities for local food makers"])],
+     "BA Graphic Design, made-up academy", "none", "plain", "Sample candidate for the live demo.")
+SAMPLES = C[_before:]
+del C[_before:]

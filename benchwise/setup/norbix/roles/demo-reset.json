@@ -1,0 +1,45 @@
+{
+  "role": "demo-reset",
+  "policy": "benchwise-demo-reset",
+  "serviceUser": {
+    "name": "Demo reset"
+  },
+  "description": "The live demo's nightly reset (npm run reset -- --demo)",
+  "note": "The live demo's nightly reset, a service user of its own with its own key: replaces the four collections' rows and the CV files with the demo's starting state, reads the users (to hand each project to its lead), and stops the triage runs that still wait for a lead. Cannot change users, roles or settings, and sends nothing.",
+  "permissions": [
+    {
+      "sid": "ReplaceDemoData",
+      "effect": "Allow",
+      "actions": [
+        "database:read",
+        "database:create",
+        "database:update",
+        "database:delete"
+      ],
+      "resources": [
+        "*:*:database:collection:projects",
+        "*:*:database:collection:candidates",
+        "*:*:database:collection:applications",
+        "*:*:database:collection:interviews"
+      ]
+    },
+    {
+      "sid": "ReplaceCvs",
+      "effect": "Allow",
+      "actions": ["files:read", "files:create", "files:delete"],
+      "resources": ["*:*:files:*:*"]
+    },
+    {
+      "sid": "FindPeople",
+      "effect": "Allow",
+      "actions": ["membership:read"],
+      "resources": ["*:*:membership:user:all"]
+    },
+    {
+      "sid": "StopWaitingRuns",
+      "effect": "Allow",
+      "actions": ["code:read", "code:execute", "code:update"],
+      "resources": ["*:*:code:workflow:*"]
+    }
+  ]
+}

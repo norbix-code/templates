@@ -90,3 +90,11 @@ token with Norbix and returns only their projects' matches.
 
 The browser talks to Norbix only through the SDK (`@norbix.ai/ts`,
 `@norbix.ai/react-redux`) and the app's same-origin proxy.
+
+## The live demo
+
+With `DEMO_MODE=true` (only the hosted demo), two shared logins with the roles
+`demo-viewer` and `demo-manager` see Hannah's pages; the careers page sends
+only made-up sample CVs, under a daily limit of AI steps; a nightly reset puts
+the shared data back without any AI step. Everything about it:
+[demo-mode.md](demo-mode.md).

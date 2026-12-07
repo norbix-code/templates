@@ -1,0 +1,3 @@
+# Benchwise is an example app: no search engine should list it.
+User-agent: *
+Disallow: /

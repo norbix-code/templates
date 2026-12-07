@@ -27,6 +27,24 @@ export interface BenchwiseConfig {
   triageWorkflowId: string | null;
   hrRoleId: string | null;
   leadRoleId: string | null;
+  /** The live demo (DEMO_MODE on the server); off in a cloned Benchwise. */
+  demo?: {
+    on: boolean;
+    allowSignUp: boolean;
+    aiStepsPerDay: number;
+    viewerRoleId: string | null;
+    managerRoleId: string | null;
+  };
+}
+
+/** A made-up candidate the live demo's careers page offers instead of an upload. */
+export interface DemoSample {
+  name: string;
+  email: string;
+  city: string;
+  country: string;
+  headline: string;
+  file: string;
 }
 
 /** What GET /api/lead/candidates answers for the signed-in lead. */
@@ -62,12 +80,26 @@ export const portalApi = createApi({
       query: () => ({ url: '/benchwise-config', method: 'GET' }),
     }),
     /** The public careers page: the upcoming projects. */
-    getCareerProjects: builder.query<{ projects: PublicProject[] }, void>({
+    getCareerProjects: builder.query<
+      { projects: PublicProject[]; samples?: DemoSample[] },
+      void
+    >({
       query: () => ({ url: '/careers', method: 'GET' }),
     }),
     /** The public careers page: send one application (FormData with the CV). */
     sendApplication: builder.mutation<{ ok: boolean }, FormData>({
       query: (body) => ({ url: '/careers', method: 'POST', body }),
+    }),
+    /** The live demo's two ways in: the server signs in, the browser gets the token. */
+    demoLogin: builder.mutation<
+      { bearerToken: string; userId: string },
+      { who: 'viewer' | 'manager' }
+    >({
+      query: (body) => ({ url: '/demo-login', method: 'POST', body }),
+    }),
+    /** HR and the project leads by id (app/api/people), so no login lists every user. */
+    getPeople: builder.query<{ people: { id: string; name: string }[] }, void>({
+      query: () => ({ url: '/people', method: 'GET' }),
     }),
     getLeadView: builder.query<LeadView, void>({
       query: () => ({ url: '/lead/candidates', method: 'GET' }),
@@ -89,4 +121,6 @@ export const {
   useSendApplicationMutation,
   useGetLeadViewQuery,
   useGetLeadCvLinkMutation,
+  useDemoLoginMutation,
+  useGetPeopleQuery,
 } = portalApi;

@@ -1,0 +1,38 @@
+{
+  "role": "demo-manager",
+  "policy": "benchwise-demo-manager",
+  "demo": true,
+  "description": "Live demo, Try as manager: Hannah's decisions and notes; no delete, no users, no sending",
+  "note": "Live demo, \"Try as manager\": everything the viewer reads, and Hannah's own decision and note on an application (update on applications only). Cannot delete anything, cannot add or change projects, candidates or interviews, cannot upload files, cannot read or manage users, roles or settings, cannot send email, and cannot answer a lead's interview proposal (no workflow rights). Made without the default role (no \"Authenticated\").",
+  "permissions": [
+    {
+      "sid": "ReadBenchwise",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": [
+        "*:*:database:collection:projects",
+        "*:*:database:collection:candidates",
+        "*:*:database:collection:applications",
+        "*:*:database:collection:interviews"
+      ]
+    },
+    {
+      "sid": "HannahsDecision",
+      "effect": "Allow",
+      "actions": ["database:update"],
+      "resources": ["*:*:database:collection:applications"]
+    },
+    {
+      "sid": "ReadCvs",
+      "effect": "Allow",
+      "actions": ["files:read"],
+      "resources": ["*:*:files:*:*"]
+    },
+    {
+      "sid": "ReadOwnProfile",
+      "effect": "Allow",
+      "actions": ["membership:readOwn"],
+      "resources": ["*:*:membership:*:*"]
+    }
+  ]
+}

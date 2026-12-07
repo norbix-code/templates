@@ -1,0 +1,762 @@
+{
+  "note": "What the Benchwise CV triage (its AI step, gpt-6.1-terra) wrote for the 30 made-up demo CVs. Restored by npm run reset -- --demo.",
+  "taken": "2026-12-07",
+  "applications": [
+    {
+      "email": "sem.peters@example.org",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "The candidate has five years of experience as a Node.js developer. They have worked as a back-end developer on order and payment services for web shops. Their strongest listed skills include Node.js, TypeScript, Express, MongoDB and Stripe.",
+      "years_experience": 5,
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "Express",
+        "MongoDB",
+        "Stripe",
+        "Payment services",
+        "E-commerce back-end development"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has web shop order and payment service experience and lists Node.js, TypeScript and Stripe.",
+      "missing": "The CV does not show Next.js, Tailwind CSS or Figma. Availability for the project start is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. The CV lists TypeScript and back-end experience, but does not show React Native, mobile platform or accessibility experience.\nLoyalty web shop: possible. The candidate lists Node.js, TypeScript and Stripe, with experience on web shop order and payment services. The CV does not show the requested front-end and design tools.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, SQL Server, Blazor or scheduling skills.\nFreight data platform: none. The CV does not show the requested data platform technologies or data engineering experience.\n"
+    },
+    {
+      "email": "ava.mitchell@example.com",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "The candidate reports seven years of experience as a full-stack engineer. They have worked on a patient portal using .NET APIs, React and Azure. Their listed skills also include C# and SQL Server.",
+      "years_experience": 7,
+      "skills": [
+        "C#",
+        ".NET",
+        "React",
+        "Azure",
+        "SQL Server"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has experience building a healthcare portal with .NET and Azure and lists C# and SQL Server among their skills. The CV does not state availability around the project start date.",
+      "missing": "Blazor and scheduling algorithms are not shown.",
+      "other_fits": "Mobile banking onboarding: possible. React and API experience are relevant, but the CV does not show React Native, mobile platform development, TypeScript or accessibility experience.\nLoyalty web shop: possible. React front-end experience is relevant to Next.js, but the CV does not show the other listed technologies or payment experience.\nHospital rota planner: strong. The candidate lists C#, .NET, Azure and SQL Server, with experience on a healthcare portal using .NET and Azure. Blazor and scheduling algorithms are not shown.\nFreight data platform: weak. SQL Server and Azure provide some related database and cloud experience, but the CV does not show the project's data-platform technologies.\n"
+    },
+    {
+      "email": "oliver.grant@example.net",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "The candidate is a cloud engineer with eight years of experience. They have worked on AWS landing zones and data lakes using Terraform. Their listed skills also include Python, Kubernetes and CI/CD.",
+      "years_experience": 8,
+      "skills": [
+        "AWS",
+        "Terraform",
+        "Python",
+        "Kubernetes",
+        "CI/CD",
+        "Data lakes"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has relevant AWS data lake and Terraform experience and lists Python. These skills overlap with the freight data platform's cloud and data engineering needs.",
+      "missing": "Apache Kafka, dbt and SQL are not shown. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the required mobile development, accessibility or API skills.\nLoyalty web shop: none. The CV does not show the required web development, payment or design skills.\nHospital rota planner: weak. Cloud engineering experience offers some transferable knowledge, but the CV does not show Azure or the project's application development skills.\nFreight data platform: possible. AWS, Terraform and Python match the project, and the candidate has worked on AWS data lakes. Kafka, dbt and SQL are not shown.\n"
+    },
+    {
+      "email": "mila.vos@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "The candidate is an iOS developer with about six years of experience. They have built SwiftUI apps for a health insurer, with a VoiceOver-first approach. Their strongest skills include Swift, SwiftUI, iOS accessibility and Combine.",
+      "years_experience": 6,
+      "skills": [
+        "Swift",
+        "SwiftUI",
+        "iOS",
+        "Accessibility",
+        "Combine",
+        "VoiceOver"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has practical iOS development experience and has built VoiceOver-first apps. This aligns with the project's iOS and accessibility needs.",
+      "missing": "The CV does not show React Native, TypeScript, Android, REST APIs or specific WCAG 2.2 AA experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: possible. The candidate has iOS app experience and has built VoiceOver-first interfaces, but the CV does not show most of the project's other required technologies.\nLoyalty web shop: none. The CV does not show the required web development, payment or design tools.\nHospital rota planner: none. The CV does not show the required .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the required data engineering, cloud or SQL skills.\n"
+    },
+    {
+      "email": "kevin.nguyen@example.org",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": null,
+      "summary": "The candidate reports 12 years of experience as an embedded C++ engineer. Since 2014, they have developed firmware for industrial pumps. Their skills include C++, Embedded Linux, RTOS and CAN bus.",
+      "years_experience": 12,
+      "skills": [
+        "C++",
+        "Embedded Linux",
+        "RTOS",
+        "CAN bus",
+        "Firmware development"
+      ],
+      "best_fit": "none",
+      "fit_reasons": "None of the projects lists skills demonstrated in the CV. Availability is not stated.",
+      "missing": "",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the requested mobile, accessibility or API skills.\nLoyalty web shop: none. The CV does not show the requested web development or payment skills.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the requested data platform, cloud or SQL skills.\n"
+    },
+    {
+      "email": "holly.lewis@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "The candidate is a web development bootcamp graduate. They built a recipe app using React and Express as a bootcamp project. Their skills include JavaScript, HTML, CSS and basic Node.js.",
+      "years_experience": null,
+      "skills": [
+        "JavaScript",
+        "React",
+        "Express",
+        "HTML",
+        "CSS",
+        "Node.js"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate built a web app with React and Express and has basic Node.js skills. This provides some relevant experience for the web shop, although it is a bootcamp project.",
+      "missing": "The CV does not show Next.js, TypeScript, Stripe, Tailwind CSS or Figma. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. React and JavaScript are related to React Native and TypeScript, but the CV does not show mobile development or accessibility experience.\nLoyalty web shop: possible. The React and Express project and basic Node.js skills are relevant to web development, though most of the requested tools are not shown.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, SQL Server, Blazor or scheduling skills.\nFreight data platform: none. The CV does not show the requested data engineering tools or skills.\n"
+    },
+    {
+      "email": "pieter.de.boer@example.net",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "The candidate reports nine years of experience as an accountant and is moving into IT. Their work includes year-end reports for small and medium-sized businesses. Their strongest documented skills are financial reporting and Excel, and they have taken a SQL course.",
+      "years_experience": 9,
+      "skills": [
+        "Excel",
+        "Financial reporting",
+        "Year-end reporting",
+        "SQL (course)"
+      ],
+      "best_fit": "weak",
+      "fit_reasons": "SQL coursework provides a limited match for the data platform. Availability around the project start date is not stated.",
+      "missing": "Python, Apache Kafka, AWS, dbt, Terraform and demonstrated SQL or data platform project experience.",
+      "other_fits": "Mobile banking onboarding: none. The CV shows none of the required mobile development, accessibility or API skills.\nLoyalty web shop: none. The CV shows none of the required web development, payments or design skills.\nHospital rota planner: weak. SQL coursework provides limited overlap with SQL Server, but the CV shows no experience with the other required technologies or scheduling algorithms.\nFreight data platform: weak. The candidate has taken a SQL course, but the CV shows no data platform project experience or the other required technical skills.\n"
+    },
+    {
+      "email": "megan.foster@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "The candidate reports three years of experience as a manual QA tester. They have performed manual test passes for mobile games at Willamette Games. Their skills include test planning, exploratory testing and Jira.",
+      "years_experience": 3,
+      "skills": [
+        "Manual testing",
+        "Test planning",
+        "Exploratory testing",
+        "Jira",
+        "Mobile game testing"
+      ],
+      "best_fit": "weak",
+      "fit_reasons": "Mobile game testing is the closest experience to the mobile onboarding project, although it does not demonstrate the requested development skills.",
+      "missing": "React Native, TypeScript, iOS and Android development, WCAG accessibility and REST APIs are not shown. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. Mobile game testing provides some relevant mobile QA experience, but the CV does not show the project's development skills.\nLoyalty web shop: none. The CV does not show experience with the requested web development, payment or design tools.\nHospital rota planner: none. The CV does not show experience with the requested development stack or scheduling algorithms.\nFreight data platform: none. The CV does not show experience with the requested data platform technologies.\n"
+    },
+    {
+      "email": "george.clarke@example.org",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "The candidate reports 11 years of IT project management experience. They have managed ERP roll-outs for three councils. Their skills include PRINCE2, Scrum, stakeholder management and budgeting.",
+      "years_experience": 11,
+      "skills": [
+        "IT project management",
+        "ERP roll-outs",
+        "PRINCE2",
+        "Scrum",
+        "Stakeholder management",
+        "Budgeting"
+      ],
+      "best_fit": "weak",
+      "fit_reasons": "The hospital project is a tentative suggestion because ERP roll-out experience may help with organisational software delivery and stakeholder coordination. The CV does not state availability around the project start date.",
+      "missing": "C#, .NET, Azure, SQL Server, Blazor and scheduling algorithms are not shown in the CV.",
+      "other_fits": "Mobile banking onboarding: weak. IT project management experience may help with delivery, but the CV shows none of the requested mobile development skills.\nLoyalty web shop: weak. Project management experience is transferable, but the CV shows none of the requested web development or payment skills.\nHospital rota planner: weak. ERP roll-out experience is relevant to organisational software delivery, but the CV shows none of the requested technical or scheduling skills.\nFreight data platform: weak. IT project delivery experience is transferable, but the CV shows none of the requested data platform skills.\n"
+    },
+    {
+      "email": "isabel.kok@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "The candidate is a UX designer with about four years of experience. They have researched and prototyped public-sector apps. Their strongest skills include Figma, user research, prototyping and design systems.",
+      "years_experience": 4,
+      "skills": [
+        "Figma",
+        "User research",
+        "Prototyping",
+        "Design systems"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "Figma and experience researching and prototyping apps could support the web shop's user experience and checkout design.",
+      "missing": "The CV does not show Next.js, TypeScript, Node.js, Stripe or Tailwind CSS, or experience with payments and loyalty programmes. Availability around the project start is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. App research and prototyping are relevant to onboarding design, but the CV does not show the required mobile development, accessibility or API skills.\nLoyalty web shop: possible. Figma and UX prototyping experience could support the shop and checkout design, but the CV does not show the required development or payment skills.\nHospital rota planner: weak. App research and prototyping provide limited relevant experience, but the CV does not show the required development, cloud or scheduling skills.\nFreight data platform: none. The CV does not show data engineering experience or any of the listed platform skills.\n"
+    },
+    {
+      "email": "chloe.evans@example.net",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "The candidate is a PHP developer with six years of experience. They have worked on WooCommerce shops and Laravel back offices. Their listed skills include Stripe, Vue.js and MySQL.",
+      "years_experience": 6,
+      "skills": [
+        "PHP",
+        "Laravel",
+        "WooCommerce",
+        "Stripe",
+        "Vue.js",
+        "MySQL"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has experience building web shops and lists Stripe and Vue.js. Availability around the project start date is not stated.",
+      "missing": "Next.js, TypeScript, Node.js, Tailwind CSS and Figma are not shown. The CV does not mention loyalty programmes.",
+      "other_fits": "Mobile banking onboarding: none. The CV shows no mobile development, React Native, accessibility or REST API experience.\nLoyalty web shop: possible. The candidate has web shop experience, lists Stripe and has related front-end experience with Vue.js. The CV does not show the project's main web technology stack.\nHospital rota planner: weak. MySQL and back-office development are related, but the CV does not show the project's .NET stack or scheduling experience.\nFreight data platform: weak. MySQL is related to the SQL requirement, but the CV does not show data platform or streaming experience.\n"
+    },
+    {
+      "email": "bram.visser@example.org",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "Junior front-end developer with two years of experience. Has worked on landing pages and small React components. Skills include React, JavaScript, CSS and Figma.",
+      "years_experience": 2,
+      "skills": [
+        "React",
+        "JavaScript",
+        "CSS",
+        "Figma"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has Figma skills and front-end experience with React and CSS, which are related to the project's web stack.",
+      "missing": "The CV does not show Next.js, TypeScript, Node.js, Stripe or Tailwind CSS experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. React experience is related to React Native, but the CV does not show mobile development or the other requested skills.\nLoyalty web shop: possible. Figma is a direct match, while React and CSS are related to Next.js and Tailwind CSS. The CV does not show experience with the other requested technologies.\nHospital rota planner: none. The CV does not show experience with the requested technologies or scheduling algorithms.\nFreight data platform: none. The CV does not show experience with the requested data platform technologies.\n"
+    },
+    {
+      "email": "sophia.martinez@example.net",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "Senior front-end engineer with 8 years of experience. Rebuilt an outdoor-gear web shop in Next.js, including checkout and loyalty features. Strongest listed skills include Next.js, TypeScript, Node.js, Stripe, Figma and accessibility.",
+      "years_experience": 8,
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Stripe",
+        "Figma",
+        "Accessibility",
+        "GraphQL",
+        "Apple Pay"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has directly relevant experience rebuilding an outdoor-gear shop with Next.js, Stripe checkout and loyalty tiers. The CV also lists TypeScript, Node.js and Figma.",
+      "missing": "Tailwind CSS is not shown. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: possible. The CV lists TypeScript and accessibility, but does not show React Native, native mobile development or REST API experience.\nLoyalty web shop: strong. Rebuilt an outdoor-gear web shop in Next.js with Stripe checkout and loyalty tiers; also lists TypeScript, Node.js and Figma.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, SQL Server, Blazor or scheduling skills.\nFreight data platform: none. The CV does not show the requested data engineering tools or experience.\n"
+    },
+    {
+      "email": "jack.robinson@example.com",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "The candidate reports five years of experience as a web developer focused on e-commerce. Their work includes headless commerce sites built with Next.js, Stripe checkout and subscriptions, and a rewards programme. Their listed skills include React, TypeScript, Tailwind CSS and PostgreSQL.",
+      "years_experience": 5,
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Stripe",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Headless commerce",
+        "E-commerce"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has relevant headless commerce, Stripe and rewards programme experience, alongside several of the project's core technologies.",
+      "missing": "The CV does not explicitly show Node.js or Figma experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: possible. TypeScript and React are relevant, but the CV does not show React Native, native mobile, accessibility or REST API experience.\nLoyalty web shop: strong. The candidate has e-commerce and rewards programme experience, plus Next.js, TypeScript, Stripe and Tailwind CSS.\nHospital rota planner: weak. PostgreSQL provides related database experience, but the CV does not show the project's .NET, Azure, SQL Server or scheduling skills.\nFreight data platform: weak. PostgreSQL provides related database experience, but the CV does not show the required data platform tools or pipeline experience.\n"
+    },
+    {
+      "email": "lotte.kuipers@example.net",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Loyalty web shop",
+      "summary": "Full-stack web developer with about seven years of experience. Built six Next.js web shops with Stripe payments and implemented loyalty points and gift cards. Previously developed Shopify themes and custom apps. Strongest skills include Next.js, TypeScript, Node.js, Stripe, Tailwind CSS and Figma.",
+      "years_experience": 7,
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Stripe",
+        "Tailwind CSS",
+        "Figma",
+        "Vercel",
+        "Shopify"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate lists all the project's requested skills and has built similar Next.js shops with Stripe payments and loyalty features. Availability around the start date is not stated.",
+      "missing": "",
+      "other_fits": "Mobile banking onboarding: weak. TypeScript and web development overlap, but the CV does not show React Native, native mobile, accessibility or REST API experience.\nLoyalty web shop: strong. The CV lists all six requested skills and describes Next.js shops with Stripe payments and loyalty points.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the requested data engineering technologies or relevant platform experience.\n"
+    },
+    {
+      "email": "ethan.brooks@example.org",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "Back-end developer with 5 years of experience. Has built APIs and background jobs for a parcel startup. Strongest listed skills include Python, Django, PostgreSQL, AWS, Celery and Redis.",
+      "years_experience": 5,
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "AWS",
+        "Celery",
+        "Redis",
+        "API development",
+        "Background jobs"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has Python, AWS and database experience, plus background-job work in a parcel business. These skills overlap with the freight data platform's needs.",
+      "missing": "The CV does not show Apache Kafka, dbt or Terraform experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. API development experience is relevant, but the CV does not show the mobile, TypeScript or accessibility skills required.\nLoyalty web shop: weak. Back-end API experience is relevant, but none of the project's listed technologies or payment experience is shown.\nHospital rota planner: weak. PostgreSQL experience offers some database overlap, but the CV does not show the .NET stack, Azure or scheduling algorithms.\nFreight data platform: possible. Python, AWS, PostgreSQL and background-job experience are relevant, including work for a parcel startup. Kafka, dbt and Terraform are not shown.\n"
+    },
+    {
+      "email": "noor.hendriks@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "BI developer with three years of experience. They have built dashboards and SQL models for a wholesaler. Their strongest listed skills are SQL, Power BI, Python with pandas, and Azure Data Factory.",
+      "years_experience": 3,
+      "skills": [
+        "SQL",
+        "Power BI",
+        "Python",
+        "pandas",
+        "Azure Data Factory",
+        "Data modeling",
+        "Dashboard development"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has built SQL models and lists Python with pandas and Azure Data Factory, which are relevant to data-platform work.",
+      "missing": "The CV does not show Apache Kafka, AWS, dbt, Terraform, or streaming experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the required mobile development, accessibility, or REST API skills.\nLoyalty web shop: none. The CV does not show the required web development, payments, or design skills.\nHospital rota planner: weak. SQL modeling and Azure Data Factory offer limited overlap, but the CV does not show the required .NET stack or scheduling experience.\nFreight data platform: possible. SQL modeling and Python with pandas are relevant, and Azure Data Factory provides related data-platform experience. The CV does not show the project's specific streaming and AWS tools.\n"
+    },
+    {
+      "email": "harry.patel@example.net",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "The candidate is a data platform engineer with six years of experience. At a shipping company, they have worked on Kafka Connect and Flink jobs for vessel positions and self-service dbt for analysts. Their skills include Python, Kafka, AWS, Terraform, SQL and dbt.",
+      "years_experience": 6,
+      "skills": [
+        "Python",
+        "Apache Kafka",
+        "AWS",
+        "Terraform",
+        "SQL",
+        "dbt",
+        "Docker",
+        "Apache Flink",
+        "Kafka Connect"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate lists all the required skills and has relevant shipping data platform experience, including Kafka Connect, Flink and dbt.",
+      "missing": "Batch-output experience is not explicitly described, and availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the required mobile development, accessibility or API skills.\nLoyalty web shop: none. The CV does not show the required web development, payment or design skills.\nHospital rota planner: weak. SQL is relevant, but the CV does not show SQL Server, the requested Microsoft stack or scheduling algorithms.\nFreight data platform: strong. The CV lists all six requested skills and shows Kafka and dbt experience on a shipping data platform.\n"
+    },
+    {
+      "email": "grace.thompson@example.com",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "The candidate is a senior data engineer with 7 years of experience. They built a real-time shipment tracking pipeline using Kafka and AWS Lambda, and developed a dbt project with 300 models and CI checks. Their skills also include Python, Terraform, Spark and Snowflake.",
+      "years_experience": 7,
+      "skills": [
+        "Python",
+        "Apache Kafka",
+        "AWS",
+        "dbt",
+        "Terraform",
+        "Spark",
+        "Snowflake",
+        "Data pipelines",
+        "CI"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has built a real-time freight tracking pipeline and a substantial dbt project. Their listed skills match five of the six requested technologies.",
+      "missing": "SQL is not explicitly listed. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: none. The CV shows no mobile development, accessibility or REST API experience.\nLoyalty web shop: none. The CV does not show the requested web development, payment or design skills.\nHospital rota planner: weak. AWS experience provides some general cloud knowledge, but the CV does not show Azure or the requested application and scheduling skills.\nFreight data platform: strong. The candidate has shipment tracking pipeline experience with Kafka and AWS, plus dbt, Terraform and Python skills.\n"
+    },
+    {
+      "email": "jasper.van.dijk@example.org",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Freight data platform",
+      "summary": "Data engineer with about 9 years of experience in logistics. They have led work on streaming container events and building data models for planners. Their strongest skills include Python, Kafka, AWS, dbt, Terraform and SQL.",
+      "years_experience": 9,
+      "skills": [
+        "Python",
+        "Apache Kafka",
+        "AWS",
+        "dbt",
+        "Terraform",
+        "SQL",
+        "Airflow",
+        "ETL",
+        "Data modeling",
+        "Data testing"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has direct logistics data platform experience using the project's full listed stack. Availability around the start date is not stated.",
+      "missing": "",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the required mobile development, accessibility or REST API skills.\nLoyalty web shop: none. The CV does not show the required web development, payments or design skills.\nHospital rota planner: weak. SQL experience is relevant, but the CV does not show SQL Server, the .NET stack, Azure or scheduling algorithms.\nFreight data platform: strong. The candidate has all six listed skills and experience streaming container events and building data models for planners.\n"
+    },
+    {
+      "email": "ruben.smit@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "The candidate is a Java developer with six years of stated experience. They have worked on vehicle routing and staff planning using OptaPlanner. Their other skills include Spring Boot, PostgreSQL and Kubernetes.",
+      "years_experience": 6,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "OptaPlanner",
+        "PostgreSQL",
+        "SQL",
+        "Kubernetes",
+        "Scheduling algorithms",
+        "Vehicle routing"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has direct staff planning and scheduling experience with OptaPlanner, plus related database experience. Availability around the project start date is not stated.",
+      "missing": "The CV does not show C#, .NET, Azure, SQL Server or Blazor.",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the requested mobile, accessibility or REST API skills.\nLoyalty web shop: weak. Spring Boot service development offers some related backend experience, but the requested web shop technologies are not shown.\nHospital rota planner: possible. Staff planning and OptaPlanner experience are relevant to scheduling, and PostgreSQL provides related database experience. The requested application stack is not shown.\nFreight data platform: weak. PostgreSQL experience is relevant to SQL, but the CV does not show the requested data platform technologies.\n"
+    },
+    {
+      "email": "olivia.hughes@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "The candidate has three years of experience as a junior .NET developer. Their work includes bug fixes and small features in an ASP.NET Core API. Their listed skills include C#, .NET, SQL, Git and foundational Azure knowledge.",
+      "years_experience": 3,
+      "skills": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "SQL",
+        "Azure",
+        "Git"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The hospital rota planner matches the candidate's C# and .NET experience and SQL skills. An Azure fundamentals certification provides some relevant cloud knowledge.",
+      "missing": "The CV does not show practical Azure or SQL Server experience, Blazor, scheduling algorithms or availability for the project start.",
+      "other_fits": "Mobile banking onboarding: weak. API development offers limited overlap, but the CV does not show the required mobile, TypeScript or accessibility skills.\nLoyalty web shop: weak. The candidate has backend development experience, but none of the project's listed technologies are shown.\nHospital rota planner: possible. The candidate has C# and .NET project experience, SQL skills and an Azure fundamentals certification. The CV does not show Blazor or scheduling experience.\nFreight data platform: weak. SQL and foundational cloud knowledge offer some overlap, but the CV does not show the project's data engineering technologies.\n"
+    },
+    {
+      "email": "marcus.bell@example.net",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "Software engineer with nine years of experience, focused on scheduling. They worked on a scheduling engine for 300 clinics using constraint programming in C#. Their strongest skills include .NET, Azure, SQL Server tuning and constraint solving.",
+      "years_experience": 9,
+      "skills": [
+        "C#",
+        ".NET",
+        "Azure",
+        "SQL Server",
+        "Constraint solving",
+        "Scheduling algorithms",
+        "React",
+        "Azure Service Bus"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has built a healthcare scheduling engine using constraint programming and has experience with C#, Azure and SQL Server. Their listed .NET skills also match the project.",
+      "missing": "The CV does not show Blazor experience or state availability around the project start date.",
+      "other_fits": "Mobile banking onboarding: weak. React is related to React Native, but the CV does not show mobile development, accessibility or API experience.\nLoyalty web shop: weak. React is related to Next.js, but the CV does not show the project's other listed technologies or e-commerce experience.\nHospital rota planner: strong. The candidate has scheduling engine experience in a healthcare setting and lists C#, .NET, Azure and SQL Server.\nFreight data platform: weak. SQL Server and Azure experience provide limited overlap, but the CV does not show the main data platform technologies.\n"
+    },
+    {
+      "email": "femke.jansen@example.org",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "The candidate reports about seven years of experience as a full-stack .NET developer. They built a hospital operating-room planning tool and previously developed internal tools. Their strongest skills include C#, .NET, Blazor, Azure and SQL Server.",
+      "years_experience": 7,
+      "skills": [
+        "C#",
+        ".NET",
+        "Blazor",
+        "Azure Functions",
+        "SQL Server",
+        "Azure SQL",
+        "Azure DevOps",
+        "Azure AD",
+        "WPF"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has used Blazor and Azure SQL on a hospital planning tool and has experience with the project's core .NET stack.",
+      "missing": "The CV does not explicitly show scheduling algorithm experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: none. The CV does not show the required mobile, accessibility or API skills.\nLoyalty web shop: weak. The candidate has full-stack web experience, but none of the listed technologies or payment skills are shown.\nHospital rota planner: strong. The candidate has C#, .NET, Blazor, Azure and SQL experience, including a hospital planning tool.\nFreight data platform: weak. SQL experience overlaps, but the CV does not show the project's data platform, streaming or AWS technologies.\n"
+    },
+    {
+      "email": "thomas.wright@example.com",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Hospital rota planner",
+      "summary": "Senior .NET developer with 12 years of experience, including work in health care. Built a care-home shift planner with scheduling rules, a Blazor interface and an Azure migration. Strongest skills include C#, .NET, Azure, SQL Server and scheduling optimisation.",
+      "years_experience": 12,
+      "skills": [
+        "C#",
+        ".NET 8",
+        "Azure",
+        "SQL Server",
+        "Azure SQL",
+        "Blazor",
+        "Entity Framework",
+        "OR-Tools",
+        "Scheduling algorithms",
+        "ASP.NET MVC",
+        "Rules engines"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has built a health care shift planner and used the project's main technologies. The planner included rules for rest hours and staff skills.",
+      "missing": "The CV does not show experience implementing labour agreement rules, shift swaps or manager approvals. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: weak. Built a mobile view for staff, but the CV does not show the requested mobile technologies, accessibility or API skills.\nLoyalty web shop: weak. Has web application experience, but the CV does not show the requested web stack, payments or design tools.\nHospital rota planner: strong. Built a care-home shift planner and has experience with C#, .NET, Azure, SQL Server, Blazor and scheduling optimisation.\nFreight data platform: weak. Has SQL and cloud experience, but the CV does not show the requested data-platform technologies.\n"
+    },
+    {
+      "email": "aisha.rahman@example.net",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "Android developer with five years of experience. Has worked on a native banking app serving 300,000 users, including TalkBack and large-font support across all screens. Skills include Kotlin, Jetpack Compose, Java, Android accessibility and REST APIs.",
+      "years_experience": 5,
+      "skills": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Accessibility",
+        "REST APIs",
+        "Java"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "The candidate has worked on a native Android banking app and has experience with accessibility and REST APIs.",
+      "missing": "The CV does not show React Native, TypeScript, iOS, explicit WCAG 2.2 AA or ID scanning experience. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: possible. Native Android banking experience, accessibility work and REST APIs overlap with the project, but the CV does not show React Native, TypeScript or iOS experience.\nLoyalty web shop: none. The CV does not show experience with the listed web development, payment or design skills.\nHospital rota planner: none. The CV does not show the listed .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the listed data engineering, cloud or SQL skills.\n"
+    },
+    {
+      "email": "daan.mulder@example.com",
+      "status": "summarised",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "Front-end developer with four years of experience building React web apps. Started a React Native companion app as an internal pilot and has also used React Native in side projects. Strongest listed skills include React, TypeScript, CSS and Storybook.",
+      "years_experience": 4,
+      "skills": [
+        "React",
+        "TypeScript",
+        "React Native",
+        "CSS",
+        "Storybook"
+      ],
+      "best_fit": "possible",
+      "fit_reasons": "TypeScript and React Native experience, including an internal mobile app pilot, provide relevant overlap. Availability around the project start is not stated.",
+      "missing": "Native iOS and Android modules, WCAG accessibility, and REST API experience are not shown.",
+      "other_fits": "Mobile banking onboarding: possible. Has TypeScript and React Native experience, including an internal app pilot, but several mobile and accessibility requirements are not shown.\nLoyalty web shop: possible. Has TypeScript and React web experience, but the CV does not show Next.js or the other listed tools.\nHospital rota planner: none. The CV does not show the listed .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the listed data engineering technologies.\n"
+    },
+    {
+      "email": "emily.carter@example.org",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "Lead mobile developer with about 10 years of experience building hybrid and native apps. Leads development of a React Native credit union app, including accessibility, secure storage and biometrics. Strongest skills include React Native, TypeScript, native mobile development and WCAG accessibility.",
+      "years_experience": 10,
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Swift",
+        "Objective-C",
+        "Android",
+        "WCAG accessibility",
+        "CI/CD",
+        "App Store releases",
+        "Biometrics",
+        "Secure storage"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has substantial React Native and native mobile experience, plus accessibility and security work on a credit union app. These skills align closely with the mobile banking project.",
+      "missing": "The CV does not explicitly show REST APIs, identity scanning or WCAG 2.2 specifically. Availability around the project start is not stated.",
+      "other_fits": "Mobile banking onboarding: strong. Has React Native, TypeScript, native mobile and WCAG experience, including work on a credit union app with secure storage and biometrics. REST APIs and identity scanning are not mentioned.\nLoyalty web shop: weak. TypeScript overlaps, but the CV does not show the web shop's other required technologies or payment experience.\nHospital rota planner: none. The CV does not show the required .NET, Azure, SQL Server, Blazor or scheduling skills.\nFreight data platform: none. The CV does not show the required data platform technologies.\n"
+    },
+    {
+      "email": "liam.oconnor@example.net",
+      "status": "interview_proposed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "Mobile engineer with six years of experience, including work in fintech and retail. Rebuilt a bank's account-opening journey using React Native and integrated identity verification and open banking. Strongest skills include React Native, TypeScript, Swift, accessibility testing and REST APIs.",
+      "years_experience": 6,
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Swift",
+        "Kotlin",
+        "iOS",
+        "Accessibility",
+        "REST APIs",
+        "Firebase"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has built a closely matching mobile banking onboarding journey using React Native, identity verification and open banking. Accessibility testing and native iOS development also align with the project.",
+      "missing": "The CV does not explicitly show WCAG 2.2 AA compliance or Android native module development. Availability around the start date is not stated.",
+      "other_fits": "Mobile banking onboarding: strong. Has direct experience building a React Native bank onboarding journey with identity verification, open banking and accessibility testing, plus native iOS experience.\nLoyalty web shop: weak. TypeScript and retail app experience provide limited overlap, but the CV does not show the requested web development or payment tools.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the requested data engineering, cloud infrastructure or SQL skills.\n"
+    },
+    {
+      "email": "sanne.de.graaf@example.com",
+      "status": "interview_confirmed",
+      "hr_decision": "open",
+      "received_days_ago": 5,
+      "best_project": "Mobile banking onboarding",
+      "summary": "The candidate is a senior mobile developer with 8 years of experience. They have led React Native development for an insurance app and built payment and card management screens. Their strongest skills include TypeScript, native iOS and Android development, and mobile accessibility.",
+      "years_experience": 8,
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "iOS",
+        "Swift",
+        "Android",
+        "Kotlin",
+        "WCAG 2.2",
+        "Jest",
+        "Detox",
+        "GraphQL",
+        "Open banking APIs"
+      ],
+      "best_fit": "strong",
+      "fit_reasons": "The candidate has direct project experience with React Native, native identity scanning, WCAG 2.2 AA and open banking APIs. Their payment and card management work is also relevant to mobile banking.",
+      "missing": "REST APIs are not explicitly mentioned. Availability around the project start date is not stated.",
+      "other_fits": "Mobile banking onboarding: strong. Has React Native and TypeScript experience, built native identity-scanning modules for iOS and Android, and delivered WCAG 2.2 AA accessibility. Also worked with open banking APIs.\nLoyalty web shop: weak. TypeScript and payment-screen experience overlap, but the CV does not show the requested web stack or Stripe.\nHospital rota planner: none. The CV does not show the requested .NET, Azure, database or scheduling skills.\nFreight data platform: none. The CV does not show the requested data engineering, cloud or infrastructure skills.\n"
+    }
+  ],
+  "interviews": [
+    {
+      "email": "ava.mitchell@example.com",
+      "project": "Hospital rota planner",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "sophia.martinez@example.net",
+      "project": "Loyalty web shop",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "jack.robinson@example.com",
+      "project": "Loyalty web shop",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "lotte.kuipers@example.net",
+      "project": "Loyalty web shop",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "harry.patel@example.net",
+      "project": "Freight data platform",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "grace.thompson@example.com",
+      "project": "Freight data platform",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "jasper.van.dijk@example.org",
+      "project": "Freight data platform",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "marcus.bell@example.net",
+      "project": "Hospital rota planner",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "femke.jansen@example.org",
+      "project": "Hospital rota planner",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "thomas.wright@example.com",
+      "project": "Hospital rota planner",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "emily.carter@example.org",
+      "project": "Mobile banking onboarding",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "liam.oconnor@example.net",
+      "project": "Mobile banking onboarding",
+      "status": "proposed",
+      "starts_in_days": -3,
+      "reminder_sent": false
+    },
+    {
+      "email": "sanne.de.graaf@example.com",
+      "project": "Mobile banking onboarding",
+      "status": "confirmed",
+      "starts_in_days": -3,
+      "reminder_sent": true
+    }
+  ]
+}

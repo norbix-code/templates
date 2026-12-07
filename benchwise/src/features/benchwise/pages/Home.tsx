@@ -23,5 +23,5 @@ export function Home({ section = 'home' }: { section?: Section }) {
   if (section === 'interviews') return <InterviewsPage who={who} />;
   if (section === 'projects' || who.role === 'lead')
     return <ProjectsPage who={who} />;
-  return <CandidatesPage firstName={who.firstName} />;
+  return <CandidatesPage firstName={who.firstName} canDecide={who.canDecide} />;
 }

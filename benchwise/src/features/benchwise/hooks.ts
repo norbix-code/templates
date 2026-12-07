@@ -6,12 +6,11 @@ import { useMemo } from 'react';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useAppSelector } from '@/app/hooks';
 import { selectUserId } from '@/features/auth/slice';
+import { useFindCollectionQuery, useGetUserQuery } from '@/services/norbix';
 import {
-  useFindCollectionQuery,
-  useGetUserQuery,
-  useGetUsersQuery,
-} from '@/services/norbix';
-import { useGetBenchwiseConfigQuery } from '@/services/portalApi';
+  useGetBenchwiseConfigQuery,
+  useGetPeopleQuery,
+} from '@/services/portalApi';
 import { byFitThenNewest, isOnItsWay } from './text';
 import {
   COLLECTIONS,
@@ -34,6 +33,10 @@ export interface Who {
   userId: string;
   role: 'hr' | 'lead' | 'other';
   firstName: string;
+  /** The live demo's shared logins: Hannah's pages, with what each may do. */
+  demo?: 'viewer' | 'manager';
+  /** May set Hannah's decision and note (false for the demo viewer). */
+  canDecide: boolean;
 }
 
 /** Who is signed in: Hannah (role HR), a project lead, or someone else. null while loading. */
@@ -46,15 +49,27 @@ export function useWho(): Who | null {
   const roles = (user.data.user?.roles ?? []) as string[];
   const has = (name: string, id: string | null) =>
     roles.includes(name) || (!!id && roles.includes(id));
-  const role = has('HR', config.data.hrRoleId)
-    ? 'hr'
-    : has('Project lead', config.data.leadRoleId)
-      ? 'lead'
-      : 'other';
+  const demo = config.data.demo;
+  const demoRole = has('demo-manager', demo?.managerRoleId ?? null)
+    ? 'manager'
+    : has('demo-viewer', demo?.viewerRoleId ?? null)
+      ? 'viewer'
+      : undefined;
+  // The demo logins see Hannah's pages; Norbix decides what they may change.
+  const role =
+    demoRole || has('HR', config.data.hrRoleId)
+      ? 'hr'
+      : has('Project lead', config.data.leadRoleId)
+        ? 'lead'
+        : 'other';
   return {
     userId,
     role,
-    firstName: info?.firstName || info?.displayName?.split(' ')[0] || 'there',
+    demo: demoRole,
+    canDecide: demoRole !== 'viewer',
+    firstName: demoRole
+      ? 'there'
+      : info?.firstName || info?.displayName?.split(' ')[0] || 'there',
   };
 }
 
@@ -106,26 +121,14 @@ export function useInterviews(skip = false) {
   return { ...query, interviews };
 }
 
-/** The project leads' names by user id (for "Lead: Joost Bakker"). */
+/** The project leads' names by user id (for "Lead: Joost Bakker"), from app/api/people. */
 export function useLeadNames(): Record<string, string> {
-  const users = useGetUsersQuery({ pageSize: 100 });
-  return useMemo(() => {
-    const out: Record<string, string> = {};
-    const list = ((users.data as { list?: { items?: unknown[] } } | undefined)
-      ?.list?.items ?? []) as Array<{
-      id?: string;
-      generalInfo?: {
-        displayName?: string;
-        firstName?: string;
-        lastName?: string;
-      };
-    }>;
-    for (const u of list) {
-      const g = u.generalInfo;
-      const name =
-        g?.displayName || [g?.firstName, g?.lastName].filter(Boolean).join(' ');
-      if (u.id && name) out[u.id] = name;
-    }
-    return out;
-  }, [users.data]);
+  const people = useGetPeopleQuery();
+  return useMemo(
+    () =>
+      Object.fromEntries(
+        (people.data?.people ?? []).map((p) => [p.id, p.name]),
+      ),
+    [people.data],
+  );
 }

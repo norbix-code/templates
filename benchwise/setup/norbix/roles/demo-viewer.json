@@ -1,0 +1,32 @@
+{
+  "role": "demo-viewer",
+  "policy": "benchwise-demo-viewer",
+  "demo": true,
+  "description": "Live demo, Look around: reads Hannah's data, changes nothing",
+  "note": "Live demo, \"Look around\": reads the projects, candidates, applications (with the AI summaries) and interviews, and opens the CVs. Changes nothing, sends nothing, cannot read users, roles or settings, has no AI access of its own. Made without the default role (no \"Authenticated\"): it may read its own profile, not change it.",
+  "permissions": [
+    {
+      "sid": "ReadBenchwise",
+      "effect": "Allow",
+      "actions": ["database:read"],
+      "resources": [
+        "*:*:database:collection:projects",
+        "*:*:database:collection:candidates",
+        "*:*:database:collection:applications",
+        "*:*:database:collection:interviews"
+      ]
+    },
+    {
+      "sid": "ReadCvs",
+      "effect": "Allow",
+      "actions": ["files:read"],
+      "resources": ["*:*:files:*:*"]
+    },
+    {
+      "sid": "ReadOwnProfile",
+      "effect": "Allow",
+      "actions": ["membership:readOwn"],
+      "resources": ["*:*:membership:*:*"]
+    }
+  ]
+}

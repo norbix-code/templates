@@ -7,6 +7,7 @@ import { Alert, Button, TextField } from '@/components/ui';
 import { WordMark } from '@/components/WordMark';
 import { COMPANY_NAME } from '@/config/app';
 import {
+  type DemoSample,
   useGetCareerProjectsQuery,
   useSendApplicationMutation,
 } from '@/services/portalApi';
@@ -101,7 +102,9 @@ export function CareersPage() {
         </section>
 
         <section className="rounded-token-lg border border-border-token bg-surface p-5 shadow-xs">
-          {sent ? (
+          {projects.data?.samples ? (
+            <DemoCareersForm samples={projects.data.samples} />
+          ) : sent ? (
             <div className="space-y-3" data-testid="careers-sent">
               <h2 className="text-xl font-semibold text-fg">
                 Thank you, {form.name.split(' ')[0]}
@@ -239,6 +242,100 @@ export function CareersPage() {
         Made with <WordMark /> on Norbix · an example project: every person and
         company here is made up
       </footer>
+    </div>
+  );
+}
+
+/**
+ * The live demo's form (DEMO_MODE): the visitor picks one of the made-up
+ * sample candidates and sends that CV. No file of their own, so no real
+ * person's CV reaches the shared demo; the server counts the AI steps.
+ */
+function DemoCareersForm({ samples }: { samples: DemoSample[] }) {
+  const [send, sending] = useSendApplicationMutation();
+  const [picked, setPicked] = useState(0);
+  const [sent, setSent] = useState<DemoSample | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  const submit = async () => {
+    const body = new FormData();
+    body.set('sample', String(picked));
+    setProblem(null);
+    try {
+      await send(body).unwrap();
+      setSent(samples[picked] ?? null);
+    } catch (err) {
+      const msg = (err as { data?: { error?: string } }).data?.error;
+      setProblem(msg ?? 'The CV could not be sent. Please try again.');
+    }
+  };
+
+  if (sent) {
+    return (
+      <div className="space-y-3" data-testid="careers-sent">
+        <h2 className="text-xl font-semibold text-fg">
+          {sent.name}&apos;s CV is on its way
+        </h2>
+        <p className="text-sm text-fg-muted">
+          The workflow thanks the candidate (the email stays in the demo&apos;s
+          sandbox), then an AI step reads the CV against the upcoming projects.
+          Choose <strong>Look around</strong> on the sign-in page to see the
+          summary under Candidates within a minute.
+        </p>
+        <Button variant="secondary" onClick={() => setSent(null)}>
+          Send another sample CV
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3" data-testid="demo-careers">
+      <h2 className="text-lg font-semibold text-fg">Send a sample CV</h2>
+      <Alert kind="info">
+        Live demo: pick one of these made-up candidates. In a real Benchwise the
+        candidate fills in this form and adds their own CV.
+      </Alert>
+      <div className="space-y-2">
+        {samples.map((s, i) => (
+          <label
+            key={s.file}
+            className={`flex cursor-pointer items-start gap-3 rounded-token border px-3 py-2 ${picked === i ? 'border-brand bg-brand/5' : 'border-border-token'}`}
+          >
+            <input
+              type="radio"
+              name="sample"
+              className="mt-1"
+              checked={picked === i}
+              onChange={() => setPicked(i)}
+            />
+            <span>
+              <span className="block text-sm font-medium text-fg">
+                {s.name}
+              </span>
+              <span className="block text-xs text-fg-muted">
+                {s.headline} · {s.city}, {s.country} ·{' '}
+                <a
+                  href={`/demo-cvs/${s.file}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand hover:underline"
+                >
+                  the CV
+                </a>
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <p className="text-xs text-fg-muted">
+        A computer reads the CV and writes a short summary. A person makes every
+        decision; nobody is turned down by a computer.
+      </p>
+      {problem && <Alert kind="error">{problem}</Alert>}
+      <Button block onClick={() => void submit()} disabled={sending.isLoading}>
+        {sending.isLoading ? 'Sending…' : 'Send this CV'}
+      </Button>
     </div>
   );
 }

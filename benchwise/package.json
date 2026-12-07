@@ -22,7 +22,9 @@
     "reset": "node setup/reset.mjs",
     "setup": "node setup/apply.mjs",
     "seed": "node setup/seed.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "test:demo-access": "node scripts/check-demo-access.mjs",
+    "demo:snapshot": "node setup/demo-snapshot.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

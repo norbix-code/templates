@@ -17,7 +17,14 @@ import { useApplications, useInterviews, useProjects } from '../hooks';
 import { formatDate } from '../text';
 import type { Application } from '../types';
 
-export function CandidatesPage({ firstName }: { firstName: string }) {
+export function CandidatesPage({
+  firstName,
+  canDecide = true,
+}: {
+  firstName: string;
+  /** False for the live demo's viewer: Norbix refuses the write anyway. */
+  canDecide?: boolean;
+}) {
   const { applications, isLoading, isError } = useApplications();
   const { projects } = useProjects();
   const { interviews } = useInterviews();
@@ -151,8 +158,11 @@ export function CandidatesPage({ firstName }: { firstName: string }) {
                         a.best_project ? byId.get(a.best_project) : undefined
                       }
                       onOpenCv={() => void openCv(a)}
-                      onDecide={(d, note) =>
-                        void setDecision({ id: a._id, decision: d, note })
+                      onDecide={
+                        canDecide
+                          ? (d, note) =>
+                              void setDecision({ id: a._id, decision: d, note })
+                          : undefined
                       }
                       deciding={decision.isLoading}
                     />
@@ -171,8 +181,11 @@ export function CandidatesPage({ firstName }: { firstName: string }) {
                     open.best_project ? byId.get(open.best_project) : undefined
                   }
                   onOpenCv={() => void openCv(open)}
-                  onDecide={(d, note) =>
-                    void setDecision({ id: open._id, decision: d, note })
+                  onDecide={
+                    canDecide
+                      ? (d, note) =>
+                          void setDecision({ id: open._id, decision: d, note })
+                      : undefined
                   }
                   deciding={decision.isLoading}
                 />

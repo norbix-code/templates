@@ -9,7 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from people import C, PROJECTS  # noqa: E402
+from people import C, PROJECTS, SAMPLES  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "cvs")
@@ -91,4 +91,20 @@ for i, c in enumerate(C):
                                "country": c["country"], "note": c["note"], "file": name, "aim": c["aim"]})
     print("cv", name)
 json.dump(seed, open(os.path.join(ROOT, "seed.json"), "w"), indent=2, ensure_ascii=False)
+
+# The live demo's sample candidates, served with the app (public/demo-cvs).
+DEMO = os.path.join(os.path.dirname(ROOT), "public", "demo-cvs")
+os.makedirs(DEMO, exist_ok=True)
+samples = []
+for i, c in enumerate(SAMPLES):
+    name = c["name"].lower().replace(" ", "-") + "-cv.pdf"
+    src = os.path.join(TMP, f"s{i:02d}.html")
+    open(src, "w").write(cv_html(c, 40 + i))
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={TMP}/.chrome",
+                    f"--print-to-pdf={os.path.join(DEMO, name)}", "file://" + src],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    samples.append({"name": c["name"], "email": c["email"], "city": c["city"], "country": c["country"],
+                    "headline": c["headline"], "file": name})
+    print("sample", name)
+json.dump(samples, open(os.path.join(DEMO, "samples.json"), "w"), indent=2, ensure_ascii=False)
 print("seed.json:", len(seed["candidates"]), "candidates,", len(PROJECTS), "projects")

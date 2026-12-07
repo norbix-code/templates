@@ -8,13 +8,18 @@
 //                                      An AI tool runs this only after the user said yes.
 //   npm run seed -- --cvs [--only 5] [--skip 1]   ALSO sends the 30 demo CVs through the careers form of the running
 //                                      app (`npm run dev` first). One AI model call and one email per CV.
+//   npm run seed -- --demo-users       ALSO the live demo's two shared logins (demo-viewer,
+//                                      demo-manager) and a key for the "Demo reset" service user.
+//                                      Random emails and passwords, written only to
+//                                      demo-deploy.env.local (git-ignored) with the other values
+//                                      the hosted demo needs. Run `npm run setup` first.
 //   add --dry-run to see what would happen
 //
 // Everyone and everything in the demo data is made up (demo-files/_source/people.py).
 
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { itemsOf, nbx, settings } from './lib/norbix.mjs';
+import { itemsOf, nbx, saveEnv, settings } from './lib/norbix.mjs';
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
@@ -198,8 +203,115 @@ export async function sendCvs(only = seed.candidates.length, skip = 0) {
   }
 }
 
+/**
+ * The live demo's shared logins. Made without the default role ("Authenticated"
+ * would let a visitor upload files and change the shared profile). The emails
+ * are random, so nobody can lock the shared login by typing wrong passwords on
+ * purpose (Norbix locks a login after 5). Nothing is printed.
+ */
+export function ensureDemoUsers() {
+  const DEPLOY = 'demo-deploy.env.local';
+  const have = existsSync(DEPLOY)
+    ? Object.fromEntries(
+        readFileSync(DEPLOY, 'utf8')
+          .split('\n')
+          .filter((l) => l.includes('=') && !l.startsWith('#'))
+          .map((l) => [
+            l.slice(0, l.indexOf('=')),
+            l.slice(l.indexOf('=') + 1),
+          ]),
+      )
+    : {};
+  const logins = itemsOf(nbx('users', 'list'));
+  const exists = (email) =>
+    !!email &&
+    logins.some(
+      (l) => (l.generalInfo?.primaryEmail ?? '').toLowerCase() === email,
+    );
+  const values = {};
+  for (const [key, role] of [
+    ['DEMO_VIEWER', 'demo-viewer'],
+    ['DEMO_MANAGER', 'demo-manager'],
+  ]) {
+    if (exists(have[`${key}_EMAIL`])) {
+      console.log(`demo login ${role}: exists`);
+      continue;
+    }
+    const email = `${role}-${randomBytes(5).toString('hex')}@example.com`;
+    const password = `Demo-${randomBytes(9).toString('base64url')}`;
+    step(`create the demo login ${role} (no default role)`, () =>
+      nbx(
+        'users',
+        'register',
+        '--email',
+        email,
+        '--name',
+        role === 'demo-viewer' ? 'Demo viewer' : 'Demo manager',
+        '--role',
+        role,
+        '--skip-default-role',
+        { NORBIX_USER_PASSWORD: password },
+      ),
+    );
+    values[`${key}_EMAIL`] = email;
+    values[`${key}_PASSWORD`] = password;
+  }
+  if (!have.DEMO_RESET_API_KEY) {
+    const reset = logins.find(
+      (l) =>
+        l.type === 'Service' && l.generalInfo?.displayName === 'Demo reset',
+    );
+    if (!reset)
+      throw new Error('No "Demo reset" service user: run npm run setup first.');
+    step('issue a key for the "Demo reset" service user (90 days)', () => {
+      const res = nbx(
+        'users',
+        'api-keys',
+        'issue',
+        reset.id,
+        '--name',
+        'Live demo nightly reset',
+        '--expires-in-days',
+        '90',
+      );
+      values.DEMO_RESET_API_KEY =
+        res.apiKey ?? res.key ?? res.item?.apiKey ?? res.item?.key;
+    });
+  }
+  // what the hosted demo's server needs, from .env.local (ids, the app key)
+  for (const key of [
+    'PROJECT_ID',
+    'NORBIX_REGION',
+    'API_KEY',
+    'FILES_INTEGRATION_ID',
+    'TRIAGE_WORKFLOW_ID',
+    'HR_ROLE_ID',
+    'LEAD_ROLE_ID',
+    'DEMO_VIEWER_ROLE_ID',
+    'DEMO_MANAGER_ROLE_ID',
+  ]) {
+    if (settings[key] && !have[key]) values[key] = settings[key];
+  }
+  values.APP_URL = 'https://benchwise.norbix.io';
+  values.DEMO_ALLOW_SIGN_UP = 'false';
+  step(
+    `write ${Object.keys(values).length} value(s) to ${DEPLOY} (git-ignored, not printed)`,
+    () => {
+      if (!existsSync(DEPLOY)) {
+        writeFileSync(
+          DEPLOY,
+          '# Benchwise live demo: the server secret. Git-ignored; never print it.\n',
+          { mode: 0o600 },
+        );
+      }
+      saveEnv(values, DEPLOY);
+    },
+  );
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (args.includes('--with-users')) ensureUsers();
+  if (args.includes('--demo-users')) ensureDemoUsers();
   seedProjects();
   if (args.includes('--cvs')) {
     const at = args.indexOf('--only');
