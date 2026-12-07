@@ -2,7 +2,19 @@
 // first. Each paid ticket is also sent to the volunteers' chat by a Norbix
 // webhook; the link opens that test endpoint.
 
-import { Card, PageHeader, Spinner } from '@/components/ui';
+import { useState } from 'react';
+import {
+  Alert,
+  Button,
+  Card,
+  PageHeader,
+  Spinner,
+  TextField,
+} from '@/components/ui';
+import { useBuyTicketMutation } from '../api/conferenceApi';
+import { DemoPaymentNote } from '../components/DemoPaymentNote';
+import { TICKET_KIND, TICKET_PRICE_EUR } from '../event';
+import { useWho } from '../hooks/useWho';
 import { TicketChip } from '../components/Chip';
 import { EVENT } from '../event';
 import { useStagecallConfig, useTickets } from '../hooks/useConference';
@@ -17,6 +29,7 @@ const euro = (n: number) =>
 export function TicketsPage() {
   const tickets = useTickets(5_000);
   const config = useStagecallConfig();
+  const who = useWho();
   if (tickets.loading) return <Spinner label="Loading the tickets…" />;
 
   const paid = tickets.items.filter((t) => t.status === 'paid');
@@ -30,6 +43,9 @@ export function TicketsPage() {
         title="Tickets"
         subtitle="Paid by card. Each sale goes to the volunteers' chat."
       />
+      {who?.can.sell && config?.payments === 'imitated' && (
+        <SellTicket userId={who.userId} />
+      )}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Stat label="Seats sold" value={`${paid.length} / ${EVENT.seats}`} />
         <Stat
@@ -105,6 +121,85 @@ function Stat({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div className="mt-1 text-2xl font-semibold text-fg">{value}</div>
+    </Card>
+  );
+}
+
+/**
+ * The live demo's desk sale (the demo manager): the imitated purchase, the
+ * same call an attendee's "Buy ticket" makes. The ticket is paid at once and
+ * the volunteers' chat hears about it.
+ */
+function SellTicket({ userId }: { userId: string }) {
+  const [buyTicket, { isLoading, error, data, reset }] = useBuyTicketMutation();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+
+  const sell = async () => {
+    reset();
+    await buyTicket({
+      userId,
+      attendee: { name, email, company },
+      kind: TICKET_KIND,
+      priceEur: TICKET_PRICE_EUR,
+      deskSale: true,
+      imitate: true,
+    }).unwrap();
+    setName('');
+    setEmail('');
+    setCompany('');
+  };
+
+  return (
+    <Card className="mb-6">
+      <h2 className="text-base font-semibold text-fg">
+        Sell a ticket · {TICKET_KIND} · €{TICKET_PRICE_EUR}
+      </h2>
+      <div className="mt-3 grid gap-3 md:grid-cols-3">
+        <TextField
+          label="Name on the badge"
+          name="sell-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <TextField
+          label="Email"
+          name="sell-email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <TextField
+          label="Company"
+          name="sell-company"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+        />
+      </div>
+      <div className="mt-4">
+        <Button
+          disabled={isLoading || !name.trim() || !email.includes('@')}
+          onClick={() => void sell()}
+        >
+          {isLoading ? 'One moment…' : 'Buy ticket'}
+        </Button>
+        <DemoPaymentNote />
+      </div>
+      {data?.paid && (
+        <div className="mt-3">
+          <Alert kind="success">
+            Paid. The volunteers&apos; chat hears about it in a moment.
+          </Alert>
+        </div>
+      )}
+      {error && (
+        <div className="mt-3">
+          <Alert kind="error">
+            The ticket could not be sold. Please try again.
+          </Alert>
+        </div>
+      )}
     </Card>
   );
 }

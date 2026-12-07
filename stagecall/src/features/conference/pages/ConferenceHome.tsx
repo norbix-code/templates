@@ -38,7 +38,13 @@ export function ConferenceHome({ section = 'home' }: { section?: Section }) {
     case 'talks':
       return <TalksPage />;
     case 'schedule':
-      return <SchedulePage role={who.role} userId={who.userId} />;
+      return (
+        <SchedulePage
+          role={who.role}
+          userId={who.userId}
+          canMove={who.can.move}
+        />
+      );
     case 'speakers':
       return <SpeakersPage />;
     case 'tickets':

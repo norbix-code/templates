@@ -12,7 +12,8 @@ import {
   TextField,
 } from '@/components/ui';
 import { ROUTES } from '@/routes';
-import { useReserveTicketMutation } from '../api/conferenceApi';
+import { useBuyTicketMutation } from '../api/conferenceApi';
+import { DemoPaymentNote } from '../components/DemoPaymentNote';
 import { TicketChip } from '../components/Chip';
 import { EVENT, TICKET_KIND, TICKET_PRICE_EUR } from '../event';
 import {
@@ -112,19 +113,21 @@ function PayButton({ ticketId, email }: { ticketId: string; email: string }) {
 
 function BuyTicket({ who, attendeeId }: { who: Who; attendeeId?: string }) {
   const config = useStagecallConfig();
-  const [reserve, { isLoading, error }] = useReserveTicketMutation();
+  const [buyTicket, { isLoading, error }] = useBuyTicketMutation();
+  const imitate = config?.payments === 'imitated';
   const [name, setName] = useState(who.fullName);
   const [email, setEmail] = useState(who.email);
   const [company, setCompany] = useState('');
 
   const buy = async () => {
-    const ticketId = await reserve({
+    const { ticketId, paid } = await buyTicket({
       userId: who.userId,
       attendee: { _id: attendeeId, name, email, company },
       kind: TICKET_KIND,
       priceEur: TICKET_PRICE_EUR,
+      imitate,
     }).unwrap();
-    if (config?.ticketPaymentLink) {
+    if (!paid && config?.ticketPaymentLink) {
       window.location.href = paymentUrl(
         config.ticketPaymentLink,
         ticketId,
@@ -176,10 +179,13 @@ function BuyTicket({ who, attendeeId }: { who: Who; attendeeId?: string }) {
         >
           {isLoading
             ? 'One moment…'
-            : config?.ticketPaymentLink
-              ? 'Buy and pay by card'
-              : 'Reserve a ticket'}
+            : imitate
+              ? 'Buy ticket'
+              : config?.ticketPaymentLink
+                ? 'Buy and pay by card'
+                : 'Reserve a ticket'}
         </Button>
+        {imitate && <DemoPaymentNote />}
       </div>
     </Card>
   );

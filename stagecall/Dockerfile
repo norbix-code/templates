@@ -22,7 +22,7 @@
 # names the missing variable.
 #
 #   docker build -t stagecall .
-#   docker run -p 3211:3211 --env-file .env stagecall
+#   docker run -p 3211:3000 --env-file .env stagecall
 # or: docker compose up
 
 ARG NODE_VERSION=22
@@ -51,7 +51,7 @@ RUN npm run build
 # ─────────────────────────────────────────────────────────────────
 FROM node:${NODE_VERSION}-alpine AS runtime
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3211 HOSTNAME=0.0.0.0
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 
 # Non-root.
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
@@ -62,8 +62,8 @@ COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=build --chown=nextjs:nodejs /app/public ./public
 
 USER nextjs
-EXPOSE 3211
+EXPOSE 3000
 CMD ["node", "server.js"]
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-    CMD wget -q -O /dev/null --spider http://127.0.0.1:3211/ || exit 1
+    CMD wget -q -O /dev/null --spider "http://127.0.0.1:${PORT}/api/health" || exit 1

@@ -16,6 +16,7 @@ import { useAppDispatch } from '@/app/hooks';
 import { APP_TAGLINE } from '@/config/app';
 import { WordMark } from './WordMark';
 import { useWho } from '@/features/conference/hooks/useWho';
+import { isDemoPage } from '@/features/auth/demoWaysIn';
 import { reset } from '@/features/auth/slice';
 import { useLogoutMutation } from '@/services/norbix';
 import { AiChatLauncher } from '@/features/aiChat/launcher';
@@ -153,11 +154,31 @@ export function AppLayout({
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
         <div className={`mx-auto ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
+          {isDemoPage() && who?.demo && <DemoStrip demo={who.demo} />}
           {children}
         </div>
       </main>
       {/* End-user AI chat: renders only when the project turned it on. */}
       <AiChatLauncher />
+    </div>
+  );
+}
+
+const DEMO_LABEL = {
+  viewer: 'You are looking around: view only.',
+  manager:
+    'You are the demo manager: review, move talks and sell tickets; nothing can be deleted, emails stay in the sandbox.',
+} as const;
+
+/** In the live demo: which demo login this is, and that data resets nightly. */
+function DemoStrip({ demo }: { demo: keyof typeof DEMO_LABEL }) {
+  return (
+    <div
+      className="mb-6 rounded-token bg-info-bg px-4 py-2 text-sm text-info-fg"
+      data-testid="demo-strip"
+    >
+      Live demo. {DEMO_LABEL[demo]} Shared data goes back to its starting state
+      every night.
     </div>
   );
 }

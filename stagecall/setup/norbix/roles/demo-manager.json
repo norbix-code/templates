@@ -1,0 +1,47 @@
+{
+  "role": "demo-manager",
+  "for": "demo login",
+  "demo": true,
+  "description": "Live demo, Try as manager: review, schedule, sell tickets; no delete, no users, no sending",
+  "note": "Live demo, \"Try as manager\": reads, adds and edits speakers, talks, rooms, slots, tickets and attendees (no delete); answers the review workflow's wait (Accept / Decline), so it may read and run workflows. Cannot upload files, cannot read or manage users, roles or settings, cannot start an email campaign: the emails the workflows send go through the project's sandbox integration. Made without the default role (no \"Authenticated\").",
+  "policy": {
+    "name": "Demo manager",
+    "description": "Live demo: read, add and edit the conference, answer reviews; no delete, no users, no sending",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "RunTheConference",
+          "effect": "Allow",
+          "actions": ["database:read", "database:create", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:speakers",
+            "{account}:{project}:database:collection:talks",
+            "{account}:{project}:database:collection:rooms",
+            "{account}:{project}:database:collection:slots",
+            "{account}:{project}:database:collection:tickets",
+            "{account}:{project}:database:collection:attendees"
+          ]
+        },
+        {
+          "sid": "ReadSlides",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "AnswerReviews",
+          "effect": "Allow",
+          "actions": ["code:read", "code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

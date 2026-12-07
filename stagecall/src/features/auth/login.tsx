@@ -10,6 +10,7 @@ import { requiredValidator } from '@/components/forms/validators';
 import { useLoginMutation } from '@/services/norbix';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { signedIn, selectIsAuthenticated } from './slice';
+import { DemoWaysIn, isDemoPage } from './demoWaysIn';
 import { PasskeySignInButton } from './passkeySignIn';
 import { isWebAuthnAvailable } from './webauthn';
 import { useGetLegalDocumentQuery } from '@/services/publicApi';
@@ -125,7 +126,13 @@ export function Login({ config }: { config: ProjectConfig }) {
   // Not disabled while starting: a page restored from the back-forward
   // cache must not come back with dead buttons. A second click makes a new
   // pair, and the last navigation wins with the last verifier.
+  // The live demo shows the social buttons as an example only (DEMO_MODE).
+  const [socialOff, setSocialOff] = useState(false);
   const startSocial = async (provider: string, startPath: string) => {
+    if (isDemoPage()) {
+      setSocialOff(true);
+      return;
+    }
     const codeChallenge = await beginPkce('signIn', provider);
     goTo(
       socialStartUrl(
@@ -142,6 +149,9 @@ export function Login({ config }: { config: ProjectConfig }) {
       <h2 className="mb-6 text-center text-xl font-semibold text-fg">
         Sign in
       </h2>
+
+      {/* The live demo's banner and three ways in (only with DEMO_MODE). */}
+      <DemoWaysIn />
 
       {sessionEnded && !isError && (
         <Alert kind="info">Your session has ended. Please sign in again.</Alert>
@@ -187,6 +197,11 @@ export function Login({ config }: { config: ProjectConfig }) {
           <div className="mb-4 text-center text-xs text-fg-muted">
             or continue with
           </div>
+          {socialOff && (
+            <div className="mb-3">
+              <Alert kind="info">Switched off in this demo.</Alert>
+            </div>
+          )}
           <div className="flex flex-col gap-2">
             {showPasskey && <PasskeySignInButton />}
             {social.map((b) => (
@@ -208,7 +223,8 @@ export function Login({ config }: { config: ProjectConfig }) {
         <Link to={ROUTES.PASSWORD_RESET} className="text-brand hover:underline">
           Forgot password?
         </Link>
-        {ALLOW_SIGN_UP && (
+        {/* In the live demo sign-up is one of the demo panel's ways in. */}
+        {ALLOW_SIGN_UP && !isDemoPage() && (
           <Link to={ROUTES.SIGN_UP} className="text-brand hover:underline">
             Create account
           </Link>

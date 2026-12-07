@@ -6,7 +6,7 @@ services:
     build: .
     image: stagecall
     ports:
-      - '3211:3211'
+      - '3211:3000'
     env_file:
       - path: .env
         required: false

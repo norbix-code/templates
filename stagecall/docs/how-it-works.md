@@ -93,3 +93,12 @@ the rooms, puts them in time order and emails the plan.
 | `app/api/stagecall-config/route.ts` | the ids and links from the env file the pages need (no secrets) |
 | `setup/` | the Norbix definition and the setup, seed and reset scripts |
 | `scripts/demo-run.mjs` | the whole story in a headless browser, with screenshots |
+
+## The live demo
+
+With `DEMO_MODE=true` (only the hosted demo at stagecall.norbix.io) the
+sign-in page offers two shared logins, `demo-viewer` and `demo-manager`, whose
+limits are Norbix policies; ticket purchases are imitated (paid at once, no
+provider); sign-up is off, in the app and in Norbix. Visitors do not get their
+own records yet: everything a demo login sees is shared, and the nightly
+`npm run reset -- --demo` replaces it. Details: [demo-mode.md](demo-mode.md).

@@ -21,7 +21,8 @@
     "test:e2e:stack": "playwright test -c tests/e2e/playwright.stack.config.ts",
     "reset": "node setup/reset.mjs",
     "setup": "node setup/apply.mjs",
-    "seed": "node setup/seed.mjs"
+    "seed": "node setup/seed.mjs",
+    "test:demo-access": "node scripts/check-demo-access.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

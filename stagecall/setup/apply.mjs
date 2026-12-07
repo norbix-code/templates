@@ -139,6 +139,22 @@ function brand() {
       norbix('project', 'set-colors', '--main', main, '--accent', accent),
     );
 
+  // More addresses the app runs at (e.g. the hosted demo): allowed origins.
+  const extra = (settings.EXTRA_ORIGINS ?? '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  if (extra.length) {
+    const live = JSON.stringify(norbix('project', 'cors'));
+    for (const origin of extra) {
+      if (live.includes(origin)) same(`allowed origin ${origin}`);
+      else
+        change(`allowed origin ${origin}`, () =>
+          norbix('project', 'cors', 'add', origin),
+        );
+    }
+  }
+
   if (contextOfProject().adminUrl === APP_URL) same(`app address ${APP_URL}`);
   else
     change(`app address (links in emails, allowed origin) ${APP_URL}`, () =>
@@ -445,7 +461,17 @@ const ROLES = [
   ['speaker', 'speakerRoleId'],
   ['attendee', 'attendeeRoleId'],
   ['automation', 'automationRoleId'],
+  // The live demo (stagecall.norbix.io): two shared logins and the nightly reset.
+  ['demo-viewer', 'demoViewerRoleId'],
+  ['demo-manager', 'demoManagerRoleId'],
+  ['demo-reset', 'demoResetRoleId'],
 ];
+
+/** Where each service user's id is kept (the role file's "identity"). */
+const IDENTITY_KEY = {
+  automation: 'automationUserId',
+  'demo-reset': 'demoResetUserId',
+};
 
 function roles() {
   const account = ids.accountId ?? contextOfProject().account;
@@ -530,12 +556,11 @@ function roles() {
       const identity = norbix('identities', 'list').identities?.find(
         (i) => i.name === def.identity,
       );
-      if (identity)
-        same(`execution identity "${def.identity}" (the workflows run as it)`);
+      if (identity) same(`service user "${def.identity}"`);
       keep(
-        'automationUserId',
+        IDENTITY_KEY[file],
         identity?.id ??
-          change(`execution identity "${def.identity}"`, () =>
+          change(`service user "${def.identity}"`, () =>
             firstId(
               norbix(
                 'identities',
@@ -555,7 +580,12 @@ function roles() {
 
 function signUp() {
   const live = norbix('membership', 'settings', 'authorization').result ?? {};
-  const want = project.signUp;
+  // PUBLIC_SIGN_UP=false (the hosted live demo): nobody signs up on their
+  // own, in Norbix itself, until visitors get their own scope.
+  const want =
+    settings.PUBLIC_SIGN_UP === 'false'
+      ? { ...project.signUp, inviteOnly: true, anyoneCanSignUp: false }
+      : project.signUp;
   const lower = (list) => (list ?? []).map((r) => r.toLowerCase()).sort();
   if (
     live.inviteOnly === want.inviteOnly &&
@@ -565,10 +595,14 @@ function signUp() {
     JSON.stringify(lower(live.allowedRegistrationRoles)) ===
       JSON.stringify(lower(want.registrationRoles))
   )
-    same('sign-up: anyone, as Attendee; Speaker allowed on invitations');
+    same(
+      want.anyoneCanSignUp
+        ? 'sign-up: anyone, as Attendee; Speaker allowed on invitations'
+        : 'sign-up: off (invitations only)',
+    );
   else
     change(
-      `sign-up: anyone, default roles ${want.defaultRoles.join(' + ')}; registration roles ${want.registrationRoles.join(' + ')}`,
+      `sign-up: ${want.anyoneCanSignUp ? 'anyone' : 'off (invitations only)'}, default roles ${want.defaultRoles.join(' + ')}; registration roles ${want.registrationRoles.join(' + ')}`,
       () =>
         norbix(
           'membership',
@@ -874,6 +908,8 @@ const envValues = {
   REVIEW_WORKFLOW_ID: ids.workflows?.proposalReview,
   ORGANISER_ROLE_ID: ids.organiserRoleId,
   SPEAKER_ROLE_ID: ids.speakerRoleId,
+  DEMO_VIEWER_ROLE_ID: ids.demoViewerRoleId,
+  DEMO_MANAGER_ROLE_ID: ids.demoManagerRoleId,
 };
 const envChanged = Object.entries(envValues).filter(
   ([k, v]) => v && settings[k] !== v,

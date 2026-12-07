@@ -31,6 +31,19 @@ export interface StagecallConfig {
   ticketPaymentLink: string | null;
   /** The test endpoint the ticket webhook goes to (shown as the volunteers' chat). */
   volunteerChatUrl: string | null;
+  /** The live demo's roles (DEMO_VIEWER_ROLE_ID, DEMO_MANAGER_ROLE_ID). */
+  demoViewerRoleId: string | null;
+  demoManagerRoleId: string | null;
+  /** How a ticket is paid: imitated (live demo), Stripe (a Payment Link), or reserve only. */
+  payments: 'imitated' | 'stripe' | 'reserve-only';
+  /** The live demo (DEMO_MODE) and its limits; off in a cloned Stagecall. */
+  demo: {
+    on: boolean;
+    allowSignUp: boolean;
+    aiStepsPerDay: number;
+    maxFilesPerUser: number;
+    maxFileMb: number;
+  };
 }
 
 export const portalApi = createApi({
@@ -49,7 +62,19 @@ export const portalApi = createApi({
     getStagecallConfig: builder.query<StagecallConfig, void>({
       query: () => ({ url: '/stagecall-config', method: 'GET' }),
     }),
+    // The live demo's "Look around" / "Try as manager": the server signs in
+    // with the demo login it holds and answers with the session token only.
+    demoLogin: builder.mutation<
+      { bearerToken: string; userId: string },
+      { who: 'viewer' | 'manager' }
+    >({
+      query: (body) => ({ url: '/demo-login', method: 'POST', body }),
+    }),
   }),
 });
 
-export const { useGetBootstrapQuery, useGetStagecallConfigQuery } = portalApi;
+export const {
+  useGetBootstrapQuery,
+  useGetStagecallConfigQuery,
+  useDemoLoginMutation,
+} = portalApi;

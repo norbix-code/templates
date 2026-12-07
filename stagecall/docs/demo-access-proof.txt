@@ -1,0 +1,38 @@
+# npm run test:demo-access, 2026-12-07, against the hosted demo's project (ids masked)
+
+
+
+
+— a visitor without a login
+PASS  signs up on their own: refused  (Caller is missing required permission 'membership:register on membership:auth:all (or memb)
+
+— demo-viewer: reads, changes nothing
+PASS  reads talks: allowed  ({"list":{"items":[{"_id":"…","title":"Privacy b)
+PASS  adds an attendee: refused  (Caller is missing required permission 'database:create on database:collection:attendees (o)
+PASS  changes a talk: refused  (Caller is missing required permission 'database:update on database:collection:talks (or da)
+PASS  deletes a talk: refused  (Caller is missing required permission 'database:delete on database:collection:talks (or da)
+PASS  answers a review: refused  (Caller is missing required permission 'code:execute on acc_…:pr_…)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  starts an email campaign: refused  (Caller is missing required permission 'email:read on acc_…:pr_…)
+PASS  uploads a file: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+PASS  stays signed in when another visitor signs out the way the app does: allowed  ({"list":{"items":[{"_id":"…","title":"Privacy b)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+
+— demo-manager: reads, adds, edits, answers reviews; deletes nothing, sends nothing
+PASS  reads tickets: allowed  ({"list":{"items":[{"_id":"…","attendee":"6b1675)
+PASS  adds an attendee: allowed  ({"id":"…","responseStatus":{"isSuccess":true,"e)
+PASS  edits that attendee: allowed  ({"responseStatus":{"isSuccess":true,"errors":[]}})
+PASS  deletes that attendee: refused  (Caller is missing required permission 'database:delete on database:collection:attendees (o)
+PASS  deletes many attendees by filter: refused  (Caller is missing required permission 'database:delete on database:collection:attendees (o)
+PASS  sends a proposal (starts the review workflow): allowed  ({"id":"…","responseStatus":{"isSuccess":true,"e)
+PASS  answers that review (Decline): allowed  ({"run":{"runId":"wfr_…","workflowId":"wf_…)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  invites a user: refused  (Caller is missing required permission 'membership:create on acc_…:pr_)
+PASS  starts an email campaign: refused  (Caller is missing required permission 'email:read on acc_…:pr_…)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+PASS  uploads a file: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+
+— a shared login's password
+GAP (Norbix)  demo-viewer changes its own password: allowed. See docs/demo-mode.md, "Open gaps".
+
+All checks passed. 1 known Norbix gap(s) reported above.

@@ -3,7 +3,8 @@
 #
 # Starts when a talk is added with status "submitted" (the speaker sent a proposal).
 #   markInReview: status "in_review".
-#   waitForNoor: an approval for the organiser (${organiserUserId}, set by `npm run seed -- --users`), key "talk-<id>":
+#   waitForNoor: an approval for the organiser (${organiserUserId}, set by `npm run seed -- --users`) or any login with
+#                the live demo's role demo-manager, key "talk-<id>":
 #                the app's Accept / Decline answers it. Waits at most 7 days (Norbix's limit).
 #   markAccepted / markDeclined -> read (the talk again, with the organiser's note) -> who (first name, title, email, note)
 #   isAccepted -> emailAccepted (template "Your talk is in") / emailDeclined ("About your talk proposal").
@@ -39,6 +40,8 @@ steps:
       key: talk-@Model.Trigger.New._id
       assignees:
         - ${organiserUserId}
+        # the live demo's "Try as manager" login may answer too (one answer decides)
+        - role:demo-manager
       timeoutSeconds: 604800
   - id: markAccepted
     kind: database.update

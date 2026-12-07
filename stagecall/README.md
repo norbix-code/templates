@@ -17,6 +17,29 @@ Norbix setup as files. Not a finished product.
 
 ![The schedule](docs/images/schedule.png)
 
+## Live demo
+
+<https://stagecall.norbix.io> will run this app with demo mode on
+(`DEMO_MODE=true`); it is not deployed yet. The shared data goes back to its
+starting state every night.
+
+| Way in | What you may do |
+| --- | --- |
+| **Look around** | see the whole conference (proposals, schedule, speakers, tickets, the venue map); change nothing |
+| **Try as manager** | accept or decline proposals, place and move talks, sell a ticket at the desk; nothing can be deleted or uploaded, no user can be made |
+| **Create your own account** | not open yet (see [docs/demo-mode.md](docs/demo-mode.md), "Own scope") |
+
+Tickets in the demo are imitated: buying one marks it paid at once, with no
+payment provider and no money ("Demo: no money moves"), and the sale still
+goes to the volunteers' chat by webhook. Every email the workflows send stays
+in Norbix's sandbox. The limits are Norbix roles and policies
+(`setup/norbix/roles/demo-viewer.json`, `demo-manager.json`), not hidden
+buttons: `npm run test:demo-access` signs in as each demo login and shows that
+Norbix refuses the rest (output: [docs/demo-access-proof.txt](docs/demo-access-proof.txt)).
+The demo logins' passwords stay on the server. Social sign-in shows as an
+example and is switched off, and no search engine lists the site
+(`robots.txt`, `noindex`). How it is built: [docs/demo-mode.md](docs/demo-mode.md).
+
 ## Run it with your AI tool
 
 1. **Create a project in Norbix** ([cloud.norbix.ai](https://cloud.norbix.ai))

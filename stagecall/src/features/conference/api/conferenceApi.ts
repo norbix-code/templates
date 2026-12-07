@@ -5,7 +5,8 @@
 //            person's own speaker / talks / attendee / tickets (findOwn)
 //   writes   send a proposal (slides upload + speaker + talk), the organiser's
 //            decision (answers the waiting review workflow), move a talk,
-//            invite a speaker, reserve a ticket, save a room plan
+//            invite a speaker, buy a ticket (reserved, or paid at once in the
+//            live demo's imitated purchase), save a room plan
 //
 // Every endpoint is a function of the live Norbix client: `(norbix) => …`.
 // Cache tags are the library's own ("DatabaseCollections" + the collection
@@ -95,7 +96,21 @@ export interface TicketArgs {
   attendee: Pick<Attendee, 'name' | 'email' | 'company'> & { _id?: string };
   kind: string;
   priceEur: number;
+  /**
+   * Sold at the desk by an organiser (the live demo's manager): the attendee
+   * row is not tied to the seller's login.
+   */
+  deskSale?: boolean;
+  /**
+   * The live demo's imitated purchase (DEMO_MODE): no payment provider, no
+   * key; the ticket is marked paid right away. Off in a cloned Stagecall,
+   * where the Stripe payment marks it paid (workflow "Ticket paid").
+   */
+  imitate?: boolean;
 }
+
+/** What a paid ticket carries; written by the imitated purchase. */
+export const IMITATED_PAYMENT = 'demo: no money moved';
 
 export const conferenceApi = norbixApi.injectEndpoints({
   endpoints: (build) => ({
@@ -323,15 +338,15 @@ export const conferenceApi = norbixApi.injectEndpoints({
      * tells Norbix, and the workflow "Ticket paid" updates the ticket.
      * Returns the ticket's id, which goes to the payment as its reference.
      */
-    reserveTicket: build.mutation<string, TicketArgs>({
+    buyTicket: build.mutation<{ ticketId: string; paid: boolean }, TicketArgs>({
       query:
-        ({ userId, attendee, kind, priceEur }) =>
+        ({ userId, attendee, kind, priceEur, deskSale, imitate }) =>
         async (norbix) => {
           const person = {
             name: attendee.name.trim(),
             email: attendee.email.trim().toLowerCase(),
             company: attendee.company?.trim() ?? '',
-            user: userId,
+            ...(deskSale ? {} : { user: userId }),
           };
           const attendeeId = attendee._id
             ? (await update(
@@ -345,7 +360,7 @@ export const conferenceApi = norbixApi.injectEndpoints({
                 ...person,
                 plan: [],
               });
-          return insert(norbix, COLLECTIONS.tickets, {
+          const ticketId = await insert(norbix, COLLECTIONS.tickets, {
             attendee: attendeeId,
             attendee_name: person.name,
             email: person.email,
@@ -354,6 +369,16 @@ export const conferenceApi = norbixApi.injectEndpoints({
             status: 'reserved',
             buyer: userId,
           } satisfies Omit<Ticket, '_id'>);
+          if (!imitate) return { ticketId, paid: false };
+          // The imitated purchase: straight to paid. The change to "paid"
+          // starts the workflow "Ticket sold" (the volunteers' chat), the same
+          // as after a real Stripe payment.
+          await update(norbix, COLLECTIONS.tickets, ticketId, {
+            status: 'paid',
+            payment_ref: IMITATED_PAYMENT,
+            paid_at: Math.floor(Date.now() / 1000),
+          });
+          return { ticketId, paid: true };
         },
       invalidatesTags: [tag(COLLECTIONS.tickets), tag(COLLECTIONS.attendees)],
     }),
@@ -378,6 +403,6 @@ export const {
   useInviteSpeakerMutation,
   useDecideTalkMutation,
   useMoveTalkMutation,
-  useReserveTicketMutation,
+  useBuyTicketMutation,
   useSavePlanMutation,
 } = conferenceApi;

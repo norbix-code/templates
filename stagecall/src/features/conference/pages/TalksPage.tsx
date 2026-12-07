@@ -22,6 +22,7 @@ import {
 } from '../hooks/useConference';
 import { slotLabel } from '../rules/schedule';
 import type { Talk, TalkStatus } from '../types';
+import { useWho } from '../hooks/useWho';
 
 const ORDER: TalkStatus[] = ['in_review', 'submitted', 'accepted', 'declined'];
 
@@ -32,6 +33,7 @@ export function TalksPage() {
   const config = useStagecallConfig();
   const openSlides = useOpenSlides();
   const [deciding, setDeciding] = useState<Talk | null>(null);
+  const canReview = useWho()?.can.review ?? false;
   const [filter, setFilter] = useState<TalkStatus | 'all'>('all');
 
   if (talks.loading) return <Spinner label="Loading the proposals…" />;
@@ -126,7 +128,7 @@ export function TalksPage() {
                     )}
                   </div>
                 </div>
-                {waiting && (
+                {waiting && canReview && (
                   <Button onClick={() => setDeciding(talk)}>Review</Button>
                 )}
                 {talk.status === 'submitted' && (

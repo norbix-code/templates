@@ -5,6 +5,11 @@ import type { ReactNode } from 'react';
 import '../src/styles.css';
 import { portalSetup } from './lib/portalSetup';
 import { APP_NAME } from '../src/config/app';
+import { demoSettings } from './lib/demo';
+
+/** `other` only when there is a tag to write (no empty object). */
+const metaTags = (tags: Record<string, string>) =>
+  Object.keys(tags).length ? { other: tags } : {};
 
 // Per request (the catch-all page is force-dynamic), so PROJECT_ID is read
 // from the RUNTIME server env, not baked in at build: one image works for any
@@ -15,7 +20,13 @@ export function generateMetadata(): Metadata {
   const { projectId } = portalSetup();
   return {
     title: APP_NAME,
-    ...(projectId ? { other: { 'norbix-project': projectId } } : {}),
+    ...metaTags({
+      ...(projectId ? { 'norbix-project': projectId } : {}),
+      // The live demo (DEMO_MODE): the sign-in page shows its demo panel.
+      ...(demoSettings().on ? { 'stagecall-demo': 'on' } : {}),
+    }),
+    // The live demo: no search engine lists it (with public/robots.txt).
+    ...(demoSettings().on ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

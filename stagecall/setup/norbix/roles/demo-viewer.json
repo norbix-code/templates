@@ -1,0 +1,41 @@
+{
+  "role": "demo-viewer",
+  "for": "demo login",
+  "demo": true,
+  "description": "Live demo, Look around: reads the whole conference, changes nothing",
+  "note": "Live demo, \"Look around\": reads speakers, talks, rooms, slots, tickets and attendees, and opens the slides. Changes nothing, sends nothing, cannot read users, roles or settings. Made without the default role (no \"Authenticated\"): it may read its own profile, not change it.",
+  "policy": {
+    "name": "Demo viewer",
+    "description": "Live demo: read the conference and the slides, nothing else",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadTheConference",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:speakers",
+            "{account}:{project}:database:collection:talks",
+            "{account}:{project}:database:collection:rooms",
+            "{account}:{project}:database:collection:slots",
+            "{account}:{project}:database:collection:tickets",
+            "{account}:{project}:database:collection:attendees"
+          ]
+        },
+        {
+          "sid": "ReadSlides",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

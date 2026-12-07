@@ -38,7 +38,7 @@ export const settings = {
   ),
   ...Object.fromEntries(
     Object.entries(process.env).filter(([k]) =>
-      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|VOLUNTEER_CHAT_WEBHOOK)$/.test(
+      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|VOLUNTEER_CHAT_WEBHOOK|EXTRA_ORIGINS|NORBIX_API_KEY|REVIEW_WORKFLOW_ID|ENV|PUBLIC_SIGN_UP)$/.test(
         k,
       ),
     ),

@@ -31,7 +31,16 @@ import {
 } from '../rules/schedule';
 import type { Slot, Talk } from '../types';
 
-export function SchedulePage({ role, userId }: { role: Role; userId: string }) {
+export function SchedulePage({
+  role,
+  userId,
+  canMove,
+}: {
+  role: Role;
+  userId: string;
+  /** Place and move talks (an organiser; the demo manager). */
+  canMove: boolean;
+}) {
   const rooms = useRooms();
   const slots = useSlots();
   const talks = useTalks();
@@ -89,7 +98,7 @@ export function SchedulePage({ role, userId }: { role: Role; userId: string }) {
             {dayLabel(d.day)}
           </button>
         ))}
-        {role === 'organiser' && (
+        {canMove && (
           <span className="ml-auto text-sm text-fg-muted">
             Click a talk to move it. The speaker gets an email.
           </span>
@@ -101,7 +110,7 @@ export function SchedulePage({ role, userId }: { role: Role; userId: string }) {
         )}
       </div>
 
-      {role === 'organiser' && unplaced.length > 0 && (
+      {canMove && unplaced.length > 0 && (
         <div className="mb-4">
           <Alert>
             {unplaced.length} accepted{' '}
@@ -160,7 +169,7 @@ export function SchedulePage({ role, userId }: { role: Role; userId: string }) {
                       {cell && (
                         <Cell
                           cell={cell}
-                          role={role}
+                          canMove={canMove}
                           mine={cell.talk?.submitted_by === userId}
                           starred={!!cell.talk && plan.has(cell.talk._id)}
                           canStar={role === 'attendee' && !!attendee}
@@ -195,7 +204,7 @@ export function SchedulePage({ role, userId }: { role: Role; userId: string }) {
 
 function Cell({
   cell,
-  role,
+  canMove,
   mine,
   starred,
   canStar,
@@ -203,7 +212,7 @@ function Cell({
   onOpen,
 }: {
   cell: GridCell;
-  role: Role;
+  canMove: boolean;
   mine: boolean;
   starred: boolean;
   canStar: boolean;
@@ -212,7 +221,7 @@ function Cell({
 }) {
   const talk = cell.talk;
   if (!talk) {
-    return role === 'organiser' ? (
+    return canMove ? (
       <button
         type="button"
         onClick={onOpen}
@@ -236,7 +245,7 @@ function Cell({
   const box = `block min-h-16 w-full rounded-token border-l-4 p-2 text-left ${
     mine ? 'border-accent bg-accent/10' : 'border-brand bg-brand/5'
   }`;
-  if (role === 'organiser') {
+  if (canMove) {
     return (
       <button
         type="button"

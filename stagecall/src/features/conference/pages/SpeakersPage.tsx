@@ -14,11 +14,13 @@ import {
 import { useInviteSpeakerMutation } from '../api/conferenceApi';
 import { TalkChip } from '../components/Chip';
 import { useSpeakers, useTalks } from '../hooks/useConference';
+import { useWho } from '../hooks/useWho';
 
 export function SpeakersPage() {
   const speakers = useSpeakers();
   const talks = useTalks();
   const [inviting, setInviting] = useState(false);
+  const canInvite = useWho()?.can.invite ?? false;
 
   if (speakers.loading) return <Spinner label="Loading the speakers…" />;
   const sorted = [...speakers.items].sort((a, b) =>
@@ -32,7 +34,9 @@ export function SpeakersPage() {
           title="Speakers"
           subtitle={`${sorted.length} speakers. Invite one, and they send their proposal themselves.`}
         />
-        <Button onClick={() => setInviting(true)}>Invite a speaker</Button>
+        {canInvite && (
+          <Button onClick={() => setInviting(true)}>Invite a speaker</Button>
+        )}
       </div>
       <Card className="p-0">
         <ul className="divide-y divide-border-token">

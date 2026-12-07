@@ -7,7 +7,7 @@
 // speaker Daan has no proposal yet and the demo attendee Emily no ticket yet:
 // both do it live.
 
-import { norbix, settings } from '../lib/norbix.mjs';
+import { settings } from '../lib/norbix.mjs';
 import {
   ACCEPTED,
   attendees,
@@ -29,7 +29,7 @@ export const COLLECTIONS = [
 ];
 
 /** The demo speakers who have a login (made by `npm run seed -- --users`). */
-const LOGINS = {
+const DEMO_LOGINS = {
   priya: settings.PRIYA_USER_ID,
   daan: settings.DAAN_USER_ID,
   marcus: settings.MARCUS_USER_ID,
@@ -44,48 +44,44 @@ function rand(seed) {
   };
 }
 
-export function count(collection) {
-  return norbix('db', 'count', collection).count ?? 0;
+/** How many rows a collection holds (through the store in use). */
+export async function count(store, collection) {
+  return store.count(collection);
 }
 
-export function loadDemo({ dry = false } = {}) {
-  const all = (c) =>
-    norbix('db', 'find', c, '--page-size', '500').list?.items ?? [];
-  const insertMany = (c, docs) => {
+export async function loadDemo(store, { dry = false, linkLogins = true } = {}) {
+  // The live demo's reset ties no record to a login (its key may not).
+  const LOGINS = linkLogins ? DEMO_LOGINS : {};
+  const all = (c) => store.findAll(c);
+  const insertMany = async (c, docs) => {
     if (dry) return console.log(`  would insert ${docs.length} ${c}`);
     for (let i = 0; i < docs.length; i += 100)
-      norbix(
-        'db',
-        'insert-many',
-        c,
-        '--docs',
-        JSON.stringify(docs.slice(i, i + 100)),
-      );
+      await store.insertMany(c, docs.slice(i, i + 100));
   };
-  const owner = (c, id, userId) => {
-    if (!dry && userId) norbix('db', 'change-owner', c, id, '--user', userId);
+  const owner = async (c, id, userId) => {
+    if (!dry && userId) await store.changeOwner(c, id, userId);
   };
 
   console.log('Rooms and slots');
-  insertMany(
+  await insertMany(
     'rooms',
     ROOMS.map(({ key: _key, ...room }) => room),
   );
   const roomId = Object.fromEntries(
     dry
       ? ROOMS.map((r) => [r.key, `<${r.key}>`])
-      : all('rooms').map((r) => [
+      : (await all('rooms')).map((r) => [
           ROOMS.find((x) => x.name === r.name)?.key,
           r._id,
         ]),
   );
   const SLOTS = slots();
-  insertMany(
+  await insertMany(
     'slots',
     SLOTS.map(({ key: _key, room, ...s }) => ({ ...s, room: roomId[room] })),
   );
   const slotId = {};
-  for (const s of dry ? [] : all('slots')) {
+  for (const s of dry ? [] : await all('slots')) {
     const key = Object.entries(roomId).find(([, id]) => id === s.room)?.[0];
     slotId[`${s.day}-${s.starts.replace(':', '')}-${key}`] = s._id;
   }
@@ -103,16 +99,16 @@ export function loadDemo({ dry = false } = {}) {
     ...(LOGINS[key] ? { user: LOGINS[key] } : {}),
     key,
   }));
-  insertMany(
+  await insertMany(
     'speakers',
     SPEAKER_DOCS.map(({ key: _key, ...s }) => s),
   );
   const speakerByKey = {};
-  for (const s of dry ? [] : all('speakers')) {
+  for (const s of dry ? [] : await all('speakers')) {
     const doc = SPEAKER_DOCS.find((d) => d.email === s.email);
     if (!doc) continue;
     speakerByKey[doc.key] = { ...doc, _id: s._id };
-    owner('speakers', s._id, LOGINS[doc.key]);
+    await owner('speakers', s._id, LOGINS[doc.key]);
   }
 
   console.log('Talks');
@@ -135,24 +131,24 @@ export function loadDemo({ dry = false } = {}) {
       ...(LOGINS[t.speaker] ? { submitted_by: LOGINS[t.speaker] } : {}),
     };
   };
-  insertMany('talks', [
+  await insertMany('talks', [
     ...ACCEPTED.map(([t, slot]) =>
       talkDoc(t, 'accepted', slot ? slotId[slot] : null),
     ),
     ...DECLINED.map((t) => talkDoc(t, 'declined', null)),
   ]);
-  const talks = dry ? [] : all('talks');
+  const talks = dry ? [] : await all('talks');
   for (const t of talks) {
     const login = Object.values(LOGINS).find(
       (id) => id && id === t.submitted_by,
     );
-    if (login) owner('talks', t._id, login);
+    if (login) await owner('talks', t._id, login);
   }
   const placed = talks.filter((t) => t.slot);
 
   console.log('Attendees and tickets');
   const people = attendees();
-  insertMany(
+  await insertMany(
     'attendees',
     people.map(({ seed, ...p }) => {
       const r = rand(seed);
@@ -164,9 +160,9 @@ export function loadDemo({ dry = false } = {}) {
     }),
   );
   const now = Math.floor(Date.now() / 1000);
-  insertMany(
+  await insertMany(
     'tickets',
-    (dry ? people : all('attendees')).map((a, i) => ({
+    (dry ? people : await all('attendees')).map((a, i) => ({
       attendee: a._id ?? '<attendee>',
       attendee_name: a.name,
       email: a.email,
@@ -188,15 +184,8 @@ export function loadDemo({ dry = false } = {}) {
       console.log(`  would send "${t.title}"`);
       continue;
     }
-    const res = norbix(
-      'db',
-      'insert',
-      'talks',
-      '--doc',
-      JSON.stringify(talkDoc(t, 'submitted', null)),
-    );
-    const id = res.id ?? res.insertedId;
-    if (id && LOGINS[t.speaker]) owner('talks', id, LOGINS[t.speaker]);
+    const id = await store.insertOne('talks', talkDoc(t, 'submitted', null));
+    if (id && LOGINS[t.speaker]) await owner('talks', id, LOGINS[t.speaker]);
   }
 
   return `${ROOMS.length} rooms, ${SLOTS.length} slots, ${SPEAKER_DOCS.length} speakers, ${ACCEPTED.length + DECLINED.length + IN_REVIEW.length} talks, ${people.length} paid tickets`;

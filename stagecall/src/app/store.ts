@@ -83,11 +83,14 @@ export const persistedReducer = persistReducer(persistConfig, reducers);
 
 // ── root reducer with the global hard-reset ─────────────────────────
 // On `auth/reset` we wipe the persisted tree (full sign-out), exactly like
-// Cloud clears 'persist:root'.
+// Cloud clears 'persist:root'. redux-persist's own `_persist` record is kept:
+// without it redux-persist stops writing, and the next sign-in in the same tab
+// would be lost on the next page load.
 const rootReducer: Reducer = (state: RootState | undefined, action: Action) => {
   if (action.type === 'auth/reset') {
     storage.removeItem(`persist:${PERSIST_KEY}`);
-    state = undefined;
+    const kept = (state as { _persist?: unknown } | undefined)?._persist;
+    state = (kept ? { _persist: kept } : undefined) as RootState | undefined;
   }
   return persistedReducer(state, action);
 };

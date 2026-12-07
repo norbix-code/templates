@@ -12,6 +12,8 @@
 //   node scripts/demo-run.mjs priya | daan | marcus        a speaker's own page
 //   node scripts/demo-run.mjs emily --buy                  Emily reserves a ticket (and pays, when Stripe is set up)
 //   node scripts/demo-run.mjs emily --star "Payments" --star "Tiny models"   star talks for her room plan
+//   node scripts/demo-run.mjs demo                         the live demo (app with DEMO_MODE=true): both ways in,
+//                                                         a review as the manager, one imitated ticket sale
 //   add --phone for a phone-width window
 //
 // Logins come from demo-logins.local (git-ignored). The app must run (npm run dev).
@@ -266,8 +268,48 @@ try {
     } else {
       await shot(page, 'home');
     }
+  } else if (who === 'demo') {
+    // The live demo (the app runs with DEMO_MODE=true): both ways in, a
+    // review as the manager, and one imitated ticket sale.
+    await page.goto(BASE + '/sign-in');
+    await page.getByTestId('demo-ways-in').waitFor({ timeout: 30000 });
+    await shot(page, 'sign-in');
+    await page.getByRole('button', { name: 'Look around' }).click();
+    await page.getByTestId('demo-strip').waitFor({ timeout: 30000 });
+    await page.waitForTimeout(1500);
+    await shot(page, 'viewer-overview');
+    await open('/talks', 'Talks');
+    console.log(
+      `  viewer sees Review buttons: ${await page.getByRole('button', { name: 'Review', exact: true }).count()}`,
+    );
+    await shot(page, 'viewer-talks');
+    await page.getByRole('button', { name: 'Sign out' }).last().click();
+    await page.getByRole('button', { name: 'Try as manager' }).waitFor();
+    await page.getByRole('button', { name: 'Try as manager' }).click();
+    await page.getByTestId('demo-strip').waitFor({ timeout: 30000 });
+    await page.waitForTimeout(1500);
+    await open('/talks', 'Talks');
+    await page
+      .getByRole('button', { name: 'Review', exact: true })
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('textarea').fill('Welcome aboard! (demo manager)');
+    await dialog.getByRole('button', { name: 'Accept' }).click();
+    await dialog.waitFor({ state: 'detached', timeout: 30000 });
+    await page.waitForTimeout(1500);
+    await shot(page, 'manager-accepted');
+    await open('/tickets', 'Tickets');
+    await page.fill('input[name="sell-name"]', 'Ada Okonkwo');
+    await page.fill('input[name="sell-email"]', 'ada.okonkwo@example.com');
+    await page.fill('input[name="sell-company"]', 'Harbourline Apps');
+    await shot(page, 'manager-sell-form');
+    await page.getByRole('button', { name: 'Buy ticket' }).click();
+    await page.getByText('Paid. The volunteers').waitFor({ timeout: 30000 });
+    await page.waitForTimeout(6000);
+    await shot(page, 'manager-ticket-paid');
   } else {
-    console.error('Who? signin, noor, daan, priya, marcus or emily');
+    console.error('Who? signin, noor, daan, priya, marcus, emily or demo');
     process.exitCode = 2;
   }
 } catch (e) {

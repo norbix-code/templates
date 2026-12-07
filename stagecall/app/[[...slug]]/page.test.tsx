@@ -35,6 +35,15 @@ describe('the portal page', () => {
     expect(generateMetadata().other).toEqual({ 'norbix-project': PROJECT });
   });
 
+  it('in the live demo every page says noindex, nofollow, and only then', () => {
+    vi.stubEnv('PROJECT_ID', PROJECT);
+    vi.stubEnv('API_KEY', 'svc-key');
+    expect(generateMetadata().robots).toBeUndefined();
+    vi.stubEnv('DEMO_MODE', 'true');
+    expect(generateMetadata().robots).toEqual({ index: false, follow: false });
+    expect(generateMetadata().other).toMatchObject({ 'stagecall-demo': 'on' });
+  });
+
   it('shows the setup screen naming PROJECT_ID when it is missing', () => {
     vi.stubEnv('PROJECT_ID', '');
     vi.stubEnv('API_KEY', 'svc-key');
