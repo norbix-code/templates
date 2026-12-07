@@ -86,7 +86,7 @@ async function shoot(
     }
     window.scrollTo(0, 0);
   });
-  // Photos come from the files storage and can take a few seconds each.
+  // The pictures can take a few seconds each.
   await page
     .waitForFunction(
       () => [...document.images].every((i) => i.complete && i.naturalWidth > 0),
