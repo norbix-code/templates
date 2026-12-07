@@ -19,7 +19,6 @@ import {
   type Card,
   type Car,
   type CollectionName,
-  type Mechanic,
   type Offer,
   type PartGroup,
 } from '../types';
@@ -114,28 +113,6 @@ export const boardApi = norbixApi.injectEndpoints({
         return { car, groups, cards };
       },
       providesTags: [tag(COLLECTIONS.cards), tag(COLLECTIONS.groups)],
-    }),
-
-    /** The people with the role Mechanic: who a card can be given to. */
-    mechanics: build.query<Mechanic[], { roleId: string }>({
-      query:
-        ({ roleId }) =>
-        async (norbix) => {
-          const res = await norbix.api.membership.getUsers({
-            pageSize: 100,
-            // the filter takes role ids: a role name is refused
-            // ("Property RoleNames creation failed")
-            roleNames: [roleId],
-          });
-          return (res.list?.items ?? [])
-            .filter((u) => (u.roles ?? []).includes(roleId))
-            .map((u) => ({
-              id: u.id,
-              name: u.generalInfo?.displayName ?? u.id,
-            }))
-            .sort((a, b) => a.name.localeCompare(b.name));
-        },
-      providesTags: [{ type: 'MembershipUsers' as const, id: 'LIST' }],
     }),
 
     /** Change a card's state or text. A mechanic may change only their own. */
@@ -266,7 +243,6 @@ export const boardApi = norbixApi.injectEndpoints({
 export const {
   useBoardQuery,
   useMyBoardQuery,
-  useMechanicsQuery,
   useUpdateCardMutation,
   useAssignCardMutation,
   useFindOffersMutation,

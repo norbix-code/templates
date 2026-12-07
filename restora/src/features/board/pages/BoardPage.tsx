@@ -17,12 +17,13 @@ import {
 import { day } from '../text';
 import type { Card } from '../types';
 import { CardPanel } from '../components/CardPanel';
+import type { Can } from '../hooks/useWho';
 import { CardTile } from '../components/CardTile';
 import { initialsOf } from '../components/bits';
 
 type Filter = 'all' | 'ai' | string;
 
-export function BoardPage({ ownerId }: { ownerId: string }) {
+export function BoardPage({ ownerId, can }: { ownerId: string; can: Can }) {
   const board = useBoard();
   const mechanics = useMechanics();
   const filesIntegrationId = useFilesIntegration();
@@ -181,6 +182,7 @@ export function BoardPage({ ownerId }: { ownerId: string }) {
         mechanics={mechanics}
         offers={data.offers}
         ownerId={ownerId}
+        can={can}
         filesIntegrationId={filesIntegrationId}
         onClose={() => setOpenId(null)}
       />

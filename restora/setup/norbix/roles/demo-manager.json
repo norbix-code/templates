@@ -1,0 +1,39 @@
+{
+  "role": "demo-manager",
+  "description": "Live demo: Try as manager (no delete)",
+  "for": "demo",
+  "demo": true,
+  "note": "Live demo, \"Try as manager\": reads the board, adds and edits cards, gives a card to a mechanic or to the AI and starts the AI parts search (capped per day by the workflow), chooses an offer. Cannot delete anything, cannot upload photos, cannot read or manage users, roles or settings, sends nothing. Gets no default role, so no visitor can change the shared login's profile.",
+  "policy": {
+    "name": "restora-demo-manager",
+    "description": "Live demo manager: read, add and edit the board; no delete, no upload, no users.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "EditTheBoard",
+          "effect": "Allow",
+          "actions": ["database:read", "database:create", "database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:cars",
+            "{account}:{project}:database:collection:part_groups",
+            "{account}:{project}:database:collection:cards",
+            "{account}:{project}:database:collection:offers"
+          ]
+        },
+        {
+          "sid": "SeePhotos",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

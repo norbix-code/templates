@@ -1,13 +1,11 @@
 // The board's reads, asked again every 2 seconds while the AI searches (so the
 // offers appear on their own) and every 20 seconds otherwise.
 
-import { skipToken } from '@reduxjs/toolkit/query';
-import { useGetBoardConfigQuery } from '@/services/portalApi';
 import {
-  useBoardQuery,
-  useMechanicsQuery,
-  useMyBoardQuery,
-} from '../api/boardApi';
+  useGetBoardConfigQuery,
+  useGetPeopleQuery,
+} from '@/services/portalApi';
+import { useBoardQuery, useMyBoardQuery } from '../api/boardApi';
 
 export const FAST_POLL = 2_000;
 export const SLOW_POLL = 20_000;
@@ -46,12 +44,12 @@ export function useMyBoard() {
   });
 }
 
-/** The mechanics a card can be given to (Ray only). */
+/**
+ * The mechanics a card can be given to, with their names. Read by the app's own
+ * server route (app/api/people), so no login needs the right to list users.
+ */
 export function useMechanics() {
-  const config = useGetBoardConfigQuery();
-  const roleId = config.data?.mechanicRoleId;
-  const query = useMechanicsQuery(roleId ? { roleId } : skipToken);
-  return query.data ?? [];
+  return useGetPeopleQuery().data?.people ?? [];
 }
 
 /** The storage of the card photos (FILES_INTEGRATION_ID), or null. */

@@ -10,10 +10,20 @@ import { useGetBoardConfigQuery } from '@/services/portalApi';
 
 const OWNER = 'Owner';
 
+/** What the signed-in user may do; the pages show only that. Norbix decides for real. */
+export interface Can {
+  /** Move cards, give them to someone, start an AI search, choose an offer. */
+  edit: boolean;
+  /** Add photos. */
+  upload: boolean;
+}
+
 export interface Who {
-  role: 'owner' | 'mechanic';
+  /** owner: Ray. mechanic: their own cards. viewer / manager: the live demo's logins. */
+  role: 'owner' | 'mechanic' | 'viewer' | 'manager';
   userId: string;
   firstName: string;
+  can: Can;
   /** Set when this login cannot open the board (a role without access). */
   problem?: string;
 }
@@ -32,6 +42,7 @@ export function useWho(): Who | null {
       role: 'mechanic',
       userId,
       firstName: 'there',
+      can: { edit: false, upload: false },
       problem:
         status === 403
           ? 'Your login cannot open the board yet: ask Ray to give you the role Mechanic.'
@@ -47,8 +58,30 @@ export function useWho(): Who | null {
   // "Owner" is a server setting (OWNER_ROLE_ID).
   const roles = (user.data.user?.roles ?? []) as string[];
   const ownerRoleId = config.data.ownerRoleId;
-  const isOwner =
-    roles.includes(OWNER) || (!!ownerRoleId && roles.includes(ownerRoleId));
+  const has = (id: string | null) => !!id && roles.includes(id);
+  const isOwner = roles.includes(OWNER) || has(ownerRoleId);
 
-  return { role: isOwner ? 'owner' : 'mechanic', userId, firstName };
+  // The live demo's shared logins see Ray's board, with what their role allows.
+  if (has(config.data.demoManagerRoleId))
+    return {
+      role: 'manager',
+      userId,
+      firstName,
+      can: { edit: true, upload: false },
+    };
+  if (has(config.data.demoViewerRoleId))
+    return {
+      role: 'viewer',
+      userId,
+      firstName,
+      can: { edit: false, upload: false },
+    };
+  return isOwner
+    ? { role: 'owner', userId, firstName, can: { edit: true, upload: true } }
+    : {
+        role: 'mechanic',
+        userId,
+        firstName,
+        can: { edit: true, upload: true },
+      };
 }

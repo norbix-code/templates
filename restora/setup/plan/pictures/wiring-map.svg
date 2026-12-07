@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Drawn for Restora: a hand-drawn map of the old wiring under the dash. -->
+  <rect width="800" height="600" fill="#fbf8f1"/>
+  <g stroke="#e3ddd0" stroke-width="2">
+    <line x1="0" y1="100" x2="800" y2="100"/><line x1="0" y1="160" x2="800" y2="160"/><line x1="0" y1="220" x2="800" y2="220"/><line x1="0" y1="280" x2="800" y2="280"/><line x1="0" y1="340" x2="800" y2="340"/><line x1="0" y1="400" x2="800" y2="400"/><line x1="0" y1="460" x2="800" y2="460"/><line x1="0" y1="520" x2="800" y2="520"/>
+  </g>
+  <rect x="80" y="230" width="140" height="120" rx="10" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+  <text x="96" y="300" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#1e3a8a">Fuse box</text>
+  <rect x="580" y="140" width="150" height="90" rx="10" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+  <text x="600" y="194" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#1e3a8a">Gauges</text>
+  <rect x="580" y="380" width="150" height="90" rx="10" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+  <text x="603" y="434" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#1e3a8a">Switch</text>
+  <path d="M220 270 C350 260 450 180 580 185" stroke="#b91c1c" stroke-width="6" fill="none"/>
+  <path d="M220 310 C350 330 450 420 580 425" stroke="#15803d" stroke-width="6" fill="none"/>
+  <path d="M220 290 C330 290 420 300 520 300" stroke="#ca8a04" stroke-width="6" fill="none"/>
+  <circle cx="420" cy="222" r="16" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <circle cx="470" cy="375" r="16" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <text x="440" y="214" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#b91c1c">splice!</text>
+  <text x="490" y="368" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#b91c1c">tape only</text>
+  <text x="40" y="70" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1e3a8a">Under the dash: 2 bad splices</text>
+</svg>

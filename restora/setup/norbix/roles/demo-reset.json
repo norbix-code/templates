@@ -1,0 +1,44 @@
+{
+  "role": "demo-reset",
+  "description": "Live demo: the nightly reset",
+  "for": "service",
+  "service": "Demo reset",
+  "note": "The live demo's nightly reset (npm run reset -- --demo), a service user of its own with its own key: deletes and writes again the shared board (cars, part groups, cards, offers), hands each mechanic's card to that mechanic, reads the users (to find the mechanics) and the demo pictures. Changes no user, role or setting, uploads nothing, sends nothing.",
+  "policy": {
+    "name": "restora-demo-reset",
+    "description": "Nightly demo reset: replace the shared board.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReplaceTheBoard",
+          "effect": "Allow",
+          "actions": [
+            "database:read",
+            "database:create",
+            "database:update",
+            "database:delete"
+          ],
+          "resources": [
+            "{account}:{project}:database:collection:cars",
+            "{account}:{project}:database:collection:part_groups",
+            "{account}:{project}:database:collection:cards",
+            "{account}:{project}:database:collection:offers"
+          ]
+        },
+        {
+          "sid": "FindMechanics",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:user:all"]
+        },
+        {
+          "sid": "SeePhotos",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        }
+      ]
+    }
+  }
+}

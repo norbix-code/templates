@@ -20,6 +20,25 @@ data, an AI tool writing into a project, file uploads, and a workflow that
 mixes a web search with an AI step. It is a proof of concept, not a finished
 product: clone it, run it on your own Norbix project, change it.
 
+## Live demo
+
+Try it at <https://restora.norbix.io>, no account needed. The sign-in page has
+two ways in:
+
+- **Look around**: view only. See the board, the cards, the drawn pictures
+  and any offers the AI found today; change nothing.
+- **Try as manager**: move cards, give a card to a mechanic or to the AI,
+  run an AI parts search and choose an offer. Nothing can be deleted or
+  uploaded, and nothing is bought.
+
+**Create your own account** is not open yet. The limits are Norbix roles and
+policies, not hidden buttons (`npm run test:demo-access` proves it). An AI
+search is real (a live web search plus one AI model call), so the demo allows
+10 a day for all visitors together; the workflow itself counts them. Shared
+data goes back to its starting state every night. Social sign-in buttons are
+switched off, and no search engine lists the demo. How it is built:
+[docs/demo-mode.md](docs/demo-mode.md).
+
 ## Run it with your AI tool
 
 1. **Create a project in Norbix** ([cloud.norbix.ai](https://cloud.norbix.ai))

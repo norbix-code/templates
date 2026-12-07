@@ -11,15 +11,23 @@
 //   npm run reset -- --halfway            the same board some weeks later: the
 //                                         first jobs of every column done
 //   npm run reset -- --dry-run            only says what it would delete
+//   npm run reset -- --demo               the hosted live demo's nightly reset:
+//                                         replaces the shared board through the SDK
+//                                         with the "Demo reset" service user's key
+//                                         (DEMO_RESET_API_KEY or NORBIX_API_KEY),
+//                                         no CLI sign-in, no photo deleted, no user
+//                                         changed (docs/demo-mode.md)
 //
-// It uses the norbix CLI (settings in .env.local), not the app:
+// Without --demo it uses the norbix CLI (settings in .env.local), not the app:
 // nobody in the app may delete a board.
 import { norbix, setting } from './lib/norbix-cli.mjs';
 import { writePlan } from './seed.mjs';
+import { openStore } from './store.mjs';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const halfway = args.includes('--halfway');
+const demo = args.includes('--demo');
 const searchAt = args.indexOf('--search');
 const searches =
   searchAt >= 0
@@ -54,7 +62,31 @@ async function filesUnder(folder) {
   return [...here, ...deeper.flat()];
 }
 
+/**
+ * The live demo's reset. Every row of the four collections is shared demo
+ * data: visitors cannot sign up (DEMO_ALLOW_SIGN_UP=false), so there are no
+ * visitors' own records to keep. The drawn pictures stay in Files; visitors
+ * cannot upload, so there are no other photos.
+ */
+async function demoReset() {
+  if (!setting('DEMO_RESET_API_KEY') && !setting('NORBIX_API_KEY'))
+    throw new Error(
+      '--demo needs DEMO_RESET_API_KEY (or NORBIX_API_KEY): the "Demo reset" service user\'s key.',
+    );
+  const store = openStore();
+  for (const c of COLLECTIONS) {
+    const rows = await store.find(c, {});
+    console.warn(
+      `${dryRun ? 'Would delete' : 'Deleting'} ${rows.length}+ ${c}`,
+    );
+    if (!dryRun) await store.deleteAll(c);
+  }
+  if (dryRun) return;
+  await writePlan(store);
+}
+
 async function main() {
+  if (demo) return demoReset();
   for (const c of COLLECTIONS) {
     const { count } = await norbix('db', 'count', c);
     console.warn(`${dryRun ? 'Would delete' : 'Deleting'} ${count ?? 0} ${c}`);

@@ -100,6 +100,44 @@ async function project() {
   const url = setting('APP_URL') || p.portalUrl;
   say('update', `portal address ${url}`);
   if (!dryRun) await norbix('project', 'admin-portal', 'set-url', url);
+  // Nobody signs up on their own: Ray adds his mechanics (and the live demo's
+  // shared logins are made by npm run seed -- --demo-users).
+  const auth = (await norbix('membership', 'settings', 'authorization')).result;
+  if (auth.allowAnyoneToSignUp || !auth.inviteOnly) {
+    say('update', 'public sign-up off (invite only)');
+    if (!dryRun)
+      await norbix(
+        'membership',
+        'settings',
+        'authorization',
+        'set',
+        '--invite-only',
+        'true',
+        '--anyone-can-sign-up',
+        'false',
+      );
+  } else say('ok', 'public sign-up off (invite only)');
+  // Every address the app runs at may call Norbix from the browser:
+  // APP_URL plus EXTRA_ORIGINS (comma list, e.g. a hosted demo's address).
+  const wanted = origins(p);
+  const live = ((await norbix('project', 'cors')).origins ?? []).map((o) =>
+    o.replace(/\/$/, ''),
+  );
+  const missing = wanted.filter((o) => !live.includes(o));
+  if (missing.length) {
+    say('update', `allowed browser origins: + ${missing.join(', ')}`);
+    if (!dryRun) await norbix('project', 'cors', 'add', ...missing);
+  } else say('ok', `allowed browser origins ${wanted.join(', ')}`);
+}
+
+/** Where the app runs: APP_URL (or project.json) plus EXTRA_ORIGINS. */
+function origins(p = read('project.json')) {
+  return [
+    setting('APP_URL') || p.portalUrl,
+    ...setting('EXTRA_ORIGINS').split(','),
+  ]
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
 }
 
 // ── 2. Collections ───────────────────────────────────────────────────
@@ -245,7 +283,7 @@ async function roles() {
               '--description',
               def.policy.description,
               '--document',
-              tmpJson('policy.json', doc),
+              `@${tmpJson('policy.json', doc)}`,
             )
           ).id,
         };
@@ -258,7 +296,7 @@ async function roles() {
           'update',
           pol.id,
           '--document',
-          tmpJson('policy.json', { ...doc, pid: pol.id }),
+          `@${tmpJson('policy.json', { ...doc, pid: pol.id })}`,
         );
     } else say('ok', `policy ${def.policy.name}`);
 
@@ -297,41 +335,69 @@ async function roles() {
       } else say('ok', `role ${def.role}`);
     }
     ids[def.role] = role?.viewId ?? `<${def.role}>`;
+    // A role that names a service user gets one with only this role (e.g. the
+    // nightly "Demo reset"; its key is issued by hand, see docs/demo-mode.md).
+    if (def.service) await ensureServiceUser(def.service, def.role);
   }
   env.OWNER_ROLE_ID = ids.Owner;
   env.MECHANIC_ROLE_ID = ids.Mechanic;
+  env.DEMO_VIEWER_ROLE_ID = ids['demo-viewer'];
+  env.DEMO_MANAGER_ROLE_ID = ids['demo-manager'];
   return ids;
 }
 
 // ── 4. Service users: the workflow's identity, the app's portal user ─
-async function serviceUsers() {
-  const users = (await norbix('users', 'list', '--page-size', '100')).list
+/** A service user with this name, made with only this role when missing. */
+async function ensureServiceUser(name, role) {
+  const users = (await norbix('users', 'list', '--page-size', '200')).list
     .items;
-  const ensure = async (name, role) => {
-    const u = users.find(
-      (x) => x.type === 'Service' && x.generalInfo?.displayName === name,
-    );
-    if (u) {
-      say('ok', `service user ${name}`);
-      return u.id;
-    }
-    say('create', `service user ${name} (role ${role})`);
-    if (dryRun) return `<${name}>`;
-    const out = await norbix(
+  const u = users.find(
+    (x) => x.type === 'Service' && x.generalInfo?.displayName === name,
+  );
+  if (u) {
+    say('ok', `service user ${name}`);
+    return u.id;
+  }
+  say('create', `service user ${name} (role ${role})`);
+  if (dryRun) return `<${name}>`;
+  const out = await norbix(
+    'users',
+    'register',
+    '--service',
+    '--name',
+    name,
+    '--role',
+    role,
+    '--skip-default-role',
+  );
+  return JSON.stringify(out).match(/usr_[A-Za-z0-9]+/)[0];
+}
+
+async function serviceUsers() {
+  const automation = await ensureServiceUser(
+    'Board automations',
+    'Board automations',
+  );
+  const app = await ensureServiceUser(
+    'Restora web app',
+    'Admin Portal Manager',
+  );
+  // Admin Portal Manager (Norbix's) plus "Restora app server" (reads users
+  // for /api/people; setup/norbix/roles/app-server.json).
+  if (!dryRun) {
+    await norbix(
       'users',
-      'register',
-      '--service',
-      '--name',
-      name,
+      'set-roles',
+      app,
       '--role',
-      role,
-      '--skip-default-role',
+      'Admin Portal Manager',
+      '--role',
+      'Restora app server',
+      '--yes',
     );
-    return JSON.stringify(out).match(/usr_[A-Za-z0-9]+/)[0];
-  };
-  const automation = await ensure('Board automations', 'Board automations');
-  const app = await ensure('Restora web app', 'Admin Portal Manager');
-  if (!dryRun) await norbix('project', 'admin-portal', 'set-service-user', app);
+    await norbix('project', 'admin-portal', 'set-service-user', app);
+  }
+  say('ok', '"Restora web app" has Admin Portal Manager + Restora app server');
   if (setting('API_KEY')) say('ok', 'API_KEY in .env.local');
   else if (issueKey) {
     say(
@@ -514,6 +580,8 @@ async function main() {
   await workflows({
     AUTOMATION_USER_ID: users.automation,
     SEARCH_FUNCTION_ID: fn,
+    // AI searches per day for the whole project (the workflow counts them)
+    AI_SEARCHES_PER_DAY: setting('DEMO_AI_STEPS_PER_DAY') || '10',
   });
 
   if (!dryRun) {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Drawn for Restora: a coupe body shell on a rotisserie, bare metal. -->
+  <rect width="800" height="600" fill="#ece8e1"/>
+  <rect x="0" y="500" width="800" height="100" fill="#cdc4b5"/>
+  <rect x="60" y="300" width="24" height="210" fill="#1e3a8a"/><rect x="716" y="300" width="24" height="210" fill="#1e3a8a"/>
+  <rect x="30" y="490" width="84" height="18" fill="#1e3a8a"/><rect x="686" y="490" width="84" height="18" fill="#1e3a8a"/>
+  <rect x="84" y="318" width="70" height="14" fill="#1e3a8a"/><rect x="646" y="318" width="70" height="14" fill="#1e3a8a"/>
+  <path d="M150 360 L170 300 L300 290 L360 220 L520 215 L590 285 L650 300 L660 360 Z" fill="#b8bcc0" stroke="#8a8f94" stroke-width="6"/>
+  <path d="M375 232 L505 228 L560 285 L330 290 Z" fill="#e8ecef" stroke="#8a8f94" stroke-width="5"/>
+  <circle cx="250" cy="360" r="48" fill="#ece8e1" stroke="#8a8f94" stroke-width="6"/>
+  <circle cx="560" cy="360" r="48" fill="#ece8e1" stroke="#8a8f94" stroke-width="6"/>
+  <g fill="#b45309" opacity="0.8"><circle cx="330" cy="345" r="7"/><circle cx="345" cy="352" r="5"/><circle cx="610" cy="335" r="6"/></g>
+  <text x="40" y="80" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1e3a8a">Body: bare metal, rust marked</text>
+</svg>

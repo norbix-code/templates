@@ -9,6 +9,9 @@
 //   change_record_responsibility   each mechanic's card becomes theirs, so they see it
 //
 //   npm run seed                          the board (adds a new one; npm run reset empties first)
+//   npm run seed -- --demo-users          the live demo's two shared logins (demo-viewer,
+//                                         demo-manager): random emails, no default role,
+//                                         email and password only in demo-deploy.env.local
 //   npm run seed -- --with-test-users     also create the four test logins (Ray and three
 //                                         mechanics, example.com addresses) that are missing,
 //                                         passwords into demo-logins.local. Ask the user first.
@@ -17,7 +20,8 @@
 // Every call and its answer goes to setup/plan/tool-calls.local.json (git-ignored).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { aiTool, inBatches, norbix } from './lib/norbix-cli.mjs';
+import { inBatches, norbix } from './lib/norbix-cli.mjs';
+import { openStore } from './store.mjs';
 
 const plan = JSON.parse(fs.readFileSync('setup/plan/plan.json', 'utf8'));
 const log = [];
@@ -109,63 +113,97 @@ async function createTestUsers() {
   }
 }
 
-async function confirmed(name, args) {
-  // First call: Norbix answers requires_confirmation and changes nothing.
-  // The person approved the plan, so the second call carries confirm: true.
-  await aiTool(name, args, log);
-  return aiTool(name, { ...args, confirm: true }, log);
+/**
+ * The live demo's two shared logins. Their emails are random, because Norbix
+ * locks a login after 5 wrong passwords and a public email would let anyone
+ * lock the demo; they get no default role ("Authenticated"), so a visitor
+ * cannot upload or change the login's profile. Email and password go only to
+ * demo-deploy.env.local (git-ignored), which the demo server reads.
+ */
+async function createDemoUsers() {
+  const roles = (await norbix('users', 'roles')).roles;
+  const deploy = 'demo-deploy.env.local';
+  const have = fs.existsSync(deploy) ? fs.readFileSync(deploy, 'utf8') : '';
+  const lines = [];
+  for (const [key, role] of [
+    ['DEMO_VIEWER', 'demo-viewer'],
+    ['DEMO_MANAGER', 'demo-manager'],
+  ]) {
+    if (new RegExp(`^${key}_EMAIL=.+`, 'm').test(have)) {
+      console.warn(`demo login ${role} is there (${deploy})`);
+      continue;
+    }
+    const r = roles.find((x) => x.name === role);
+    if (!r)
+      throw new Error(`Role ${role} is missing: run npm run setup first.`);
+    const email = `${role}-${crypto.randomBytes(6).toString('hex')}@restora.example.com`;
+    const pw = password();
+    process.env.NORBIX_USER_PASSWORD = pw;
+    await norbix(
+      'users',
+      'register',
+      '--email',
+      email,
+      '--name',
+      role === 'demo-viewer' ? 'Demo visitor' : 'Demo manager',
+      '--role',
+      r.viewId,
+      '--with-permissions',
+      '--skip-default-role',
+    );
+    delete process.env.NORBIX_USER_PASSWORD;
+    lines.push(`${key}_EMAIL=${email}`, `${key}_PASSWORD=${pw}`);
+    console.warn(
+      `created demo login ${role} (email and password in ${deploy}, not shown)`,
+    );
+  }
+  if (lines.length)
+    fs.writeFileSync(
+      deploy,
+      `${have}${have && !have.endsWith('\n') ? '\n' : ''}${lines.join('\n')}\n`,
+      { mode: 0o600 },
+    );
 }
 
-async function findAll(collectionName, filter) {
-  const r = await aiTool('find_records', {
-    collectionName,
-    filter: JSON.stringify(filter),
-    pageSize: 100,
-  });
-  return r.data.list.items;
-}
-
-async function peopleByName() {
-  const users = (await norbix('users', 'list', '--page-size', '100')).list
-    .items;
+async function peopleByName(store) {
   return Object.fromEntries(
-    users.map((u) => [u.generalInfo?.displayName, u.id]),
+    (await store.users()).map((u) => [u.generalInfo?.displayName, u.id]),
   );
 }
 
-export async function writePlan() {
-  const people = await peopleByName();
+/**
+ * Writes the plan: the car, its part groups, the cards (mechanics' cards
+ * handed to their mechanic, drawn pictures on some done jobs). Through the AI
+ * tools by default; through the SDK when a service key is set (setup/store.mjs).
+ */
+export async function writePlan(store = openStore(log)) {
+  const people = await peopleByName(store);
   const { car } = plan;
 
-  await confirmed('insert_record', {
-    collectionName: 'cars',
-    document: JSON.stringify({
-      ...car,
-      arrived_on: Math.floor(Date.now() / 1000) - 9 * 86400,
-    }),
+  await store.insertOne('cars', {
+    ...car,
+    arrived_on: Math.floor(Date.now() / 1000) - 9 * 86400,
   });
-  const carRow = (await findAll('cars', { name: car.name })).at(0);
+  const carRow = (await store.find('cars', { name: car.name })).at(0);
 
-  await confirmed('insert_many_records', {
-    collectionName: 'part_groups',
-    documents: JSON.stringify(
-      plan.groups.map((g, i) => ({
-        name: g.name,
-        car: carRow._id,
-        position: i,
-      })),
-    ),
-  });
-  const groups = await findAll('part_groups', { car: carRow._id });
+  await store.insertMany(
+    'part_groups',
+    plan.groups.map((g, i) => ({ name: g.name, car: carRow._id, position: i })),
+  );
+  const groups = await store.find('part_groups', { car: carRow._id });
 
   let unassigned = 0;
+  let pictures = 0;
   for (const g of plan.groups) {
     const group = groups.find((x) => x.name === g.name);
-    const cards = g.cards.map((c, i) => {
+    const cards = [];
+    for (const [i, c] of g.cards.entries()) {
       const ai = c.who === 'AI';
       const person = people[c.who];
       if (!ai && !person) unassigned += 1;
-      return {
+      const picture = c.picture ? await store.picture(c.picture) : null;
+      if (picture) pictures += 1;
+      cards.push({
         title: c.title,
         details: c.details,
         car: carRow._id,
@@ -174,44 +212,33 @@ export async function writePlan() {
         assignee_kind: ai ? 'ai' : 'person',
         ...(ai ? { part_name: c.part } : person ? { assignee: person } : {}),
         status: c.state,
-      };
-    });
-    await confirmed('insert_many_records', {
-      collectionName: 'cards',
-      documents: JSON.stringify(cards),
-    });
+        ...(picture ? { photos: [picture] } : {}),
+      });
+    }
+    await store.insertMany('cards', cards);
   }
 
   // A mechanic reads only the cards they own: hand each person card to its mechanic.
   const cards = (
-    await findAll('cards', { car: carRow._id, assignee_kind: 'person' })
+    await store.find('cards', { car: carRow._id, assignee_kind: 'person' })
   ).filter((c) => c.assignee);
-  await inBatches(cards, 6, (c) =>
-    aiTool(
-      'change_record_responsibility',
-      {
-        collectionName: 'cards',
-        id: c._id,
-        newResponsibleUserId: c.assignee,
-        confirm: true,
-      },
-      log,
-    ),
-  );
+  await inBatches(cards, 6, (c) => store.giveTo('cards', c._id, c.assignee));
 
-  fs.writeFileSync(
-    'setup/plan/tool-calls.local.json',
-    JSON.stringify(log, null, 2) + '\n',
-  );
+  if (log.length)
+    fs.writeFileSync(
+      'setup/plan/tool-calls.local.json',
+      JSON.stringify(log, null, 2) + '\n',
+    );
   const total = plan.groups.flatMap((g) => g.cards).length;
   console.warn(
-    `Board written: 1 car, ${groups.length} part groups, ${total} cards (${cards.length} given to mechanics, ${total - cards.length - unassigned} for the AI${unassigned ? `, ${unassigned} without a mechanic: no test logins` : ''}).`,
+    `Board written through ${store.kind}: 1 car, ${groups.length} part groups, ${total} cards (${cards.length} given to mechanics, ${total - cards.length - unassigned} for the AI${unassigned ? `, ${unassigned} without a mechanic: no test logins` : ''}), ${pictures} drawn pictures.`,
   );
   return carRow;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   (async () => {
+    if (process.argv.includes('--demo-users')) return createDemoUsers();
     if (process.argv.includes('--with-test-users')) await createTestUsers();
     await writePlan();
   })().catch((e) => {

@@ -4,6 +4,8 @@
 import { useState } from 'react';
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
 import { Alert, Button, Select } from '@/components/ui';
+import { useGetBoardConfigQuery } from '@/services/portalApi';
+import type { Can } from '../hooks/useWho';
 import {
   useAssignCardMutation,
   useFindOffersMutation,
@@ -23,6 +25,7 @@ export function CardPanel({
   mechanics,
   offers,
   ownerId,
+  can,
   filesIntegrationId,
   onClose,
 }: {
@@ -31,12 +34,15 @@ export function CardPanel({
   mechanics: Mechanic[];
   offers: Offer[];
   ownerId: string;
+  /** What the signed-in user may do (the live demo's viewer: nothing). */
+  can: Can;
   filesIntegrationId: string | null;
   onClose: () => void;
 }) {
   const [assign, assigning] = useAssignCardMutation();
   const [update, updating] = useUpdateCardMutation();
   const [findOffers, starting] = useFindOffersMutation();
+  const demo = useGetBoardConfigQuery().data?.demo;
   // the panel is keyed by the card (BoardPage), so this starts fresh per card
   const [part, setPart] = useState(card?.part_name ?? '');
   const [error, setError] = useState<string | null>(null);
@@ -98,41 +104,57 @@ export function CardPanel({
           <div className="space-y-6 px-6 py-5">
             {error && <Alert kind="error">{error}</Alert>}
 
-            <section className="grid gap-4 sm:grid-cols-2">
-              <Select
-                label="Who does it"
-                value={who || null}
-                placeholder="Nobody yet"
-                options={whoOptions}
-                onChange={(v) =>
-                  void run(() =>
-                    assign({
-                      card,
-                      ownerId,
-                      to:
-                        v === AI
-                          ? { kind: 'ai' }
-                          : { kind: 'person', userId: v },
-                    }).unwrap(),
-                  )
-                }
-              />
-              {!ai && (
-                <Select<CardState>
-                  label="State"
-                  value={card.status}
-                  options={PERSON_STATES.map((s) => ({
-                    value: s,
-                    label: STATE_LABEL[s],
-                  }))}
-                  onChange={(s) =>
+            {!can.edit && (
+              <dl className="grid gap-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-medium text-fg">Who does it</dt>
+                  <dd className="mt-1 text-fg-muted">
+                    {whoOptions.find((o) => o.value === who)?.label ??
+                      'Nobody yet'}
+                  </dd>
+                </div>
+              </dl>
+            )}
+            {can.edit && (
+              <section className="grid gap-4 sm:grid-cols-2">
+                <Select
+                  label="Who does it"
+                  value={who || null}
+                  placeholder="Nobody yet"
+                  options={whoOptions}
+                  onChange={(v) =>
                     void run(() =>
-                      update({ id: card._id, update: { status: s } }).unwrap(),
+                      assign({
+                        card,
+                        ownerId,
+                        to:
+                          v === AI
+                            ? { kind: 'ai' }
+                            : { kind: 'person', userId: v },
+                      }).unwrap(),
                     )
                   }
                 />
-              )}
-            </section>
+                {!ai && (
+                  <Select<CardState>
+                    label="State"
+                    value={card.status}
+                    options={PERSON_STATES.map((s) => ({
+                      value: s,
+                      label: STATE_LABEL[s],
+                    }))}
+                    onChange={(s) =>
+                      void run(() =>
+                        update({
+                          id: card._id,
+                          update: { status: s },
+                        }).unwrap(),
+                      )
+                    }
+                  />
+                )}
+              </section>
+            )}
             {assigning.isLoading && (
               <p className="text-xs text-fg-subtle">Saving…</p>
             )}
@@ -147,30 +169,41 @@ export function CardPanel({
                   compares the offers and puts the three best on the card. You
                   decide what to buy.
                 </p>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  <input
-                    value={part}
-                    onChange={(e) => setPart(e.target.value)}
-                    placeholder="front grille"
-                    aria-label="Part to find"
-                    className="min-w-0 flex-1 rounded-token border border-border-token bg-surface px-3 py-2 text-sm text-fg shadow-sm focus:border-brand focus:outline-none"
-                  />
-                  <Button
-                    disabled={card.status === 'searching' || starting.isLoading}
-                    onClick={() =>
-                      void run(() =>
-                        findOffers({ card, partName: part }).unwrap(),
-                      )
-                    }
-                  >
-                    {card.status === 'searching'
-                      ? 'Searching…'
-                      : card.status === 'offers_ready' ||
-                          card.status === 'search_failed'
-                        ? 'Search again'
-                        : 'Find offers'}
-                  </Button>
-                </div>
+                {can.edit && (
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <input
+                      value={part}
+                      onChange={(e) => setPart(e.target.value)}
+                      placeholder="front grille"
+                      aria-label="Part to find"
+                      className="min-w-0 flex-1 rounded-token border border-border-token bg-surface px-3 py-2 text-sm text-fg shadow-sm focus:border-brand focus:outline-none"
+                    />
+                    <Button
+                      disabled={
+                        card.status === 'searching' || starting.isLoading
+                      }
+                      onClick={() =>
+                        void run(() =>
+                          findOffers({ card, partName: part }).unwrap(),
+                        )
+                      }
+                    >
+                      {card.status === 'searching'
+                        ? 'Searching…'
+                        : card.status === 'offers_ready' ||
+                            card.status === 'search_failed'
+                          ? 'Search again'
+                          : 'Find offers'}
+                    </Button>
+                  </div>
+                )}
+                {can.edit && demo?.on && (
+                  <p className="mt-2 text-xs text-fg-subtle">
+                    Live demo: up to {demo.aiStepsPerDay} AI searches a day for
+                    all visitors together. Each one searches the web live and
+                    asks the AI model once.
+                  </p>
+                )}
                 {card.status === 'search_failed' && (
                   <p className="mt-2 text-sm text-error-fg">
                     The search did not finish
@@ -178,9 +211,9 @@ export function CardPanel({
                   </p>
                 )}
                 <div className="mt-4">
-                  <Offers card={card} offers={offers} canChoose />
+                  <Offers card={card} offers={offers} canChoose={can.edit} />
                 </div>
-                {card.status === 'offers_ready' && (
+                {can.edit && card.status === 'offers_ready' && (
                   <div className="mt-4">
                     <Button
                       variant="secondary"
@@ -207,7 +240,7 @@ export function CardPanel({
                 card={card}
                 filesIntegrationId={filesIntegrationId}
                 userId={ownerId}
-                canAdd={!ai}
+                canAdd={can.upload && !ai}
               />
             </section>
           </div>

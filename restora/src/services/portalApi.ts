@@ -26,11 +26,38 @@ export interface BoardConfig {
   ownerRoleId: string | null;
   /** The project role "Mechanic": the people a card can be given to (MECHANIC_ROLE_ID). */
   mechanicRoleId: string | null;
+  /** The live demo's roles (DEMO_VIEWER_ROLE_ID, DEMO_MANAGER_ROLE_ID). */
+  demoViewerRoleId: string | null;
+  demoManagerRoleId: string | null;
+  /** The live demo (DEMO_MODE) and its limits; off in a cloned Restora. */
+  demo: {
+    on: boolean;
+    allowSignUp: boolean;
+    aiStepsPerDay: number;
+    maxFilesPerUser: number;
+    maxFileMb: number;
+  };
+}
+
+/** A person a card can be given to (GET /api/people). */
+export interface Person {
+  id: string;
+  name: string;
 }
 
 export const portalApi = createApi({
   reducerPath: 'portalApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: '/api',
+    // The signed-in user's token goes along, for the routes that check who is
+    // asking (/api/people). The state type is not imported: the store imports this.
+    prepareHeaders: (headers, { getState }) => {
+      const token = (getState() as { auth?: { token?: string | null } }).auth
+        ?.token;
+      if (token) headers.set('authorization', `Bearer ${token}`);
+      return headers;
+    },
+  }),
   tagTypes: ['Bootstrap'],
   endpoints: (builder) => ({
     // The project id is only the cache key: the backend uses its own
@@ -44,7 +71,25 @@ export const portalApi = createApi({
     getBoardConfig: builder.query<BoardConfig, void>({
       query: () => ({ url: '/board-config', method: 'GET' }),
     }),
+    // The live demo's "Look around" / "Try as manager": the server signs in
+    // with the demo login it holds and answers with the session token only.
+    // The mechanics' names (app/api/people), so no login needs the right to
+    // list every user.
+    getPeople: builder.query<{ people: Person[] }, void>({
+      query: () => ({ url: '/people', method: 'GET' }),
+    }),
+    demoLogin: builder.mutation<
+      { bearerToken: string; userId: string },
+      { who: 'viewer' | 'manager' }
+    >({
+      query: (body) => ({ url: '/demo-login', method: 'POST', body }),
+    }),
   }),
 });
 
-export const { useGetBootstrapQuery, useGetBoardConfigQuery } = portalApi;
+export const {
+  useGetBootstrapQuery,
+  useGetBoardConfigQuery,
+  useDemoLoginMutation,
+  useGetPeopleQuery,
+} = portalApi;

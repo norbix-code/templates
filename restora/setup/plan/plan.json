@@ -1,5 +1,5 @@
 {
-  "about": "The plan Ray's AI tool wrote after the conversation in setup/plan/conversation.md. setup/seed.mjs (npm run seed) puts it into the project through the Norbix AI tools (the same tools the Norbix MCP server gives an AI tool). Mechanic names are the logins' display names. state is the card's state on the demo board after `npm run reset`.",
+  "about": "The plan Ray's AI tool wrote after the conversation in setup/plan/conversation.md. setup/seed.mjs (npm run seed) puts it into the project through the Norbix AI tools (the same tools the Norbix MCP server gives an AI tool). Mechanic names are the logins' display names. state is the card's state on the demo board after `npm run reset`. picture: a drawn picture (setup/plan/pictures) put on that card.",
   "car": {
     "name": "1967 Coupe",
     "search_name": "1967 Ford Mustang coupe",
@@ -17,7 +17,8 @@
           "title": "Free the seized 289 V8 and check the bores",
           "who": "Daan de Vries",
           "state": "done",
-          "details": "Penetrating oil in every cylinder for a week, then turn it by hand. Measure the bores before deciding on a rebore."
+          "details": "Penetrating oil in every cylinder for a week, then turn it by hand. Measure the bores before deciding on a rebore.",
+          "picture": "engine-bores.png"
         },
         {
           "title": "Strip the engine and send block and heads to the machine shop",
@@ -41,7 +42,7 @@
           "title": "Replace the water pump and thermostat",
           "who": "Daan de Vries",
           "state": "waiting_for_part",
-          "details": "Pump ordered; fit with a new gasket and a 180 °F thermostat."
+          "details": "Pump ordered; fit with a new gasket and a 180 \u00b0F thermostat."
         },
         {
           "title": "Flush and test the radiator",
@@ -82,7 +83,8 @@
           "title": "Free all four seized drum brakes",
           "who": "Luis Ortega",
           "state": "done",
-          "details": "Drums off, shoes and wheel cylinders out. Measure the drums."
+          "details": "Drums off, shoes and wheel cylinders out. Measure the drums.",
+          "picture": "drum-brake.png"
         },
         {
           "title": "Replace the master cylinder",
@@ -147,7 +149,8 @@
           "title": "Media blast the body to bare metal",
           "who": "Hannah Clarke",
           "state": "done",
-          "details": "On the rotisserie. Photos of every rust area before cutting."
+          "details": "On the rotisserie. Photos of every rust area before cutting.",
+          "picture": "body-blasted.png"
         },
         {
           "title": "Cut out and replace both floor pans",
@@ -212,7 +215,8 @@
           "title": "Strip the interior and photograph every part",
           "who": "Luis Ortega",
           "state": "done",
-          "details": "Label the seat hardware and the trim clips."
+          "details": "Label the seat hardware and the trim clips.",
+          "picture": "seat-stripped.png"
         },
         {
           "title": "Reupholster front and rear seats",
@@ -277,7 +281,8 @@
           "title": "Map the old wiring and the previous owner's repairs",
           "who": "Daan de Vries",
           "state": "done",
-          "details": "Photos and a sketch of every splice under the dash."
+          "details": "Photos and a sketch of every splice under the dash.",
+          "picture": "wiring-map.png"
         },
         {
           "title": "Replace the main wiring harness",

@@ -1,0 +1,39 @@
+{
+  "role": "demo-viewer",
+  "description": "Live demo: Look around (view only)",
+  "for": "demo",
+  "demo": true,
+  "note": "Live demo, \"Look around\": reads the whole board (cars, part groups, cards, offers) and the card photos. Changes nothing, uploads nothing, lists no users, starts no AI search. Gets no default role (no \"Authenticated\"): it may read its own profile, not change it.",
+  "policy": {
+    "name": "restora-demo-viewer",
+    "description": "Live demo viewer: read the board and its photos, nothing else.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadTheBoard",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:cars",
+            "{account}:{project}:database:collection:part_groups",
+            "{account}:{project}:database:collection:cards",
+            "{account}:{project}:database:collection:offers"
+          ]
+        },
+        {
+          "sid": "SeePhotos",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

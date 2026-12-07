@@ -145,6 +145,16 @@ container reads `PROJECT_ID`, `API_KEY`, `FILES_INTEGRATION_ID`,
 `APP_URL=<the real address>` in `.env.local` and run `npm run setup` (it saves
 the app address in Norbix), and add the address to the bucket's CORS.
 
+## 7. Only for a hosted live demo
+
+Skip this for your own project. A public demo of this app (like
+restora.norbix.io) also needs: `npm run seed -- --demo-users` (two shared
+logins, random emails, written to the git-ignored `demo-deploy.env.local`), an
+API key for the service user "Demo reset" in `DEMO_RESET_API_KEY`, the demo's
+address in `EXTRA_ORIGINS` and the bucket's CORS, `npm run test:demo-access`,
+and the server started with `DEMO_MODE=true`. Every step:
+`../docs/demo-mode.md`.
+
 ## Stop and ask the user
 
 - before creating anything in their cloud account (bucket, role);

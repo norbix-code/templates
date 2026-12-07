@@ -72,6 +72,14 @@ Everything about the board is in `src/features/board/`:
 Who may read what is decided by Norbix; the app's role check only picks the
 page. The starter's own guide: [starter/](starter/README.md).
 
+## The live demo
+
+The hosted demo at restora.norbix.io runs the same code with `DEMO_MODE=true`:
+two shared logins with their own roles (view only; manager without delete or
+upload), mechanic names from a server route, a daily cap on AI searches
+inside the workflow, and a nightly reset through the SDK. All of it, and what
+"own scope" for visitors would mean here: [demo-mode.md](demo-mode.md).
+
 ## Gaps found in Norbix while building it (2026-12-02)
 
 | What | Exact call / answer |
@@ -87,6 +95,9 @@ page. The starter's own guide: [starter/](starter/README.md).
 | `insert_many_records` returns no ids | `{"ok":true,"data":{}}` |
 | A list's default sort must be a visible column | `db schema list-settings set` → `CM-ERRORS-SCHEMA-034` |
 | `users register --with-permissions` adds "Authenticated" unless `--skip-default-role` is given | the help says "exactly the --role roles" |
+| A login can change its own password whatever its role (2026-12-07) | the demo viewer, with no `membership:update`, called `changePassword`: allowed |
+| Deleting every row needs both a filter and a flag | SDK `deleteMany({ filter: '{}' })` → "The filter is empty…"; `allRecords: true` alone → "Property Filter is required"; both together work |
+| A new project allows public sign-up | `allowAnyoneToSignUp: true` by default: anyone could register through the API and write own records; `npm run setup` now turns it off (invite only) |
 
 ## Known limits
 

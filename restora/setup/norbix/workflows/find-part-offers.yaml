@@ -4,6 +4,7 @@
 # The AI only finds and compares; the owner decides what to buy. Nothing here buys or pays.
 #
 # Steps:
+#   clock, countToday, underCap: the daily cap (DEMO_AI_STEPS_PER_DAY, default 10); markStarted counts this search.
 #   findCar: reads the card's car (its search_name). An _id filter needs {$oid: …}.
 #   buildQuery: writes the search: "<part> for a <car>, for sale in an online shop".
 #   hasCar: stops the run when the car was not found, so nothing is searched for the wrong car.
@@ -15,6 +16,7 @@
 #   markReady: card -> offers_ready, with the AI summary and the search text (the app checks offers against it).
 #   markFailed: any failed step: card -> search_failed with the reason.
 #   markNoCar: card -> search_failed: car not found.
+#   markCapped: card -> search_failed: the daily searches are used up.
 #
 # Needs: a default LLM integration (the compare step), the function from
 # marketplace/web-search.json, and the identity from roles/automation.json.
@@ -38,6 +40,46 @@ trigger:
     return (string)New.assignee_kind == "ai" && (string)New.status == "searching" && (Old == null ||
     (string)Old.status != "searching");
 steps:
+  # The daily cap: count the AI searches started in the last 24 hours (cards
+  # whose searched_at is newer). The live demo uses it to limit cost; the
+  # number comes from DEMO_AI_STEPS_PER_DAY when npm run setup runs.
+  - id: clock
+    kind: transform
+    name: What time is it?
+    next: countToday
+    config:
+      expression: |-
+        long now = (long)Trigger.New._meta.modifiedOn / 1000;
+        return Nbf.Record("now", now, "since", Nbf.Record("searched_at", Nbf.Record("$gte", now - 86400)), "started", Nbf.Record("searched_at", now));
+  - id: countToday
+    kind: database.find
+    name: Searches in the last 24 hours
+    next: underCap
+    uses:
+      - clock
+    config:
+      collection: cards
+      filter: '@Model.Steps.clock.Output.since'
+      pageSize: 100
+  - id: underCap
+    kind: condition
+    name: Under the daily cap?
+    uses:
+      - countToday
+    then: markStarted
+    else: markCapped
+    config:
+      expression: return Steps.countToday.Output.items.Count < ${AI_SEARCHES_PER_DAY};
+  - id: markStarted
+    kind: database.update
+    name: Count this search
+    next: findCar
+    uses:
+      - clock
+    config:
+      collection: cards
+      id: '@Model.Trigger.New._id'
+      update: '@Model.Steps.clock.Output.started'
   - id: findCar
     kind: database.find
     name: Read the car
@@ -238,3 +280,12 @@ steps:
       update:
         status: search_failed
         ai_error: The card's car was not found, so the search did not start.
+  - id: markCapped
+    kind: database.update
+    name: 'Mark: the daily searches are used up'
+    config:
+      collection: cards
+      id: '@Model.Trigger.New._id'
+      update:
+        status: search_failed
+        ai_error: The AI searches for today are used up. Please try again tomorrow.

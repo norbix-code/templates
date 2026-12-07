@@ -24,7 +24,8 @@ so no access key is stored.
 1. `norbix integrations keyless-setup files aws --project <pr_…>` prints a new
    integration id and the CloudFormation / Terraform file for your bucket.
 2. Create a private bucket. Allow CORS only for the app's address
-   (`http://localhost:3213` while you try it, then your real address):
+   (`http://localhost:3213` while you try it, then your real address, and
+   every address in `EXTRA_ORIGINS`):
    methods GET, PUT, HEAD; headers `*`; expose `ETag`.
 3. Deploy the printed template in your cloud account (it makes a role that
    trusts only that integration). If your account already has the Norbix

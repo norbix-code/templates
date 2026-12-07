@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Drawn for Restora: a drum brake, drum off, new shoes. -->
+  <rect width="800" height="600" fill="#e4e7ea"/>
+  <circle cx="400" cy="320" r="220" fill="#7d858e"/>
+  <circle cx="400" cy="320" r="190" fill="#a3abb4"/>
+  <path d="M250 320 A150 150 0 0 1 400 170 L400 200 A120 120 0 0 0 280 320 Z" fill="#3b3f45"/>
+  <path d="M550 320 A150 150 0 0 1 400 470 L400 440 A120 120 0 0 0 520 320 Z" fill="#3b3f45"/>
+  <path d="M250 320 A150 150 0 0 0 400 470 L400 440 A120 120 0 0 1 280 320 Z" fill="#c2a36b"/>
+  <path d="M550 320 A150 150 0 0 0 400 170 L400 200 A120 120 0 0 1 520 320 Z" fill="#c2a36b"/>
+  <rect x="360" y="160" width="80" height="34" rx="8" fill="#b91c1c"/>
+  <circle cx="400" cy="320" r="46" fill="#5a6169"/>
+  <g fill="#2b2f34"><circle cx="400" cy="290" r="8"/><circle cx="428" cy="330" r="8"/><circle cx="372" cy="330" r="8"/></g>
+  <path d="M330 300 C360 280 440 280 470 300" stroke="#d9dde1" stroke-width="8" fill="none"/>
+  <text x="40" y="70" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1e3a8a">Rear left: freed, new shoes</text>
+</svg>

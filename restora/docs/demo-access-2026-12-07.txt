@@ -1,0 +1,29 @@
+— demo-viewer: reads, changes nothing
+PASS  reads cars: allowed  ({"list":{"items":[{"_id":"…","name":"1967 Coupe)
+PASS  reads part_groups: allowed  ({"list":{"items":[{"_id":"…","name":"Chrome & t)
+PASS  reads cards: allowed  ({"list":{"items":[{"_id":"…","title":"Fit the s)
+PASS  reads offers: allowed  ({"list":{"items":[],"hasMore":false,"hasPrevious":false},"responseStat)
+PASS  adds a card: refused  (Caller is missing required permission 'database:create on database:collection:cards (or da)
+PASS  changes a card: refused  (Caller is missing required permission 'database:update on database:collection:cards (or da)
+PASS  starts an AI search (sets a card to searching): refused  (Caller is missing required permission 'database:update on database:collection:cards (or da)
+PASS  deletes a card: refused  (Caller is missing required permission 'database:delete on database:collection:cards (or da)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  uploads a photo: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+PASS  stays signed in when another visitor signs out the way the app does: allowed  ({"list":{"items":[{"_id":"…","title":"Fit the s)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+— demo-manager: reads, adds, edits; deletes nothing
+PASS  adds a card: allowed  ({"id":"…","responseStatus":{"isSuccess":true,"e)
+PASS  edits that card: allowed  ({"responseStatus":{"isSuccess":true,"errors":[]}})
+PASS  gives that card to a mechanic (record owner): allowed  ({"responseStatus":{"isSuccess":true,"errors":[]}})
+PASS  deletes that card: refused  (Caller is missing required permission 'database:delete on database:collection:cards (or da)
+PASS  deletes many cards by filter: refused  (Caller is missing required permission 'database:delete on database:collection:cards (or da)
+PASS  deletes an offer: refused  (Caller is missing required permission 'database:delete on database:collection:offers (or d)
+PASS  lists the users: refused  (Caller is missing required permission 'membership:read on acc_…:pr_…)
+PASS  invites a user: refused  (Caller is missing required permission 'membership:create on acc_…:pr_)
+PASS  changes its own profile: refused  (Caller is missing required permission 'membership:update on membership:user:usr_…)
+PASS  uploads a photo: refused  (Caller is missing required permission 'files:create on files:file:all (or files:createAsUs)
+— a stranger, not signed in
+PASS  signs up with an email (public sign-up is off): refused  (Caller is missing required permission 'membership:register on membership:auth:all (or memb)
+— a shared login's password
+GAP (Norbix)  demo-viewer changes its own password: allowed. See docs/demo-mode.md, "Open gaps".
+All checks passed. 1 known Norbix gap(s) reported above.

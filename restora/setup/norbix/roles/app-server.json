@@ -1,0 +1,21 @@
+{
+  "role": "Restora app server",
+  "description": "The app's server: reads the mechanics' names for /api/people",
+  "for": "service",
+  "note": "The app's own server (the service user \"Restora web app\", next to Norbix's Admin Portal Manager role): reads the project's users, so /api/people can answer a signed-in caller with the mechanics' names. No browser login gets this right, so the demo logins never list users.",
+  "policy": {
+    "name": "restora-app-server",
+    "description": "The app's server reads users for /api/people.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadPeople",
+          "effect": "Allow",
+          "actions": ["membership:read"],
+          "resources": ["{account}:{project}:membership:user:all"]
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { WordMark } from '@/features/board/components/bits';
 import { reset } from '@/features/auth/slice';
 import { useLogoutMutation } from '@/services/norbix';
 import { AiChatLauncher } from '@/features/aiChat/launcher';
+import { isDemoPage } from '@/features/auth/demoWaysIn';
 
 export function AuthLayout({
   children,
@@ -45,6 +46,7 @@ export function AuthLayout({
 
 // The menu of this app. The starter's account pages (Profile, Security,
 // Preferences) still exist at their addresses but are not in the menu.
+// Ray and the live demo's viewer and manager see the board.
 const NAV_OWNER = [{ to: ROUTES.HOME, label: 'Board', icon: HomeIcon }];
 const NAV_MECHANIC = [{ to: ROUTES.HOME, label: 'My cards', icon: HomeIcon }];
 
@@ -63,7 +65,7 @@ export function AppLayout({
   const logoUrl = branding?.logoUrl;
   const projectName = projectNameOf(branding);
   const who = useWho();
-  const nav = !who ? [] : who.role === 'owner' ? NAV_OWNER : NAV_MECHANIC;
+  const nav = !who ? [] : who.role === 'mechanic' ? NAV_MECHANIC : NAV_OWNER;
 
   const handleSignOut = async () => {
     try {
@@ -157,10 +159,32 @@ export function AppLayout({
         </div>
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
-        <div className={wide ? '' : 'mx-auto max-w-3xl'}>{children}</div>
+        <div className={wide ? '' : 'mx-auto max-w-3xl'}>
+          {isDemoPage() && who && <DemoStrip role={who.role} />}
+          {children}
+        </div>
       </main>
       {/* End-user AI chat: renders only when the project turned it on. */}
       <AiChatLauncher />
+    </div>
+  );
+}
+
+const DEMO_LABEL: Partial<Record<string, string>> = {
+  viewer: 'You are looking around: view only.',
+  manager:
+    'You are the demo manager: move cards, give them to a mechanic or the AI, run an AI parts search; nothing can be deleted.',
+};
+
+/** In the live demo: which demo login this is, and that data resets nightly. */
+function DemoStrip({ role }: { role: string }) {
+  return (
+    <div
+      className="mb-6 rounded-token bg-info-bg px-4 py-2 text-sm text-info-fg"
+      data-testid="demo-strip"
+    >
+      Live demo. {DEMO_LABEL[role] ?? ''} Shared data goes back to its starting
+      state every night.
     </div>
   );
 }
