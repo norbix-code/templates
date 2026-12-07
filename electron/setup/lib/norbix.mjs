@@ -60,8 +60,14 @@ export function required(key, hint = 'see .env.example') {
 }
 
 /** Sets KEY=value lines in the env file, keeping every other line. */
-export function writeEnv(values) {
-  const file = path.join(ROOT, ENV_FILE);
+/** The hosted live demo's values (git-ignored): what the server's secret is made from. */
+export const DEMO_ENV_FILE = 'demo-deploy.env.local';
+
+/** KEY=value lines of a file in the project folder, as an object. */
+export const readEnv = (name) => Object.fromEntries(readEnvFile(name));
+
+export function writeEnv(values, name = ENV_FILE) {
+  const file = path.join(ROOT, name);
   const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n') : [];
   const kept = lines.filter((l) => !(l.split('=')[0] in values) && l !== '');
   const added = Object.entries(values)

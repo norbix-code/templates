@@ -1,0 +1,22 @@
+{
+  "role": "demo-viewer",
+  "for": "person",
+  "demo": true,
+  "description": "Live demo, \"Look around\": sees the Warehouse page, changes nothing",
+  "note": "The shared login behind \"Look around\" in the live demo. The shop server shows it the Warehouse page (/staff) and refuses restock and book-shipment for it. In Norbix itself it may only read its own profile: the shop's data is read by the server, never with this login. It gets no default role (no \"Authenticated\"), so it has no \"own data\" rights either.",
+  "policy": {
+    "name": "Demo viewer",
+    "description": "Live demo: read its own profile, nothing else",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

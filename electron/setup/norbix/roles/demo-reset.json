@@ -1,0 +1,35 @@
+{
+  "role": "demo-reset",
+  "for": "service user",
+  "demo": true,
+  "identity": "Demo reset",
+  "apiKey": true,
+  "apiKeyEnv": "DEMO_RESET_API_KEY",
+  "description": "Live demo: the nightly reset (npm run reset -- --demo), with its own key",
+  "note": "The live demo's nightly reset runs as the service user \"Demo reset\" with this role: it deletes guest orders, their saved carts and stock alerts, and puts the stock back. It cannot touch the catalogue, users, roles, settings, files or emails.",
+  "policy": {
+    "name": "Demo reset",
+    "description": "Live demo: clear guest orders, saved carts and alerts; put stock back",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ClearShopData",
+          "effect": "Allow",
+          "actions": ["database:read", "database:delete"],
+          "resources": [
+            "{account}:{project}:database:collection:orders",
+            "{account}:{project}:database:collection:cart_recoveries",
+            "{account}:{project}:database:collection:stock_alerts"
+          ]
+        },
+        {
+          "sid": "PutStockBack",
+          "effect": "Allow",
+          "actions": ["database:read", "database:update"],
+          "resources": ["{account}:{project}:database:collection:stock"]
+        }
+      ]
+    }
+  }
+}

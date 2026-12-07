@@ -6,11 +6,15 @@
 //                                person). ONLY after the user agreed: an AI tool
 //                                asks first. Emails and passwords come from
 //                                demo-logins.local (copy demo-logins.example).
+//   npm run seed -- --demo-users the hosted live demo's two shared logins
+//                                (docs/demo-mode.md). ONLY after the owner
+//                                agreed. Makes nothing else.
 //   add --dry-run to see what would happen
 //
 // An admin job with the Norbix CLI (setup/lib/norbix.mjs), not the app.
 
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import {
   existsSync,
   readdirSync,
@@ -20,12 +24,15 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import {
+  DEMO_ENV_FILE,
   ROOT,
   cliFlags,
   itemsOf,
   loadIds,
   norbix,
+  readEnv,
   settings,
+  writeEnv,
 } from './lib/norbix.mjs';
 
 const argv = process.argv.slice(2);
@@ -370,8 +377,83 @@ function users() {
   if (!DRY) writeFileSync(file, lines.join('\n'));
 }
 
+// ── the live demo's two shared logins, only with --demo-users ───────────────
+// "Look around" (demo-viewer) and "Try as manager" (demo-manager). Their
+// emails are random, so nobody can lock them with wrong passwords, and they
+// get no default role. Emails and passwords go to demo-deploy.env.local and
+// are never printed. Run `npm run setup -- --only demo` first (the roles).
+function demoUsers() {
+  const saved = readEnv(DEMO_ENV_FILE);
+  const existing = new Set(
+    DRY
+      ? []
+      : itemsOf(norbix('users', 'list', '--page-size', '200')).map((u) =>
+          String(u.email ?? u.primaryEmail ?? '').toLowerCase(),
+        ),
+  );
+  for (const [key, role, first] of [
+    ['DEMO_VIEWER', 'demo-viewer', 'Visitor'],
+    ['DEMO_MANAGER', 'demo-manager', 'Manager'],
+  ]) {
+    const email = saved[`${key}_EMAIL`];
+    if (
+      email &&
+      saved[`${key}_PASSWORD`] &&
+      existing.has(email.toLowerCase())
+    ) {
+      console.log(`  same: the ${role} login`);
+      continue;
+    }
+    if (DRY) {
+      console.log(
+        `  would add the ${role} login (random example.com email, no default role) → ${DEMO_ENV_FILE}`,
+      );
+      continue;
+    }
+    const newEmail = `${role}-${randomBytes(6).toString('hex')}@example.com`;
+    const password = randomBytes(18).toString('base64url');
+    // The password goes in through the environment, not the command line.
+    const run = spawnSync(
+      'norbix',
+      [
+        'users',
+        'register',
+        '--email',
+        newEmail,
+        '--first-name',
+        first,
+        '--last-name',
+        'Demo',
+        '--name',
+        `${first} (demo)`,
+        '--with-permissions',
+        '--skip-default-role',
+        '--role',
+        role,
+        ...cliFlags(),
+        '--json',
+      ],
+      {
+        encoding: 'utf8',
+        env: { ...process.env, NORBIX_USER_PASSWORD: password },
+      },
+    );
+    if (run.status !== 0 || !/usr_[A-Za-z0-9]+/.test(run.stdout))
+      throw new Error(`The ${role} login was not made: ${run.stderr.trim()}`);
+    writeEnv(
+      { [`${key}_EMAIL`]: newEmail, [`${key}_PASSWORD`]: password },
+      DEMO_ENV_FILE,
+    );
+    console.log(`  added the ${role} login → ${DEMO_ENV_FILE} (not shown)`);
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`Seeding ${settings.PROJECT_ID}${DRY ? ' (dry run)' : ''}`);
+  if (argv.includes('--demo-users')) {
+    demoUsers();
+    process.exit(0);
+  }
   loadCatalog();
   if (argv.includes('--users')) users();
 }

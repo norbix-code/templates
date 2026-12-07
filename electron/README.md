@@ -125,11 +125,6 @@ them, shop as a guest: the whole buying flow works without an account.
 The data model and the flow of an order through the workflows:
 [docs/how-it-works.md](docs/how-it-works.md).
 
-The hosted live demo runs with `DEMO_MODE=true`: its checkout imitates the
-payment and goes straight to "paid", and no money moves
-([docs/demo-checkout.md](docs/demo-checkout.md)). Your own shop leaves that
-setting out.
-
 | Need | Norbix module |
 | --- | --- |
 | Customer accounts, sign-in, password reset | Membership |
@@ -168,8 +163,8 @@ none of that shop's name, texts, photos or prices are here:
   locker search, and the order summary in a box on the right;
 - the cart drawer with a free-delivery bar.
 
-From **electronics shops** (patterns only, looked at anodas.lt, lemona.lt and
-senukai.lt; no text, images, logos or layouts copied):
+From **electronics shops in general** (common patterns only; no text, images,
+logos or layouts copied):
 
 - a **mega menu** by aisle, and search that also finds a product code;
 - **spec filters with counts**: availability, brand, connectivity (Wi-Fi,
@@ -195,6 +190,27 @@ categories are all off disappears from the home page. Checkout prices from the
 same list, so a hidden product cannot be bought. Setup writes the switch once
 (`active` in `setup/norbix/taxonomies/categories.json`); after that it is
 yours, and setup leaves it alone.
+
+## Live demo
+
+The shop runs as a public demo at **https://electron.norbix.io** (the same
+code with `DEMO_MODE=true`; your own shop leaves that setting out).
+
+- **The shop is open to everyone, no sign-in**: browse, fill a cart, check out
+  as a guest. The checkout imitates the payment and goes straight to "paid":
+  no bank or card page, no money moves.
+- **No real details**: the checkout shows example details and stores those,
+  whatever is typed. The demo keeps no visitor's name, email, phone or address.
+- **Two ways in to the warehouse side**, on the sign-in page:
+  **Look around** (sees the Warehouse page, changes nothing) and
+  **Try as manager** (restocks and books simulated shipments, deletes nothing).
+- **Creating an account is switched off** for now.
+- **Emails stay in the Norbix sandbox**; no parcel is booked.
+- **Search engines stay out** (`robots.txt`, `X-Robots-Tag: noindex`).
+- **Every night** guest orders are cleared and the stock is put back.
+
+How it is built: [docs/demo-mode.md](docs/demo-mode.md) and
+[docs/demo-checkout.md](docs/demo-checkout.md).
 
 ## Change it
 

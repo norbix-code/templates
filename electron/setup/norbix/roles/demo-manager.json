@@ -1,0 +1,22 @@
+{
+  "role": "demo-manager",
+  "for": "person",
+  "demo": true,
+  "description": "Live demo, \"Try as manager\": works the Warehouse page, deletes nothing",
+  "note": "The shared login behind \"Try as manager\" in the live demo. The shop server lets it do what \"Shop staff\" does on the Warehouse page (/staff): restock and book a (simulated) shipment. The server never deletes, and has no right to. In Norbix itself this login may only read its own profile: it cannot read or change records, users, roles or settings, and cannot send anything. It gets no default role (no \"Authenticated\").",
+  "policy": {
+    "name": "Demo manager",
+    "description": "Live demo: read its own profile, nothing else",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

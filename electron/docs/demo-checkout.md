@@ -1,7 +1,8 @@
 # The checkout in the live demo
 
 The hosted demo runs with `DEMO_MODE=true`. A shop you clone does not: leave
-the setting out and nothing here applies.
+the setting out and nothing here applies. The rest of demo mode is in
+[demo-mode.md](demo-mode.md).
 
 ## What the visitor sees
 

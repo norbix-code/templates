@@ -5,12 +5,19 @@
 //                              again (stock back to the counts in
 //                              setup/seed/catalog.json)
 //   npm run reset -- --dry-run show what would happen, change nothing
+//   npm run reset -- --demo    the hosted live demo's nightly reset
+//                              (setup/reset-demo.mjs)
 //
 // Kept: the logins, the emails already sent (Cloud → Emails), the workflow runs.
 // An admin job with the Norbix CLI, not the app: the shop itself may not delete.
 
-import { norbix } from './lib/norbix.mjs';
-import { CATALOG_COLLECTIONS, loadCatalog } from './seed.mjs';
+// The hosted demo's nightly reset is its own small script (SDK, no CLI).
+if (process.argv.includes('--demo')) {
+  await import('./reset-demo.mjs');
+  process.exit(0);
+}
+const { norbix } = await import('./lib/norbix.mjs');
+const { CATALOG_COLLECTIONS, loadCatalog } = await import('./seed.mjs');
 
 const dry = process.argv.includes('--dry-run');
 const SHOP_DATA = [

@@ -189,9 +189,15 @@ route('POST', '/api/recover/stop', async (req) => {
 
 route('GET', '/api/auth/me', async (req) => {
   const c = await currentCustomer(req);
-  return c
-    ? { signedIn: true, ...c, sessionId: undefined }
-    : { signedIn: false };
+  if (!c) return { signedIn: false };
+  // A shared demo login's email stays on the server: knowing it would let
+  // anyone lock the login with wrong passwords.
+  return {
+    signedIn: true,
+    ...c,
+    sessionId: undefined,
+    ...(c.demoLogin ? { email: '', displayName: 'Demo' } : {}),
+  };
 });
 route('POST', '/api/auth/sign-in', async (req, res) => {
   rateLimit(req, 'auth');

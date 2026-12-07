@@ -8,6 +8,9 @@
 //   npm run setup -- --sendgrid-from you@example.com [--sendgrid-name "My shop"]
 //                                         also a SendGrid integration with a placeholder key
 //   npm run setup -- --new-api-key        issue a new API key for the shop server
+//   npm run setup -- --only demo          the hosted live demo's roles and its
+//                                         reset key (docs/demo-mode.md); never
+//                                         part of a plain run
 //
 // Safe to run again: every step reads what is there first (the id saved last
 // time, else by name) and only changes what differs from the files. It prints
@@ -30,6 +33,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   DEFINITION,
+  DEMO_ENV_FILE,
   ENV_FILE,
   NorbixError,
   ROOT,
@@ -42,6 +46,7 @@ import {
   loadIds,
   norbix,
   norbixText,
+  readEnv,
   readJson,
   readText,
   readYaml,
@@ -561,13 +566,35 @@ const ROLES = [
   ['staff', 'staff'],
 ];
 
-function roles() {
+// The live demo's roles (docs/demo-mode.md): only with `--only demo`.
+const DEMO_ROLES = [
+  ['demo-viewer', 'demoViewer'],
+  ['demo-manager', 'demoManager'],
+  ['demo-reset', 'demoReset'],
+];
+
+const roles = () => applyRoles(ROLES);
+
+function demo() {
+  applyRoles(DEMO_ROLES);
+  const want = {
+    DEMO_VIEWER_ROLE_ID: ids.roles?.demoViewer,
+    DEMO_MANAGER_ROLE_ID: ids.roles?.demoManager,
+  };
+  const have = readEnv(DEMO_ENV_FILE);
+  if (Object.entries(want).some(([k, v]) => v && have[k] !== v))
+    change(`${DEMO_ENV_FILE}: the demo role ids`, () =>
+      writeEnv(want, DEMO_ENV_FILE),
+    );
+}
+
+function applyRoles(list) {
   const account = ids.accountId ?? contextOfProject().account;
   keep('accountId', account);
   let policies = norbix('users', 'policies');
   const roleList = norbix('users', 'roles');
   const identities = norbix('identities', 'list').identities ?? [];
-  for (const [file, key] of ROLES) {
+  for (const [file, key] of list) {
     const def = readJson(`roles/${file}.json`);
     const document = JSON.stringify(def.policy.document)
       .replaceAll('{account}', account ?? '{account}')
@@ -660,14 +687,21 @@ function roles() {
       );
     keep(`identities.${key}`, userId);
 
-    // The shop server's API key: straight into the env file, never printed.
+    // A service user's API key: straight into its env file, never printed.
+    // The shop server's goes to your env file, the demo reset's to the
+    // hosted demo's.
+    const keyName = def.apiKeyEnv ?? 'API_KEY';
+    const keyFile = def.apiKeyEnv ? DEMO_ENV_FILE : ENV_FILE;
+    const hasKey = def.apiKeyEnv
+      ? readEnv(DEMO_ENV_FILE)[keyName]
+      : settings.API_KEY;
     if (
       def.apiKey &&
-      userId &&
-      (!settings.API_KEY || argv.includes('--new-api-key'))
+      (userId || DRY) &&
+      (!hasKey || argv.includes('--new-api-key'))
     ) {
       change(
-        `API key for "${def.identity}" (90 days) → ${ENV_FILE} (API_KEY)`,
+        `API key for "${def.identity}" (90 days) → ${keyFile} (${keyName})`,
         () => {
           const answer = norbix(
             'users',
@@ -675,7 +709,7 @@ function roles() {
             'issue',
             userId,
             '--name',
-            'Electron shop server',
+            def.apiKeyEnv ? 'Electron demo reset' : 'Electron shop server',
             '--expires-in-days',
             '90',
           );
@@ -686,7 +720,7 @@ function roles() {
             answer.result?.key;
           if (typeof key !== 'string')
             throw new Error('The CLI answered without a key.');
-          writeEnv({ API_KEY: key });
+          writeEnv({ [keyName]: key }, keyFile);
         },
       );
     }
@@ -1056,6 +1090,7 @@ const STEPS = {
   scheduler,
   payments,
   designs,
+  demo,
 };
 
 // ── run ──────────────────────────────────────────────────────────────────────
@@ -1065,7 +1100,7 @@ console.log(
 );
 keep('projectId', PROJECT_ID);
 for (const [name, step] of Object.entries(STEPS)) {
-  if (ONLY && !ONLY.includes(name)) continue;
+  if (ONLY ? !ONLY.includes(name) : name === 'demo') continue;
   console.log(`\n▸ ${name}`);
   step();
 }
