@@ -6,9 +6,13 @@ import { Alert, Button, Spinner, TextField } from '@/components/ui';
 import { useInviteClientMutation } from '../api/inboxApi';
 import { Chip } from '../components/StatusChip';
 import { useClientRows } from '../hooks/useOfficeData';
+import { useCan } from '../hooks/useWho';
+import { useAppDispatch } from '@/app/hooks';
+import { portalApi } from '@/services/portalApi';
 
 export function ClientsPage() {
   const { rows, isLoading, error } = useClientRows();
+  const can = useCan();
 
   return (
     <>
@@ -19,7 +23,13 @@ export function ClientsPage() {
         </p>
       </div>
 
-      <InviteForm />
+      {can.invite ? (
+        <InviteForm />
+      ) : (
+        <p className="text-sm text-fg-muted">
+          Inviting clients is switched off for this demo login.
+        </p>
+      )}
 
       {error && (
         <div className="mt-4">
@@ -102,6 +112,7 @@ function InviteForm() {
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
+  const dispatch = useAppDispatch();
   const [invite, { isLoading, isSuccess, error, originalArgs }] =
     useInviteClientMutation();
 
@@ -114,6 +125,8 @@ function InviteForm() {
     setProblem(null);
     const result = await invite({ fullName: name, company, email });
     if (!('error' in result)) {
+      // the joined / invited state comes from the app's server route
+      dispatch(portalApi.util.invalidateTags(['ClientLogins']));
       setName('');
       setCompany('');
       setEmail('');

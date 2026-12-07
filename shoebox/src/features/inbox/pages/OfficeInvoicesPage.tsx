@@ -27,6 +27,7 @@ import {
   reasonForClient,
 } from '../text';
 import type { Invoice, OfficeClient } from '../types';
+import { useCan } from '../hooks/useWho';
 
 export function OfficeInvoicesPage({ firstName }: { firstName: string }) {
   const { workflowId } = useInboxConfig();
@@ -194,6 +195,7 @@ function DecisionCard({
   onDecide: (id: string, answer: 'approved' | 'rejected') => Promise<void>;
   onOpen: () => void;
 }) {
+  const can = useCan();
   return (
     <li className="rounded-token-lg border border-amber-300 bg-amber-50 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -225,21 +227,23 @@ function DecisionCard({
             Details and messages
           </button>
         </div>
-        <div className="flex shrink-0 gap-2">
-          <Button
-            disabled={busy}
-            onClick={() => void onDecide(invoice._id, 'approved')}
-          >
-            {busyHere ? 'Saving…' : 'Approve'}
-          </Button>
-          <Button
-            variant="secondary"
-            disabled={busy}
-            onClick={() => void onDecide(invoice._id, 'rejected')}
-          >
-            Send back
-          </Button>
-        </div>
+        {can.decide && (
+          <div className="flex shrink-0 gap-2">
+            <Button
+              disabled={busy}
+              onClick={() => void onDecide(invoice._id, 'approved')}
+            >
+              {busyHere ? 'Saving…' : 'Approve'}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={busy}
+              onClick={() => void onDecide(invoice._id, 'rejected')}
+            >
+              Send back
+            </Button>
+          </div>
+        )}
       </div>
     </li>
   );

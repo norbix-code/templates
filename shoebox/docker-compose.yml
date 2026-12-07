@@ -6,7 +6,7 @@ services:
     build: .
     image: shoebox
     ports:
-      - '3210:3210'
+      - '3210:3000'
     env_file:
       - path: .env
         required: false

@@ -5,6 +5,7 @@
 //   npm run reset -- all              every client's inbox (Marcus, Tom, Sarah and the rest)
 //   npm run reset -- all --refill     then the demo piles are sent again (costs model calls)
 //   add --dry-run to see what would go
+//   npm run reset -- --demo            the hosted live demo's reset (setup/demo-reset.mjs)
 //
 // An admin job, done with the Norbix CLI (your profile, see .env.example), not with the app:
 // a client may not delete, and Mia may not either. Kept: the client logins,
@@ -34,6 +35,20 @@ const EMAILS = {
 };
 
 const args = process.argv.slice(2);
+
+// The hosted live demo has its own reset (setup/demo-reset.mjs).
+if (args.includes('--demo')) {
+  const { resetDemo, saveBaseline } = await import('./demo-reset.mjs');
+  const dryRun = args.includes('--dry-run');
+  try {
+    if (args.includes('--save-baseline')) await saveBaseline({ dry: dryRun });
+    else await resetDemo({ dry: dryRun });
+    process.exit(0);
+  } catch (e) {
+    console.error(`demo reset failed: ${e.message}`);
+    process.exit(1);
+  }
+}
 // No name = every client's inbox.
 const who = args.find((a) => !a.startsWith('--')) ?? 'all';
 const dry = args.includes('--dry-run');

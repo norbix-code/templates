@@ -1,0 +1,46 @@
+{
+  "role": "demo-reset",
+  "demo": true,
+  "service": "Demo reset",
+  "description": "The live demo's nightly reset.",
+  "for": "service user",
+  "note": "The live demo's nightly reset (npm run reset -- --demo), a service user of its own with its own key: reads the shared invoices and bank statements and puts them back as the saved baseline (demo_baseline) says; when the invoice that waited for Mia was answered, sends its file in again so the workflow reads it and waits again (one AI model call). Reads the waiting workflow runs. Cannot read or change users, roles or settings, and sends nothing itself.",
+  "policy": {
+    "name": "shoebox-demo-reset",
+    "description": "Live demo reset: put the shared office back to its baseline.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "PutTheOfficeBack",
+          "effect": "Allow",
+          "actions": [
+            "database:read",
+            "database:create",
+            "database:update",
+            "database:delete"
+          ],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices",
+            "{account}:{project}:database:collection:bank_statements",
+            "{account}:{project}:database:collection:demo_baseline"
+          ]
+        },
+        {
+          "sid": "ReadClients",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:office_clients"
+          ]
+        },
+        {
+          "sid": "WaitingRuns",
+          "effect": "Allow",
+          "actions": ["code:read"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        }
+      ]
+    }
+  }
+}

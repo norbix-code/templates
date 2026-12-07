@@ -1,0 +1,92 @@
+{
+  "name": "demo_baseline",
+  "note": "Only for the hosted live demo: the saved starting state of the shared invoices and bank statements (one row per record, the record as JSON). `npm run reset -- --demo --save-baseline` writes it; the nightly `npm run reset -- --demo` puts the records back from it. No app page reads it, and no person's role may.",
+  "settings": {
+    "hasRecordOwner": false,
+    "endUserOwnRecords": false,
+    "softDelete": false
+  },
+  "schema": {
+    "type": "object",
+    "title": "Demo baseline",
+    "properties": {
+      "collection": {
+        "title": "Collection",
+        "type": "string",
+        "enum": ["inbox_invoices", "bank_statements"]
+      },
+      "record_id": {
+        "title": "Record id",
+        "type": "string",
+        "maxLength": 40
+      },
+      "record": {
+        "title": "Record (JSON)",
+        "type": "string",
+        "maxLength": 200000
+      }
+    },
+    "required": ["collection", "record_id", "record"]
+  },
+  "form": {
+    "metadata": {
+      "title": "Demo baseline"
+    },
+    "tabs": [
+      {
+        "tabName": "Record",
+        "containers": [
+          {
+            "cells": [
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "collection",
+                  "meta": {
+                    "widget": "select",
+                    "label": "Collection"
+                  }
+                }
+              },
+              {
+                "colSpan": 6,
+                "element": {
+                  "fieldId": "record_id",
+                  "meta": {
+                    "widget": "text",
+                    "label": "Record id"
+                  }
+                }
+              },
+              {
+                "colSpan": 12,
+                "element": {
+                  "fieldId": "record",
+                  "meta": {
+                    "widget": "textarea",
+                    "label": "Record (JSON)"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "list": {
+    "columns": [
+      {
+        "field": "collection",
+        "primary": true,
+        "linkReference": false
+      },
+      {
+        "field": "record_id",
+        "primary": false,
+        "linkReference": false
+      }
+    ],
+    "filters": ["collection"]
+  }
+}

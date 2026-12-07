@@ -1,0 +1,41 @@
+{
+  "role": "demo-viewer",
+  "demo": true,
+  "description": "Live demo, Look around: reads Mia's office, changes nothing.",
+  "for": "person",
+  "note": "Live demo, \"Look around\": reads every client's invoices, bank statements, profiles and Mia's clients list, opens the files. Changes nothing, uploads nothing, reads no users. Gets no default role (no \"Authenticated\"): it may read its own profile, not change it.",
+  "policy": {
+    "name": "shoebox-demo-viewer",
+    "description": "Live demo viewer: read the office, change nothing.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadTheOffice",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices",
+            "{account}:{project}:database:collection:bank_statements",
+            "{account}:{project}:database:collection:office_clients",
+            "{account}:{project}:database:collection:client_profiles",
+            "{account}:{project}:database:taxonomy:*",
+            "{account}:{project}:database:term:*"
+          ]
+        },
+        {
+          "sid": "OpenTheFiles",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

@@ -21,6 +21,7 @@ import {
 import { COLLECTIONS, type Invoice } from '../types';
 import { MessageThread } from './MessageThread';
 import { SectionTitle, StatusChip } from './StatusChip';
+import { useCan } from '../hooks/useWho';
 
 interface Props {
   invoice: Invoice | null;
@@ -67,6 +68,7 @@ function PanelBody({
   clientLabel,
   onDecide,
 }: Props & { invoice: Invoice }) {
+  const can = useCan();
   const openFile = useOpenFile();
   const status = invoice.status;
 
@@ -115,25 +117,28 @@ function PanelBody({
           />
         )}
 
-        {asAccountant && status === 'waiting_for_review' && onDecide && (
-          <div className="flex gap-2">
-            <Button
-              onClick={() =>
-                void onDecide(invoice._id, 'approved').then(onClose)
-              }
-            >
-              Approve
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                void onDecide(invoice._id, 'rejected').then(onClose)
-              }
-            >
-              Send back
-            </Button>
-          </div>
-        )}
+        {asAccountant &&
+          can.decide &&
+          status === 'waiting_for_review' &&
+          onDecide && (
+            <div className="flex gap-2">
+              <Button
+                onClick={() =>
+                  void onDecide(invoice._id, 'approved').then(onClose)
+                }
+              >
+                Approve
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  void onDecide(invoice._id, 'rejected').then(onClose)
+                }
+              >
+                Send back
+              </Button>
+            </div>
+          )}
 
         {/* "replaced" too: right after sending, the row turns "replaced" and
             the confirmation must stay on screen. */}

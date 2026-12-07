@@ -27,6 +27,15 @@ afterEach(() => {
 });
 
 describe('the portal page', () => {
+  it('in the live demo every page says noindex, nofollow, and only then', () => {
+    vi.stubEnv('PROJECT_ID', PROJECT);
+    vi.stubEnv('API_KEY', 'svc-key');
+    expect(generateMetadata().robots).toBeUndefined();
+    vi.stubEnv('DEMO_MODE', 'true');
+    expect(generateMetadata().robots).toEqual({ index: false, follow: false });
+    expect(generateMetadata().other).toMatchObject({ 'shoebox-demo': 'on' });
+  });
+
   it('shows the app and writes the configured project into the page', () => {
     vi.stubEnv('PROJECT_ID', PROJECT);
     vi.stubEnv('API_KEY', 'svc-key');

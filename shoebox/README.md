@@ -95,8 +95,9 @@ Router 7.18, `@norbix.ai/ts` 4.82, `@norbix.ai/react-redux` 1.33, Tailwind CSS
 docker build -t shoebox .
 ```
 
-The image is Next.js `standalone`, runs as a non-root user and listens on port
-3210. Every setting is read when the container starts, nothing is baked in:
+The image is Next.js `standalone`, runs as a non-root user and listens on
+`PORT` (default 3000; `GET /api/health` answers `{"ok":true}`). Every setting
+is read when the container starts, nothing is baked in:
 
 | Variable | What |
 |---|---|
@@ -127,6 +128,28 @@ project, not real people; example addresses that deliver nowhere.
 
 Mia's clients list also holds eleven clients without a login, so it looks like
 a real office.
+
+## Live demo
+
+<https://shoebox.norbix.io> runs this app in demo mode (`DEMO_MODE=true`).
+Three ways in on the sign-in page:
+
+- **Look around**: view only. Mia's office with every client's invoices, the
+  bank statements, the clients list and the export; you change nothing.
+- **Try as manager**: you work as Mia. Answer the invoice that waits for her,
+  write to clients, confirm or link bank lines. You cannot delete, send files
+  in, invite people or read other users.
+- **Create your own account**: not open yet.
+
+What is limited and why: the limits are Norbix roles and policies, not hidden
+buttons (`npm run test:demo-access` proves Norbix refuses the rest). No visitor
+can send a file in, because a file starts an AI reading that costs money and a
+public upload is open to abuse. Emails go to the sandbox integration only:
+they are made and listed in Norbix, never delivered. The social sign-in
+buttons are switched off, and no search engine lists the demo. The shared data
+goes back to its starting state every night. How it is built:
+[`docs/demo-mode.md`](docs/demo-mode.md). Demo logins and keys are only in
+the server's settings, never in this repo.
 
 ## How it works
 

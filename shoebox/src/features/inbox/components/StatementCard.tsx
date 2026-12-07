@@ -27,6 +27,7 @@ import {
 import { FilePicker } from './FilePicker';
 import { MessageThread } from './MessageThread';
 import { Chip, StatusChip, type Tone } from './StatusChip';
+import { useCan } from '../hooks/useWho';
 
 const MATCH_CHIP: Record<MatchState, { tone: Tone; label: string }> = {
   matched: { tone: 'good', label: 'Invoice found' },
@@ -194,6 +195,7 @@ function StatementLines({
 }) {
   const userId = useAppSelector(selectUserId) ?? '';
   const { filesIntegrationId } = useInboxConfig();
+  const can = useCan();
   const [updateStatement, linkState] = useUpdateOneMutation();
   const [addMessage, askState] = useAddMessageMutation();
   const [sendInvoice, sendState] = useSendInvoiceMutation();
@@ -293,67 +295,67 @@ function StatementLines({
                     )}
                   </div>
 
-                  {asAccountant ? (
-                    <div className="mt-1 flex flex-wrap gap-3 text-xs">
-                      {m.state === 'possible' && m.invoice && (
-                        <LinkButton
-                          disabled={busy}
-                          onClick={() => link(m.index, m.invoice!._id)}
-                        >
-                          Confirm
-                        </LinkButton>
+                  {asAccountant
+                    ? can.write && (
+                        <div className="mt-1 flex flex-wrap gap-3 text-xs">
+                          {m.state === 'possible' && m.invoice && (
+                            <LinkButton
+                              disabled={busy}
+                              onClick={() => link(m.index, m.invoice!._id)}
+                            >
+                              Confirm
+                            </LinkButton>
+                          )}
+                          {m.state === 'linked' && (
+                            <LinkButton
+                              disabled={busy}
+                              onClick={() => unlink(m.index)}
+                            >
+                              Unlink
+                            </LinkButton>
+                          )}
+                          {(m.state === 'none' || m.state === 'possible') && (
+                            <LinkButton
+                              onClick={() =>
+                                setLinkingLine(
+                                  linkingLine === m.index ? null : m.index,
+                                )
+                              }
+                            >
+                              Link to an invoice
+                            </LinkButton>
+                          )}
+                          {m.state === 'none' && (
+                            <LinkButton
+                              disabled={busy}
+                              testId="ask-invoice"
+                              onClick={() => askForInvoice(m)}
+                            >
+                              Ask for the invoice
+                            </LinkButton>
+                          )}
+                        </div>
+                      )
+                    : m.state === 'none' && (
+                        <div className="mt-1">
+                          <FilePicker
+                            label={
+                              sendState.isLoading
+                                ? 'Sending…'
+                                : 'Send the invoice'
+                            }
+                            variant="secondary"
+                            disabled={busy || !filesIntegrationId}
+                            onFiles={([file]) =>
+                              void sendInvoice({
+                                file,
+                                userId,
+                                filesIntegrationId: filesIntegrationId!,
+                              })
+                            }
+                          />
+                        </div>
                       )}
-                      {m.state === 'linked' && (
-                        <LinkButton
-                          disabled={busy}
-                          onClick={() => unlink(m.index)}
-                        >
-                          Unlink
-                        </LinkButton>
-                      )}
-                      {(m.state === 'none' || m.state === 'possible') && (
-                        <LinkButton
-                          onClick={() =>
-                            setLinkingLine(
-                              linkingLine === m.index ? null : m.index,
-                            )
-                          }
-                        >
-                          Link to an invoice
-                        </LinkButton>
-                      )}
-                      {m.state === 'none' && (
-                        <LinkButton
-                          disabled={busy}
-                          testId="ask-invoice"
-                          onClick={() => askForInvoice(m)}
-                        >
-                          Ask for the invoice
-                        </LinkButton>
-                      )}
-                    </div>
-                  ) : (
-                    m.state === 'none' && (
-                      <div className="mt-1">
-                        <FilePicker
-                          label={
-                            sendState.isLoading
-                              ? 'Sending…'
-                              : 'Send the invoice'
-                          }
-                          variant="secondary"
-                          disabled={busy || !filesIntegrationId}
-                          onFiles={([file]) =>
-                            void sendInvoice({
-                              file,
-                              userId,
-                              filesIntegrationId: filesIntegrationId!,
-                            })
-                          }
-                        />
-                      </div>
-                    )
-                  )}
 
                   {asAccountant && linkingLine === m.index && (
                     <select

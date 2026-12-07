@@ -26,12 +26,33 @@ export interface InboxConfig {
   workflowId: string | null;
   /** The project role "Accountant": a user with it gets Mia's pages (ACCOUNTANT_ROLE_ID). */
   accountantRoleId: string | null;
+  /** The live demo's roles (DEMO_VIEWER_ROLE_ID, DEMO_MANAGER_ROLE_ID). */
+  demoViewerRoleId: string | null;
+  demoManagerRoleId: string | null;
+  /** The live demo (DEMO_MODE) and its limits; off in a cloned Shoebox. */
+  demo: {
+    on: boolean;
+    allowSignUp: boolean;
+    aiStepsPerDay: number;
+    maxFilesPerUser: number;
+    maxFileMb: number;
+  };
 }
 
 export const portalApi = createApi({
   reducerPath: 'portalApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
-  tagTypes: ['Bootstrap'],
+  baseQuery: fetchBaseQuery({
+    baseUrl: '/api',
+    // The signed-in user's token, for the routes that check who asks
+    // (/api/client-logins). The state type is not imported: the store imports this.
+    prepareHeaders: (headers, { getState }) => {
+      const token = (getState() as { auth?: { token?: string | null } }).auth
+        ?.token;
+      if (token) headers.set('authorization', `Bearer ${token}`);
+      return headers;
+    },
+  }),
+  tagTypes: ['Bootstrap', 'ClientLogins'],
   endpoints: (builder) => ({
     // The project id is only the cache key: the backend uses its own
     // PROJECT_ID.
@@ -44,7 +65,29 @@ export const portalApi = createApi({
     getInboxConfig: builder.query<InboxConfig, void>({
       query: () => ({ url: '/inbox-config', method: 'GET' }),
     }),
+    // The live demo's "Look around" / "Try as manager": the server signs in
+    // with the demo login it holds and answers with the session token only.
+    demoLogin: builder.mutation<
+      { bearerToken: string; userId: string },
+      { who: 'viewer' | 'manager' }
+    >({
+      query: (body) => ({ url: '/demo-login', method: 'POST', body }),
+    }),
+    // Whether each of Mia's clients has joined (app/api/client-logins), so no
+    // login needs the right to list every user.
+    getClientLogins: builder.query<
+      { logins: { id: string; status: string | null }[] },
+      void
+    >({
+      query: () => ({ url: '/client-logins', method: 'GET' }),
+      providesTags: ['ClientLogins'],
+    }),
   }),
 });
 
-export const { useGetBootstrapQuery, useGetInboxConfigQuery } = portalApi;
+export const {
+  useGetBootstrapQuery,
+  useGetInboxConfigQuery,
+  useDemoLoginMutation,
+  useGetClientLoginsQuery,
+} = portalApi;

@@ -1,0 +1,62 @@
+{
+  "role": "demo-manager",
+  "demo": true,
+  "description": "Live demo, Try as manager: works as Mia, cannot delete, upload, invite or read users.",
+  "for": "person",
+  "note": "Live demo, \"Try as manager\": works as Mia. Reads the office, writes messages on invoices and bank statements, links bank lines to invoices, and answers the invoice that waits for Mia (Approve / Send back, an override of Mia's approval). Cannot delete, cannot upload (so no visitor starts an AI reading), cannot invite or read users, cannot change settings. Emails the workflows send go to the sandbox integration and to example addresses only. Gets no default role.",
+  "policy": {
+    "name": "shoebox-demo-manager",
+    "description": "Live demo manager: Mia's work without delete, upload or users.",
+    "document": {
+      "version": "2026-09-17",
+      "permissions": [
+        {
+          "sid": "ReadTheOffice",
+          "effect": "Allow",
+          "actions": ["database:read"],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices",
+            "{account}:{project}:database:collection:bank_statements",
+            "{account}:{project}:database:collection:office_clients",
+            "{account}:{project}:database:collection:client_profiles",
+            "{account}:{project}:database:taxonomy:*",
+            "{account}:{project}:database:term:*"
+          ]
+        },
+        {
+          "sid": "WriteMessagesAndLinks",
+          "effect": "Allow",
+          "actions": ["database:update"],
+          "resources": [
+            "{account}:{project}:database:collection:inbox_invoices",
+            "{account}:{project}:database:collection:bank_statements"
+          ]
+        },
+        {
+          "sid": "OpenTheFiles",
+          "effect": "Allow",
+          "actions": ["files:read"],
+          "resources": ["{account}:{project}:files:*:*"]
+        },
+        {
+          "sid": "AnswerMiasApproval",
+          "effect": "Allow",
+          "actions": ["membership:overrideApproval"],
+          "resources": ["{account}:{project}:membership:workflowApproval:*"]
+        },
+        {
+          "sid": "ResumeTheWorkflow",
+          "effect": "Allow",
+          "actions": ["code:execute"],
+          "resources": ["{account}:{project}:code:workflow:*"]
+        },
+        {
+          "sid": "ReadOwnProfile",
+          "effect": "Allow",
+          "actions": ["membership:readOwn"],
+          "resources": ["{account}:{project}:membership:*:*"]
+        }
+      ]
+    }
+  }
+}

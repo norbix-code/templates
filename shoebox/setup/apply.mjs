@@ -130,6 +130,16 @@ function brand() {
     change(`app address (links in emails, allowed origin) ${url}`, () =>
       norbix('project', 'admin-portal', 'set-url', url),
     );
+
+  const allowed = (norbix('project', 'cors').origins ?? []).map((o) =>
+    String(o).replace(/\/$/, ''),
+  );
+  const missing = origins().filter((o) => !allowed.includes(o));
+  if (!missing.length) same(`allowed origins ${origins().join(', ')}`);
+  else
+    change(`allowed origins: add ${missing.join(', ')}`, () =>
+      norbix('project', 'cors', 'add', ...missing),
+    );
 }
 
 function signUp() {
@@ -321,6 +331,68 @@ function files() {
   );
 }
 
+/**
+ * The browser uploads straight to the bucket and opens files from it, so its
+ * CORS lists every address the app runs at. Only with FILES_BUCKET (your own
+ * S3 bucket, the AWS CLI signed in); put-bucket-cors replaces the rules.
+ */
+function bucketCors() {
+  const bucket = flag('bucket') || settings.FILES_BUCKET;
+  if (!bucket) {
+    console.log(
+      '  skipped: no FILES_BUCKET (a storage you connected yourself: add the app addresses to its CORS)',
+    );
+    return;
+  }
+  const aws = (...a) => {
+    const r = spawnSync(
+      'aws',
+      [
+        '--profile',
+        flag('aws-profile') || settings.AWS_PROFILE || 'default',
+        '--region',
+        flag('aws-region') || settings.AWS_REGION || 'us-east-1',
+        ...a,
+      ],
+      { encoding: 'utf8' },
+    );
+    if (r.status !== 0)
+      throw new Error(`aws ${a.slice(0, 2).join(' ')}: ${r.stderr.trim()}`);
+    return r.stdout.trim();
+  };
+  const live = JSON.parse(
+    aws('s3api', 'get-bucket-cors', '--bucket', bucket, '--output', 'json') ||
+      '{}',
+  ).CORSRules?.[0]?.AllowedOrigins;
+  const want = origins();
+  if (
+    JSON.stringify([...(live ?? [])].sort()) ===
+    JSON.stringify([...want].sort())
+  )
+    same(`bucket CORS ${want.join(', ')}`);
+  else
+    change(`bucket CORS: ${want.join(', ')}`, () =>
+      aws(
+        's3api',
+        'put-bucket-cors',
+        '--bucket',
+        bucket,
+        '--cors-configuration',
+        JSON.stringify({
+          CORSRules: [
+            {
+              AllowedOrigins: want,
+              AllowedMethods: ['GET', 'PUT', 'POST', 'HEAD'],
+              AllowedHeaders: ['*'],
+              ExposeHeaders: ['ETag'],
+              MaxAgeSeconds: 3000,
+            },
+          ],
+        }),
+      ),
+    );
+}
+
 function taxonomies() {
   const def = readJson('taxonomies/expense-categories.json');
   let taxonomy = idOf(
@@ -376,6 +448,8 @@ const COLLECTIONS = [
   'client_profiles',
   'inbox_invoices',
   'bank_statements',
+  // only the hosted live demo uses it (the nightly reset's baseline)
+  'demo_baseline',
 ];
 
 function collections() {
@@ -454,12 +528,63 @@ function collections() {
   }
 }
 
+/** Where the app runs: APP_URL, plus EXTRA_ORIGINS (comma list, e.g. the hosted demo). */
+function origins() {
+  return [
+    settings.APP_URL || project.portalUrl,
+    ...(settings.EXTRA_ORIGINS ?? '').split(','),
+  ]
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+}
+
+/**
+ * The app's server key (the Admin Portal service user, which you make by hand,
+ * setup/README.md step 7) also gets "Shoebox app server": it reads users for
+ * /api/client-logins, so no browser login needs that right.
+ */
+function appServerRoles() {
+  const name = settings.APP_SERVICE_USER || 'Shoebox app';
+  const user = norbix('identities', 'list').identities?.find(
+    (i) => i.name === name,
+  );
+  if (!user) {
+    waiting.push(
+      `No service user "${name}" yet (setup/README.md, step 7); then run \`npm run setup -- --only roles\` again.`,
+    );
+    return;
+  }
+  const want = ['Admin Portal Manager', 'Shoebox app server'];
+  const live = (norbix('users', 'get', user.id).user?.roles ?? []).map(String);
+  if (want.every((r) => live.includes(r)))
+    same(`"${name}" has the roles ${want.join(' and ')}`);
+  else
+    change(`"${name}" gets the roles ${want.join(' and ')}`, () =>
+      norbix(
+        'users',
+        'set-roles',
+        user.id,
+        ...want.flatMap((r) => ['--role', r]),
+        '--yes',
+      ),
+    );
+}
+
 function roles() {
   const account = ids.accountId ?? contextOfProject().account;
   keep('accountId', account);
   const policies = norbix('users', 'policies');
   const roleList = norbix('users', 'roles');
-  for (const file of ['accountant', 'automation']) {
+  // Every role file: Mia's and the workflows' roles, and the live demo's.
+  const ROLE_FILES = [
+    'accountant',
+    'automation',
+    'demo-viewer',
+    'demo-manager',
+    'demo-reset',
+    'app-server',
+  ];
+  for (const file of ROLE_FILES) {
     const def = readJson(`roles/${file}.json`);
     const document = JSON.stringify(def.policy.document)
       .replaceAll('{account}', account)
@@ -530,10 +655,39 @@ function roles() {
         ),
       );
     keep(
-      file === 'accountant' ? 'accountantRoleId' : 'automationRoleId',
+      { accountant: 'accountantRoleId', automation: 'automationRoleId' }[
+        file
+      ] ?? `roles.${file}`,
       roleId,
     );
+    if (def.service) {
+      // A service user with only this role, e.g. "Demo reset". Its key is
+      // issued by hand into demo-deploy.env.local (docs/demo-mode.md).
+      const found = norbix('identities', 'list').identities?.find(
+        (i) => i.name === def.service,
+      );
+      if (found) same(`service user "${def.service}"`);
+      keep(
+        `services.${file}`,
+        found?.id ??
+          change(`service user "${def.service}" with role ${def.role}`, () =>
+            firstId(
+              norbix(
+                'users',
+                'register',
+                '--service',
+                '--name',
+                def.service,
+                '--role',
+                def.role,
+              ),
+              'usr_',
+            ),
+          ),
+      );
+    }
   }
+  appServerRoles();
   const identity = norbix('identities', 'list').identities?.find(
     (i) => i.name === 'Office automations',
   );
@@ -767,6 +921,7 @@ const STEPS = {
   signUp,
   messaging,
   files,
+  bucketCors,
   taxonomies,
   collections,
   roles,
@@ -791,6 +946,8 @@ const envValues = {
   FILES_INTEGRATION_ID: ids.filesIntegrationId,
   INBOX_WORKFLOW_ID: ids.workflows?.invoiceInbox,
   ACCOUNTANT_ROLE_ID: ids.accountantRoleId,
+  DEMO_VIEWER_ROLE_ID: ids.roles?.['demo-viewer'],
+  DEMO_MANAGER_ROLE_ID: ids.roles?.['demo-manager'],
 };
 const envChanged = Object.entries(envValues).filter(
   ([k, v]) => v && settings[k] !== v,

@@ -8,6 +8,7 @@ import { useAddMessageMutation } from '../api/inboxApi';
 import { formatMessageTime } from '../text';
 import type { CollectionName, Message } from '../types';
 import { SectionTitle } from './StatusChip';
+import { useCan } from '../hooks/useWho';
 
 export function MessageThread({
   collection,
@@ -22,6 +23,7 @@ export function MessageThread({
   asAccountant: boolean;
   authorName: string;
 }) {
+  const can = useCan();
   const [text, setText] = useState('');
   const [addMessage, { isLoading, error }] = useAddMessageMutation();
 
@@ -66,31 +68,41 @@ export function MessageThread({
         </ul>
       )}
 
-      <div className="mt-3 flex flex-col gap-2">
-        <textarea
-          name="message"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={3}
-          maxLength={2000}
-          placeholder={asAccountant ? 'Write to the client…' : 'Write to Mia…'}
-          className="w-full rounded-token border border-border-token bg-surface px-3 py-2 text-sm text-fg shadow-xs focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
-        />
-        <div>
-          <Button
-            disabled={isLoading || !text.trim()}
-            onClick={() => void send()}
-          >
-            {isLoading ? 'Sending…' : 'Send message'}
-          </Button>
-        </div>
-        <p className="text-xs text-fg-subtle">
-          {asAccountant ? 'The client gets an email.' : 'Mia gets an email.'}
+      {!can.write ? (
+        <p className="mt-3 text-xs text-fg-subtle">
+          View only: this demo login reads the conversation.
         </p>
-        {error && (
-          <Alert kind="error">{(error as { message?: string }).message}</Alert>
-        )}
-      </div>
+      ) : (
+        <div className="mt-3 flex flex-col gap-2">
+          <textarea
+            name="message"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={3}
+            maxLength={2000}
+            placeholder={
+              asAccountant ? 'Write to the client…' : 'Write to Mia…'
+            }
+            className="w-full rounded-token border border-border-token bg-surface px-3 py-2 text-sm text-fg shadow-xs focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
+          />
+          <div>
+            <Button
+              disabled={isLoading || !text.trim()}
+              onClick={() => void send()}
+            >
+              {isLoading ? 'Sending…' : 'Send message'}
+            </Button>
+          </div>
+          <p className="text-xs text-fg-subtle">
+            {asAccountant ? 'The client gets an email.' : 'Mia gets an email.'}
+          </p>
+          {error && (
+            <Alert kind="error">
+              {(error as { message?: string }).message}
+            </Alert>
+          )}
+        </div>
+      )}
     </section>
   );
 }

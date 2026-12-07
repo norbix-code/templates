@@ -6,6 +6,9 @@
 //                                   from demo-logins.local. Ask the person first.
 //   npm run seed -- --files         then the demo piles are sent through the app (needs
 //                                   `npm run dev` and an AI model: 16 model calls)
+//   npm run seed -- --demo-users    the hosted live demo's two shared logins
+//                                   (demo-viewer, demo-manager); their emails and
+//                                   passwords go only to demo-deploy.env.local
 //   add --dry-run to see what it would do
 //
 // Safe to run again: a login or a client row that exists (same email) is kept.
@@ -13,9 +16,11 @@
 // workflows need Mia's user id.
 
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
+  ROOT,
   SETUP,
   firstId,
   itemsOf,
@@ -30,6 +35,7 @@ const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
 const USERS = args.includes('--users');
 const FILES = args.includes('--files');
+const DEMO_USERS = args.includes('--demo-users');
 
 const ids = loadIds();
 const people = JSON.parse(
@@ -165,6 +171,101 @@ for (const p of people) {
   if (!DRY)
     norbix('db', 'insert', 'office_clients', '--doc', JSON.stringify(row));
 }
+
+// ── the hosted live demo's logins ───────────────────────────────────────────
+
+const DEPLOY = path.join(ROOT, 'demo-deploy.env.local');
+
+function readDeploy() {
+  if (!existsSync(DEPLOY)) return {};
+  return Object.fromEntries(
+    readFileSync(DEPLOY, 'utf8')
+      .split('\n')
+      .filter((l) => l.includes('=') && !l.startsWith('#'))
+      .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
+  );
+}
+
+/** A password nobody can guess (letters and digits, then a symbol). */
+const password = () => `${randomBytes(15).toString('base64url')}#7`;
+
+/**
+ * The two shared logins, made when missing. Their emails are random: Norbix
+ * locks a login after 5 wrong passwords, and a public email would let anyone
+ * lock the shared login. They get only their demo role, not the default
+ * "Authenticated" (whose own-data rights would let a visitor upload or change
+ * the login's profile). Emails and passwords go only to demo-deploy.env.local.
+ */
+function demoUsers() {
+  console.log('▸ live demo logins: demo-viewer and demo-manager');
+  const saved = readDeploy();
+  const add = {};
+  for (const [key, role, first] of [
+    ['DEMO_VIEWER', 'demo-viewer', 'Visitor'],
+    ['DEMO_MANAGER', 'demo-manager', 'Manager'],
+  ]) {
+    const email = saved[`${key}_EMAIL`];
+    if (email && userId(email) && saved[`${key}_PASSWORD`]) {
+      console.log(`  same: the ${role} login`);
+      continue;
+    }
+    const newEmail = `${role}-${randomBytes(6).toString('hex')}@shoebox.example.com`;
+    const pass = password();
+    console.log(`  ${DRY ? 'would make' : 'make'}: the ${role} login`);
+    if (DRY) continue;
+    norbix(
+      'users',
+      'register',
+      '--email',
+      newEmail,
+      '--password',
+      pass,
+      '--first-name',
+      first,
+      '--last-name',
+      'Demo',
+      '--name',
+      `${first} (demo)`,
+      '--with-permissions',
+      '--skip-default-role',
+      '--role',
+      role,
+    );
+    add[`${key}_EMAIL`] = newEmail;
+    add[`${key}_PASSWORD`] = pass;
+  }
+  // The rest of the server's settings: the ids from your env file and the
+  // demo switches. A value already in the file is kept.
+  const base = {
+    PROJECT_ID: settings.PROJECT_ID,
+    NORBIX_REGION: settings.NORBIX_REGION,
+    API_KEY: settings.API_KEY,
+    FILES_INTEGRATION_ID: settings.FILES_INTEGRATION_ID,
+    INBOX_WORKFLOW_ID: settings.INBOX_WORKFLOW_ID,
+    ACCOUNTANT_ROLE_ID: settings.ACCOUNTANT_ROLE_ID,
+    DEMO_VIEWER_ROLE_ID: settings.DEMO_VIEWER_ROLE_ID,
+    DEMO_MANAGER_ROLE_ID: settings.DEMO_MANAGER_ROLE_ID,
+    APP_URL: 'https://shoebox.norbix.io',
+    DEMO_MODE: 'true',
+    DEMO_ALLOW_SIGN_UP: 'false',
+    DEMO_AI_STEPS_PER_DAY: '10',
+    DEMO_MAX_FILES_PER_USER: '20',
+    DEMO_MAX_FILE_MB: '5',
+  };
+  for (const [k, v] of Object.entries(base))
+    if (v && !saved[k] && !(k in add)) add[k] = v;
+  if (DRY || !Object.keys(add).length) return;
+  const kept = Object.entries(saved).filter(([k]) => !(k in add));
+  writeFileSync(
+    DEPLOY,
+    [...kept, ...Object.entries(add)].map(([k, v]) => `${k}=${v}`).join('\n') +
+      '\n',
+    { mode: 0o600 },
+  );
+  console.log('  → written to demo-deploy.env.local (not shown)');
+}
+
+if (DEMO_USERS) demoUsers();
 
 if (USERS && !ids.workflows?.invoiceInbox)
   console.log(

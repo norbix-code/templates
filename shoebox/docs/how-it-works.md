@@ -139,3 +139,11 @@ with one feature folder added: `src/features/inbox/`.
 - The server side is two small routes: `app/api/inbox-config` (the ids from the
   env file) and the starter's proxy and bootstrap, which hold the API key; the
   key never reaches the browser.
+
+## The live demo
+
+The hosted demo at <https://shoebox.norbix.io> runs this app with
+`DEMO_MODE=true`: two shared demo logins (view only, and a manager who works as
+Mia but cannot delete, send files in, invite or read users), their limits as
+Norbix policies, a nightly reset from a saved baseline, and why visitors cannot
+have their own scope yet: [`demo-mode.md`](demo-mode.md).

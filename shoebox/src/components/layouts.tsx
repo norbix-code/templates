@@ -12,6 +12,7 @@ import { useWho } from '@/features/inbox/hooks/useWho';
 import { reset } from '@/features/auth/slice';
 import { useLogoutMutation } from '@/services/norbix';
 import { AiChatLauncher } from '@/features/aiChat/launcher';
+import { isDemoPage } from '@/features/auth/demoWaysIn';
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -141,11 +142,31 @@ export function AppLayout({
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
         <div className={`mx-auto ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
+          {isDemoPage() && who?.demo && <DemoStrip demo={who.demo} />}
           {children}
         </div>
       </main>
       {/* End-user AI chat: renders only when the project turned it on. */}
       <AiChatLauncher />
+    </div>
+  );
+}
+
+const DEMO_LABEL = {
+  viewer: 'You are looking around: view only.',
+  manager:
+    'You are the demo manager: you work as Mia; nothing can be deleted, uploaded or sent outside the demo.',
+};
+
+/** In the live demo: which demo login this is, and that data resets nightly. */
+function DemoStrip({ demo }: { demo: 'viewer' | 'manager' }) {
+  return (
+    <div
+      className="mb-6 rounded-token bg-info-bg px-4 py-2 text-sm text-info-fg"
+      data-testid="demo-strip"
+    >
+      Live demo. {DEMO_LABEL[demo]} Shared data goes back to its starting state
+      every night.
     </div>
   );
 }

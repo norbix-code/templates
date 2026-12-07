@@ -3,11 +3,8 @@
 // A client may not read these; they are used on Mia's pages only.
 
 import { useMemo } from 'react';
-import {
-  useFindCollectionQuery,
-  useFindTermsQuery,
-  useGetUsersQuery,
-} from '@/services/norbix';
+import { useFindCollectionQuery, useFindTermsQuery } from '@/services/norbix';
+import { useGetClientLoginsQuery } from '@/services/portalApi';
 import {
   CATEGORY_TAXONOMY,
   COLLECTIONS,
@@ -124,14 +121,13 @@ export function useClientRows() {
     collectionName: COLLECTIONS.profiles,
     pageSize: PAGE,
   });
-  const users = useGetUsersQuery({ pageSize: PAGE });
+  // Read by the app's server (app/api/client-logins), so no login needs the
+  // right to list every user.
+  const users = useGetClientLoginsQuery();
 
   const rows = useMemo<ClientRow[]>(() => {
     const statusOf = new Map(
-      itemsOf<{ id?: string; status?: string }>(users.data).map((u) => [
-        u.id ?? '',
-        u.status ?? null,
-      ]),
+      (users.data?.logins ?? []).map((u) => [u.id, u.status]),
     );
     const profileOf = new Map(
       itemsOf<ClientProfile>(profiles.data).map((p) => [p.login ?? '', p]),
