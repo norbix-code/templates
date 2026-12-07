@@ -46,10 +46,12 @@ The buttons a role may not use are hidden, but that is a courtesy only:
   AI model (the project's LLM integration) compares the pages it found. Offers
   on a card come from that run, never from the demo data: `npm run reset --
   --demo` writes no offers.
-- **Cost of one run**: one web search (free, keyless Exa) and one model call.
-  The first real run (2026-12-02, the front grille) took about 60 seconds; the
-  model is the project's default LLM integration, billed by its provider per
-  token.
+- **Cost of one run**: one web search (free, keyless Exa) and one model call
+  to the project's default LLM integration, billed by its provider per token.
+  Measured on the two real runs: 4,016 in / 611 out tokens (62 s, 2026-12-02)
+  and 6,462 in / 846 out tokens (23 s, 2026-12-07, as the demo manager), so
+  about 5,000 to 7,500 tokens a search; a capped search (over the daily limit)
+  ends in under a second with no model call.
 - **The cap**: at most `DEMO_AI_STEPS_PER_DAY` searches (default 10) in 24
   hours, for all visitors together: every visitor uses the same shared login,
   so a per-visitor count would mean nothing. The cap lives in the workflow
