@@ -19,7 +19,16 @@ starting state every night.") and three ways in:
 | Create your own account | opens sign-up, only when `DEMO_ALLOW_SIGN_UP=true` | not open yet: see "Own scope" |
 
 Inside the app a strip says which demo login is in use and that data resets
-nightly. Buttons a role may not use are hidden, but that is only a courtesy:
+nightly.
+
+Two more rules (owner, 2026-12-07):
+
+- **No search engines.** `public/robots.txt` disallows everything (always: an
+  example app should not be listed), and in demo mode every page carries
+  `<meta name="robots" content="noindex, nofollow">` (`app/layout.tsx`).
+- **No social sign-in.** The social buttons may show as an example, but in
+  demo mode pressing one only says "Switched off in this demo."
+  (`src/features/auth/login.tsx`; test in `socialSignIn.test.tsx`). Buttons a role may not use are hidden, but that is only a courtesy:
 **Norbix refuses the action itself**, and a test proves it.
 
 ## Files
@@ -33,7 +42,8 @@ nightly. Buttons a role may not use are hidden, but that is only a courtesy:
 | `app/api/health/route.ts` | `GET` → `200 {"ok":true}`, never calls Norbix |
 | `app/api/people/route.ts` | staff names and owners' offers answers, read with the server key for a signed-in caller, so no demo role needs to list users |
 | `app/api/clinic-config/route.ts` | gives the pages the demo role ids and the limits (no secrets) |
-| `app/layout.tsx` | writes `<meta name="pawbook-demo" content="on">` in demo mode |
+| `app/layout.tsx` | in demo mode writes `<meta name="pawbook-demo" content="on">` and the robots meta `noindex, nofollow` |
+| `public/robots.txt` | `User-agent: *` / `Disallow: /` |
 | `src/features/auth/demoWaysIn.tsx` | the banner and the three ways in (shown only with that meta tag) |
 | `src/components/layouts.tsx` | the in-app demo strip |
 | `src/features/clinic/hooks/useWho.ts` | maps roles to `can` (what each page offers) |
@@ -157,8 +167,9 @@ records are never touched.
 
 ## Checklist for another template
 
-1. Copy `app/lib/demo.ts`, `instrumentation.ts`, the three routes and
-   `demoWaysIn.tsx`; change the meta tag name and the texts.
+1. Copy `app/lib/demo.ts`, `instrumentation.ts`, the three routes,
+   `demoWaysIn.tsx` and `public/robots.txt`; add the robots meta and the
+   switched-off social buttons; change the meta tag name and the texts.
 2. Write `setup/norbix/roles/demo-viewer.json` and `demo-manager.json` for your
    collections; no delete, no users, no sending.
 3. Make the demo logins with `--skip-default-role` and random emails

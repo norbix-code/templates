@@ -32,7 +32,9 @@ The shared data goes back to its starting state every night.
 The limits are Norbix roles and policies (`setup/norbix/roles/demo-viewer.json`,
 `demo-manager.json`), not hidden buttons: `npm run test:demo-access` signs in
 as each demo login and shows that Norbix refuses the rest. No SMS or email
-leaves the demo, and the demo logins' passwords stay on the server. How it is
+leaves the demo, and the demo logins' passwords stay on the server. Social
+sign-in shows as an example and is switched off, and no search engine lists
+the site (`robots.txt`, `noindex`). How it is
 built, for another app to copy: [docs/demo-mode.md](docs/demo-mode.md).
 
 ## Run it with your AI tool

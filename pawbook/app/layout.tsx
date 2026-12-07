@@ -19,6 +19,8 @@ export function generateMetadata(): Metadata {
   const { projectId } = portalSetup();
   return {
     title: 'Pawbook · vet clinic',
+    // The live demo: no search engine lists it (with public/robots.txt).
+    ...(demoSettings().on ? { robots: { index: false, follow: false } } : {}),
     ...metaTags({
       ...(projectId ? { 'norbix-project': projectId } : {}),
       // The live demo (DEMO_MODE): the sign-in page shows its demo panel.

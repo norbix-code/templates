@@ -24,6 +24,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import auth, { signedIn } from '@/features/auth/slice';
 import config, { echoResolved } from '@/config/slice';
 import project, { projectConfigResolved } from '@/features/project/slice';
+import { portalApi } from '@/services/portalApi';
 import { ROUTES } from '@/routes';
 import type { ProjectConfig } from '@/types/projectConfig';
 import type { EchoResponse } from '@/types/echo';
@@ -137,7 +138,14 @@ function makeStore(
   } = {},
 ) {
   const store = configureStore({
-    reducer: combineReducers({ auth, config, project }),
+    // portalApi: the live demo's panel on the sign-in page reads its config.
+    reducer: combineReducers({
+      auth,
+      config,
+      project,
+      [portalApi.reducerPath]: portalApi.reducer,
+    }),
+    middleware: (getDefault) => getDefault().concat(portalApi.middleware),
   });
   if (opts.echo !== null) store.dispatch(echoResolved(opts.echo ?? ECHO));
   store.dispatch(projectConfigResolved(opts.config ?? CONFIG()));
@@ -209,6 +217,25 @@ describe('Sign-in page — social buttons', () => {
     );
     // The verifier stays in this tab for the exchange.
     expect(window.sessionStorage.getItem(SIGN_IN_KEY)).toBe(VERIFIER);
+  });
+
+  it('in the live demo a social button only says it is switched off', async () => {
+    const meta = document.createElement('meta');
+    meta.name = 'pawbook-demo';
+    meta.content = 'on';
+    document.head.appendChild(meta);
+    try {
+      renderAt(ROUTES.SIGN_IN);
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Continue with GitHub' }),
+      );
+      expect(
+        await screen.findByText('Switched off in this demo.'),
+      ).toBeTruthy();
+      expect(calls.goTo).toHaveLength(0);
+    } finally {
+      meta.remove();
+    }
   });
 
   it('the env from startPath is kept', async () => {
