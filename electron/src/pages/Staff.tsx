@@ -33,11 +33,6 @@ interface StaffOrder {
 interface Warehouse {
   stock: {
     price?: number;
-    cost?: number;
-    margin?: number;
-    competitorPrice?: number;
-    competitorSite?: string;
-    pricingNote?: string;
     sku: string;
     product: string;
     variant: string;
@@ -156,8 +151,6 @@ export function Staff() {
                 <th>{t('Product')}</th>
                 <th>{t('Bin')}</th>
                 <th className="text-right">{t('Price')}</th>
-                <th className="text-right">{t('Cheapest in LT')}</th>
-                <th className="text-right">{t('Margin')}</th>
                 <th className="text-right">{t('Available')}</th>
                 <th className="text-right">{t('Restock')}</th>
               </tr>
@@ -171,31 +164,8 @@ export function Staff() {
                     <span className="text-fg-subtle">· {s.variant}</span>
                   </td>
                   <td className="text-fg-subtle">{s.bin}</td>
-                  <td className="text-right" title={s.pricingNote}>
-                    {s.price ? money(s.price) : '–'}
-                  </td>
-                  <td
-                    className="text-right text-fg-muted"
-                    title={s.competitorSite}
-                  >
-                    {s.competitorPrice ? money(s.competitorPrice) : '–'}
-                  </td>
                   <td className="text-right">
-                    {s.margin === undefined ? (
-                      <span className="text-fg-subtle">–</span>
-                    ) : (
-                      <Badge
-                        tone={
-                          s.margin >= 30
-                            ? 'green'
-                            : s.margin >= 15
-                              ? 'amber'
-                              : 'red'
-                        }
-                      >
-                        {s.margin}%
-                      </Badge>
-                    )}
+                    {s.price ? money(s.price) : '–'}
                   </td>
                   <td className="text-right">
                     {s.available <= 0 ? (

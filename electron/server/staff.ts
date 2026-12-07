@@ -58,12 +58,14 @@ export async function warehouse() {
       Number((o._meta as { createdOn?: number })?.createdOn ?? 0),
     ).toISOString(),
   });
-  const market = new Map(variants.map((v) => [String(v.sku), v]));
+  const prices = new Map(
+    variants.map((v) => [String(v.sku), fromMoney(v.price)]),
+  );
   return {
     stock: stock
       .map((s) => ({
-        ...marketOf(market.get(String(s.sku))),
         sku: String(s.sku),
+        price: prices.get(String(s.sku)),
         product: String(s.product_title),
         variant: String(s.variant_title),
         available: Number(s.available),
@@ -110,21 +112,4 @@ export async function bookShipment(id: string) {
     { status: 'paid' },
   );
   return { tracking };
-}
-
-/** Price, cheapest Lithuanian competitor, landed cost and margin of one SKU (npm run prices). */
-function marketOf(v: Record<string, unknown> | undefined) {
-  if (!v) return {};
-  const price = fromMoney(v.price);
-  const cost = v.cost ? fromMoney(v.cost) : undefined;
-  return {
-    price,
-    cost,
-    margin: cost ? Math.round(((price - cost) / price) * 100) : undefined,
-    competitorPrice: v.competitor_price
-      ? fromMoney(v.competitor_price)
-      : undefined,
-    competitorSite: v.competitor_site ? String(v.competitor_site) : undefined,
-    pricingNote: v.pricing_note ? String(v.pricing_note) : undefined,
-  };
 }

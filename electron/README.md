@@ -18,10 +18,7 @@ aisles with filters, a cart with promotions, customer accounts and order
 history, checkout to **DPD or Omniva parcel lockers** or a courier, payment,
 **warehouse stock** with low-stock alerts, **cart reminders** for unpaid
 orders, and a **Monthly learning kit box**. It speaks **Lithuanian (default)
-and English**, and its prices come from the **market**: what Lithuanian shops
-charge for the same product and what it costs to buy from suppliers
-(AliExpress; Temu blocks automated reading), kept in a Price Tracker and turned into prices within a
-margin floor.
+and English**.
 
 It is the story of a small shop that leaves a hosted shop platform (Shopify,
 Magento) and runs **its own shop**: the shop owner's AI tool builds the shop
@@ -56,7 +53,7 @@ working example, not a finished product.
      Neopay; you create its sandbox account and put the keys into Norbix
      Cloud yourself). Without one, the payment step is simulated and says so;
    - whether to connect **real email** (SendGrid) and a **storage bucket** for
-     product photos. Both are optional.
+     the makers' print files and code. Both are optional.
 
 ## Run it yourself
 
@@ -70,8 +67,6 @@ norbix login --project <pr_…>     # once
 npm run setup -- --dry-run        # what it will change
 npm run setup                     # makes everything; writes API_KEY and the ids into .env.local
 npm run seed                      # the catalogue (Lithuanian and English)
-npm run prices                    # prices from the market (setup/seed/market-prices.json or your Price Tracker)
-npm run profit                    # rough profit estimate → docs/profit-estimate.md
 npm run dev                       # http://localhost:3215
 ```
 
@@ -141,10 +136,9 @@ The data model and the flow of an order through the workflows:
 | Monthly learning kit box | Scheduler + workflow |
 | Payments (Montonio / Neopay, test mode) | Payments |
 | Emails with the brand colours | Email (sandbox "Test Me" by default) |
-| Product photos and the makers' files (optional) | Files (your S3 bucket, keyless) |
+| The makers' print files and code (optional) | Files (your S3 bucket, keyless) |
 | Lithuanian and English: products, categories, bundles, emails | Project languages, translatable fields `{"lt": …, "en": …}`, email templates with two translations |
 | The shopper's language on their account | Membership (`userGeneralInfo.language`) |
-| Competitor and supplier prices, history | A second Norbix project, Price Tracker (watch items, sources, price snapshots); `npm run prices` |
 
 ### Design notes
 
@@ -183,36 +177,11 @@ senukai.lt; no text, images, logos or layouts copied):
   together"** with "add all"; a **trust bar** (lockers, shipping time, returns,
   warranty) and payment methods in the footer.
 
-Product pictures: **29 products have a real, licensed picture**, the rest our
-own drawings. The pictures are Wikimedia Commons photos under licences that let
-a shop use them (CC0, CC BY, CC BY-SA), and official images from the three
-brands whose own sites allow it (Arduino and Seeed Studio under CC BY-SA 4.0,
-micro:bit for genuine products). Each one is listed with its author, licence
-and source in `setup/seed/photos.json`; the product page shows that credit
-under the picture. `npm run photos` fetches them into `setup/seed/photos/`
-(800 px JPEG); setup puts them in the files storage, published, and writes the
-link and credit onto the product. No picture comes from a competitor or a
-marketplace. The other brands either forbid it, say nothing, or tie it to a
-reseller agreement (Bambu Lab, Creality, ELEGOO, Espressif, Prusa, Polymaker,
-SUNLU, eSUN, Adafruit, Raspberry Pi, …): with that agreement, or your own
-photos, add them to `photos.json` the same way. Products without one show the
-drawing (`npm run images`, `scripts/draw-products.mjs`): one studio style,
-seen from above, no logos. The drawings also stay in collages, the cart and
-compare, which are made for transparent pictures.
-
-**Preview pictures, on your own computer only.** To see the shop with real
-pictures before you have the rights to them (from your suppliers, or a
-reseller agreement), list them in a git-ignored `photos.preview.local.json`
-and start with `PREVIEW_PHOTOS=true npm run dev`:
-
-```json
-{ "products": { "adafruit-bme280": { "image_url": "https://…jpg", "page": "https://…" } } }
-```
-
-They are only linked (the browser loads them from where they are): never
-downloaded, stored in Norbix or committed, never shown by a production server
-(`NODE_ENV=production`), and the product page marks them "preview picture, not
-licensed". A licensed photo always wins. `server/preview.ts`.
+Product pictures are **our own drawings** (`npm run images`,
+`scripts/draw-products.mjs`): one studio style, seen from above, on a
+transparent background, no logos. No photo from the web, a brand or another
+shop is in this repo. For your own shop, put your own picture's address in the
+product's `image` field.
 
 **Switch a category off.** In Norbix → Database → Taxonomies → Product
 categories, each category has **On sale**. Off hides it from the menus, its
@@ -234,9 +203,6 @@ Ask your AI to change the files in `setup/norbix` and run `npm run setup` again:
   `about:` line), e.g. an SMS when the parcel is in the locker.
 - **A promotion**: a record in the `promotions` collection (coupon, multi-buy,
   gift); the rules are in `src/domain/pricing.ts`.
-- **How prices follow the market**: `setup/norbix/pricing.json` (minimum
-  margin, how far below the cheapest Lithuanian shop, rounding), then
-  `npm run prices -- --dry-run` and `npm run prices`.
 - **A text on the pages**: English in the code, Lithuanian in
   `src/i18n.lt.ts` (`npm test` fails if one is missing). A third language:
   add it to `setup/norbix/project.json`, a dictionary next to `i18n.lt.ts`,
@@ -277,28 +243,9 @@ Not real, on purpose:
 - **The monthly kit box is not card-on-file billing.** Norbix Payments has no
   saved-card charging, so each month's box is an order the customer pays.
 - **The catalogue**: real products (names and public specs; our own short
-  descriptions in Lithuanian and English). **Prices follow the real
-  Lithuanian market of 2026-12-05** (`setup/seed/market-prices.json`:
-  anodas.lt, lemona.lt, varle.lt, pigu.lt, rde.lt and others, read by hand from
-  their public pages), within the margin rules. Purchase costs come from
-  AliExpress listings of the same day: mostly search-result "from" prices and
-  clones, so the cost is known only for generic parts; original branded boards
-  have no trustworthy supplier price there (Raspberry Pi resellers even ask
-  more than the Lithuanian retail). Stock counts are made up. Prices go stale:
-  re-read them and run `npm run prices`.
-- **Suppliers** are in the Norbix collection `suppliers` (written by
-  `npm run prices`): one row per supplier listing with its link, price,
-  shipping (often unknown), the date it was read, the landed cost, the shop
-  price and the margin. A row qualifies when it is the same product (an
-  original for a branded board) and leaves at least 20% of the shop price
-  (`supplierMinMargin` in `setup/norbix/pricing.json`, both prices with VAT).
-- **Temu** could not be read automatically (it shows a CAPTCHA to automated
-  readers). Add what you read there yourself:
-  `setup/seed/supplier-research/temu.example.json` shows the shape, then
-  `npm run prices -- --import <file>`; the Temu rows sit next to the
-  AliExpress ones.
-- **Photos**: 29 of 107 products, see the product pictures section; the
-  rest are drawings.
+  descriptions in Lithuanian and English). Prices and stock counts are made
+  up but plausible; nothing here is an offer to sell.
+- **Pictures** are drawings made for this template, not product photos.
 - **The blog posts** were written for this template (by an AI tool, from
   public product facts). The code sketches were not run on hardware: check
   pins and libraries before you publish them as your own. The sauna project

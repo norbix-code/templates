@@ -125,20 +125,8 @@ export interface Product {
   description: string;
   specs: string[];
   image: string;
-  /** A licensed photo, with the credit its licence asks for (else only the drawing). */
-  photo?: ProductPhoto;
   featured: boolean;
   variants: Variant[];
-}
-
-export interface ProductPhoto {
-  url: string;
-  author: string;
-  licence: string;
-  licenceUrl: string;
-  source: string;
-  /** A preview picture: linked for a local look, not licensed (server/preview.ts). */
-  preview?: boolean;
 }
 
 export interface BundleItem {

@@ -18,7 +18,6 @@ import type {
   Variant,
 } from '../src/domain/types.ts';
 import { settings } from './config.ts';
-import { previewPhotos } from './preview.ts';
 import { fromMoney, recordId, refId, serviceClient } from './norbix.ts';
 import { findAll, type Row } from './records.ts';
 
@@ -72,7 +71,6 @@ async function load(lang: string): Promise<Catalog> {
     (t) => (t.meta as Row | undefined)?.active !== false,
   );
   const saleSlugs = new Set(onSale.map((t) => str(t.slug)));
-  const preview = previewPhotos();
   const termSlug = new Map(terms.map((t) => [str(t.id), str(t.slug)]));
   const available = new Map(stock.map((s) => [str(s.sku), num(s.available)]));
 
@@ -108,19 +106,6 @@ async function load(lang: string): Promise<Catalog> {
         .map((l) => l.trim())
         .filter(Boolean),
       image: str(p.image) || `/products/${str(p.slug)}.svg`,
-      ...(str(p.photo_url).startsWith('https://')
-        ? {
-            photo: {
-              url: str(p.photo_url),
-              author: str(p.photo_author),
-              licence: str(p.photo_licence),
-              licenceUrl: str(p.photo_licence_url),
-              source: str(p.photo_source),
-            },
-          }
-        : preview.has(str(p.slug))
-          ? { photo: preview.get(str(p.slug)) }
-          : {}),
       featured: p.featured === true,
       variants: variantsOf.get(recordId(p)) ?? [],
     }))

@@ -405,8 +405,6 @@ export const LT: Record<string, string> = {
   Restock: 'Papildyti',
   'Restock {sku}': 'Papildyti {sku}',
   'Other recent orders': 'Kiti naujausi užsakymai',
-  'Cheapest in LT': 'Pigiausia LT',
-  Margin: 'Marža',
   // App
   'The shop cannot read its catalogue:':
     'Parduotuvė negali nuskaityti katalogo:',
@@ -525,11 +523,5 @@ export const LT: Record<string, string> = {
   Bergen: 'Bergenas',
   Accra: 'Akra',
   Valencia: 'Valensija',
-  // Product photos
-  Photo: 'Nuotrauka',
-  'unknown author': 'autorius nežinomas',
-  source: 'šaltinis',
   'Show picture {n}': 'Rodyti {n} paveikslėlį',
-  'Preview picture, not licensed: only on this computer':
-    'Peržiūros nuotrauka be licencijos: rodoma tik šiame kompiuteryje',
 };

@@ -1,6 +1,6 @@
-// The defects an end-to-end test of another Norbix shop found (5 December
-// 2026), checked on Electron's own setup files and code so a re-apply keeps
-// the fixes. docs/rutina-defects-check.md has the findings.
+// Defects found in end-to-end testing (5 December 2026), checked on the setup
+// files and the code so a re-apply keeps the fixes.
+// docs/e2e-defects-check.md has the findings.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';

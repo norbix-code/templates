@@ -39,11 +39,10 @@ export function ProductCard({
         className={`relative block shrink-0 overflow-hidden rounded-token-lg bg-tint ${list ? 'h-40 w-40' : 'aspect-square'}`}
       >
         <img
-          src={product.photo?.url ?? product.image}
+          src={product.image}
           alt={product.title}
-          className={`h-full w-full transition duration-300 group-hover:scale-[1.04] ${product.photo ? (product.photo.preview ? 'bg-white object-contain p-[4%]' : 'object-cover') : 'object-contain p-[6%]'}`}
+          className={`h-full w-full transition duration-300 group-hover:scale-[1.04] object-contain p-[6%]`}
           loading="lazy"
-          referrerPolicy="no-referrer"
         />
         <span className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {off ? <Badge tone="accent">−{off}%</Badge> : null}

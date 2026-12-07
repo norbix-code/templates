@@ -131,9 +131,6 @@ Sign in with a staff login; **Warehouse** appears in the header (`/staff`):
   press + to restock. The low-stock alert for that SKU closes itself.
 - A **low-stock email** goes to the warehouse address (`STAFF_EMAIL`) when a SKU
   falls to its threshold, at most once a day per SKU.
-- **Price, Cheapest in LT, Margin** per SKU: the price `npm run prices` set,
-  the cheapest Lithuanian shop it found, and the margin over the supplier
-  cost (green 30%+, amber 15%+, red below; "–" when the cost is unknown).
 
 ![Warehouse](../screenshots/12-warehouse-desktop.png)
 

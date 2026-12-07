@@ -38,7 +38,7 @@ export const settings = {
   ),
   ...Object.fromEntries(
     Object.entries(process.env).filter(([k]) =>
-      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|FILES_BUCKET|AWS_PROFILE|SENDGRID_FROM|SENDGRID_NAME|STAFF_EMAIL|PAYMENT_TEST_MODE|PRICE_TRACKER_PROJECT_ID|PRICE_TRACKER_PROFILE|PRICE_TRACKER_REGION)$/.test(
+      /^(PROJECT_ID|NORBIX_CLI_PROFILE|NORBIX_REGION|NORBIX_ENV|APP_URL|FILES_BUCKET|AWS_PROFILE|SENDGRID_FROM|SENDGRID_NAME|STAFF_EMAIL|PAYMENT_TEST_MODE)$/.test(
         k,
       ),
     ),
@@ -100,7 +100,7 @@ export function norbix(...args) {
   return norbixWith(cliFlags(), ...args);
 }
 
-/** The same for another project (e.g. the price tracker): its own flags. */
+/** The same with your own CLI flags. */
 export function norbixWith(flags, ...args) {
   const run = spawnSync('norbix', [...args, ...flags, '--json'], {
     encoding: 'utf8',

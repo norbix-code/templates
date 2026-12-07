@@ -21,11 +21,8 @@
     "reset": "node setup/reset.mjs",
     "images": "node scripts/draw-products.mjs",
     "designs": "node scripts/designs.mjs",
-    "photos": "node scripts/photos.mjs",
     "lockers": "node scripts/import-parcel-lockers.mjs",
-    "screenshots": "node scripts/screenshots.mjs",
-    "prices": "node setup/prices.mjs",
-    "profit": "node setup/profit.mjs"
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

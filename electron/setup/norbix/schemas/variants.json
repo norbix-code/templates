@@ -61,56 +61,6 @@
         "title": "Order",
         "type": "integer",
         "minimum": 0
-      },
-      "cost": {
-        "title": "Purchase cost (landed)",
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "currency": {
-            "enum": ["EUR"]
-          }
-        }
-      },
-      "cost_source": {
-        "title": "Bought from (supplier listing)",
-        "type": "string",
-        "maxLength": 300
-      },
-      "competitor_price": {
-        "title": "Lowest competitor price (LT)",
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "currency": {
-            "enum": ["EUR"]
-          }
-        }
-      },
-      "competitor_site": {
-        "title": "Competitor",
-        "type": "string",
-        "maxLength": 80
-      },
-      "competitor_url": {
-        "title": "Competitor listing",
-        "type": "string",
-        "maxLength": 300
-      },
-      "price_checked_at": {
-        "title": "Prices checked at",
-        "type": "integer",
-        "minimum": 16777216,
-        "description": "Unix time in milliseconds (UTC)"
-      },
-      "pricing_note": {
-        "title": "How the price was set",
-        "type": "string",
-        "maxLength": 300
       }
     },
     "required": ["product", "title", "sku", "price"]
@@ -184,76 +134,6 @@
                     "label": "Order"
                   }
                 }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "cost",
-                  "meta": {
-                    "widget": "currency",
-                    "label": "Purchase cost (landed)"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "cost_source",
-                  "meta": {
-                    "widget": "text",
-                    "label": "Bought from (supplier listing)"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "competitor_price",
-                  "meta": {
-                    "widget": "currency",
-                    "label": "Lowest competitor price (LT)"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "competitor_site",
-                  "meta": {
-                    "widget": "text",
-                    "label": "Competitor"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "competitor_url",
-                  "meta": {
-                    "widget": "text",
-                    "label": "Competitor listing"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "price_checked_at",
-                  "meta": {
-                    "widget": "datetime",
-                    "label": "Prices checked at"
-                  }
-                }
-              },
-              {
-                "colSpan": 6,
-                "element": {
-                  "fieldId": "pricing_note",
-                  "meta": {
-                    "widget": "text",
-                    "label": "How the price was set"
-                  }
-                }
               }
             ]
           }
@@ -262,7 +142,7 @@
     ]
   },
   "list": {
-    "columns": ["sku", "title", "price", "competitor_price", "cost"],
+    "columns": ["sku", "title", "price"],
     "primary": "sku"
   }
 }

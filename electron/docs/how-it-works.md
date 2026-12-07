@@ -19,7 +19,7 @@ are always checked on the server.
 | Low-stock email | Trigger on a new `stock_alerts` record → workflow "Low stock alert" | `low-stock-alert.yaml`, `server/stock.ts` |
 | Monthly kit box | Scheduler "Monthly kit box" (daily) → workflow "Box order" | `monthly-box.yaml`, `box-order.yaml`, `server/subscriptions.ts` |
 | Emails | Email module, 5 MJML templates with the brand colours; sandbox "Test Me" by default | `setup/norbix/templates` |
-| Product photos, the makers' files (optional) | Files, your S3 bucket connected keyless | `setup/apply.mjs` (files and designs steps) |
+| The makers' print files and code (optional) | Files, your S3 bucket connected keyless | `setup/apply.mjs` (files and designs steps) |
 | Logs and audit | Logs module (workflow runs, emails) | Cloud |
 
 ## The data
@@ -156,60 +156,3 @@ applied as the project's languages).
 - **Emails**: each order and subscription keeps its language; every email
   template has a Lithuanian and an English translation, and the workflow sends
   the one that matches.
-
-## Product photos
-
-`setup/seed/photos.json` lists the licensed pictures: where each one comes
-from (Wikimedia Commons, or a brand whose own site allows shops to use it),
-author, licence and source page. `npm run photos` keeps an 800 px JPEG of each
-in `setup/seed/photos/`. The setup step `photos` uploads them to the files
-storage under `products/`, publishes them (a public link, like any shop
-image), keeps the links in `ids.local.json`, and writes `photo_url` and the
-credit (`photo_author`, `photo_licence`, `photo_licence_url`,
-`photo_source`) onto each product; the seed does the same after a reset. The
-catalogue gives a product a `photo` only when it has a link; the product card
-and page then show the photo, the page with its credit. Everywhere else, and
-without a files storage, the drawing stays. `tests/photos.test.ts` checks every
-entry's source, licence and file.
-
-## Market prices
-
-```
-Lithuanian shops ──┐                          ┌─> variants: price, cost, cheapest competitor, note
-(anodas, varle…)   ├─> Price Tracker project ─┤   (npm run prices, rules in pricing.json)
-AliExpress, Temu ──┘   watch items · sources   └─> Warehouse page: price, cheapest in LT, margin
-                       · price snapshots
-```
-
-- The research (which shops sell the same product, at what price; where it can
-  be bought) goes in with `npm run prices -- --import <files>`: into
-  `setup/seed/market-prices.json` and, when `PRICE_TRACKER_PROJECT_ID` is set,
-  into that project: per variant one **Sell** watch item (its sources are the
-  Lithuanian shops) and one **Buy** watch item (its sources are the supplier
-  listings), each source with its last price and a price snapshot.
-- `npm run prices` reads the latest prices and sets each variant's price: 2%
-  below the cheapest Lithuanian shop selling the same original product, never
-  below the landed cost (supplier price + shipping spread over the pack +
-  handling) plus a 30% margin, rounded to .90. A clone listing never sets the
-  cost of an original branded board; an approximate match never sets a price.
-- Reading prices again on a schedule is the Price Tracker's job; its automatic
-  page reading is not built yet (it needs web search and page reading in its
-  workflows), so for now a person or an AI tool rereads the sources and runs
-  `npm run prices`.
-- `npm run profit` puts the China cost, the cheapest Lithuanian price and our
-  price side by side and estimates a month at 50, 150 and 400 orders
-  ([profit-estimate.md](profit-estimate.md)); the assumptions are at the top
-  of `setup/profit.mjs`.
-
-
-**The suppliers table.** `npm run prices` also writes the Norbix collection
-`suppliers`: one row per supplier listing in the market data, with its link,
-listing price, shipping (or "unknown"), pieces, whether it is an original, the
-date it was read, the landed cost (the same formula the prices use), the shop
-price and the margin, (price − landed cost) / price, both with VAT.
-`qualifies` is true for the same product (an original for a branded board)
-with at least `supplierMinMargin` (20%). Rows are rebuilt from the market file
-on every run, so a reset keeps them. Temu rows come in by hand:
-`npm run prices -- --import <file>` (shape:
-`setup/seed/supplier-research/temu.example.json`); an import replaces rows only
-for the same SKU and the same source.

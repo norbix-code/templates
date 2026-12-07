@@ -72,12 +72,7 @@ export function ProductPage() {
   const inBundles = catalog.bundles.filter((b) =>
     b.items.some((i) => skus.has(i.sku)),
   );
-  // The photo first (when the product has a licensed one), then the drawing.
-  const gallery = [
-    ...(product.photo ? [product.photo.url] : []),
-    product.image,
-    ...inBundles.map((b) => b.image),
-  ];
+  const gallery = [product.image, ...inBundles.map((b) => b.image)];
   const multiBuy = catalog.promotions.find(
     (p) => p.kind === 'multi-buy' && p.categories?.includes(product.category),
   );
@@ -106,8 +101,7 @@ export function ProductPage() {
             <img
               src={gallery[shown] ?? product.image}
               alt={product.title}
-              className={`aspect-square w-full ${product.photo && shown === 0 ? (product.photo.preview ? 'bg-white object-contain p-[4%]' : 'object-cover') : 'object-contain p-[8%]'}`}
-              referrerPolicy="no-referrer"
+              className="aspect-square w-full object-contain p-[8%]"
             />
             {product.featured ? (
               <span className="absolute left-5 top-5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
@@ -115,40 +109,6 @@ export function ProductPage() {
               </span>
             ) : null}
           </div>
-          {product.photo?.preview && shown === 0 ? (
-            <p className="mt-2 text-xs text-accent">
-              {t('Preview picture, not licensed: only on this computer')} ·{' '}
-              <a
-                href={product.photo.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-ink"
-              >
-                {t('source')}
-              </a>
-            </p>
-          ) : product.photo && shown === 0 ? (
-            <p className="mt-2 text-xs text-fg-subtle">
-              {t('Photo')}: {product.photo.author || t('unknown author')},{' '}
-              <a
-                href={product.photo.licenceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-ink"
-              >
-                {product.photo.licence}
-              </a>{' '}
-              ·{' '}
-              <a
-                href={product.photo.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-ink"
-              >
-                {t('source')}
-              </a>
-            </p>
-          ) : null}
           <div className="mt-3 grid grid-cols-4 gap-3">
             {gallery.slice(0, 4).map((src, i) => (
               <button
@@ -161,8 +121,7 @@ export function ProductPage() {
                 <img
                   src={src}
                   alt=""
-                  className={`aspect-square w-full ${product.photo && i === 0 ? (product.photo.preview ? 'bg-white object-contain p-1' : 'object-cover') : 'object-contain p-2'}`}
-                  referrerPolicy="no-referrer"
+                  className="aspect-square w-full object-contain p-2"
                 />
               </button>
             ))}

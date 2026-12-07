@@ -84,13 +84,14 @@ lists 2 tasks; `.env.local` now has `API_KEY` (do not show it),
 `STAFF_ROLE_ID`, `ORDER_PAID_WORKFLOW_ID`, `RELEASE_ORDER_WORKFLOW_ID`,
 `BOX_ORDER_WORKFLOW_ID`. Running it a second time must say "Nothing to change".
 
-### 5. Storage for product photos (optional, ask first)
+### 5. Storage for the makers' files (optional, ask first)
 
 The shop draws its own neutral product pictures (`npm run images`), so a
-storage is optional. For real photos, ask which bucket to use, then:
+storage is optional. It holds the makers' print files and code. Ask which
+bucket to use, then:
 
 ```bash
-npm run setup -- --only files,designs,photos --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
+npm run setup -- --only files,designs --bucket <bucket> --aws-profile <profile> [--aws-region us-east-1]
 ```
 
 It deploys a CloudFormation role only this Norbix integration may use (no key
