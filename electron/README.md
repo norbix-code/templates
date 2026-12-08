@@ -27,7 +27,7 @@ data, stock, emails, workflows, the scheduler and payments. No monthly app
 fees, no plugin for every feature, and the code and data are theirs. It is a
 working example, not a finished product.
 
-![The home page](screenshots/01-home-en-desktop.png)
+![The home page](screenshots/01-home-desktop.png)
 
 ## Run it with your AI tool
 

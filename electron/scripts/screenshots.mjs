@@ -4,6 +4,8 @@
 // the simulated payment, for the receipt shots.
 //
 //   node scripts/screenshots.mjs [--base http://localhost:3215]
+//   node scripts/screenshots.mjs --only 01,06   just these pages; no order is
+//                                               placed (so not 07, 08, 11, 12)
 
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -14,6 +16,9 @@ const argv = process.argv.slice(2);
 const BASE = argv.includes('--base')
   ? argv[argv.indexOf('--base') + 1]
   : 'http://localhost:3215';
+const ONLY = argv.includes('--only')
+  ? argv[argv.indexOf('--only') + 1].split(',')
+  : null;
 const OUT = path.resolve(import.meta.dirname, '../screenshots');
 mkdirSync(OUT, { recursive: true });
 
@@ -53,8 +58,9 @@ async function shoot(
   name,
   size,
   url,
-  { full = false, before, lang = 'lt', state } = {},
+  { full = false, before, lang = 'en', state } = {},
 ) {
+  if (ONLY && !ONLY.some((n) => name.startsWith(n))) return;
   const context = await browser.newContext({
     viewport: SIZES[size],
     deviceScaleFactor: size === 'phone' ? 2 : 1,
@@ -62,10 +68,12 @@ async function shoot(
   });
   const page = await context.newPage();
   await page.addInitScript(
-    ({ cart, lang, shopping }) => {
+    ({ cart, lang, shopping, compare }) => {
       localStorage.setItem('electron-lang', lang);
       if (!shopping) return; // account and warehouse: no cart, no compare bar
       localStorage.setItem('electron-cart-v1', JSON.stringify(cart));
+      // A full page has no compare bar: it would lie across the middle.
+      if (!compare) return;
       localStorage.setItem(
         'electron-compare-v1',
         JSON.stringify([
@@ -75,7 +83,7 @@ async function shoot(
         ]),
       );
     },
-    { cart: CART, lang, shopping: !state },
+    { cart: CART, lang, shopping: !state, compare: !full },
   );
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
   // Scroll through once so lazy pictures load, then back to the top.
@@ -98,6 +106,9 @@ async function shoot(
     );
   await page.waitForTimeout(600);
   if (before) await before(page);
+  // A full page is shot from the top, so the sticky header sits where it belongs.
+  if (full) await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
   await page.screenshot({
     path: path.join(OUT, `${name}-${size}.png`),
     fullPage: full,
@@ -131,19 +142,19 @@ async function signedIn(who) {
 async function payOrder(token, state) {
   const context = await browser.newContext({ storageState: state });
   const pay = await context.newPage();
-  await pay.addInitScript(() => localStorage.setItem('electron-lang', 'lt'));
+  await pay.addInitScript(() => localStorage.setItem('electron-lang', 'en'));
   await pay.goto(`${BASE}/orders/${token}`, { waitUntil: 'networkidle' });
   await pay
     .getByRole('button', {
       name: new RegExp(
-        `^${translate('lt', 'Pay {amount}', { amount: '' }).trim()} `,
+        `^${translate('en', 'Pay {amount}', { amount: '' }).trim()} `,
       ),
     })
     .click();
   await pay
     .getByText(
       translate(
-        'lt',
+        'en',
         'Thank you! The order is paid; a confirmation email is on its way. We pack it within one working day.',
       ),
     )
@@ -151,7 +162,7 @@ async function payOrder(token, state) {
   await context.close();
 }
 
-const L = (text) => translate('lt', text);
+const L = (text) => translate('en', text);
 
 // One guest order for the receipt shots, to an Omniva locker in Vilnius.
 const directory = JSON.parse(
@@ -191,12 +202,14 @@ async function placeOrder(customer, state) {
   if (!order.token) throw new Error(`Order failed: ${JSON.stringify(order)}`);
   return order;
 }
-const order = await placeOrder({
-  firstName: 'Sophie',
-  lastName: 'Walker',
-  email: 'sophie.walker@example.com',
-  phone: '+44 7700 900123',
-});
+const order = ONLY
+  ? { token: '' }
+  : await placeOrder({
+      firstName: 'Sophie',
+      lastName: 'Walker',
+      email: 'sophie.walker@example.com',
+      phone: '+44 7700 900123',
+    });
 
 for (const size of ['desktop', 'phone']) {
   await shoot('01-home', size, '/', { full: size === 'desktop' });
@@ -229,7 +242,8 @@ for (const size of ['desktop', 'phone']) {
       await p.waitForTimeout(200);
     },
   });
-  await shoot('07-order-awaiting-payment', size, `/orders/${order.token}`);
+  if (!ONLY)
+    await shoot('07-order-awaiting-payment', size, `/orders/${order.token}`);
   await shoot('09-monthly-box', size, '/monthly-box');
   await shoot('13-projects', size, '/blog');
   await shoot('14-post-sauna-monitor', size, '/blog/sauna-temperature-monitor');
@@ -245,24 +259,26 @@ for (const size of ['desktop', 'phone']) {
 }
 
 // Pay it (simulated), then the paid receipt.
-await payOrder(order.token);
+if (!ONLY) await payOrder(order.token);
 for (const size of ['desktop', 'phone'])
-  await shoot('08-order-paid', size, `/orders/${order.token}`);
+  if (!ONLY) await shoot('08-order-paid', size, `/orders/${order.token}`);
 
-// The same shop in English.
+// The same shop in Lithuanian.
 for (const size of ['desktop', 'phone']) {
-  await shoot('01-home-en', size, '/', { lang: 'en' });
-  await shoot('03-product-raspberry-pi-5-en', size, '/p/raspberry-pi-5', {
-    lang: 'en',
+  await shoot('01-home-lt', size, '/', { lang: 'lt' });
+  await shoot('03-product-raspberry-pi-5-lt', size, '/p/raspberry-pi-5', {
+    lang: 'lt',
   });
-  await shoot('16-build-harbour-tug-en', size, '/builds/harbour-tug-rc-boat', {
-    lang: 'en',
+  await shoot('16-build-harbour-tug-lt', size, '/builds/harbour-tug-rc-boat', {
+    lang: 'lt',
   });
 }
 
 // Signed in: one paid order for the test customer, their account page, and
 // the Warehouse page for the staff login.
-if (login.CUSTOMER_EMAIL && login.WAREHOUSE_EMAIL) {
+if (ONLY) {
+  // no orders, no signed-in pages
+} else if (login.CUSTOMER_EMAIL && login.WAREHOUSE_EMAIL) {
   const customer = await signedIn('CUSTOMER');
   const mine = await placeOrder(
     {
