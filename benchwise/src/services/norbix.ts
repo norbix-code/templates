@@ -138,9 +138,8 @@ export const {
   useListPasskeysQuery,
   useRenamePasskeyMutation,
   useRevokePasskeyMutation,
-  // public (unauthenticated) project bootstrap: brand + auth options + legal
+  // public (unauthenticated) project bootstrap: brand + auth options
   useGetPublicProjectConfigQuery,
-  useGetPublicProjectLegalQuery,
   // records and users (the Benchwise pages; their own calls are in
   // src/features/benchwise/api.ts)
   useFindCollectionQuery,

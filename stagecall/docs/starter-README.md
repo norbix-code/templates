@@ -126,7 +126,7 @@ All docs: [`docs/`](./docs).
 | `app/api/proxy/` | The proxy the browser calls; it forwards to Norbix. |
 | `app/api/bootstrap/` | Server-only data read with the API key. |
 | `app/lib/` | Server helpers: settings check, project API address. |
-| `src/features/` | The screens: `auth` (sign-in, sign-up, password, passkeys, invitation), `profile`, `preferences`, `legal`, `dashboard`, and the optional `aiChat`. |
+| `src/features/` | The screens: `auth` (sign-in, sign-up, password, passkeys, invitation), `profile`, `preferences`, `dashboard`, and the optional `aiChat`. |
 | `src/components/` | Shared UI: buttons, form fields, layouts, icons. |
 | `src/services/` | Calls to Norbix through the SDK. |
 | `src/config/` | Reading the project's public settings (brand, sign-in options). |
