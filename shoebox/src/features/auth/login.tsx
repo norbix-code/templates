@@ -13,7 +13,6 @@ import { signedIn, selectIsAuthenticated } from './slice';
 import { DemoWaysIn, isDemoPage } from './demoWaysIn';
 import { PasskeySignInButton } from './passkeySignIn';
 import { isWebAuthnAvailable } from './webauthn';
-import { useGetLegalDocumentQuery } from '@/services/publicApi';
 import { ROUTES } from '@/routes';
 import type { ProjectConfig, AuthMethod } from '@/types/projectConfig';
 import { selectEcho } from '@/config/slice';
@@ -76,7 +75,7 @@ export function Login({ config }: { config: ProjectConfig }) {
   // The passkey button renders nothing without WebAuthn, so only count it when
   // the browser can use it — otherwise "or continue with" would stand alone.
   const showPasskey = passkey && isWebAuthnAvailable();
-  const { termsUrl, privacyUrl } = useLegalLinks(config);
+  const { termsUrl, privacyUrl } = config.links;
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -247,29 +246,4 @@ export function Login({ config }: { config: ProjectConfig }) {
       )}
     </AuthLayout>
   );
-}
-
-/**
- * Terms / Privacy links under the sign-in form. A link set in the project
- * config wins; otherwise the portal's own /legal/* page is linked when Cloud
- * has written that document (Norbix Cloud → Project Settings → Admin Portal).
- */
-function useLegalLinks(config: ProjectConfig): {
-  termsUrl?: string;
-  privacyUrl?: string;
-} {
-  const terms = useGetLegalDocumentQuery('terms', {
-    skip: Boolean(config.links.termsUrl),
-  });
-  const privacy = useGetLegalDocumentQuery('privacy', {
-    skip: Boolean(config.links.privacyUrl),
-  });
-  return {
-    termsUrl:
-      config.links.termsUrl ??
-      (terms.data?.available ? ROUTES.LEGAL_TERMS : undefined),
-    privacyUrl:
-      config.links.privacyUrl ??
-      (privacy.data?.available ? ROUTES.LEGAL_PRIVACY : undefined),
-  };
 }

@@ -138,9 +138,8 @@ export const {
   useListPasskeysQuery,
   useRenamePasskeyMutation,
   useRevokePasskeyMutation,
-  // public (unauthenticated) project bootstrap: brand + auth options + legal
+  // public (unauthenticated) project bootstrap: brand + auth options
   useGetPublicProjectConfigQuery,
-  useGetPublicProjectLegalQuery,
   // records, terms and users (the board's own calls are in
   // src/features/board/api/boardApi.ts)
   useFindCollectionQuery,
